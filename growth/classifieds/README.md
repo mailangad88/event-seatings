@@ -7,13 +7,12 @@ Built 2026-11-06 so Angad can start posting free listings right away to get call
 ## Keep this identical everywhere
 
 - **Business name:** Beyond Chiavari
-- **Phone (call or text):** (630) 360-1795
 - **Website:** https://beyondchiavari.com
 - **Email:** hello@beyondchiavari.com
 - **Base:** St. Charles, IL — we deliver, we don't have a store people walk into. Use "service area" fields, never a street address.
 - **Delivery area:** Chicago, Evanston, Oak Park, Oak Brook, Schaumburg, Naperville, Wheaton, Aurora, St. Charles, Geneva, Batavia, Elgin, and the towns around them.
 - **Payment:** 20% to book (refundable within 72 hours), 30% due 30 days before the event, 50% due 7 days before. No minimum order.
-- **Launch offer:** $50 off a first booking, orders over $1,000 only. There's no promo code yet — just tell people to mention "the Marketplace/Nextdoor/Craigslist ad" when they call or on the quote form, and Angad takes $50 off the total by hand (only if their order is over $1,000). Mention this only on these free listings, not on the main site.
+- **Launch offer:** $50 off a first booking, orders over $1,000 only. There's no promo code yet — just tell people to mention "the Marketplace/Nextdoor/Craigslist ad" when they message or on the quote form, and Angad takes $50 off the total by hand (only if their order is over $1,000). Mention this only on these free listings, not on the main site.
 
 ## Rules every listing below follows
 
@@ -76,7 +75,7 @@ Then work down the rest of the item/bundle list in each platform's file as time 
 3. Choose **services offered** for the bundle/package posts, or **for sale > household** for straightforward item rentals. (Craigslist doesn't have an event-rental category — "services" fits a package with delivery/setup best.)
 4. Pick **Chicago** as the metro, then the closest sub-area (e.g., **west chicagoland** for St. Charles/Geneva/Batavia, or a Chicago neighborhood for city listings).
 5. Enter the title, then paste the body from `craigslist.md` into the posting box.
-6. Add the phone number — Craigslist will ask whether to show it; choose "show phone number" so people can call or text.
+6. Leave the phone number field blank — Craigslist will ask whether to show one; choose not to show a phone number so replies go through Craigslist's reply system instead.
 7. Upload the photo from the path given.
 8. Click **continue**, confirm the preview, then **publish**.
 9. Craigslist emails a confirmation link — click it or the post won't go live.
@@ -113,4 +112,4 @@ Use the matching template, then personalize with their date and guest count. The
 > We don't provide certificates of insurance. If your venue needs one, check with them on what they require before booking.
 
 **If they go quiet after the first reply (follow-up after 2-3 days):**
-> Just checking back — still happy to help if you're planning something for [their mentioned date]. Let me know if you'd like a quote, or feel free to call/text (630) 360-1795 anytime.
+> Just checking back — still happy to help if you're planning something for [their mentioned date]. Let me know if you'd like a quote, or send a message through the quote form anytime.
