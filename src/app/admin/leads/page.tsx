@@ -49,6 +49,15 @@ export default async function LeadsPage(props: PageProps<"/admin/leads">) {
   const clampedPage = Math.min(page, pageCount);
   const leads = matched.slice((clampedPage - 1) * PAGE_SIZE, clampedPage * PAGE_SIZE);
 
+  // How many other open leads share this email — the quote form and a phone call from the same person
+  // create two separate records, so this is the only hint an admin gets that they might be the same
+  // enquiry (there's no merge tool; the admin reads both and marks the duplicate lost by hand).
+  const openByEmail = new Map<string, number>();
+  for (const l of open) {
+    const e = l.email.toLowerCase();
+    openByEmail.set(e, (openByEmail.get(e) ?? 0) + 1);
+  }
+
   const stages = leadStatuses.map((s) => {
     const inStage = all.filter((l) => (l.status ?? "new") === s.id);
     return { ...s, count: inStage.length, value: inStage.reduce((sum, l) => sum + (l.quote_subtotal ?? 0), 0) };
@@ -160,6 +169,11 @@ export default async function LeadsPage(props: PageProps<"/admin/leads">) {
                   <Link href={`/admin/leads/${l.id}`} className="font-medium text-accent">{l.name ?? l.email}</Link>
                   <div className="text-muted">{l.phone ?? l.email}</div>
                   <span className="chip mt-1">{l.lead_score ? `${l.lead_score} · ` : ""}{l.kind}</span>
+                  {(openByEmail.get(l.email.toLowerCase()) ?? 0) > 1 && (
+                    <Link href={`/admin/leads?q=${encodeURIComponent(l.email)}`} className="chip mt-1 ml-1 text-amber" title="Might be the same enquiry twice">
+                      +{(openByEmail.get(l.email.toLowerCase()) ?? 1) - 1} more from this email
+                    </Link>
+                  )}
                 </td>
                 <td className="py-2.5">
                   {l.event_type && <div>{l.event_type}</div>}

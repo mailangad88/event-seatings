@@ -18,23 +18,46 @@ import { PartDetails, PartLinkActions } from "./PartActions";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Orders", robots: { index: false } };
 
+const PAGE_SIZE = 25;
+const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
+
 // Every booked or paid order, with one chip per rental partner on it. The Confirmations tab lists each
 // rental partner's part on its own row, with its link and answer.
 export default async function OrdersPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await props.searchParams;
   const tab = sp.tab === "confirmations" ? "confirmations" : "orders";
+  const q = str(sp.q).trim().toLowerCase();
+  const page = Math.max(1, Number(str(sp.page)) || 1);
   const today = chicagoDay();
   const [leads, partners] = await Promise.all([listLeads(), listPartners()]);
   const partnerMap = new Map(partners.map((p) => [p.vendor_id, p]));
-  const orders = leads
+  const allOrders = leads
     .filter((l) => needsConfirmation(l, today))
     .sort((a, b) => (a.event_date ?? "9999").localeCompare(b.event_date ?? "9999"))
     .map((lead) => ({ lead, parts: vendorParts(lead) }));
+  const matches = (lead: Lead) =>
+    !q || [lead.name, lead.email, lead.phone, lead.city, lead.venue].some((v) => v?.toLowerCase().includes(q));
+  const orders = allOrders.filter(({ lead }) => matches(lead));
   const rows = orders.flatMap(({ lead, parts }) => parts.map((part) => ({ lead, part })));
+  // Tiles above the table always count every open order, regardless of the search box, so they stay a
+  // true total; only the table itself is filtered and paged.
+  const allRows = allOrders.flatMap(({ lead, parts }) => parts.map((part) => ({ lead, part })));
+  const pageItems = tab === "orders" ? orders : rows;
+  const pageCount = Math.max(1, Math.ceil(pageItems.length / PAGE_SIZE));
+  const clampedPage = Math.min(page, pageCount);
+  const pagedOrders = orders.slice((clampedPage - 1) * PAGE_SIZE, clampedPage * PAGE_SIZE);
+  const pagedRows = rows.slice((clampedPage - 1) * PAGE_SIZE, clampedPage * PAGE_SIZE);
+  const pagerHref = (p: number) => {
+    const u = new URLSearchParams();
+    if (tab === "confirmations") u.set("tab", tab);
+    if (q) u.set("q", q);
+    u.set("page", String(p));
+    return `/admin/orders?${u}`;
+  };
 
-  const count = (states: PartState[]) => rows.filter((r) => states.includes(r.part.state)).length;
-  const urgent = rows.filter((r) => partUrgent(r.lead, r.part, today)).length;
-  const fully = orders.filter((o) => o.parts.length && o.parts.every((p) => p.vendorId && isPartConfirmed(p.state))).length;
+  const count = (states: PartState[]) => allRows.filter((r) => states.includes(r.part.state)).length;
+  const urgent = allRows.filter((r) => partUrgent(r.lead, r.part, today)).length;
+  const fully = allOrders.filter((o) => o.parts.length && o.parts.every((p) => p.vendorId && isPartConfirmed(p.state))).length;
 
   return (
     <div className="container-x py-10">
@@ -50,20 +73,26 @@ export default async function OrdersPage(props: { searchParams: Promise<Record<s
         }
       />
 
+      <form className="mt-6 flex flex-wrap gap-3" action="/admin/orders">
+        {tab === "confirmations" && <input type="hidden" name="tab" value="confirmations" />}
+        <input name="q" defaultValue={q} placeholder="Search customer name, email, phone, city, venue…" className="field max-w-md" />
+        <button className="btn-ghost">Search</button>
+      </form>
+
       {tab === "orders" ? (
         <>
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Tile tone="blue" label="Open orders" value={orders.length} note="Paid or with a rental partner" />
+            <Tile tone="blue" label="Open orders" value={allOrders.length} note="Paid or with a rental partner" />
             <Tile tone="green" label="Every partner said yes" value={fully} />
-            <Tile tone="amber" label="Waiting on a partner" value={orders.length - fully} href="/admin/orders?tab=confirmations" />
+            <Tile tone="amber" label="Waiting on a partner" value={allOrders.length - fully} href="/admin/orders?tab=confirmations" />
             <Tile tone="rose" label="Within 7 days, not confirmed" value={urgent} alert={urgent > 0} href="/admin/orders?tab=confirmations" />
           </div>
           <Panel title="Orders by event date" className="mt-8">
             {orders.length === 0 ? (
-              <Empty>No booked or paid orders right now.</Empty>
+              <Empty>{q ? "No orders match." : "No booked or paid orders right now."}</Empty>
             ) : (
               <Table head={["Event", "Customer", "Stage", "Deposit", "Rental partners", "Order total"]} right={[5]} min={860}>
-                {orders.map(({ lead, parts }) => (
+                {pagedOrders.map(({ lead, parts }) => (
                   <tr key={lead.id}>
                     <td className="whitespace-nowrap">
                       {prettyDay(lead.event_date) || "No date"}
@@ -86,6 +115,7 @@ export default async function OrdersPage(props: { searchParams: Promise<Record<s
               </Table>
             )}
           </Panel>
+          <Pager page={clampedPage} count={pageCount} href={pagerHref} />
         </>
       ) : (
         <>
@@ -98,10 +128,10 @@ export default async function OrdersPage(props: { searchParams: Promise<Record<s
           </div>
           <Panel title="Confirmations by event date" className="mt-8">
             {rows.length === 0 ? (
-              <Empty>No rental partner parts to confirm right now.</Empty>
+              <Empty>{q ? "No confirmations match." : "No rental partner parts to confirm right now."}</Empty>
             ) : (
               <Table head={["Event", "Customer", "Rental partner", "Answer", "Details", ""]} min={980}>
-                {rows.map(({ lead, part }) => (
+                {pagedRows.map(({ lead, part }) => (
                   <tr key={`${lead.id}-${part.vendorId}`}>
                     <td className="whitespace-nowrap">
                       {prettyDay(lead.event_date) || "No date"}
@@ -123,9 +153,25 @@ export default async function OrdersPage(props: { searchParams: Promise<Record<s
               </Table>
             )}
           </Panel>
+          <Pager page={clampedPage} count={pageCount} href={pagerHref} />
         </>
       )}
     </div>
+  );
+}
+
+function Pager({ page, count, href }: { page: number; count: number; href: (p: number) => string }) {
+  if (count <= 1) return null;
+  return (
+    <nav className="mt-4 flex items-center justify-center gap-2 text-sm" aria-label="Pages">
+      <Link href={href(page - 1)} aria-disabled={page <= 1} className={`btn-ghost btn-sm ${page <= 1 ? "pointer-events-none opacity-40" : ""}`}>
+        Previous
+      </Link>
+      <span className="px-2 text-muted">Page {page} of {count}</span>
+      <Link href={href(page + 1)} aria-disabled={page >= count} className={`btn-ghost btn-sm ${page >= count ? "pointer-events-none opacity-40" : ""}`}>
+        Next
+      </Link>
+    </nav>
   );
 }
 
