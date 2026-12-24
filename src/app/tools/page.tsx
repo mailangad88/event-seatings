@@ -284,6 +284,21 @@ export default function ToolsPage() {
         </p>
       </div>
 
+      <nav aria-label="Jump to a group of tools" className="mt-8 flex flex-wrap gap-2">
+        {(Object.keys(toolGroups) as ToolGroup[])
+          .filter((g) => live.some((t) => t.group === g))
+          .map((g) => (
+            <a key={g} href={`#${g}`} className="chip">
+              {toolGroups[g].title}
+            </a>
+          ))}
+        {more.length > 0 && (
+          <a href="#more-planning-help" className="chip">
+            More planning help
+          </a>
+        )}
+      </nav>
+
       <section aria-labelledby="start-here" className="mt-14">
         <h2 id="start-here" className="sr-only">Start here</h2>
         <ul className="grid gap-5 sm:grid-cols-3">
@@ -313,26 +328,25 @@ export default function ToolsPage() {
             const group = live.filter((t) => t.group === g);
             if (!group.length) return null;
             return (
-              <div key={g}>
+              <div key={g} id={g}>
                 <h3 className="display-3">{toolGroups[g].title}</h3>
                 <p className="mt-1 text-sm text-muted">{toolGroups[g].intro}</p>
                 <LinkCards
                   className="mt-5"
-                  items={group.map((t) => {
-                    const img = toolImage(t);
-                    return { href: `/tools/${t.slug}`, label: t.name, text: t.short, image: { src: img.src, alt: img.alt } };
-                  })}
+                  columns={2}
+                  items={group.map((t) => ({ href: `/tools/${t.slug}`, label: t.name, text: t.short }))}
                 />
               </div>
             );
           })}
           {more.length > 0 && (
-            <div>
+            <div id="more-planning-help">
               <h3 className="display-3">More planning help</h3>
               <p className="mt-1 text-sm text-muted">Guides, quizzes and kits that pair well with the tools.</p>
               <LinkCards
                 className="mt-5"
-                items={more.map((t) => ({ href: t.href, label: t.name, text: t.text, image: { src: t.image, alt: t.imageAlt } }))}
+                columns={2}
+                items={more.map((t) => ({ href: t.href, label: t.name, text: t.text }))}
               />
             </div>
           )}
