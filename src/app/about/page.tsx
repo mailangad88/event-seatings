@@ -70,7 +70,7 @@ export default function AboutPage() {
             <p>
               {site.serviceArea.join(", ")} and surrounding suburbs. See every{" "}
               <Link href="/chair-rentals">area we serve</Link>, browse{" "}
-              <Link href="/rentals">all rentals with prices</Link>, read{" "}
+              <Link href="/rentals">all rentals</Link>, read{" "}
               <Link href="/how-it-works">how booking works</Link> and{" "}
               <Link href="/booking-promise">who you pay and when</Link>, or{" "}
               <Link href="/quote">start a free quote</Link>. Not sure we reach your venue? Just ask.

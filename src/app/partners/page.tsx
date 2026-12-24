@@ -158,7 +158,7 @@ export default function PartnersPage() {
           caption={`How rental partners work with ${site.name}: apply, share a price sheet, receive itemized enquiries with a quote ID, then deliver orders we pay for.`}
         />
         <p className="mt-8 max-w-3xl leading-7 text-muted">
-          See what customers see: the <Link href="/rentals" className="link-line">rental catalog with prices</Link>, the{" "}
+          See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
           <Link href="/quote" className="link-line">quote builder</Link>, <Link href="/how-it-works" className="link-line">how booking works</Link>,
           the <Link href="/booking-promise" className="link-line">Booking Promise</Link> and the{" "}
           <Link href="/chair-rentals" className="link-line">areas we serve</Link>. Already listed without asking?{" "}
