@@ -116,7 +116,7 @@ export default async function LookPage(props: PageProps<"/looks/[slug]">) {
               for your Chicago-area venue.
             </p>
 
-            <div id="get" className="mt-10 scroll-mt-32">
+            <div id="get" className="mt-10">
               <DecoFrame label="Get this look">
                 <div className="bg-surface px-5 pt-10 pb-6 sm:px-8">
                   <p className="mb-6 text-center leading-7 text-muted">

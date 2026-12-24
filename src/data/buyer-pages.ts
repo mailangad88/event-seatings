@@ -344,10 +344,10 @@ export const buyerPages: BuyerPage[] = [
     description:
       "An honest comparison: renting everything for a Chicago event in one order from Beyond Chiavari vs calling several rental stores. Cost, time, choice and who to call when things go wrong.",
     answer:
-      `Calling a rental store you already know works well for a simple order, like 100 folding chairs. For an event that needs chairs, tables, linens, dishes and maybe a tent, one order with Beyond Chiavari saves you comparing and chasing several companies. Every item is priced on our site, delivery, setup, damage waiver and tax are on one written quote, and you book with a ${depositPct}% deposit, refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`,
+      `Calling a rental store you already know works well for a simple order, like 100 folding chairs. For an event that needs chairs, tables, linens, dishes and maybe a tent, one order with Beyond Chiavari saves you comparing and chasing several companies. Every item is priced as you build your free quote, delivery, setup, damage waiver and tax are on one written quote, and you book with a ${depositPct}% deposit, refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`,
     icon: "users",
     before: { title: "Calling several stores", points: ["Prices often only by phone", "Several quotes to compare", "Several contracts and contacts", "You handle it if one cancels"] },
-    after: { title: "One order with us", points: ["Every item priced on the site", "One quote, priced as you build it", "One person to call", "Booking Promise if an item falls through"] },
+    after: { title: "One order with us", points: ["One quote, priced as you build it", "Delivery, setup and tax itemized", "One person to call", "Booking Promise if an item falls through"] },
     sections: [
       {
         h: "When calling a store yourself makes sense",
@@ -373,7 +373,7 @@ export const buyerPages: BuyerPage[] = [
     faqs: [
       { q: "Is it cheaper to call a rental store directly?", a: "Sometimes, for a single item from one store. For a full event, compare our written all-in quote with theirs line by line. You also save the time spent calling around and coordinating several deliveries." },
       { q: "Who do I deal with if I book with Beyond Chiavari?", a: "Us. You book and pay with Beyond Chiavari, and the same person handles your quote, changes, delivery times and any problem on the day." },
-      { q: "Can I see every charge before I pay?", a: "Yes. Your quote lists every item at the price on our site, then delivery, setup, damage waiver and tax as their own lines. There is no separate booking fee." },
+      { q: "Can I see every charge before I pay?", a: "Yes. Your quote lists every item at its price, then delivery, setup, damage waiver and tax as their own lines. There is no separate booking fee." },
     ],
     cta: { title: "See the full price before you decide", text: "Build your list, see every line, and decide whether booking through us is worth it." },
     related: [

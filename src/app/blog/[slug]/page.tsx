@@ -112,7 +112,7 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
         }
       >
         <PostBody html={html} faqs={faqs} toc={toc} />
-        <aside id="free-download" aria-label="Free download" className="mt-12 grid max-w-2xl scroll-mt-24 gap-6 sm:grid-cols-[160px_1fr]">
+        <aside id="free-download" aria-label="Free download" className="mt-12 grid max-w-2xl gap-6 sm:grid-cols-[160px_1fr]">
           <Link href={`/downloads/${offer.slug}`} className="hidden sm:block">
             <Image src={coverImage(offer.slug)} alt={`Cover of the free ${offer.title}`} width={160} height={207} className="rounded-lg border border-line shadow" />
           </Link>

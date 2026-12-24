@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Wedding & Event Chair Style Quiz for Chicago Venues",
-  description: `Answer four quick questions about your Chicago-area venue, season and style, and ${site.name} matches you with the three event chairs that fit best, with prices.`,
+  description: `Answer four quick questions about your Chicago-area venue, season and style, and ${site.name} matches you with the three event chairs that fit best, priced in one click.`,
   alternates: { canonical: "/quiz" },
 });
 

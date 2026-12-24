@@ -62,7 +62,7 @@ export default function PartnerOnboardPage() {
           ]}
         />
       </Section>
-      <section id="onboard" className="tone-sand scroll-mt-24">
+      <section id="onboard" className="tone-sand">
         <div className="container-x section-y grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <VendorOnboarding templateHref={template} />
           <aside className="space-y-6">

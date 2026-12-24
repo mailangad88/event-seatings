@@ -427,7 +427,7 @@ p, li, dd, figcaption {
   @apply text-base text-ink sm:text-lg sm:leading-8;
 }
 .prose-post h2 {
-  @apply mt-12 mb-4 scroll-mt-28 font-heading text-2xl font-semibold tracking-tight sm:mt-14 sm:text-3xl;
+  @apply mt-12 mb-4 font-heading text-2xl font-semibold tracking-tight sm:mt-14 sm:text-3xl;
 }
 .prose-post h3 {
   @apply mt-8 mb-2 text-xl font-semibold;

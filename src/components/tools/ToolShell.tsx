@@ -114,7 +114,7 @@ export function ToolShell({
         meta={<span>No sign-up. Your answers stay in your browser and in the page link.</span>}
       />
 
-      <section id="tool" className="scroll-mt-24">
+      <section id="tool">
         <div className="container-x py-12 md:py-16">{children}</div>
       </section>
 

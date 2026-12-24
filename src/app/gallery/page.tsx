@@ -108,7 +108,7 @@ export default function GalleryPage() {
         )}
 
         {groups.map((g) => (
-          <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-20 scroll-mt-24">
+          <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-20">
             <div className="flex items-end justify-between gap-6">
               <h2 id={`${g.id}-h`} className="headline text-4xl">{g.label}</h2>
               <Link href="/quote" className="link-line text-sm">Get a quote</Link>

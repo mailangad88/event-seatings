@@ -115,7 +115,7 @@ export default function PartnerTermsPage() {
           caption={`How an order moves between ${site.name} and a rental partner: an order email with a quote ID, we place and pay for the order, the rental company delivers, then a monthly statement.`}
         />
         <p className="mt-8 max-w-3xl leading-7 text-muted">
-          See what customers see: the <Link href="/rentals" className="link-line">rental catalog with prices</Link>, the{" "}
+          See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
           <Link href="/quote" className="link-line">quote builder</Link>, <Link href="/pricing" className="link-line">what customers pay us</Link>, and{" "}
           <Link href="/partners/faq" className="link-line">the partner FAQ</Link>. Already listed without asking?{" "}
           <Link href="/vendor-listings" className="link-line">Change or remove your listing</Link>.

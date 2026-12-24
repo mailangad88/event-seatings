@@ -151,7 +151,7 @@ export default function BigCelebrationsPage() {
       </Section>
 
 
-      <section id="tell-us" className="container-x section-y scroll-mt-24">
+      <section id="tell-us" className="container-x section-y">
         <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:items-start">
           <div>
             <p className="eyebrow">Free {site.callLength} call</p>

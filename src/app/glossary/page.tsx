@@ -121,7 +121,7 @@ export default function Page() {
         <Section key={g.id} id={g.id} tone={i % 2 ? "default" : "sand"} title={<span className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-gold-soft text-gold"><Icon name={g.icon} size={20} /></span>{g.label}</span>}>
           <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2">
             {g.terms.map((t) => (
-              <div key={t.term} id={slug(t.term)} className="scroll-mt-28">
+              <div key={t.term} id={slug(t.term)}>
                 <dt className="font-heading font-semibold text-xl">{t.term}</dt>
                 <dd className="mt-1 text-sm leading-7 text-muted">
                   {t.def}

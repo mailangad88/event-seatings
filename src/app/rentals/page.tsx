@@ -74,11 +74,11 @@ export default function RentalsPage() {
           <div>
             <p className="eyebrow">Event rentals · {site.marketLong}</p>
             <h1 className="display-1 mt-5 max-w-3xl">
-              Everything for your event, <em className="text-gold">priced upfront</em>
+              Everything for your event, <em className="text-gold">in one quote</em>
             </h1>
             <p className="lede mt-6 max-w-2xl">
               {catalogItems.length.toLocaleString("en-US")} rental items across {categories.length} categories, from
-              chairs and tables to dishes, glassware, tents and dance floors. See the price, build your list, and get one
+              chairs and tables to dishes, glassware, tents and dance floors. Build your list, then get your price on one
               itemized quote delivered anywhere in {site.marketLong}.
             </p>
             <div className="cta-row mt-8">
