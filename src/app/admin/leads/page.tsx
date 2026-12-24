@@ -19,11 +19,14 @@ const vendorName = (id?: string) => vendors.find((v) => v.id === id)?.name ?? ""
 const source = (l: Lead) =>
   [[l.utm_source, l.utm_medium].filter(Boolean).join(" / "), l.source].filter(Boolean).join(" · ");
 
+const PAGE_SIZE = 50;
+
 export default async function LeadsPage(props: PageProps<"/admin/leads">) {
   const sp = await props.searchParams;
   const status = typeof sp.status === "string" ? sp.status : "";
   const kind = typeof sp.kind === "string" ? sp.kind : "";
   const q = typeof sp.q === "string" ? sp.q.trim().toLowerCase() : "";
+  const page = Math.max(1, Number(typeof sp.page === "string" ? sp.page : 1) || 1);
 
   const all = await listLeads();
   const open = all.filter((l) => !["completed", "lost"].includes(l.status ?? "new"));
@@ -32,13 +35,19 @@ export default async function LeadsPage(props: PageProps<"/admin/leads">) {
     .sort((a, b) => a.follow_up_at!.localeCompare(b.follow_up_at!));
   const untouched = all.filter((l) => (l.status ?? "new") === "new");
 
-  const leads = all.filter(
+  const matched = all.filter(
     (l) =>
       (!status || (l.status ?? "new") === status) &&
       (!kind || l.kind === kind) &&
       (!q ||
         [l.name, l.email, l.phone, l.city, l.venue, l.event_type, l.message].some((v) => v?.toLowerCase().includes(q))),
   );
+  // The table itself only ever renders one page's worth: filtering/sorting above still runs over
+  // every lead (fine at today's volume, see backend-audit-dec24 for when this needs to move server-side),
+  // but this keeps the browser from ever having to paint thousands of rows at once.
+  const pageCount = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+  const clampedPage = Math.min(page, pageCount);
+  const leads = matched.slice((clampedPage - 1) * PAGE_SIZE, clampedPage * PAGE_SIZE);
 
   const stages = leadStatuses.map((s) => {
     const inStage = all.filter((l) => (l.status ?? "new") === s.id);
@@ -185,6 +194,30 @@ export default async function LeadsPage(props: PageProps<"/admin/leads">) {
             )}
           </tbody>
         </table>
+        {pageCount > 1 && (
+          <nav className="mt-4 flex items-center justify-between text-sm text-muted" aria-label="Lead list pages">
+            <span>
+              {(clampedPage - 1) * PAGE_SIZE + 1}–{Math.min(clampedPage * PAGE_SIZE, matched.length)} of {matched.length}
+            </span>
+            <div className="flex gap-2">
+              <Link
+                href={href({ page: String(clampedPage - 1) })}
+                aria-disabled={clampedPage <= 1}
+                className={`btn-ghost btn-sm ${clampedPage <= 1 ? "pointer-events-none opacity-40" : ""}`}
+              >
+                Previous
+              </Link>
+              <span className="px-2 py-1.5">Page {clampedPage} of {pageCount}</span>
+              <Link
+                href={href({ page: String(clampedPage + 1) })}
+                aria-disabled={clampedPage >= pageCount}
+                className={`btn-ghost btn-sm ${clampedPage >= pageCount ? "pointer-events-none opacity-40" : ""}`}
+              >
+                Next
+              </Link>
+            </div>
+          </nav>
+        )}
       </section>
     </div>
   );

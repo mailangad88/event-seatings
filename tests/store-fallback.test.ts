@@ -19,10 +19,12 @@ const unavailable = { message: "TypeError: fetch failed", code: "" };
 
 // Just enough of the supabase-js query builder for store.ts's lead functions.
 function table() {
-  let filters: [string, unknown][] = [];
+  let filters: [string, unknown, boolean?][] = [];
   let pending: { op: "update"; changes: Row } | null = null;
   const run = () => {
-    const rows = [...db.rows.values()].filter((r) => filters.every(([k, v]) => r[k] === v));
+    const rows = [...db.rows.values()].filter((r) =>
+      filters.every(([k, v, isNullCheck]) => (isNullCheck ? r[k] == null : r[k] === v)),
+    );
     if (pending) for (const r of rows) Object.assign(r, pending.changes);
     return rows;
   };
@@ -43,6 +45,7 @@ function table() {
     update: (changes: Row) => ((pending = { op: "update", changes }), builder),
     select: () => builder,
     eq: (k: string, v: unknown) => ((filters = [...filters, [k, v]]), builder),
+    is: (k: string, v: unknown) => ((filters = [...filters, [k, v, true]]), builder),
     gte: () => builder,
     order: () => builder,
     range: async () => (db.down ? { data: null, error: unavailable } : { data: run(), error: null }),
@@ -134,4 +137,19 @@ describe("updateLead on a lead that is only in the backup", () => {
     expect(db.rows.get(ID)?.status).toBe("contacted");
     expect(backup.has(ID)).toBe(false);
   }, 15_000);
+});
+
+describe("updateLead under concurrent writes", () => {
+  it("keeps both activity entries instead of one clobbering the other's read", async () => {
+    const { saveNewLead, updateLead, getLead } = await import("@/lib/store");
+    await saveNewLead(newLead, { id: ID });
+    // Two updates to the same lead landing at once (e.g. a webhook and an admin edit) must not lose
+    // either one's activity log line to a stale read-modify-write.
+    await Promise.all([
+      updateLead(ID, {}, [{ type: "note", text: "First" }]),
+      updateLead(ID, {}, [{ type: "note", text: "Second" }]),
+    ]);
+    const lead = await getLead(ID);
+    expect(lead?.activity?.map((a) => a.text)).toEqual(expect.arrayContaining(["First", "Second"]));
+  });
 });

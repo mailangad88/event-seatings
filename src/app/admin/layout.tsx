@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "@/components/Link";
 import { adminNav } from "@/components/admin/AdminNav";
 import { OfficeShell } from "@/components/office/OfficeShell";
 import type { NavCounts } from "@/components/office/OfficeNav";
 import { checkAdmin } from "@/lib/admin-auth";
 import { adminSnapshot } from "@/lib/admin-snapshot";
+import { configChecks } from "@/lib/config-checks";
 
 // robots.txt already disallows /admin, but that's advisory only — a crawler that ignores it (or a stray
 // inbound link) shouldn't be able to index these pages, so set noindex directly too.
@@ -27,6 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     counts["/admin/applications"] = { n: snap.pendingApplications, tone: "amber" };
     counts["/admin/reviews"] = { n: snap.pendingReviews };
   }
+  const missing = configChecks().filter((c) => !c.ok);
   return (
     <OfficeShell
       portal="Staff"
@@ -37,6 +40,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       search={{ action: "/admin/leads", placeholder: "Search leads by name, email or phone" }}
       bell={snap ? { href: "/admin/alerts", count: snap.counts.needYou, urgent: snap.counts.urgent > 0 } : undefined}
     >
+      {missing.length > 0 && (
+        <div className="border-b border-amber/40 bg-amber/10 px-4 py-2.5 text-sm sm:px-6">
+          <p>
+            <strong>{missing.length} setting{missing.length === 1 ? "" : "s"} needs attention:</strong>{" "}
+            {missing.map((m) => m.label).join(", ")} — {missing[0].why}
+            {missing.length > 1 ? " (and more)." : "."}{" "}
+            <Link href="/admin/settings" className="underline">See what&apos;s off and how to fix it</Link>.
+          </p>
+        </div>
+      )}
       {children}
     </OfficeShell>
   );

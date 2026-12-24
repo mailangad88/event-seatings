@@ -571,37 +571,54 @@ export async function getLeadByProposalToken(token: string): Promise<Lead | unde
 
 // Applies CRM edits and appends `log` to the lead's activity timeline in one write. An entry can carry its
 // own `at` (e.g. logging a call that happened earlier today) — most callers leave it unset and get `now`.
-export async function updateLead(id: string, patch: LeadPatch, log: (Omit<LeadActivity, "at"> & { at?: string })[] = []) {
-  const lead = await getLead(id);
-  if (!lead) throw new Error(`Lead ${id} not found`);
-  const now = new Date().toISOString();
-  const activity = [...(lead.activity ?? []), ...log.map((a) => ({ ...a, at: a.at ?? now }))].sort((a, b) => a.at.localeCompare(b.at));
-  // Supabase needs explicit nulls to clear a column; undefined would be skipped.
-  const changes: Record<string, unknown> = { updated_at: now, activity };
-  for (const [k, v] of Object.entries(patch)) changes[k] = v === undefined || v === "" ? null : v;
-  const merged = () => {
-    const next = { ...lead, ...changes } as Record<string, unknown>;
-    for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
-    return next as Lead;
-  };
+//
+// Read-modify-write on `activity`/`updated_at`, so two updates to the same lead landing at once (e.g. a
+// Stripe webhook marking a fee paid while an admin edits the quote) could otherwise have the second one
+// overwrite the first's `activity` entry with a stale copy it read before the first write landed. Each
+// attempt only writes if the row's `updated_at` still matches what we just read (optimistic concurrency);
+// if another write won the race, we re-read the now-current lead and retry, up to a few times.
+const UPDATE_RETRIES = 4;
 
+export async function updateLead(id: string, patch: LeadPatch, log: (Omit<LeadActivity, "at"> & { at?: string })[] = []) {
   const client = sb();
-  if (client) {
-    const { data, error } = await client.from("leads").update(changes).eq("id", id).select("id");
-    if (error) throw error;
-    if (data?.length) return;
-    // Only in the backup so far: move it into the database with the change, or update the backup copy.
-    if (backupConfigured()) {
-      const next = merged();
-      if (await importLead(next).then(() => true, () => false)) {
-        await backupDeleteLead(id).catch((e) => console.error("backup delete failed", id, e));
-      } else {
-        await backupPutLead(next);
+  for (let attempt = 0; ; attempt++) {
+    const lead = await getLead(id);
+    if (!lead) throw new Error(`Lead ${id} not found`);
+    const now = new Date().toISOString();
+    const activity = [...(lead.activity ?? []), ...log.map((a) => ({ ...a, at: a.at ?? now }))].sort((a, b) => a.at.localeCompare(b.at));
+    // Supabase needs explicit nulls to clear a column; undefined would be skipped.
+    const changes: Record<string, unknown> = { updated_at: now, activity };
+    for (const [k, v] of Object.entries(patch)) changes[k] = v === undefined || v === "" ? null : v;
+    const merged = () => {
+      const next = { ...lead, ...changes } as Record<string, unknown>;
+      for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
+      return next as Lead;
+    };
+
+    if (client) {
+      let query = client.from("leads").update(changes).eq("id", id);
+      query = lead.updated_at ? query.eq("updated_at", lead.updated_at) : query.is("updated_at", null);
+      const { data, error } = await query.select("id");
+      if (error) throw error;
+      if (data?.length) return;
+      // No row matched the id + updated_at pair: either someone else just wrote this lead (retry with the
+      // fresh copy), or it's only in the backup so far (move it into the database with this change).
+      const { data: inDb } = await client.from("leads").select("id").eq("id", id).maybeSingle();
+      if (backupConfigured() && !inDb) {
+        const next = merged();
+        if (await importLead(next).then(() => true, () => false)) {
+          await backupDeleteLead(id).catch((e) => console.error("backup delete failed", id, e));
+        } else {
+          await backupPutLead(next);
+        }
+        return;
       }
+      if (attempt < UPDATE_RETRIES) continue;
+      throw new Error(`Lead ${id} changed concurrently; gave up after ${UPDATE_RETRIES + 1} attempts`);
     }
+    await fallbackSave(merged());
     return;
   }
-  await fallbackSave(merged());
 }
 
 // Marks every lead with this email as opted out (unsubscribe link). Returns how many rows changed.
