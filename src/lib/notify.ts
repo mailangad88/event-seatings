@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "crypto";
 import { createElement } from "react";
 import { render } from "@react-email/render";
 import { InvoiceEmail } from "@/emails/InvoiceEmail";
@@ -333,7 +334,10 @@ export async function sendQuoteUpdateEmail(lead: Lead): Promise<SentEmail | unde
     ...signOff(lead.email),
   ].join("\n");
   const html = await renderEmailHtml(subject, text, unsubscribe);
-  const ok = await sendEmail({ to: lead.email, subject, text, bcc: QUOTE_BCC, unsubscribe, html, idempotencyKey: `quote-update/${lead.id}/${Date.now()}` });
+  // Keyed on the quote's own content (not the clock), so a double-click or a retried request after this
+  // same edit can't send the customer the same update twice, but a later edit still gets its own email.
+  const contentKey = createHash("sha1").update(text).digest("hex").slice(0, 16);
+  const ok = await sendEmail({ to: lead.email, subject, text, bcc: QUOTE_BCC, unsubscribe, html, idempotencyKey: `quote-update/${lead.id}/${contentKey}` });
   return ok ? { subject, text, html } : undefined;
 }
 
