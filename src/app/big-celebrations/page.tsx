@@ -38,7 +38,7 @@ const needs: { id: string; name: string; blurb: string }[] = [
 ];
 
 const doForYou = [
-  { icon: "quote" as const, title: "One written quote", text: "Every item at the price on our site, with delivery, setup, damage waiver and tax shown." },
+  { icon: "quote" as const, title: "One written quote", text: "Every item priced out for you, with delivery, setup, damage waiver and tax shown." },
   { icon: "phone" as const, title: "We check every item", text: "We check your date for every item on your list and suggest swaps if something is booked." },
   { icon: "calendar" as const, title: "Times lined up", text: "Tent first, then floor, then tables and chairs, then linens. Pickup times that fit your venue's rules." },
   { icon: "list" as const, title: "Changes handled", text: `Guest count went up by 40? Tell us once. We update your order until ${termsPolicy.changeCutoffDays} days out.` },
@@ -49,7 +49,7 @@ const doForYou = [
 const faqs: Faq[] = [
   {
     q: "What does it cost?",
-    a: `The item prices on our site, plus delivery, setup, damage waiver and tax on your quote. No separate booking fee. You book with a ${DEPOSIT_LABEL}, then pay the rest in stages before your event.`,
+    a: `Item by item, in your free quote, plus delivery, setup, damage waiver and tax. No separate booking fee. You book with a ${DEPOSIT_LABEL}, then pay the rest in stages before your event.`,
   },
   {
     q: "Can we see an example price first?",

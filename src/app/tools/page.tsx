@@ -100,8 +100,8 @@ function problems(): Problem[] {
         {
           name: "Rental calculator",
           href: "/tools/rental-calculator",
-          text: "Guest count in: chairs, tables, linens, plates, flatware and glasses out, priced from current Chicago rental lists.",
-          outputs: ["Quantities", "Price estimate", "Send as quote"],
+          text: "Guest count in: chairs, tables, linens, plates, flatware and glasses out, then send the list for a free quote.",
+          outputs: ["Quantities", "Send as quote"],
           image: "/chairs/render/infinity.jpg",
           imageAlt: "Infinity chair render, the image for the event rental calculator",
         },

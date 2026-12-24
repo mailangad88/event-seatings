@@ -306,7 +306,7 @@ export default async function AreaCategoryPage(props: Props) {
               className="mt-4"
               items={[
                 { href: areaRentalsPath(loc.slug), label: `Everything we rent in ${loc.name}`, icon: "pin" as const },
-                { href: `/rentals/${cat.id}`, label: `Full ${cat.name.toLowerCase()} price list`, icon: "list" as const },
+                { href: `/rentals/${cat.id}`, label: `Full ${cat.name.toLowerCase()} selection`, icon: "list" as const },
                 { href: costPath(cat.id), label: `${cat.name} rental cost guide`, icon: "wallet" as const },
                 { href: "/how-it-works", label: "How booking works", icon: "route" as const },
                 ...(shown[0] ? [{ href: itemHref(shown[0]), label: shown[0].name }] : []),

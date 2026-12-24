@@ -54,7 +54,7 @@ const checklist = [
 const faqs: Faq[] = [
   {
     q: `How does ${site.name} charge?`,
-    a: `By the item. Every chair, table, linen and tent has its price on our site. Your quote adds delivery and pickup, setup if you want it, a ${Math.round(DAMAGE_WAIVER * 100)}% damage waiver and sales tax. There's no separate booking or planning fee.`,
+    a: `By the item. Every chair, table, linen and tent is priced out for you in a free quote. Your quote adds delivery and pickup, setup if you want it, a ${Math.round(DAMAGE_WAIVER * 100)}% damage waiver and sales tax. There's no separate booking or planning fee.`,
   },
   {
     q: "When do I pay?",
@@ -69,7 +69,7 @@ const faqs: Faq[] = [
     a: "Because it depends on your venue, not the items. A ground-floor hall with a loading dock costs less to deliver to than a third-floor loft with stairs. Keeping it separate means you see exactly what you're paying for.",
   },
   {
-    q: "Are the prices on the site final?",
+    q: "Are the prices in my quote final?",
     a: "They're our prices for a one-day rental. Your written quote confirms them for your date, with delivery and setup worked out for your venue. Once you pay the deposit, the item prices on your quote are locked.",
   },
   {
