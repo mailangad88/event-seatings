@@ -121,7 +121,7 @@ export default function VenuesAndPlannersPage() {
         </div>
       </Section>
 
-      <section id="call" className="container-x section-y scroll-mt-24">
+      <section id="call" className="container-x section-y">
         <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:items-start">
           <div>
             <p className="eyebrow">Talk first</p>

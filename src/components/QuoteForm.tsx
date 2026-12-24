@@ -498,7 +498,7 @@ export function QuoteForm({
     <form onSubmit={submit} className="space-y-16 pb-24 lg:pb-0">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-      <fieldset id="builder" className="min-w-0 scroll-mt-24">
+      <fieldset id="builder" className="min-w-0">
         {step(1, "Pick your rentals", "Tap a picture to add it. Quantities follow your guest count until you change them.")}
 
         {/* Guest count first: it drives every suggested quantity. */}
@@ -799,7 +799,7 @@ export function QuoteForm({
         </div>
       )}
 
-      <fieldset id="details" className="grid min-w-0 scroll-mt-24 gap-x-8 gap-y-6 sm:grid-cols-2">
+      <fieldset id="details" className="grid min-w-0 gap-x-8 gap-y-6 sm:grid-cols-2">
         {step(2, "Your event")}
         <div>
           <label className="label" htmlFor="event_date">Event date</label>

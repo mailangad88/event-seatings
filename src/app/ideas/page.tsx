@@ -167,7 +167,7 @@ export default async function IdeasPage() {
       <Section id="year" eyebrow="The whole year" title="Chicago event ideas, month by month">
         <div className="space-y-3">
           {monthIdeas.map((m, i) => (
-            <details key={m.slug} id={m.slug} open={i === mi} className={`group/m card scroll-mt-24 ${i === mi ? "border-gold" : ""}`}>
+            <details key={m.slug} id={m.slug} open={i === mi} className={`group/m card ${i === mi ? "border-gold" : ""}`}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
                 <div>
                   <p className="eyebrow">

@@ -180,7 +180,7 @@ export function VendorOnboarding({ templateHref }: { templateHref: string }) {
   return (
     <form
       ref={top}
-      className="card scroll-mt-28 p-6 sm:p-8"
+      className="card p-6 sm:p-8"
       onSubmit={(e) => {
         e.preventDefault();
         if (!valid[step]()) return;

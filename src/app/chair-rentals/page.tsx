@@ -145,7 +145,7 @@ export default function AreasPage() {
               const items = locations.filter(g.filter).sort(byName);
               if (items.length === 0) return null;
               return (
-                <section key={g.id} id={g.id} className="scroll-mt-32">
+                <section key={g.id} id={g.id}>
                   <h2 className="display-2 border-b border-gold/40 pb-4">
                     {g.title}{" "}
                     <span className="text-base text-muted">
