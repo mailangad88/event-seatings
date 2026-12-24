@@ -513,7 +513,7 @@ export function EventPlanner({
   const featuredIn = (cat: string) => items.filter((i) => i.featured !== false && i.category === cat);
 
   return (
-    <div ref={top} className={`scroll-mt-28 ${step > 0 && step < 6 ? "pb-20 sm:pb-0" : ""}`}>
+    <div ref={top} className={step > 0 && step < 6 ? "pb-20 sm:pb-0" : ""}>
       {picker && (
         <ItemPicker
           title={picker.mode === "swap" ? `Change ${picker.row.item.name.toLowerCase()}` : picker.group === "Added by you" ? "Add something else" : `Add to ${picker.group.toLowerCase()}`}
