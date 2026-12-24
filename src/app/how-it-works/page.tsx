@@ -10,7 +10,7 @@ import { termsPolicy } from "@/lib/terms";
 
 export const metadata: Metadata = seo({
   title: "How Event Rentals Work: One Quote for Everything",
-  description: `How ${site.name} works: build one itemized quote for chairs, tables, linens, tents and more at the prices on our site, book with a deposit, and we handle delivery, setup and pickup.`,
+  description: `How ${site.name} works: build one itemized quote for chairs, tables, linens, tents and more, book with a deposit, and we handle delivery, setup and pickup.`,
   alternates: { canonical: "/how-it-works" },
 });
 
@@ -51,7 +51,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a booking fee?",
-    a: "No. You pay the item prices on our site, plus delivery, setup, damage waiver and tax as their own lines on your quote. That includes one coordinator, a delivery check on the morning of your event, and our Booking Promise.",
+    a: "No. You pay the item prices on your quote, plus delivery, setup, damage waiver and tax as their own lines. That includes one coordinator, a delivery check on the morning of your event, and our Booking Promise.",
   },
 ];
 
@@ -114,7 +114,7 @@ export default function HowItWorksPage() {
                 [DEPOSIT_LABEL[0].toUpperCase() + DEPOSIT_LABEL.slice(1), `Paid to ${site.name} when you book. Fully refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`],
                 [`${Math.round(PAYMENT_SCHEDULE.secondShare * 100)}% installment`, `Due ${PAYMENT_SCHEDULE.secondDueDaysBefore} days before the event.`],
                 ["Balance", `The rest, with delivery, setup, damage waiver and tax, ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before the event.`],
-                ["No booking fee", "The prices on our site are what you pay for the items."],
+                ["No booking fee", "The item prices on your quote are what you pay for the items."],
               ].map(([k, v]) => (
                 <li key={k} className="flex gap-4">
                   <Icon name="check" size={18} className="mt-1 shrink-0 text-gold" />

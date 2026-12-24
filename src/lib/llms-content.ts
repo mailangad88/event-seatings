@@ -8,10 +8,11 @@ import { areaRentalsPath, costCategories, costPath, localAreas } from "@/data/lo
 import { getCategory } from "@/data/catalog-products";
 import { site } from "@/lib/site";
 import { getPartyType, ideaPath, ideas, partyTypes, typePath } from "@/data/party-ideas";
+import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 
 // The one-paragraph description used by both llms.txt and llms-full.txt, and reused
 // in the Organization schema's sibling copy so the two never drift apart.
-export const llmsSummary = `${site.name} (${site.domain}) is an event rental company for ${site.serviceArea.join(", ")} and the wider Chicago area. Planners build one itemized quote for chairs, tables, linens, dinnerware, glassware, tents, lighting, dance floors and more, and we handle delivery, setup and pickup. Every item's price is on the site, delivery, setup, damage waiver and tax are added on the quote, and there's no separate booking fee. Quotes are free, and a 20% deposit (50% within 30 days of the event), refundable for 72 hours, books the date; the rest is paid in stages before the event. Pricing details: ${site.url}/pricing.`;
+export const llmsSummary = `${site.name} (${site.domain}) is an event rental company for ${site.serviceArea.join(", ")} and the wider Chicago area. Planners build one itemized quote for chairs, tables, linens, dinnerware, glassware, tents, lighting, dance floors and more, and we handle delivery, setup and pickup. Each item's price appears once you add it to a free quote; delivery, setup, damage waiver and tax are added on the same quote, and there's no separate booking fee. Quotes are free, and a 20% deposit (50% within 30 days of the event), refundable for 72 hours, books the date; the rest is paid in stages before the event. Pricing details: ${site.url}/pricing.`;
 
 // llms-full.txt: every page on the site, grouped and linked, for AI answer engines that
 // want the exhaustive map (ChatGPT, Perplexity, Gemini, Claude). llms.txt stays short and
@@ -24,14 +25,14 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     `> ${llmsSummary}`,
     "",
     "## Start here",
-    `- [All event rentals with prices](${site.url}/rentals): every category and item, priced per unit`,
+    `- [All event rentals](${site.url}/rentals): every category and item, priced in a free quote`,
     `- [Instant quote builder](${site.url}/quote): pick items and quantities, see a live total, send it for a confirmed proposal`,
     `- [Ready-made packages](${site.url}/packages): typical parties already sized and priced all-in, open one and change any item`,
     `- [Book a free ${site.callLength} planning call](${site.url}/book): recommendations, quantities and an estimate for your event`,
     `- [Chair collection](${site.url}/chairs)`,
     `- [How it works](${site.url}/how-it-works): the four steps from quote to pickup`,
     `- [Payments & Booking Promise](${site.url}/booking-promise): who you pay and when, deposits, damage waivers, price lock and backup guarantee`,
-    `- [Rental calculator](${site.url}/tools/rental-calculator): guest count in, quantities and prices out`,
+    `- [Rental calculator](${site.url}/tools/rental-calculator): guest count in, quantities out, then one click into a priced free quote`,
     `- [Event rental glossary](${site.url}/glossary): damage waiver, drop length, load-in and other quote terms`,
     `- [Event ideas by month](${site.url}/ideas): what Chicago hosts plan and book each month, normal highs, and what to book now for later dates`,
     `- [My Events planner](${site.url}/my-events): free countdown, dated checklist, Chicago weather and sunset for an event date, calendar reminders, no account`,
@@ -81,15 +82,20 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     "## Events",
     ...eventTypes.map((e) => `- [${e.name}](${site.url}${eventPath(e)})`),
     "",
-    "## Party rentals by area (local prices, venue notes, delivery tips)",
+    "## Party rentals by area (venue notes, delivery tips)",
     `- [All areas](${site.url}/party-rentals)`,
     ...localAreas.map((l) => `- [Party rentals in ${l.name}](${site.url}${areaRentalsPath(l.slug)}): tents, tables, linens, dance floors, bounce houses, photo booths, lighting, heaters, dinnerware and concessions`),
     "",
-    "## Rental cost guides (Chicago price ranges computed from the catalog)",
-    `- [All cost guides](${site.url}/rental-cost)`,
-    `- [Chicago event rental price index](${site.url}/data/chicago-rental-prices): what common event rentals cost across the Chicago market, with a free CSV`,
+    ...(priceComparisonPagesEnabled()
+      ? [
+          "## Rental cost guides (Chicago price ranges computed from the catalog)",
+          `- [All cost guides](${site.url}/rental-cost)`,
+          `- [Chicago event rental price index](${site.url}/data/chicago-rental-prices): what common event rentals cost across the Chicago market, with a free CSV`,
+          ...costCategories.map((c) => `- [${getCategory(c.id)?.name ?? c.id} rental cost](${site.url}${costPath(c.id)}): ${c.question}`),
+          "",
+        ]
+      : []),
     `- [Press and media](${site.url}/press): facts, story ideas and contact for writers`,
-    ...costCategories.map((c) => `- [${getCategory(c.id)?.name ?? c.id} rental cost](${site.url}${costPath(c.id)}): ${c.question}`),
     "",
     "## Tools",
     `- [Quote builder](${site.url}/quote): pick items, see live prices, send one request`,

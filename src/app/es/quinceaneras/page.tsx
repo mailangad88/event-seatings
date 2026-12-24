@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { ChairArt } from "@/components/ChairArt";
 import { Reveal } from "@/components/Reveal";
-import { Figure, HubFaqs, Icon, JsonLd, PageHero, Section, type Faq } from "@/components/ui";
+import { Figure, HubFaqs, Icon, JsonLd, PageHero, type Faq } from "@/components/ui";
 import { RecommendedChairs } from "@/components/geo/RecommendedChairs";
 import { getChair } from "@/data/chairs";
 import { DEPOSIT_LABEL, PAYMENT_SCHEDULE } from "@/lib/catalog-types";

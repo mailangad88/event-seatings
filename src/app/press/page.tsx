@@ -24,8 +24,8 @@ const facts: [string, string][] = [
   ["Based in", `${site.city}, serving Chicago and the suburbs`],
   ["Started", "2026"],
   ["Founder", site.owner.name],
-  ["Items listed with prices", catalogItems.length.toLocaleString()],
-  ["How we charge", "By the item, at the prices on our site, plus delivery, setup, damage waiver and tax on the quote. No separate booking fee. A 20% deposit books the date, then the rest comes due in stages before the event. Quotes and planning calls are free."],
+  ["Items in the catalog", catalogItems.length.toLocaleString()],
+  ["How we charge", "By the item, priced in your free quote, plus delivery, setup, damage waiver and tax on the quote. No separate booking fee. A 20% deposit books the date, then the rest comes due in stages before the event. Quotes and planning calls are free."],
   ["Website", site.domain],
   ["Email", site.email],
 ];

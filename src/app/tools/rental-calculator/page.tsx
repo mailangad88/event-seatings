@@ -11,7 +11,7 @@ import { seo } from "@/lib/seo";
 
 const title = "Event Rental Calculator: Chairs, Tables, Linens and Dishes";
 const description =
-  "Free event rental calculator: enter your guest count to get chairs, tables, linens, plates, flatware and glasses, priced from current Chicago rental lists.";
+  "Free event rental calculator: enter your guest count to get the chairs, tables, linens, plates, flatware and glasses you'll need, then send the list for a free quote.";
 
 export const metadata: Metadata = seo({ title, description, alternates: { canonical: "/tools/rental-calculator" } });
 
@@ -27,8 +27,8 @@ function item(id: string): CalcItem {
 const faqs: Faq[] = [
   { q: "How many tables do I need for 100 guests?", a: "Thirteen 60-inch rounds at 8 guests each, or ten at 10 guests each. Eight per table leaves room for chargers and centerpieces." },
   { q: "How many plates do I rent per guest?", a: "For a plated dinner, one dinner plate and one salad plate per guest, plus a charger if you want one. Add dessert plates if dessert is served separately." },
-  { q: "Do the calculator prices include delivery?", a: "No. They are our current one-day rental prices, with no separate booking fee. Delivery, setup and tax depend on your venue and date and are added in your proposal." },
-  { q: "Can I change the list before I send it?", a: "Yes. 'Price this exact list' opens the quote builder with these items and your guest count, and you can change anything there." },
+  { q: "Where do I see the price?", a: "'Get your price for this list' opens the quote builder with these items and your guest count already filled in. It prices everything, with delivery, setup, damage waiver and tax itemized and no separate booking fee." },
+  { q: "Can I change the list before I send it?", a: "Yes. The quote builder opens with these items and your guest count, and you can change anything there." },
 ];
 
 export default function Page() {
@@ -72,7 +72,7 @@ export default function Page() {
         title="Event rental calculator"
         intro={
           <span id="short-answer" data-answer>
-            Plan one chair per guest, one 60-inch round per eight guests with a floor-length linen each, and one of every plate, fork, knife and glass per guest for a plated dinner. Enter your guest count below to see the full list priced from current Chicago rental price lists, then send it as a quote.
+            Plan one chair per guest, one 60-inch round per eight guests with a floor-length linen each, and one of every plate, fork, knife and glass per guest for a plated dinner. Enter your guest count below to see the full list, then send it for a free quote.
           </span>
         }
         media={<Figure {...scenes.midnightLongTable} ratio="4/5" priority sizes="(max-width: 1024px) 100vw, 40vw" className="mx-auto max-w-md" />}

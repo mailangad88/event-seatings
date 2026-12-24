@@ -197,7 +197,7 @@ export default async function CategoryPage(props: PageProps<"/rentals/[category]
             <details className="group/fl rounded-2xl border border-line bg-surface p-6 sm:p-8">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
               <span>
-                <span className="eyebrow">Full price list</span>
+                <span className="eyebrow">Full selection</span>
                 <span id="full-list" className="display-2 mt-3 block">
                   See all {inventoryCount} more {c.name.toLowerCase()} options
                 </span>

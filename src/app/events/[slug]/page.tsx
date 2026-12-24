@@ -126,7 +126,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
         {BIG_EVENTS.has(ev.slug) && (
           <Callout kind="tip" title="Big guest list?" className="mt-16 max-w-3xl">
             For 120+ guests you&apos;ll likely need chairs, tables, linens and often a tent and floor. We put it all on one written
-            quote at the prices on our site, with delivery and setup lined up in the right order. No separate booking fee, and
+            quote, with delivery and setup lined up in the right order. No separate booking fee, and
             you book with a {PAYMENT_SCHEDULE.firstShare * 100}% deposit, then the rest in stages.{" "}
             <Link href="/pricing" className="link">See how pricing works</Link>.
           </Callout>

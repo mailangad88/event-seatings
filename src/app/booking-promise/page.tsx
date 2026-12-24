@@ -78,7 +78,7 @@ const faqs: Faq[] = [
   },
   {
     q: `How does ${site.name} charge?`,
-    a: "By the item, at the prices on our site. Your quote adds delivery and pickup, setup if you want it, a damage waiver and sales tax. There is no separate booking or planning fee.",
+    a: "By the item, priced in your free quote. Your quote adds delivery and pickup, setup if you want it, a damage waiver and sales tax. There is no separate booking or planning fee.",
   },
   {
     q: "Who do I pay?",

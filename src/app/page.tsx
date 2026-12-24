@@ -66,9 +66,9 @@ export default function Home() {
             </p>
             <h1 className="display-1 mt-5">Rent everything for your event in one quote</h1>
             <p className="lede mt-6 max-w-xl" data-answer>
-              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs, with
-              every price on the site. Pick what you need and see the total as you go. We handle delivery, setup and
-              pickup, and there&apos;s no separate booking fee.
+              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs. Pick
+              what you need and get your price in one free quote. We handle delivery, setup and pickup, and
+              there&apos;s no separate booking fee.
             </p>
             <div className="cta-row mt-8 items-center">
               <Link href="/quote?from=home-hero" className="btn-primary btn-lg">

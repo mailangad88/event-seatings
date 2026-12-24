@@ -47,7 +47,7 @@ export default function VenuesAndPlannersPage() {
     },
     {
       q: "What does it cost the family?",
-      a: "By the item, at the prices on our site, plus delivery, setup, damage waiver and tax on one written quote. There is no separate booking fee.",
+      a: "By the item, priced in one written quote, plus delivery, setup, damage waiver and tax. There is no separate booking fee.",
     },
     {
       q: "Can you work to our floor plan and rules?",

@@ -9,9 +9,8 @@ import { ThumbZoom } from "./ui/ThumbZoom";
 export type CalcItem = { id: string; name: string; price: number; unit: string; estimated: boolean; image?: string; alt: string };
 export type CalcGroup = { id: string; label: string; optional?: string; lines: { item: CalcItem; per: "guest" | "table" | "ten" }[] };
 
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 100 ? 2 : 0 });
-
-// Guest count in, quantities and a priced list out, then one click into the quote builder with the same list.
+// Guest count in, quantities out, then one click into the quote builder with the same list for a priced quote.
+// Prices stay out of this page on purpose — only the quote flow shows a price.
 export function RentalCalculator({ chairs, groups }: { chairs: CalcItem[]; groups: CalcGroup[] }) {
   const [guests, setGuests] = useState(100);
   const [perTable, setPerTable] = useState(8);
@@ -33,7 +32,6 @@ export function RentalCalculator({ chairs, groups }: { chairs: CalcItem[]; group
     }
     return out;
   }, [g, tables, chair, chairs, groups, on]);
-  const total = rows.reduce((s, r) => s + r.qty * r.item.price, 0);
   const href = `/quote?guests=${g}&items=${rows.map((r) => r.item.id).join(",")}&from=rental-calculator`;
 
   return (
@@ -54,7 +52,7 @@ export function RentalCalculator({ chairs, groups }: { chairs: CalcItem[]; group
           <label htmlFor="calc-chair" className="label">Chair style</label>
           <select id="calc-chair" className="field" value={chair} onChange={(e) => setChair(e.target.value)}>
             {chairs.map((c) => (
-              <option key={c.id} value={c.id}>{c.name} ({usd(c.price)})</option>
+              <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
         </div>
@@ -75,10 +73,6 @@ export function RentalCalculator({ chairs, groups }: { chairs: CalcItem[]; group
           <p className="text-sm text-muted">
             {g} guests · {tables} tables · {rows.length} items
           </p>
-          <p className="text-right">
-            <span className="block text-xs text-muted">Rental estimate before delivery, setup and tax</span>
-            <span className="font-heading font-semibold text-4xl tabular-nums" aria-live="polite">{usd(total)}</span>
-          </p>
         </div>
         <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
           {rows.map((r) => (
@@ -94,26 +88,22 @@ export function RentalCalculator({ chairs, groups }: { chairs: CalcItem[]; group
               )}
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{r.item.name}</span>
-                <span className="block text-xs text-muted">
-                  {r.group} · {usd(r.item.price)} {r.item.unit}
-                  {r.item.estimated ? " · Est." : ""}
-                </span>
+                <span className="block text-xs text-muted">{r.group} · {r.item.unit}</span>
               </span>
               <span className="text-right tabular-nums">
                 <span className="block font-medium">{r.qty.toLocaleString()}</span>
-                <span className="block text-xs text-muted">{usd(r.qty * r.item.price)}</span>
               </span>
             </li>
           ))}
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link href={href} className="btn-primary btn-lg" onClick={() => track("cta_click", { cta: "calculator_to_quote", guests: g })}>
-            Price this exact list
+            Get your price for this list
           </Link>
           <Link href="/book" className="btn-ghost">Talk it through on a call</Link>
         </div>
         <p className="mt-3 text-xs text-muted">
-          Prices are our current one-day rental prices, with no separate booking fee. &quot;Est.&quot; marks an estimate we confirm on your quote.
+          Send this list as a free quote to see your price, with no separate booking fee.
           Many planners add a few spare plates and glasses for breakage.
         </p>
       </div>
