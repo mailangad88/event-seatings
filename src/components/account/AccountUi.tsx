@@ -32,7 +32,7 @@ export function FeeStatus({ fee }: { fee: AccountEvent["fee"] }) {
 
 export function Card({ title, more, children, className = "", id }: { title?: string; more?: { href: string; label: string }; children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`card min-w-0 scroll-mt-28 p-5 sm:p-6 ${className}`}>
+    <section id={id} className={`card min-w-0 p-5 sm:p-6 ${className}`}>
       {title && (
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold">{title}</h2>

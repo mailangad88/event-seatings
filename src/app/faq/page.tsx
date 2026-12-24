@@ -163,7 +163,7 @@ export default async function FaqPage() {
         </nav>
         <div className="space-y-14">
           {allGroups.map((g) => (
-            <section key={g.id} id={g.id} className="scroll-mt-28">
+            <section key={g.id} id={g.id}>
               <h2 className="display-3">{g.title}</h2>
               <FaqList faqs={g.faqs} schema={false} className="mt-5" />
             </section>

@@ -113,7 +113,7 @@ export function GuideShell(p: GuideProps) {
 
         <div className="mt-14 max-w-3xl space-y-10">
           {p.sections.map((s, i) => (
-            <section key={s.h} id={sectionId(s.h, i)} className="scroll-mt-28">
+            <section key={s.h} id={sectionId(s.h, i)}>
               <h2 className="display-2 flex items-start gap-3">
                 <span aria-hidden className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-wine text-sm font-semibold text-white tabular-nums">
                   {String(i + 1).padStart(2, "0")}
@@ -132,7 +132,7 @@ export function GuideShell(p: GuideProps) {
           </figure>
         )}
 
-        <section id="faq" className="mt-16 max-w-3xl scroll-mt-28">
+        <section id="faq" className="mt-16 max-w-3xl">
           <h2 className="display-2">Frequently asked questions</h2>
           <FaqList className="mt-6" faqs={p.faqs} schema={false} />
         </section>

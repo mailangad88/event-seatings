@@ -67,7 +67,7 @@ export default function CountdownPage() {
           </figure>
         }
       />
-      <section id="countdown" className="container-x scroll-mt-24 py-12 md:py-16">
+      <section id="countdown" className="container-x py-12 md:py-16">
         <CountdownTool available={available} />
       </section>
       <Section tone="sand" eyebrow="How it works" title="A countdown that keeps you on track">

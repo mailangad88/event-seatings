@@ -92,7 +92,7 @@ export default async function AnswersPage() {
       </nav>
 
       {answerTopics.map((topic, i) => (
-        <section key={topic.id} id={topic.id} className="scroll-mt-40 border-b border-line py-20">
+        <section key={topic.id} id={topic.id} className="border-b border-line py-20">
           <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:gap-16">
             <div className={i % 2 ? "md:order-2" : ""}>
               <p className="text-xs tracking-[0.25em] text-gold uppercase">

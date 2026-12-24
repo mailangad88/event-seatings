@@ -110,7 +110,7 @@ export default function VendorGuidePage() {
       <Section eyebrow="Every vendor" title="What they do, what to ask">
         <ul className="grid gap-5 md:grid-cols-2">
           {roles.map((r) => (
-            <li key={r.id} id={r.id} className="card scroll-mt-24 p-6">
+            <li key={r.id} id={r.id} className="card p-6">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-gold"><Icon name={r.icon} size={22} /></span>
                 <h2 className="display-3">{r.name}</h2>

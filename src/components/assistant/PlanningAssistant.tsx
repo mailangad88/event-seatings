@@ -141,7 +141,7 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
       </form>
 
       {plan && (
-        <div id="assistant-plan" className="grid scroll-mt-28 gap-8">
+        <div id="assistant-plan" className="grid gap-8">
           <div className="card p-6 sm:p-8">
             <p className="eyebrow">Your plan · {plan.style.name} package</p>
             <p className="mt-3 text-lg leading-8">{plan.summary}</p>

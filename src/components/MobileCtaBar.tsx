@@ -28,7 +28,7 @@ export function MobileCtaBar() {
           className="btn-ghost btn-sm"
           onClick={() => track("cta_click", { cta: "mobile_bar_call", page: pathname })}
         >
-          Call
+          Book a call
         </Link>
       </nav>
     </>
