@@ -2,16 +2,19 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "@/components/Link";
-import { recentlyViewed, subscribeRecentlyViewed } from "@/lib/recently-viewed";
+import { recentlyViewed, subscribeRecentlyViewed, type ViewedItem } from "@/lib/recently-viewed";
 
 // A strip of the last few items this visitor opened, so comparing a handful of chairs or table sizes
 // doesn't mean re-searching every time. Renders nothing until there's something to show, and nothing on
 // the server (the list only exists in this browser).
+const EMPTY: ViewedItem[] = [];
+const getServerSnapshot = () => EMPTY;
+
 export function RecentlyViewedStrip({ excludeId, className = "" }: { excludeId?: string; className?: string }) {
   const items = useSyncExternalStore(
     subscribeRecentlyViewed,
     () => recentlyViewed(excludeId),
-    () => [],
+    getServerSnapshot,
   );
   if (items.length === 0) return null;
 
