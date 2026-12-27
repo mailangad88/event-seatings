@@ -108,7 +108,7 @@ function Tile({
 }
 
 /** A ready-made package, as the planner's first step shows it (built on the server in src/lib/packages.ts). */
-export type PlannerPackage = { id: string; name: string; event: string; setting: SettingId; style: StyleId; guests: number; allIn: number; perGuest: number; image: string; alt: string; href: string; styleName: string; settingName: string };
+export type PlannerPackage = { id: string; name: string; event: string; setting: SettingId; style: StyleId; guests: number; image: string; alt: string; href: string; styleName: string; settingName: string };
 
 type Row = { id: string; qty: number; item: QuoteItem; group: string; why?: string };
 
