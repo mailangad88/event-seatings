@@ -26,7 +26,7 @@ import {
   type StyleId,
 } from "@/lib/event-plan";
 import { blockedMessage, useBlockedDates } from "@/lib/use-blocked-dates";
-import { firstBookingOfferEligible, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
+import { firstBookingOfferEnabled, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { ideaQty, type PlannerIdea } from "@/data/party-ideas/types";
 import { ItemVisual, Stepper, type QuoteItem } from "../QuoteForm";
 // Direct imports, not the "../ui" barrel: the barrel also holds server cards that load the full image list.
@@ -239,7 +239,6 @@ export function EventPlanner({
   const pickedIdeas = ideas.filter((i) => (a.ideas ?? []).includes(i.slug));
   const toggleIdea = (slug: string) =>
     setA((p) => ({ ...p, ideas: (p.ideas ?? []).includes(slug) ? (p.ideas ?? []).filter((s) => s !== slug) : [...(p.ideas ?? []), slug] }));
-  const priceOf = (rec: { id: string; qty: number }[]) => rec.reduce((s, l) => s + (byId.get(l.id)?.price ?? 0) * l.qty, 0);
   const applyOverrides = (rec: RecLine[]) => {
     const rows: Row[] = rec.map((l) => ({ id: l.id, qty: overrides[l.id] ?? l.qty, item: byId.get(l.id)!, group: l.group, why: l.why }));
     for (const [id, qty] of Object.entries(overrides)) {
@@ -278,7 +277,6 @@ export function EventPlanner({
   const input: PlanInput | undefined =
     a.event && a.style && a.setting ? { event: a.event, guests: a.guests, style: a.style, setting: a.setting, extras: a.extras, date } : undefined;
   const rows = input ? applyOverrides(recFor()) : [];
-  const total = priceOf(rows);
   const essentials = rows.filter((r) => essentialGroups.includes(r.group));
   const addons = rows.filter((r) => !essentialGroups.includes(r.group));
 
@@ -883,7 +881,7 @@ export function EventPlanner({
                 <p className="mt-3 text-xs text-muted">
                   Your list ({rows.length} items) goes to our team as a quote request. No payment, no commitment; we&apos;ll send your price within one business day.
                 </p>
-                {firstBookingOfferEligible(total) && (
+                {firstBookingOfferEnabled() && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gold">
                     <Icon name="check" size={13} /> {FIRST_BOOKING_OFFER_LABEL}, applied to your deposit when you book.
                   </p>
@@ -925,7 +923,7 @@ export function EventPlanner({
         )}
 
         {step === 7 && input && (
-          <PlanView input={input} list={rows} total={total} name={contact.name} email={contact.email} done={done} setDone={setDone} onEdit={() => go(5)} ideas={pickedIdeas} />
+          <PlanView input={input} list={rows} name={contact.name} email={contact.email} done={done} setDone={setDone} onEdit={() => go(5)} ideas={pickedIdeas} />
         )}
       </div>
 
@@ -1219,7 +1217,6 @@ function AddMore({
 function PlanView({
   input,
   list,
-  total,
   name,
   email,
   done,
@@ -1229,7 +1226,6 @@ function PlanView({
 }: {
   input: PlanInput;
   list: Row[];
-  total: number;
   name?: string;
   email?: string;
   done: Record<string, boolean>;
@@ -1274,7 +1270,7 @@ function PlanView({
         <p className="lede mt-3 max-w-2xl">
           Your quote request for {list.length} items is with our team. We&apos;ll confirm availability, delivery and your price
           for your venue within one business day{email ? ` at ${email}` : ""}.
-          {firstBookingOfferEligible(total) && <> Your {FIRST_BOOKING_OFFER_LABEL} is already saved for when you book.</>}
+          {firstBookingOfferEnabled() && <> Your {FIRST_BOOKING_OFFER_LABEL} is already saved for when you book.</>}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" className="btn-primary" onClick={download} disabled={pdf === "making"}>

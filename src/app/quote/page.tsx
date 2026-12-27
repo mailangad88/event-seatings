@@ -92,8 +92,12 @@ export default async function QuotePage(props: PageProps<"/quote">) {
     const variants = (photoFirst ? [] : imagesFor(i.id))
       .filter((img) => img.kind === "variant" && img.variant)
       .map((img) => ({ key: img.variant!, label: img.variant!.replace(/-/g, " "), src: img.src, alt: img.alt }));
+    // price dropped here: the planner/builder never show or need it (the server recomputes the
+    // real price from id + qty when a quote request is submitted), so it never reaches the browser.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { price, ...pub } = toPublicItem(i);
     const item: QuoteItem = {
-      ...toPublicItem(i),
+      ...pub,
       ...(!i.featured && { description: undefined }),
       categoryId: i.categoryId,
       featured: i.featured,

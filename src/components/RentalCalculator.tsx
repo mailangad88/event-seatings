@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { ThumbZoom } from "./ui/ThumbZoom";
 
-export type CalcItem = { id: string; name: string; price: number; unit: string; estimated: boolean; image?: string; alt: string };
+export type CalcItem = { id: string; name: string; unit: string; image?: string; alt: string };
 export type CalcGroup = { id: string; label: string; optional?: string; lines: { item: CalcItem; per: "guest" | "table" | "ten" }[] };
 
 // Guest count in, quantities out, then one click into the quote builder with the same list for a priced quote.
