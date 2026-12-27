@@ -21,7 +21,7 @@ function item(id: string): CalcItem {
   const p = toPublicItem(raw);
   const cat = (raw as { categoryId?: string }).categoryId;
   const image = cat ? rentalImagePath(id, cat as Parameters<typeof rentalImagePath>[1]) : undefined;
-  return { id, name: p.name, price: p.price, unit: p.unit, estimated: p.estimated, image, alt: rentalAlt(p.name, p.specs ?? "", id) };
+  return { id, name: p.name, unit: p.unit, image, alt: rentalAlt(p.name, p.specs ?? "", id) };
 }
 
 const faqs: Faq[] = [

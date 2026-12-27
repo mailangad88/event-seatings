@@ -11,7 +11,7 @@ import { attributionFields } from "@/lib/attribution";
 import { blockedMessage, useBlockedDates } from "@/lib/use-blocked-dates";
 import { trackLead } from "@/lib/analytics";
 import { sortCategories, suggestedQty, type PublicItem } from "@/lib/catalog-types";
-import { firstBookingOfferEligible, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
+import { firstBookingOfferEnabled, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { site } from "@/lib/site";
 import { BookingCta } from "./BookingCta";
 import { ChairArt } from "./ChairArt";
@@ -27,7 +27,9 @@ import { SaveListByEmail } from "./SaveListByEmail";
 import { ShareQuoteLink } from "./ShareQuoteLink";
 
 export type Swatch = { key: string; label: string; src: string; alt: string };
-export type QuoteItem = PublicItem & { categoryId?: CategoryId; variants?: Swatch[]; featured?: boolean; photo?: StockPhotoKey; similar?: boolean };
+// price is deliberately left off PublicItem here: nothing in the quote flow reads it client-side
+// (the server recomputes the real price from id + qty on submission), so it never reaches the browser.
+export type QuoteItem = Omit<PublicItem, "price"> & { categoryId?: CategoryId; variants?: Swatch[]; featured?: boolean; photo?: StockPhotoKey; similar?: boolean };
 export type StarterPreset = {
   id: string;
   kind: "look" | "event";
@@ -256,8 +258,6 @@ export function QuoteForm({
   // Frozen quantities for a shareable link, so what the other person opens matches what's on screen
   // right now even if their guest count differs (auto-scaled quantities would otherwise drift).
   const shareItems = useMemo(() => Object.fromEntries(lines.map((l) => [l.item.id, { qty: l.qty, auto: false }])), [lines]);
-  // Kept for eligibility checks only (e.g. the first-booking offer); never shown to the visitor.
-  const subtotal = lines.reduce((s, l) => s + l.item.price * l.qty, 0);
   const pieces = lines.reduce((s, l) => s + l.qty, 0);
   const addedIn = (c: string) => lines.filter((l) => l.item.category === c).length;
 
@@ -428,7 +428,7 @@ export function QuoteForm({
           </dt>
         </div>
       </dl>
-      {firstBookingOfferEligible(subtotal) && (
+      {firstBookingOfferEnabled() && (
         <p className="flex items-center gap-1.5 text-sm font-medium text-gold">
           <Icon name="check" size={14} /> {FIRST_BOOKING_OFFER_LABEL}, applied to your deposit
         </p>
@@ -839,7 +839,7 @@ export function QuoteForm({
             We check your date and send one itemized proposal with your price. No payment and no commitment until you approve it.{" "}
             <Link href="/booking-promise" className="link" target="_blank">How payments work</Link>
           </p>
-          {firstBookingOfferEligible(subtotal) && (
+          {firstBookingOfferEnabled() && (
             <p className="hint mt-1 font-medium text-gold">{FIRST_BOOKING_OFFER_LABEL} once you book.</p>
           )}
           <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6">
