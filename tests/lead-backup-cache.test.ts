@@ -26,6 +26,9 @@ beforeEach(() => {
   vi.resetModules();
   files.clear();
   gets = 0;
+  // lead-backup.ts only uses the real lead-store/ prefix for the actual production deployment
+  // (see its own comment); every other VERCEL_ENV gets a preview-sandboxed prefix instead.
+  process.env.VERCEL_ENV = "production";
 });
 
 describe("backupListLeads cache", () => {

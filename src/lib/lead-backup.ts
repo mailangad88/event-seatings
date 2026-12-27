@@ -11,7 +11,11 @@ import type { Lead } from "./store";
 //   (/api/cron/lead-recovery) copies them into the database and removes them here.
 // The store must be created with private access: leads hold names, emails and phone numbers.
 
-const PREFIX = "lead-store/";
+// Preview deployments share the same Blob store as production (Vercel sets BLOB_STORE_ID the same for
+// both), so a different prefix keeps a PR preview's test customers from ever landing in the real lead
+// store, and a preview read from ever showing a real customer's record. VERCEL_ENV is "production" only
+// for the actual production deployment; every preview and local run gets its own sandboxed prefix.
+const PREFIX = process.env.VERCEL_ENV === "production" ? "lead-store/" : "lead-store-preview/";
 const path = (id: string) => `${PREFIX}${id}.json`;
 const safeId = (id: string) => /^[A-Za-z0-9-]{8,64}$/.test(id);
 

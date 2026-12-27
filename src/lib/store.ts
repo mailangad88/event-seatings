@@ -79,13 +79,19 @@ export type Lead = {
   // Free text from /admin/leads/<id>/quote, shown to the customer on their proposal page and in the
   // "Send updated quote" email (e.g. "pickup is the Monday after, not the Sunday" or a delivery window).
   quote_notes?: string;
-  // CRM fields, edited in /admin/leads.
+  // CRM fields, edited in /admin/customers.
   status?: LeadStatus;
   assigned_vendor?: string;
   follow_up_at?: string; // YYYY-MM-DD
   lost_reason?: string;
   activity?: LeadActivity[];
   updated_at?: string;
+  // Free text admin keeps on this customer (not shown to them), edited in /admin/customers. Separate
+  // from quote_notes, which the customer does see on their proposal.
+  admin_notes?: string;
+  // Set when admin archives this customer from /admin/customers: hidden from the main list, never
+  // deleted, undoable any time from the Archived filter. Unset = active.
+  archived_at?: string;
   // Customer proposal (/proposal/<token>). The rental partner's name stays hidden on it until fee_status is "paid",
   // so the deposit (or a refundable hold) is collected before we place the order.
   proposal_token?: string;
@@ -120,7 +126,7 @@ export const leadStatuses = [
   { id: "new", label: "New lead" },
   { id: "contacted", label: "Contacted" },
   { id: "consult_booked", label: "Consult booked" },
-  { id: "quote_sent", label: "Quote sent" },
+  { id: "quote_sent", label: "Proposal sent" },
   { id: "vendor_confirmed", label: "Vendor confirmed" },
   { id: "booked", label: "Booked" },
   { id: "completed", label: "Completed" },
@@ -329,6 +335,16 @@ async function fallbackSave(lead: Lead): Promise<"backup" | "local"> {
   else db.leads.push(lead);
   await writeLocal(db);
   return "local";
+}
+
+async function fallbackDelete(id: string) {
+  if (backupConfigured()) {
+    await backupDeleteLead(id);
+    return;
+  }
+  const db = await readLocal();
+  db.leads = db.leads.filter((l) => l.id !== id);
+  await writeLocal(db);
 }
 
 // Backup leads waiting to move into the database. Never throws: a backup hiccup must not break /admin.
@@ -554,8 +570,23 @@ export type LeadPatch = Partial<
     | "guest_count"
     | "city"
     | "venue"
+    | "admin_notes"
+    | "archived_at"
   >
 >;
+
+// A payment or booking is on record: Delete must refuse these (Archive only), so money already taken or
+// promised to a vendor is never silently lost.
+export const hasMoneyOnRecord = (l: Lead) =>
+  Boolean(l.fee_paid_at) || l.fee_status === "paid" || ["vendor_confirmed", "booked", "completed"].includes(l.status ?? "");
+
+export async function archiveLead(id: string) {
+  await updateLead(id, { archived_at: new Date().toISOString() });
+}
+
+export async function unarchiveLead(id: string) {
+  await updateLead(id, { archived_at: "" });
+}
 
 // Looks up the lead behind a customer proposal link. Tokens are random 32-character strings, so the link is the key.
 export async function getLeadByProposalToken(token: string): Promise<Lead | undefined> {
@@ -654,6 +685,31 @@ async function updateLeadFallback(id: string, patch: LeadPatch, log: (Omit<LeadA
     await fallbackSave(merged());
     return;
   }
+}
+
+export type DeleteResult = { deleted: boolean; reason?: string };
+
+/**
+ * Permanently removes a customer record: the database row (if any), the Blob/local backup copy, and the
+ * per-instance cache. Refuses (Archive is the only option) when there's a payment or booking on record,
+ * so money already taken or promised to a vendor is never silently lost — archiveLead() is always safe
+ * instead. Deleting something already gone is not an error (the goal state is reached either way).
+ */
+export async function deleteLead(id: string): Promise<DeleteResult> {
+  const lead = await getLead(id);
+  if (!lead) return { deleted: true };
+  if (hasMoneyOnRecord(lead)) {
+    return { deleted: false, reason: "This customer has a payment or booking on record, so it can only be archived, not deleted." };
+  }
+  const client = sb();
+  if (client) {
+    const { error } = await client.from("leads").delete().eq("id", id);
+    if (error) throw error;
+    if (backupConfigured()) await backupDeleteLead(id).catch((e) => console.error("backup delete during deleteLead failed", id, e));
+  } else {
+    await fallbackDelete(id);
+  }
+  return { deleted: true };
 }
 
 // Marks every lead with this email as opted out (unsubscribe link). Returns how many rows changed.
