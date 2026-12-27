@@ -1,0 +1,9 @@
+{
+ "note": "Catalog items whose id changed (2026-12-27: their old id baked the vendor's price into the slug). next.config.ts redirects the old /rentals/<category>/<from> URL to <to> (308); src/lib/legacy-item-ids.ts resolves the old id to the new one wherever a stored lead or a shared saved-list link might still carry it.",
+ "renamed": [
+  { "category": "games-kids", "from": "deluxe-soft-play-party-rental-sale-price-original-625", "to": "deluxe-soft-play-party-rental" },
+  { "category": "games-kids", "from": "playtime-paradise-soft-play-party-rental-sale-price-original-725", "to": "playtime-paradise-soft-play-party-rental" },
+  { "category": "games-kids", "from": "standard-soft-play-party-rental-sale-price-original-525", "to": "standard-soft-play-party-rental" },
+  { "category": "games-kids", "from": "magic-castle-medium-bounce-house-listed-229-on-large-jumpers-p", "to": "magic-castle-medium-bounce-house" }
+ ]
+}
