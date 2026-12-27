@@ -152,4 +152,20 @@ describe("updateLead under concurrent writes", () => {
     const lead = await getLead(ID);
     expect(lead?.activity?.map((a) => a.text)).toEqual(expect.arrayContaining(["First", "Second"]));
   });
+
+  it("does the same with no database configured, writing straight to the backup", async () => {
+    // Exercises the fallback branch's own optimistic-concurrency check (no Supabase to compare
+    // updated_at for us): two saves close together, e.g. the status dropdown and the notes field,
+    // must not have one overwrite the other's read.
+    delete process.env.SUPABASE_URL;
+    const { saveNewLead, updateLead, getLead } = await import("@/lib/store");
+    await saveNewLead(newLead, { id: ID });
+    await Promise.all([
+      updateLead(ID, { status: "contacted" }, [{ type: "note", text: "First" }]),
+      updateLead(ID, {}, [{ type: "note", text: "Second" }]),
+    ]);
+    const lead = await getLead(ID);
+    expect(lead?.activity?.map((a) => a.text)).toEqual(expect.arrayContaining(["First", "Second"]));
+    expect(lead?.status).toBe("contacted");
+  });
 });

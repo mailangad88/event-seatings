@@ -5,6 +5,7 @@ import { vendors } from "@/data/vendors";
 import { AdminHeader, Empty, Table, Tile } from "@/components/admin/AdminUi";
 import { Icon } from "@/components/ui/Icon";
 import { DAMAGE_WAIVER, DELIVERY_MINIMUM_ORDER, SALES_TAX, SETUP_MIN, SETUP_SHARE } from "@/lib/fees";
+import { getLiveCatalogItems } from "@/lib/catalog-live";
 import { money0, money2, prettyDay } from "@/lib/admin-view";
 import { listLeads } from "@/lib/store";
 import { itemUse, priceCategories, priceRows, recheckReasons, type ItemUse } from "./rows";
@@ -50,8 +51,9 @@ export default async function PricingPage(props: PageProps<"/admin/pricing">) {
   const view = sp.view === "margin" ? "margin" : "";
   const sort = sorts.find((x) => x.id === sp.sort)?.id ?? "";
 
-  const rows = priceRows();
-  const categories = priceCategories();
+  const liveItems = await getLiveCatalogItems();
+  const rows = priceRows(liveItems);
+  const categories = priceCategories(liveItems);
   const usage = view === "margin" ? itemUse(await listLeads()) : new Map<string, ItemUse>();
   const statsOf = (id: string) => usage.get(id) ?? noUse;
   const toRecheck = rows.filter((r) => recheckReasons(r).length > 0).length;
@@ -96,9 +98,9 @@ export default async function PricingPage(props: PageProps<"/admin/pricing">) {
         title="Pricing"
         intro={
           <>
-            Every catalog item with the rental company&apos;s price and what customers see (the rental company&apos;s price plus 15%, shown as our own price). To change
-            the price on one order, use Edit quote on the lead. Catalog prices across the site change with the next site update, so send Claude the
-            new prices.
+            Usage stats, margin and a CSV export for the whole catalog. To edit a price or a product yourself, use{" "}
+            <Link href="/admin/catalog">Catalog</Link> instead &mdash; it&apos;s the same data, just editable, with no
+            deploy needed. To change the price on one order only, use Edit quote on that lead.
           </>
         }
         actions={
