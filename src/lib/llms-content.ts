@@ -54,9 +54,9 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     ...partyTypes.map((t) => `- [${t.name}](${site.url}${typePath(t.slug)}): ${t.setups.length} setup ideas, ${t.activities.length} activities`),
     ...ideas.map((i) => `- [${i.name}](${site.url}${ideaPath(i)}) (${getPartyType(i.type)?.name}): ${i.tagline}`),
     "",
-    "## Chairs for rent (estimated per-chair price, USD)",
+    "## Chairs for rent",
     ...chairs.map(
-      (c) => `- [${c.name}](${site.url}/chairs/${c.slug}): ${c.tagline}. ${c.estPrice}. Best for ${c.uses.join(", ").toLowerCase()}.`,
+      (c) => `- [${c.name}](${site.url}/chairs/${c.slug}): ${c.tagline}. Best for ${c.uses.join(", ").toLowerCase()}. Get a price in a free quote.`,
     ),
     "",
     "## Guides by topic",
@@ -74,7 +74,9 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     ...categories.map((c) => `- [${c.name}](${site.url}/rentals/${c.id})`),
     "",
     "## Planning guides (computed chair counts, floor plans and estimates)",
-    ...families.map((f) => `- [${f.hubTitle}](${site.url}${f.base}): ${f.hubDescription} (${f.slugs().length} guides)`),
+    ...families
+      .filter((f) => f.key !== "cost" || priceComparisonPagesEnabled())
+      .map((f) => `- [${f.hubTitle}](${site.url}${f.base}): ${f.hubDescription} (${f.slugs().length} guides)`),
     "",
     "## Areas we serve",
     ...locations.map((l) => `- [${l.name}](${site.url}${locationPath(l)})`),

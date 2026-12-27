@@ -68,7 +68,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "How much does it cost to rent wedding chairs?",
-        a: "Our estimated per-chair ranges run from about $5 to $7 for teak garden folding chairs up to $20 to $30 for Louis medallion chairs, with sweetheart thrones priced per pair. Your quote will show chairs, delivery and setup as separate lines.",
+        a: "It depends on the style, from teak garden folding chairs on the low end up to Louis medallion chairs on the high end, with sweetheart thrones priced per pair. Your quote will show chairs, delivery and setup as separate lines.",
       },
       {
         q: "Can I use the same chairs for the ceremony and the reception?",
@@ -333,7 +333,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "What's the cheapest chair for a graduation party?",
-        a: "Our teak garden folding chair has an estimated range of about $5 to $7 per chair. Delivery and setup are itemized separately in your quote.",
+        a: "Our teak garden folding chair is one of our lowest-cost options. Delivery and setup are itemized separately in your quote.",
       },
       {
         q: "Can you pick up the chairs the next day?",
@@ -401,7 +401,7 @@ export const eventTypes: EventType[] = [
     faqs: [
       {
         q: "Where can I rent mandap thrones for a wedding near Chicago?",
-        a: "We rent royal sweetheart thrones in gold and ivory, silver and white, or maroon and gold, with delivery across Chicago and the suburbs. Thrones are priced per pair with an estimated range of $75 to $150.",
+        a: "We rent royal sweetheart thrones in gold and ivory, silver and white, or maroon and gold, with delivery across Chicago and the suburbs. Thrones are priced per pair.",
       },
       {
         q: "Can you deliver chairs for each event on different days?",
@@ -501,7 +501,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "How much do shower chairs cost to rent?",
-        a: "Our estimated ranges run from about $10 to $14 for ghost chairs and $12 to $16 for rattan or cane-back. Your quote lists chairs, delivery and setup separately.",
+        a: "Ghost chairs and rattan or cane-back chairs are both mid-range styles. Your quote lists chairs, delivery and setup separately.",
       },
       {
         q: "Can you deliver to a restaurant private room?",
@@ -757,7 +757,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "What's an affordable chair for large religious gatherings?",
-        a: "Our teak garden folding chair has an estimated range of about $5 to $7 per chair. Your quote will list chairs, delivery and any setup separately.",
+        a: "Our teak garden folding chair is one of our lowest-cost options. Your quote will list chairs, delivery and any setup separately.",
       },
     ],
     relatedPosts: ["ceremony-vs-reception-chairs"],
@@ -1009,7 +1009,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "How much do rehearsal dinner chairs cost?",
-        a: "Our estimated ranges include about $9 to $12 for bentwood and $14 to $18 for wishbone chairs. Delivery and setup are itemized separately in your quote.",
+        a: "Bentwood chairs cost less than wishbone chairs. Delivery and setup are itemized separately in your quote.",
       },
     ],
     relatedPosts: ["cross-back-vs-chiavari", "barn-wedding-seating-ideas"],
@@ -1177,7 +1177,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "How is pricing handled?",
-        a: "Your quote lists the chairs, delivery and setup separately, so there are no surprises. Our teak garden folding chair has an estimated range of about $5 to $7 per chair.",
+        a: "Your quote lists the chairs, delivery and setup separately, so there are no surprises. Our teak garden folding chair is one of our lowest-cost options.",
       },
     ],
     relatedPosts: [],
@@ -1261,7 +1261,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "What's the most affordable option for large school events?",
-        a: "Our teak garden folding chair has an estimated range of about $5 to $7 per chair, and it stacks for easier delivery.",
+        a: "Our teak garden folding chair is one of our lowest-cost options, and it stacks for easier delivery.",
       },
     ],
     relatedPosts: ["how-many-chairs-do-i-need"],
@@ -1341,7 +1341,7 @@ export const eventTypes: EventType[] = [
       },
       {
         q: "What's the most affordable chair for a big Thanksgiving table?",
-        a: "Our teak garden folding chair has an estimated range of about $5 to $7 per chair, and it stacks easily for storage between uses.",
+        a: "Our teak garden folding chair is one of our lowest-cost options, and it stacks easily for storage between uses.",
       },
       {
         q: "Can you deliver during Thanksgiving week traffic and early snow?",

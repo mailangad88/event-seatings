@@ -55,7 +55,7 @@ export const chicagoLocations: Location[] = [
       },
       {
         slug: "garden-folding",
-        why: "Our most budget-friendly option, estimated at $5–7 per chair, and a step up from plastic for park and backyard gatherings.",
+        why: "Our most budget-friendly option, and a step up from plastic for park and backyard gatherings.",
       },
     ],
     popularEvents: ["weddings", "corporate-events", "quinceaneras", "graduation-parties"],
@@ -539,7 +539,7 @@ export const chicagoLocations: Location[] = [
     recommendedChairs: [
       {
         slug: "garden-folding",
-        why: "Budget-friendly at an estimated $5–7 per chair and easy to carry through gangways for backyard parties.",
+        why: "Budget-friendly and easy to carry through gangways for backyard parties.",
       },
       {
         slug: "shell",
@@ -570,7 +570,7 @@ export const chicagoLocations: Location[] = [
       },
       {
         q: "What are affordable chair options for a birthday party?",
-        a: "Our teak garden folding chair is the most budget-friendly, estimated at $5–7 per chair. The mid-century shell chair is a step up if you want something with more personality.",
+        a: "Our teak garden folding chair is the most budget-friendly. The mid-century shell chair is a step up if you want something with more personality.",
       },
     ],
     nearby: ["lincoln-park", "andersonville", "logan-square", "wicker-park-bucktown"],
@@ -711,7 +711,7 @@ export const chicagoLocations: Location[] = [
       },
       {
         slug: "royal-throne",
-        why: "A showpiece for quinceañeras, anniversaries and sweetheart tables, estimated at $75–150 per pair.",
+        why: "A showpiece for quinceañeras, anniversaries and sweetheart tables.",
       },
     ],
     popularEvents: ["backyard-parties", "weddings", "quinceaneras", "religious-events"],
@@ -949,7 +949,7 @@ export const chicagoLocations: Location[] = [
     recommendedChairs: [
       {
         slug: "royal-throne",
-        why: "A carved, ornate seat for the quinceañera or the couple, estimated at $75–150 per pair, perfect for the crowning and photos.",
+        why: "A carved, ornate seat for the quinceañera or the couple, perfect for the crowning and photos.",
       },
       {
         slug: "infinity",
@@ -968,7 +968,7 @@ export const chicagoLocations: Location[] = [
       },
       {
         q: "Do you rent a throne chair for a quinceañera?",
-        a: "Yes, our Royal Sweetheart Throne is an ornate carved high-back chair made for moments like the crowning and the shoe ceremony. It's estimated at $75–150 per pair and comes in gold and ivory, silver and white, or maroon and gold.",
+        a: "Yes, our Royal Sweetheart Throne is an ornate carved high-back chair made for moments like the crowning and the shoe ceremony. It comes in gold and ivory, silver and white, or maroon and gold, and is priced per pair.",
       },
       {
         q: "Can I rent just a few special chairs if the hall has its own?",

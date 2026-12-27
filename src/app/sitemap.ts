@@ -102,10 +102,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...locations.map((l) => ({ url: `${site.url}${locationPath(l)}`, priority: 0.7, lastModified: geoContentUpdated })),
     ...eventTypes.map((e) => ({ url: `${site.url}${eventPath(e)}`, priority: 0.7, lastModified: geoContentUpdated })),
   ];
-  const guidePages = families.flatMap((f) => [
-    { url: `${site.url}${f.base}`, lastModified: GUIDES_UPDATED, priority: 0.7 },
-    ...f.slugs().map((s) => ({ url: `${site.url}${f.base}/${s}`, lastModified: GUIDES_UPDATED, priority: 0.5 })),
-  ]);
+  // The chair-rental-cost family is a price ladder, hidden the same way /rental-cost is above.
+  const guidePages = families
+    .filter((f) => f.key !== "cost" || priceComparisonPagesEnabled())
+    .flatMap((f) => [
+      { url: `${site.url}${f.base}`, lastModified: GUIDES_UPDATED, priority: 0.7 },
+      ...f.slugs().map((s) => ({ url: `${site.url}${f.base}/${s}`, lastModified: GUIDES_UPDATED, priority: 0.5 })),
+    ]);
   // "[item] rental [area]", "party rentals [area]" and "[item] rental cost" landing pages.
   const localPages = [
     { url: `${site.url}/party-rentals`, priority: 0.8, lastModified: LOCAL_RENTALS_UPDATED },

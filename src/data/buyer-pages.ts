@@ -105,7 +105,7 @@ export const buyerPages: BuyerPage[] = [
     icon: "search",
     before: {
       title: "Comparing headline prices",
-      points: ["$4 chair vs $6 chair looks like an easy win", "Delivery hidden in a separate email", "Waiver added at contract time", "Cancellation terms not read until too late"],
+      points: ["A lower headline chair price looks like an easy win", "Delivery hidden in a separate email", "Waiver added at contract time", "Cancellation terms not read until too late"],
     },
     after: {
       title: "Comparing totals",
@@ -139,11 +139,11 @@ export const buyerPages: BuyerPage[] = [
       caption: "Example with sample data: the same 120-chair order quoted two ways.",
       head: ["Line", "Quote A", "Quote B"],
       rows: [
-        ["120 chairs", "$480", "$600"],
-        ["Delivery and pickup", "$250 (separate, after hours)", "Included"],
+        ["120 chairs", "Lower headline price", "Higher headline price"],
+        ["Delivery and pickup", "Separate, after-hours fee", "Included"],
         ["Setup", "Not included", "Included"],
         ["Damage waiver", "10% of rental", "None"],
-        ["Total", "$778 plus setup labor", "$600"],
+        ["Total", "Ends up the higher total once every fee is added", "The lower total once everything is included"],
       ],
     },
     faqs: [
@@ -458,11 +458,9 @@ export const buyerPages: BuyerPage[] = [
       },
     ],
     table: {
-      caption: "Example with sample data. Rental price from our current catalog; purchase price is a placeholder to replace with a real quote.",
+      caption: "Example with sample data: a white folding chair, rental vs. purchase.",
       head: ["", "White folding chair"],
       rows: [
-        ["Rental per event (our catalog)", "$2.48"],
-        ["Purchase price (sample)", "$25.00"],
         ["Break-even", "about 10 events"],
         ["Plus owning costs", "Storage, transport, cleaning, replacements"],
       ],
