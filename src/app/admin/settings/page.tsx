@@ -54,23 +54,51 @@ const groups: { title: string; rows: { name: string; what: string; ok: boolean; 
   },
 ];
 
-export default function SettingsPage() {
+const automatedEmails = [
+  { href: "/admin/scheduled", label: "Email schedule", what: "Every automated email sent or due, across every customer." },
+  { href: "/admin/followups", label: "Follow-up emails", what: "The daily follow-up sequence after someone sends a form." },
+  { href: "/admin/reminders", label: "Reminder emails", what: "Reminders built from what people click after sending a form: an unfinished quote, an item they keep viewing, an event date coming up." },
+  { href: "/admin/emails", label: "Email previews", what: "See exactly how each automated email looks before it goes out." },
+] as const;
+
+export default async function SettingsPage(props: PageProps<"/admin/settings">) {
+  const sp = await props.searchParams;
+  const tab = sp.tab === "emails" ? "emails" : "site";
   const all = groups.flatMap((g) => g.rows);
   const ready = all.filter((r) => r.ok).length;
   return (
     <div className="container-x py-10">
       <AdminHeader
-        group="Setup"
-        title="Site settings"
+        group="Settings"
+        title="Settings"
         intro={
-          <>
-            {ready} of {all.length} switched on. To change one, open Vercel, go to the project&apos;s Settings, then Environment Variables, add the
-            name shown, and redeploy.
-          </>
+          tab === "site" ? (
+            <>
+              {ready} of {all.length} switched on. To change one, open Vercel, go to the project&apos;s Settings, then Environment Variables, add the
+              name shown, and redeploy.
+            </>
+          ) : (
+            "Every email the site sends on its own, with no one clicking send."
+          )
         }
         actions={<a href="https://vercel.com/dashboard" target="_blank" rel="noopener" className="btn-ghost btn-sm">Open Vercel</a>}
       />
 
+      <nav className="mt-8 flex flex-wrap gap-2" aria-label="Settings sections">
+        <Link href="/admin/settings" className={tab === "site" ? "chip-active" : "chip"}>Site settings</Link>
+        <Link href="/admin/settings?tab=emails" className={tab === "emails" ? "chip-active" : "chip"}>Automated emails</Link>
+      </nav>
+
+      {tab === "emails" ? (
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {automatedEmails.map((e) => (
+            <Panel key={e.href} title={e.label}>
+              <p className="text-sm text-muted">{e.what}</p>
+              <Link href={e.href} className="mt-3 inline-block text-sm text-accent">Open {e.label} →</Link>
+            </Panel>
+          ))}
+        </div>
+      ) : (
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {groups.map((g) => (
           <Panel key={g.title} title={g.title}>
@@ -101,13 +129,13 @@ export default function SettingsPage() {
         <Panel title="Shortcuts">
           <ul className="space-y-2 text-sm">
             <li><a href="/admin/export" className="text-accent">Download every lead (CSV)</a></li>
-            <li><Link href="/admin/emails" className="text-accent">See how emails look</Link></li>
             <li><Link href="/booking-promise" className="text-accent">Booking Promise page</Link></li>
             <li><Link href="/how-it-works" className="text-accent">How it works page</Link></li>
             <li><Link href="/partners" className="text-accent">Rental partner sign-up page</Link></li>
           </ul>
         </Panel>
       </div>
+      )}
     </div>
   );
 }
