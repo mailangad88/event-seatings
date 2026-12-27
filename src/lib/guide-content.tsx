@@ -404,7 +404,7 @@ function buildCompare(slug: string): GuideProps | null {
     intro: `${a.name} is ${a.tagline.toLowerCase()}. ${b.name} is ${b.tagline.toLowerCase()}. Here is how they compare on cost, comfort, weather and where each looks best.`,
     quick: {
       q: `${short(a)} or ${short(b)}: which should I rent?`,
-      a: `${cheaper.name} costs less than the ${dearer.name}. ${verdictOutdoor} ${sharedStyles.length ? `Both suit ${sharedStyles.join(" and ").toLowerCase()} looks, so the choice comes down to budget, comfort and logistics.` : "They suit different looks, so decide the look first and the price second."}`,
+      a: `${cheaper.name} costs less per chair than the ${dearer.name}. ${verdictOutdoor} ${sharedStyles.length ? `Both suit ${sharedStyles.join(" and ").toLowerCase()} looks, so the choice comes down to budget, comfort and logistics.` : "They suit different looks, so pick the look first, then weigh comfort and weather."} Compare cushion, stacking and outdoor fit below, then get an exact price for both chairs in one free quote.`,
     },
     visual: (
       <div className="grid grid-cols-2 gap-4">
