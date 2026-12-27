@@ -26,13 +26,11 @@ import {
   type StyleId,
 } from "@/lib/event-plan";
 import { blockedMessage, useBlockedDates } from "@/lib/use-blocked-dates";
-import { allInEstimate } from "@/lib/fees";
 import { firstBookingOfferEligible, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { ideaQty, type PlannerIdea } from "@/data/party-ideas/types";
 import { ItemVisual, Stepper, type QuoteItem } from "../QuoteForm";
 // Direct imports, not the "../ui" barrel: the barrel also holds server cards that load the full image list.
 import { Icon, type IconName } from "../ui/Icon";
-import { formatPrice } from "../ui/PriceTag";
 import { ThumbZoom } from "../ui/ThumbZoom";
 import { FloorPlan } from "./FloorPlan";
 import { GuestCount } from "../guests/GuestCount";
@@ -110,7 +108,7 @@ function Tile({
 }
 
 /** A ready-made package, as the planner's first step shows it (built on the server in src/lib/packages.ts). */
-export type PlannerPackage = { id: string; name: string; event: string; setting: SettingId; style: StyleId; guests: number; allIn: number; perGuest: number; image: string; alt: string; href: string; styleName: string; settingName: string };
+export type PlannerPackage = { id: string; name: string; event: string; setting: SettingId; style: StyleId; guests: number; image: string; alt: string; href: string; styleName: string; settingName: string };
 
 type Row = { id: string; qty: number; item: QuoteItem; group: string; why?: string };
 
@@ -281,8 +279,6 @@ export function EventPlanner({
     a.event && a.style && a.setting ? { event: a.event, guests: a.guests, style: a.style, setting: a.setting, extras: a.extras, date } : undefined;
   const rows = input ? applyOverrides(recFor()) : [];
   const total = priceOf(rows);
-  // Delivered, set up, waiver and tax: the number people compare against other rental quotes.
-  const allIn = Math.round(allInEstimate(total, { categoryIds: rows.map((r) => r.item.categoryId ?? "") }).total);
   const essentials = rows.filter((r) => essentialGroups.includes(r.group));
   const addons = rows.filter((r) => !essentialGroups.includes(r.group));
 
@@ -485,7 +481,6 @@ export function EventPlanner({
                       )}
                       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                         <Stepper name={l.item.name} qty={l.qty} onChange={(q) => setQty(l.id, q)} size="sm" />
-                        <span className="text-sm tabular-nums">{formatPrice(l.item.price * l.qty)}</span>
                       </div>
                     </div>
                     <button type="button" aria-label={`Remove ${l.item.name}`} onClick={() => setQty(l.id, 0)} className="self-start rounded-full p-1 text-muted hover:bg-surface-2 hover:text-ink">
@@ -542,9 +537,7 @@ export function EventPlanner({
           {a.event && step >= 2 && step < 7 && <GuestCount value={a.guests || 1} onChange={setGuests} max={5000} size="sm" className="ml-auto shrink-0 sm:order-none" />}
           {input && step < 7 ? (
             <p className={`text-right leading-tight tabular-nums ${step > 0 && step < 6 ? "hidden sm:block" : ""}`}>
-              <span className="text-muted">All-in est. </span>
-              <strong>{formatPrice(allIn)}</strong>
-              <span className="block text-xs text-muted">{formatPrice(total)} rentals + delivery, setup, tax</span>
+              <span className="text-muted">{rows.length} item{rows.length === 1 ? "" : "s"}</span>
             </p>
           ) : null}
         </div>
@@ -685,13 +678,12 @@ export function EventPlanner({
           <section aria-labelledby="q-style">
             <h2 id="q-style" className="display-2">Pick your package</h2>
             <p className="lede mt-2">
-              Prices are for your {a.guests} guests {settings.find((s) => s.id === a.setting)?.name.toLowerCase()}, so you can see
-              what each level costs. You can still change any item.
+              Each level is built for your {a.guests} guests {settings.find((s) => s.id === a.setting)?.name.toLowerCase()}.
+              You can still change any item, and we&apos;ll price it in your quote.
             </p>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {styles.map((s) => {
                 const chair = byId.get(s.chair);
-                const est = priceOf(recFor({ style: s.id }, a.ideas ?? [], {}));
                 return (
                   <button
                     key={s.id}
@@ -710,10 +702,8 @@ export function EventPlanner({
                       <p className="eyebrow">{s.tagline}</p>
                       <div className="mt-1 flex items-baseline justify-between gap-2">
                         <p className="font-heading font-semibold text-3xl">{s.name}</p>
-                        <span className="text-lg tabular-nums">~{formatPrice(Math.round(est))}</span>
                       </div>
                       <p className="mt-1 text-sm leading-6 text-muted">{s.blurb}</p>
-                      <p className="mt-2 text-xs text-muted">About {formatPrice(a.guests ? est / a.guests : 0)} per guest in rentals</p>
                     </div>
                   </button>
                 );
@@ -743,7 +733,7 @@ export function EventPlanner({
               </div>
               <p className="text-right">
                 <span className="text-sm text-muted">Essentials </span>
-                <strong className="font-heading font-semibold text-3xl tabular-nums">{formatPrice(Math.round(priceOf(essentials)))}</strong>
+                <strong className="font-heading font-semibold text-3xl tabular-nums">{essentials.length} item{essentials.length === 1 ? "" : "s"}</strong>
               </p>
             </div>
             <div className="mt-8">{listSection("ess", essentials)}</div>
@@ -758,7 +748,7 @@ export function EventPlanner({
         {step === 5 && (
           <section aria-labelledby="q-add">
             <h2 id="q-add" className="display-2">Add the extras</h2>
-            <p className="lede mt-2">We ticked what&apos;s typical for a {ev?.name.toLowerCase()}. Tap to add or remove; prices are for your guest count.</p>
+            <p className="lede mt-2">We ticked what&apos;s typical for a {ev?.name.toLowerCase()}. Tap to add or remove any of them.</p>
             {eventIdeas.length > 0 && (
               <div className="mt-6">
                 <h3 className="eyebrow">Party ideas for your {ev?.name.toLowerCase()}</h3>
@@ -769,8 +759,6 @@ export function EventPlanner({
                   {eventIdeas.map((idea) => {
                     const picked = a.ideas ?? [];
                     const on = picked.includes(idea.slug);
-                    const without = picked.filter((x) => x !== idea.slug);
-                    const delta = priceOf(recFor({}, [...without, idea.slug])) - priceOf(recFor({}, without));
                     return (
                       <div key={idea.slug} className="flex flex-col">
                         <Tile
@@ -780,7 +768,6 @@ export function EventPlanner({
                           alt={idea.alt}
                           title={idea.name}
                           text={idea.tagline}
-                          badge={delta > 0 ? `${on ? "" : "+"}${formatPrice(delta)}` : undefined}
                         />
                         <Link href={idea.href} target="_blank" className="mt-1.5 px-1 text-xs text-accent underline">
                           See the full idea
@@ -795,7 +782,6 @@ export function EventPlanner({
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {extraOptions.map((o) => {
                 const on = a.extras.includes(o.id);
-                const delta = priceOf(recFor({ extras: [...a.extras.filter((x) => x !== o.id), o.id] })) - priceOf(recFor({ extras: a.extras.filter((x) => x !== o.id) }));
                 return (
                   <button
                     key={o.id}
@@ -809,7 +795,6 @@ export function EventPlanner({
                     </span>
                     <span className="font-medium">{o.name}</span>
                     <span className="text-xs text-muted">{o.text}</span>
-                    {delta > 0 && <span className="text-xs tabular-nums">{on ? "" : "+"}{formatPrice(delta)}</span>}
                   </button>
                 );
               })}
@@ -896,7 +881,7 @@ export function EventPlanner({
                   ))}
                 </ul>
                 <p className="mt-3 text-xs text-muted">
-                  Your list ({rows.length} items, {formatPrice(total)}) goes to our team as a quote request. No payment, no commitment; we reply within one business day.
+                  Your list ({rows.length} items) goes to our team as a quote request. No payment, no commitment; we&apos;ll send your price within one business day.
                 </p>
                 {firstBookingOfferEligible(total) && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gold">
@@ -967,8 +952,8 @@ export function EventPlanner({
             <p className="min-w-0 flex-1 text-xs leading-tight tabular-nums">
               {input ? (
                 <>
-                  <strong className="text-base">{formatPrice(allIn)}</strong>
-                  <span className="block text-muted">all-in est. · {rows.length} items</span>
+                  <strong className="text-base">{rows.length} item{rows.length === 1 ? "" : "s"}</strong>
+                  <span className="block text-muted">Step {step + 1} of {steps.length}</span>
                 </>
               ) : (
                 <span className="text-muted">Step {step + 1} of {steps.length}</span>
@@ -1127,7 +1112,6 @@ function ItemPicker({
           {shown.map((i) => {
             const isCurrent = current?.id === i.id;
             const taken = !isCurrent && onList(i.id);
-            const diff = current ? (i.price - current.item.price) * current.qty : 0;
             // On an "Add to ..." picker, offer a replace shortcut when they already have a different item from this category.
             const replaces = !isCurrent && !taken ? conflict?.(i.id) : undefined;
             const body = (
@@ -1142,17 +1126,7 @@ function ItemPicker({
                 </div>
                 <div className="p-2.5 text-xs">
                   <p className="text-sm font-medium leading-snug">{i.name}</p>
-                  <p className="mt-0.5 text-muted tabular-nums">
-                    {formatPrice(i.price)} {i.unit !== "each" ? i.unit : "each"}
-                  </p>
-                  {current && !isCurrent && (
-                    <p className="mt-1 font-medium tabular-nums">
-                      {formatPrice(i.price * current.qty)} for {current.qty}
-                      <span className={diff > 0 ? "text-muted" : "text-accent"}>
-                        {" "}({diff >= 0 ? "+" : "−"}{formatPrice(Math.abs(diff))})
-                      </span>
-                    </p>
-                  )}
+                  {current && !isCurrent && <p className="mt-0.5 text-muted">For {current.qty}</p>}
                 </div>
               </>
             );
@@ -1233,7 +1207,6 @@ function AddMore({
                 </div>
                 <div className="p-2 text-xs">
                   <p className="font-medium leading-snug">{i.name}</p>
-                  <p className="text-muted tabular-nums">{formatPrice(i.price)} {i.unit !== "each" ? i.unit : "each"}</p>
                 </div>
               </button>
             </li>
@@ -1268,10 +1241,10 @@ function PlanView({
   const ideaSetup = (i: PlannerIdea) => (input.setting === "venue" ? i.setup.indoors : i.setup.backyard);
   const [pdf, setPdf] = useState<"idle" | "making" | "error">("idle");
   const ev = getPlannerEvent(input.event);
-  const notes = assessment(input, total);
+  const notes = assessment(input, 0);
   const plan = layout(input, list);
   const groups = [...new Set(list.map((l) => l.group))]
-    .map((g) => ({ g, value: list.filter((l) => l.group === g).reduce((s, l) => s + l.item.price * l.qty, 0) }))
+    .map((g) => ({ g, value: list.filter((l) => l.group === g).reduce((s, l) => s + l.qty, 0) }))
     .sort((x, y) => y.value - x.value);
   const max = Math.max(1, ...groups.map((x) => x.value));
   const first = name?.split(" ")[0];
@@ -1284,7 +1257,7 @@ function PlanView({
       await downloadPlanPdf({
         input,
         name,
-        lines: list.map((l) => ({ name: l.item.name, qty: l.qty, unit: l.item.unit, price: l.item.price, group: l.group })),
+        lines: list.map((l) => ({ name: l.item.name, qty: l.qty, unit: l.item.unit, group: l.group })),
         ideas: ideas.map((i) => ({ name: i.name, setup: ideaSetup(i), activities: i.activities, props: i.props })),
       });
       setPdf("idle");
@@ -1299,8 +1272,8 @@ function PlanView({
         <p className="eyebrow">Your plan is ready</p>
         <h2 className="display-2 mt-2">{first ? `${first}, here's` : "Here's"} your {ev?.name.toLowerCase()} plan</h2>
         <p className="lede mt-3 max-w-2xl">
-          Your quote request for {list.length} items ({formatPrice(total)} in rentals) is with our team. We&apos;ll confirm availability
-          and delivery for your venue within one business day{email ? ` at ${email}` : ""}.
+          Your quote request for {list.length} items is with our team. We&apos;ll confirm availability, delivery and your price
+          for your venue within one business day{email ? ` at ${email}` : ""}.
           {firstBookingOfferEligible(total) && <> Your {FIRST_BOOKING_OFFER_LABEL} is already saved for when you book.</>}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -1424,13 +1397,13 @@ function PlanView({
           <FloorPlan plan={plan} />
         </div>
         <div className="min-w-0">
-          <h3 className="display-3">Where the budget goes</h3>
+          <h3 className="display-3">What&apos;s in your list</h3>
           <ul className="mt-5 space-y-3 text-sm">
             {groups.map((x) => (
               <li key={x.g}>
                 <div className="flex justify-between gap-3">
                   <span>{x.g}</span>
-                  <span className="tabular-nums">{formatPrice(x.value)}</span>
+                  <span className="tabular-nums">{x.value} item{x.value === 1 ? "" : "s"}</span>
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-surface-2">
                   <div className="h-1.5 rounded-full bg-gold" style={{ width: `${(x.value / max) * 100}%` }} />
@@ -1439,10 +1412,9 @@ function PlanView({
             ))}
           </ul>
           <p className="mt-4 border-t border-line pt-3 text-sm">
-            Rentals total <strong className="tabular-nums">{formatPrice(total)}</strong>
-            <span className="text-muted"> · {formatPrice(input.guests ? total / input.guests : 0)} per guest</span>
+            {list.length} item{list.length === 1 ? "" : "s"} total
           </p>
-          <p className="mt-1 text-xs text-muted">Delivery, setup, damage waiver and tax are confirmed in your proposal.</p>
+          <p className="mt-1 text-xs text-muted">Pricing, delivery, setup, damage waiver and tax are confirmed in your proposal.</p>
         </div>
       </section>
 

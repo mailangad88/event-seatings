@@ -515,8 +515,7 @@ export function assessment(input: PlanInput, total: number, budget?: BudgetId, t
   const notes: { tone: "good" | "watch"; text: string }[] = [];
   const space = spaceNeeded(input);
   const g = input.guests;
-  const perGuest = g ? total / g : 0;
-  notes.push({ tone: "good", text: `About ${perGuest.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })} per guest in rentals for a ${styleName(input.style)} package ${ev.name.toLowerCase()}.` });
+  notes.push({ tone: "good", text: `A ${styleName(input.style)} package fits ${ev.name.toLowerCase()} with ${g} guests.` });
   notes.push({ tone: "good", text: `Plan for roughly ${space.total.toLocaleString()} sq ft of usable floor (seating${space.dance ? ", dance floor" : ""}${space.bar ? ", bar" : ""}${space.buffet ? ", buffet" : ""}). Ask your venue for its seated capacity with round tables.` });
   if (input.date) {
     const d = new Date(`${input.date}T12:00:00`);

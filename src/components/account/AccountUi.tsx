@@ -97,7 +97,8 @@ export function NeedsList({ items }: { items: (NeedsYou & { event?: string })[] 
 const when = (w?: { date?: string; window?: string }) => (w ? [fmtDay(w.date), w.window].filter(Boolean).join(", ") : undefined);
 
 // One delivery within the order: its items, status, delivery and pickup.
-export function PartCard({ part, open = false }: { part: AccountPart; open?: boolean }) {
+// `priced` is false until we've sent a quote: no dollar figure shows before then, just the list.
+export function PartCard({ part, open = false, priced = true }: { part: AccountPart; open?: boolean; priced?: boolean }) {
   const delivery = when(part.delivery);
   const pickup = when(part.pickup);
   return (
@@ -107,7 +108,7 @@ export function PartCard({ part, open = false }: { part: AccountPart; open?: boo
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">{part.name}</p>
           <p className="text-xs text-muted">
-            {part.lines.length} {part.lines.length === 1 ? "item" : "items"} · {usd(part.total)}
+            {part.lines.length} {part.lines.length === 1 ? "item" : "items"}{priced ? ` · ${usd(part.total)}` : ""}
             {delivery ? ` · Delivery ${delivery}` : ""}
           </p>
         </div>
@@ -132,9 +133,10 @@ export function PartCard({ part, open = false }: { part: AccountPart; open?: boo
               <span className="min-w-0">
                 {l.name}
                 {l.variant ? <span className="text-muted"> · {l.variant}</span> : null}
-                <span className="block text-xs text-muted">{l.qty} × {usd(l.each)}</span>
+                {priced && <span className="block text-xs text-muted">{l.qty} × {usd(l.each)}</span>}
+                {!priced && <span className="block text-xs text-muted">Qty {l.qty}</span>}
               </span>
-              <span className="tabular-nums">{usd(l.total)}</span>
+              {priced && <span className="tabular-nums">{usd(l.total)}</span>}
             </li>
           ))}
         </ul>
