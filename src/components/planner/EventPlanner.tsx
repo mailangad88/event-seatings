@@ -595,9 +595,7 @@ export function EventPlanner({
                         <span className="min-w-0">
                           <span className="block font-medium leading-snug">{pk.name}</span>
                           <span className="block text-xs text-muted">{pk.guests} guests · {pk.settingName.toLowerCase()}</span>
-                          <span className="mt-1 block text-sm tabular-nums">
-                            <strong>{formatPrice(pk.allIn)}</strong> <span className="text-xs text-muted">all-in est.</span>
-                          </span>
+                          <span className="mt-1 block text-sm text-muted">Get your price in a free quote</span>
                         </span>
                       </button>
                     </li>
@@ -1007,7 +1005,7 @@ function PackageCompare({
   const rowsFor = (g: string) => lists.map((l) => l.lines.filter((x) => x.group === g));
   const groups = essentialGroups.filter((g) => lists.some((l) => l.lines.some((x) => x.group === g)));
   const extraGroups = [...new Set(lists.flatMap((l) => l.lines.map((x) => x.group)))].filter((g) => !essentialGroups.includes(g));
-  const priceOf = (lines: RecLine[]) => lines.reduce((s, l) => s + (byId.get(l.id)?.price ?? 0) * l.qty, 0);
+  const itemCountOf = (lines: RecLine[]) => lines.reduce((s, l) => s + l.qty, 0);
   const cell = (lines: RecLine[]) =>
     lines.length ? (
       <ul className="space-y-1">
@@ -1033,7 +1031,7 @@ function PackageCompare({
               {lists.map((l) => (
                 <th key={l.id} scope="col" className={`border-b border-line px-3 py-2 align-bottom ${current === l.id ? "bg-gold-soft" : ""}`}>
                   <span className="font-heading font-semibold text-lg">{l.name}</span>
-                  <span className="block text-xs font-normal text-muted tabular-nums">~{formatPrice(Math.round(priceOf(l.lines)))} in rentals</span>
+                  <span className="block text-xs font-normal text-muted tabular-nums">{itemCountOf(l.lines).toLocaleString()} items</span>
                 </th>
               ))}
             </tr>

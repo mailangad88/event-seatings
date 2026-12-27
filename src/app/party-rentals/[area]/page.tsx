@@ -6,7 +6,7 @@ import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs, FaqList, Figure, IconCards, JsonLd, LinkCards, PriceDisclaimer, QuoteCta, Section } from "@/components/ui";
 import { LaunchOffer } from "@/components/LaunchOffer";
 import { iconFor } from "@/lib/icon-for";
-import { catalogItems, categories, customerPrice, formatPrice } from "@/data/catalog";
+import { catalogItems, categories } from "@/data/catalog";
 import { getEventType, getLocation, locationPath, eventPath } from "@/data/geo";
 import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, localCategories, localCategoryPath, settingKind, costPath } from "@/data/local-rentals";
 import { render } from "@/lib/scenes";
@@ -21,7 +21,6 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ area: string }> };
 
-const fromPrice = (id: string) => Math.min(...catalogItems.filter((i) => i.categoryId === id).map(customerPrice));
 const count = (id: string) => catalogItems.filter((i) => i.categoryId === id).length;
 
 // What each kind of setting usually needs, so the area hub can say what to rent for its own venues.
@@ -40,7 +39,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const place = loc.kind === "neighborhood" ? `${loc.name}, Chicago` : `${loc.name}, IL`;
   const path = areaRentalsPath(loc.slug);
   const title = `Party & Event Rentals in ${place}: Tents, Tables, Linens`;
-  const description = `Party rentals in ${place}: tents, tables, chairs, linens, dance floors, bounce houses and more, with prices up front and one free quote for delivery and setup.`;
+  const description = `Party rentals in ${place}: tents, tables, chairs, linens, dance floors, bounce houses and more, with one free quote for delivery and setup.`;
   return seo({
     title,
     description,
@@ -61,7 +60,7 @@ export default async function AreaRentalsPage(props: Props) {
   const nearby = loc.nearby.flatMap((s) => localAreas.find((l) => l.slug === s) ?? []);
   const kinds = [...new Set(loc.settings.map((s) => settingKind(s.name)))];
 
-  const answer = `${site.name} rents party and event equipment in ${place}: tents, tables, chairs, linens, dinnerware, dance floors, lighting, heaters, bounce houses and more, ${total.toLocaleString()} items in all. Prices are shown up front, and one free itemized quote covers delivery, setup and pickup in ${loc.name}.`;
+  const answer = `${site.name} rents party and event equipment in ${place}: tents, tables, chairs, linens, dinnerware, dance floors, lighting, heaters, bounce houses and more, ${total.toLocaleString()} items in all. One free itemized quote covers delivery, setup and pickup in ${loc.name}.`;
 
   const faqs = [
     {
@@ -70,7 +69,7 @@ export default async function AreaRentalsPage(props: Props) {
     },
     {
       q: `How much do party rentals cost in ${loc.name}?`,
-      a: `It depends on the items. Tables start at ${formatPrice(fromPrice("tables"))}, linens at ${formatPrice(fromPrice("linens"))} and tents at ${formatPrice(fromPrice("tents"))} per item through ${site.name}. Delivery, usually $150 to $400 per order, setup, a damage waiver and tax are added on the quote.`,
+      a: `It depends on the items, your date and quantities. Build a list on ${site.name} and we send one itemized quote with delivery, setup, a damage waiver and tax included, before you book anything.`,
     },
     {
       q: `Can I get tents, tables and chairs on one order in ${loc.name}?`,
@@ -149,7 +148,7 @@ export default async function AreaRentalsPage(props: Props) {
                     <Link href={c.thin ? `/rentals/${c.id}` : localCategoryPath(loc.slug, c)} className="after:absolute after:inset-0">{c.label}</Link>
                   </h2>
                   <p className="mt-1 text-sm text-muted">
-                    {count(c.id)} options from {formatPrice(fromPrice(c.id))}
+                    {count(c.id)} options · get your price in a free quote
                   </p>
                 </div>
               </li>

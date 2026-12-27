@@ -75,7 +75,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "How much does delivery cost?",
-        a: "It depends on your order size, your address and whether your venue has stairs or a loading dock. Most orders run $150 to $400 round trip. Your quote shows the exact amount for your date and venue before you book anything.",
+        a: "It depends on your order size, your address and whether your venue has stairs or a loading dock. Your quote shows the exact amount for your date and venue before you book anything.",
       },
       {
         q: "Is setup included?",

@@ -118,20 +118,12 @@ function buildLayout(slug: string): GuideProps | null {
     ],
     eyebrow: `${ev.name} · ${n} guests`,
     title,
-    description: `How many chairs, tables and square feet for ${ev.noun} with ${n} guests: ${chairsN} chairs${banq ? `, ${banq.tables} tables of ${ev.perTable}` : `, ${theater!.rows} rows`}, a to-scale floor plan and a Chicago-area price estimate.`,
+    description: `How many chairs, tables and square feet for ${ev.noun} with ${n} guests: ${chairsN} chairs${banq ? `, ${banq.tables} tables of ${ev.perTable}` : `, ${theater!.rows} rows`}, and a to-scale floor plan.`,
     intro: `${ev.focus} This guide works out the exact chair count, table count and floor space for ${n} guests, then shows the layout to scale.`,
     quick: { q: `How many chairs for ${ev.noun} with ${n} guests?`, a: quickA },
     visual,
     visualCaption: `To-scale plan for ${n} guests. ${banq ? "Gold dots are chairs; circles are 60 inch rounds." : "Gold rectangles are ceremony chairs."} The room shown is the minimum clear space, before ${ev.extras[0].name.toLowerCase()} and other items.`,
     visualAlt,
-    visual2: (
-      <BarChart
-        title={`Estimated chair rental cost for ${chairsN} chairs`}
-        desc={`Bar chart comparing the estimated rental cost midpoint of ${chairsN} chairs in three recommended styles.`}
-        bars={costRows.map(({ c, lo, hi }, i) => ({ label: c.name.replace(/ (Chair|Vineyard Chair)$/, ""), value: (lo + hi) / 2, display: `${usd(lo)}–${usd(hi)}`, highlight: i === 0 }))}
-      />
-    ),
-    visual2Caption: `Estimated rental for ${chairsN} chairs by style, from our per-chair estimates. Delivery, setup and linens are quoted separately.`,
     sections: [
       {
         h: `Your numbers for ${n} guests`,
@@ -162,11 +154,11 @@ function buildLayout(slug: string): GuideProps | null {
         h: `Chairs we would shortlist for ${n} guests`,
         body: (
           <div className="not-prose grid gap-6 sm:grid-cols-3">
-            {costRows.map(({ c, lo, hi }) => (
+            {costRows.map(({ c }) => (
               <a key={c.slug} href={`/chairs/${c.slug}`} className="block">
                 <ChairArt chair={c} className="aspect-[4/5] rounded-lg" />
                 <p className="mt-3 font-heading font-semibold text-lg">{c.name}</p>
-                <p className="text-sm text-muted">{c.estPrice} per chair · {usd(lo)}–{usd(hi)} for {chairsN}</p>
+                <p className="text-sm text-muted">Get your price for {chairsN} in a free quote</p>
               </a>
             ))}
           </div>
@@ -176,7 +168,7 @@ function buildLayout(slug: string): GuideProps | null {
     faqs: [
       ...ev.faqs.map((f) => ({ q: fill(f.q, vars), a: fill(f.a, vars) })),
       { q: "Is this the venue's maximum capacity?", a: "No. This is a planning estimate of clear floor space. The venue's posted capacity, fire code, exits and any permits always take precedence, so check with the venue before you commit." },
-      { q: `How much will ${chairsN} chairs cost?`, a: `Based on our current estimates, ${usd(costRows[0].lo)} to ${usd(costRows[0].hi)} for the ${costRows[0].c.name}. Final pricing, delivery and setup are confirmed in your quote.` },
+      { q: `How much will ${chairsN} chairs cost?`, a: `It depends on the style you pick. Get your exact price for the ${costRows[0].c.name}, or any other style, in a free quote.` },
     ],
     related: [
       ...(prev ? [{ href: `/seating-layouts/${layoutSlug(ev, prev)}`, label: `${ev.name} for ${prev} guests` }] : []),
@@ -378,14 +370,10 @@ function buildCompare(slug: string): GuideProps | null {
   const pr = pairs.find(([a, b]) => pairSlug(a, b) === slug);
   if (!pr) return null;
   const [a, b] = pr;
-  const ra = priceRange(a);
-  const rb = priceRange(b);
   const cheaper = midOf(a) <= midOf(b) ? a : b;
   const dearer = cheaper === a ? b : a;
-  const diff100 = Math.abs(midOf(a) - midOf(b)) * 100;
   const sharedStyles = a.styles.filter((s) => b.styles.includes(s));
   const rows: [string, string, string][] = [
-    ["Estimated price", `${a.estPrice} per chair`, `${b.estPrice} per chair`],
     ["Styles", a.styles.join(", "), b.styles.join(", ")],
     ["Best for", a.uses.join(", "), b.uses.join(", ")],
     ["Cushion", a.cushion, b.cushion],
@@ -394,7 +382,7 @@ function buildCompare(slug: string): GuideProps | null {
   ];
   const reasons = (c: Chair, o: Chair) => {
     const r: string[] = [];
-    if (midOf(c) < midOf(o)) r.push(`your budget matters: about ${usd(Math.abs(midOf(c) - midOf(o)) * 100)} less per 100 chairs`);
+    if (midOf(c) < midOf(o)) r.push("your budget matters: it costs less per chair");
     if (c.outdoorFriendly && !o.outdoorFriendly) r.push("you are outdoors or under a tent");
     if (c.stackable && !o.stackable) r.push("fast setup and teardown matters, because it stacks");
     if (c.cushion !== "None" && o.cushion === "None") r.push(c.cushion === "Included" ? "guests will sit for a long program, since a cushion is included" : "comfort matters (a cushion is available)");
@@ -412,11 +400,11 @@ function buildCompare(slug: string): GuideProps | null {
     crumbs: [{ name: "Chair comparisons", href: "/chair-comparisons" }, { name: `${short(a)} vs ${short(b)}`, href: `/chair-comparisons/${slug}` }],
     eyebrow: "Chair comparison",
     title,
-    description: `${a.name} (${a.estPrice}) vs ${b.name} (${b.estPrice}): price, comfort, outdoor use and best events side by side, with a cost example for 100 chairs.`,
+    description: `${a.name} vs ${b.name}: price, comfort, outdoor use and best events side by side.`,
     intro: `${a.name} is ${a.tagline.toLowerCase()}. ${b.name} is ${b.tagline.toLowerCase()}. Here is how they compare on cost, comfort, weather and where each looks best.`,
     quick: {
       q: `${short(a)} or ${short(b)}: which should I rent?`,
-      a: `${cheaper.name} costs less (about ${usd(diff100)} less per 100 chairs than the ${dearer.name}). ${verdictOutdoor} ${sharedStyles.length ? `Both suit ${sharedStyles.join(" and ").toLowerCase()} looks, so the choice comes down to budget, comfort and logistics.` : "They suit different looks, so decide the look first and the price second."}`,
+      a: `${cheaper.name} costs less than the ${dearer.name}. ${verdictOutdoor} ${sharedStyles.length ? `Both suit ${sharedStyles.join(" and ").toLowerCase()} looks, so the choice comes down to budget, comfort and logistics.` : "They suit different looks, so decide the look first and the price second."}`,
     },
     visual: (
       <div className="grid grid-cols-2 gap-4">
@@ -432,17 +420,6 @@ function buildCompare(slug: string): GuideProps | null {
     ),
     visualCaption: `Side by side: the ${a.name} (left) and the ${b.name} (right).`,
     visualAlt: `Side-by-side images of the ${a.name} and the ${b.name} event chairs.`,
-    visual2: (
-      <BarChart
-        title={`Estimated rental cost for 100 chairs: ${short(a)} vs ${short(b)}`}
-        desc={`Bar chart: ${a.name} ${usd(ra.low * 100)} to ${usd(ra.high * 100)}; ${b.name} ${usd(rb.low * 100)} to ${usd(rb.high * 100)} for 100 chairs.`}
-        bars={[
-          { label: short(a), value: midOf(a) * 100, display: `${usd(ra.low * 100)}–${usd(ra.high * 100)}`, highlight: cheaper === a },
-          { label: short(b), value: midOf(b) * 100, display: `${usd(rb.low * 100)}–${usd(rb.high * 100)}`, highlight: cheaper === b },
-        ]}
-      />
-    ),
-    visual2Caption: "Estimated rental for 100 chairs, from our per-chair estimates. Delivery and setup are quoted separately.",
     sections: [
       {
         h: "Side by side",
@@ -495,7 +472,7 @@ function buildCompare(slug: string): GuideProps | null {
       },
     ],
     faqs: [
-      { q: `Which is cheaper, the ${short(a)} or the ${short(b)}?`, a: `The ${cheaper.name} (${cheaper.estPrice} per chair, estimated) costs less than the ${dearer.name} (${dearer.estPrice}). For 100 chairs the midpoint difference is about ${usd(diff100)}.` },
+      { q: `Which is cheaper, the ${short(a)} or the ${short(b)}?`, a: `The ${cheaper.name} costs less per chair than the ${dearer.name}. Get an exact price for both in a free quote.` },
       { q: "Which is better outdoors?", a: verdictOutdoor + " Ask about ground protection on soft lawn." },
       { q: "Can I use both in the same room?", a: "Yes. Mixed sets are common, for example one style at the head table and another at guest tables. We will help you balance the look and budget on a free call." },
     ],
@@ -663,7 +640,6 @@ function buildFit(slug: string): GuideProps | null {
   const outcome = f.score >= 6 ? "Strong fit" : "Good fit";
   const rep = e.counts[Math.floor(e.counts.length / 2)];
   const reps = [e.counts[0], rep, e.counts[e.counts.length - 1]];
-  const r = priceRange(c);
   const steps = [
     { label: `Does the style suit ${e.noun}?`, result: f.styleHits.length ? `Yes: ${f.styleHits.join(", ")}` : "Not a core match for this event's usual styles", pass: f.styleHits.length > 0 },
     { label: "Is it made for this part of the event?", result: f.useHits.length ? `Yes: good for ${f.useHits.join(", ").toLowerCase()}` : `Not listed for ${e.uses.join(" or ").toLowerCase()}`, pass: f.useHits.length > 0 },
@@ -677,11 +653,11 @@ function buildFit(slug: string): GuideProps | null {
     crumbs: [{ name: "Chair fit guides", href: "/chair-fit" }, { name: `${short(c)} for ${e.name.toLowerCase()}`, href: `/chair-fit/${slug}` }],
     eyebrow: `${e.name} · ${short(c)}`,
     title,
-    description: `Is the ${c.name} right for ${e.noun}? A 5-step fit check on style, use, weather, setup and comfort, plus estimated cost at ${reps.join(", ")} guests.`,
+    description: `Is the ${c.name} right for ${e.noun}? A 5-step fit check on style, use, weather, setup and comfort, for ${reps.join(", ")} guests.`,
     intro: `${c.tagline}. Here is how the ${c.name} holds up for ${e.noun}, checked against what that event actually needs.`,
     quick: {
       q: `Is the ${short(c)} chair good for ${e.noun}?`,
-      a: `${outcome}. It matches ${f.styleHits.length ? `the ${f.styleHits.join(" and ").toLowerCase()} styles` : "the event"} and ${f.useHits.length ? `works for the ${f.useHits.join(" and ").toLowerCase()}` : "is flexible"}. ${e.outdoorLikely ? (c.outdoorFriendly ? "It is outdoor friendly, which matters for this event." : "It is better indoors or in a tent.") : ""} At ${rep} guests, expect roughly ${usd(r.low * rep)} to ${usd(r.high * rep)} for the chairs, with delivery, setup and pickup added on one free itemized quote.`,
+      a: `${outcome}. It matches ${f.styleHits.length ? `the ${f.styleHits.join(" and ").toLowerCase()} styles` : "the event"} and ${f.useHits.length ? `works for the ${f.useHits.join(" and ").toLowerCase()}` : "is flexible"}. ${e.outdoorLikely ? (c.outdoorFriendly ? "It is outdoor friendly, which matters for this event." : "It is better indoors or in a tent.") : ""} At ${rep} guests, get your exact price for the chairs, delivery, setup and pickup in one free itemized quote.`,
     },
     visual: (
       <div className="grid items-start gap-6 sm:grid-cols-[0.45fr_1.6fr]">
@@ -707,12 +683,12 @@ function buildFit(slug: string): GuideProps | null {
         ),
       },
       {
-        h: "What it costs at common guest counts",
+        h: "How many you'd need at common guest counts",
         body: (
           <ul className="list-disc space-y-2 pl-5">
             {reps.map((n) => (
               <li key={n}>
-                <a className="underline" href={`/seating-layouts/${e.slug}-${n}-guests`}>{n} guests</a>: about {Math.ceil(n * (1 + e.sparePct / 100))} chairs, {usd(r.low * Math.ceil(n * (1 + e.sparePct / 100)))} to {usd(r.high * Math.ceil(n * (1 + e.sparePct / 100)))}
+                <a className="underline" href={`/seating-layouts/${e.slug}-${n}-guests`}>{n} guests</a>: about {Math.ceil(n * (1 + e.sparePct / 100))} chairs
               </li>
             ))}
           </ul>
