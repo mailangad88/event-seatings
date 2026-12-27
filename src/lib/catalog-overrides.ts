@@ -31,7 +31,11 @@ export type CatalogOverride = {
   previous?: Omit<CatalogOverride, "previous">;
 };
 
-const PREFIX = "catalog-overrides/";
+// Preview deployments share the same Blob store as production (Vercel sets BLOB_STORE_ID the same for
+// both), so a different prefix keeps a PR preview's test edits from ever touching the real catalog, or
+// a later preview read from ever showing a real edit it shouldn't yet. VERCEL_ENV is "production" only
+// for the actual production deployment; every preview and local run gets its own sandboxed prefix.
+const PREFIX = process.env.VERCEL_ENV === "production" ? "catalog-overrides/" : "catalog-overrides-preview/";
 const blobPath = (id: string) => `${PREFIX}${id}.json`;
 const safeId = (id: string) => /^[a-z0-9][a-z0-9-]{0,79}$/.test(id);
 
