@@ -113,7 +113,7 @@ export default async function TodayPage(props: PageProps<"/admin">) {
   const pipe = [
     { label: "New", value: open.filter((l) => stage(l) === "new").length, tone: "amber" as const },
     { label: "Talking", value: open.filter((l) => ["contacted", "consult_booked"].includes(stage(l))).length, tone: "blue" as const },
-    { label: "Quote sent", value: open.filter((l) => stage(l) === "quote_sent").length, tone: "wine" as const },
+    { label: "Proposal sent", value: open.filter((l) => stage(l) === "quote_sent").length, tone: "wine" as const },
     { label: "Booked", value: open.filter((l) => isConfirmed(l) || l.fee_status === "paid").length, tone: "green" as const },
   ];
   const weeks = Array.from({ length: 8 }, (_, i) => addDays(today, (i - 7) * 7));

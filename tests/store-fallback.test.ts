@@ -20,12 +20,13 @@ const unavailable = { message: "TypeError: fetch failed", code: "" };
 // Just enough of the supabase-js query builder for store.ts's lead functions.
 function table() {
   let filters: [string, unknown, boolean?][] = [];
-  let pending: { op: "update"; changes: Row } | null = null;
+  let pending: { op: "update"; changes: Row } | { op: "delete" } | null = null;
   const run = () => {
     const rows = [...db.rows.values()].filter((r) =>
       filters.every(([k, v, isNullCheck]) => (isNullCheck ? r[k] == null : r[k] === v)),
     );
-    if (pending) for (const r of rows) Object.assign(r, pending.changes);
+    if (pending?.op === "update") for (const r of rows) Object.assign(r, pending.changes);
+    if (pending?.op === "delete") for (const r of rows) db.rows.delete(r.id as string);
     return rows;
   };
   const builder = {
@@ -43,6 +44,7 @@ function table() {
       return { error: null };
     },
     update: (changes: Row) => ((pending = { op: "update", changes }), builder),
+    delete: () => ((pending = { op: "delete" }), builder),
     select: () => builder,
     eq: (k: string, v: unknown) => ((filters = [...filters, [k, v]]), builder),
     is: (k: string, v: unknown) => ((filters = [...filters, [k, v, true]]), builder),
@@ -151,6 +153,33 @@ describe("updateLead under concurrent writes", () => {
     ]);
     const lead = await getLead(ID);
     expect(lead?.activity?.map((a) => a.text)).toEqual(expect.arrayContaining(["First", "Second"]));
+  });
+
+  it("archives and unarchives, and blocks delete once there's a payment or booking", async () => {
+    const { saveNewLead, archiveLead, unarchiveLead, deleteLead, hasMoneyOnRecord, updateLead, getLead } = await import("@/lib/store");
+    await saveNewLead(newLead, { id: ID });
+    await archiveLead(ID);
+    expect((await getLead(ID))?.archived_at).toBeTruthy();
+    await unarchiveLead(ID);
+    expect((await getLead(ID))?.archived_at).toBeFalsy();
+
+    await updateLead(ID, { status: "booked" });
+    const lead = await getLead(ID);
+    expect(hasMoneyOnRecord(lead!)).toBe(true);
+    const result = await deleteLead(ID);
+    expect(result.deleted).toBe(false);
+    expect(result.reason).toBeTruthy();
+    expect(await getLead(ID)).toBeTruthy();
+  });
+
+  it("deletes a customer record with no money on it from every store", async () => {
+    const { saveNewLead, deleteLead, getLead } = await import("@/lib/store");
+    await saveNewLead(newLead, { id: ID });
+    const result = await deleteLead(ID);
+    expect(result.deleted).toBe(true);
+    expect(await getLead(ID)).toBeUndefined();
+    // Deleting it again (already gone) is not an error.
+    expect((await deleteLead(ID)).deleted).toBe(true);
   });
 
   it("does the same with no database configured, writing straight to the backup", async () => {
