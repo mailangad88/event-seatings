@@ -15,7 +15,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How much does chair rental cost in Chicago?",
-    a: "Roughly $2.50 to $4 for a folding chair, $7 to $10 for Chiavari or cross-back, and $12 to $32 for specialty chairs like velvet, Louis or ghost, based on current Chicago-area market rates. Delivery, setup and teardown are added per order. Get your exact price in a free quote.",
+    a: "It depends on the style: folding chairs cost the least, Chiavari and cross-back sit in the middle, and specialty chairs like velvet, Louis or ghost cost the most per chair. Delivery, setup and teardown are added per order. Get your exact price in a free quote.",
   },
   {
     q: "Which chair style suits my venue?",

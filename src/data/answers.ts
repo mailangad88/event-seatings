@@ -77,7 +77,7 @@ export const answerTopics: AnswerTopic[] = [
       },
       {
         q: "How much would 150 chairs cost?",
-        a: "Multiply the per-chair price by your count, then add delivery and setup. Using our estimated 2027 ranges, 150 chairs runs from roughly $750 for teak garden folding to about $4,500 for Louis medallion chairs, before delivery. Your quote will list every fee.",
+        a: "Multiply the per-chair price by your count, then add delivery and setup. The style you pick changes the total a lot, from teak garden folding on the low end to Louis medallion on the high end. Get your exact price for 150 chairs in a free quote, itemized by fee.",
         link: { href: "/blog/wedding-chair-rental-cost", label: "Wedding chair budget guide" },
       },
       {
