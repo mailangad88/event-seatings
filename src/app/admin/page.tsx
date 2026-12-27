@@ -151,7 +151,7 @@ export default async function TodayPage(props: PageProps<"/admin">) {
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
           <Link href="/admin/deliveries" className="hover:text-ink">{stopsToday.filter((x) => x.kind === "delivery").length} drop-offs and {stopsToday.filter((x) => x.kind === "pickup").length} pickups today</Link>
           <Link href="/admin/scheduled" className="hover:text-ink">{mail.auto} email{mail.auto === 1 ? "" : "s"} go out on their own today{mail.drafts ? `, ${mail.drafts} to send yourself` : ""}</Link>
-          <Link href="/admin/calls" className="hover:text-ink">{callsDue} call{callsDue === 1 ? "" : "s"} to make</Link>
+          <Link href="/admin/customers" className="hover:text-ink">{callsDue} call{callsDue === 1 ? "" : "s"} to make</Link>
           {oldestNew && (
             <Link href="/admin?tab=new" className={`hover:text-ink ${waitClass(waitMinutes(oldestNew.created_at))}`}>
               {fresh.length} new {fresh.length === 1 ? "person" : "people"} waiting for a reply, longest {ago(oldestNew.created_at).replace(" ago", "")}
