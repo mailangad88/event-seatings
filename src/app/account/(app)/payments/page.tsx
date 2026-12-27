@@ -15,7 +15,7 @@ export default async function AccountPayments() {
   const paid = events.filter((e) => e.fee.status === "paid").reduce((s, e) => s + (e.fee.amount ?? 0), 0);
   const due = events.filter((e) => e.fee.status === "unpaid" && e.proposalUrl).reduce((s, e) => s + (e.fee.due ?? 0), 0);
   const upcoming = events.filter((e) => (e.daysLeft ?? 0) >= 0 && e.stage < 5);
-  const toCompanies = upcoming.reduce((s, e) => s + e.parts.reduce((t, p) => t + p.rentalPrice, 0), 0);
+  const toCompanies = upcoming.filter((e) => e.proposalUrl).reduce((s, e) => s + e.parts.reduce((t, p) => t + p.rentalPrice, 0), 0);
 
   return (
     <div className="space-y-6" data-print-doc>
@@ -42,16 +42,19 @@ export default async function AccountPayments() {
                     {e.fee.status === "paid" && e.fee.paidAt && <span className="ml-2 text-xs text-muted">{fmtDay(e.fee.paidAt.slice(0, 10))}</span>}
                     {e.fee.status === "unpaid" && e.proposalUrl && <Link href={e.proposalUrl} className="ml-2 text-xs font-semibold text-accent">Pay now</Link>}
                   </td>
-                  <td className="py-2.5 text-right tabular-nums">{usd(e.fee.status === "paid" ? (e.fee.amount ?? 0) : (e.fee.due ?? 0))}</td>
+                  <td className="py-2.5 text-right tabular-nums">
+                    {e.proposalUrl ? usd(e.fee.status === "paid" ? (e.fee.amount ?? 0) : (e.fee.due ?? 0)) : "Quote pending"}
+                  </td>
                 </tr>
-                {e.parts.map((p) => (
-                  <tr key={p.key}>
-                    <td className="py-2.5 pr-4">Rentals ({p.lines.length} {p.lines.length === 1 ? "item" : "items"})</td>
-                    <td className="py-2.5 pr-4">{site.name}</td>
-                    <td className="py-2.5 pr-4 text-xs text-muted">{e.fee.status === "paid" ? "Balance before the event" : "After booking"}</td>
-                    <td className="py-2.5 text-right tabular-nums">{usd(p.rentalPrice)}</td>
-                  </tr>
-                ))}
+                {e.proposalUrl &&
+                  e.parts.map((p) => (
+                    <tr key={p.key}>
+                      <td className="py-2.5 pr-4">Rentals ({p.lines.length} {p.lines.length === 1 ? "item" : "items"})</td>
+                      <td className="py-2.5 pr-4">{site.name}</td>
+                      <td className="py-2.5 pr-4 text-xs text-muted">{e.fee.status === "paid" ? "Balance before the event" : "After booking"}</td>
+                      <td className="py-2.5 text-right tabular-nums">{usd(p.rentalPrice)}</td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>

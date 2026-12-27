@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import moved from "./src/data/moved-items.json";
+import renamed from "./src/data/renamed-items.json";
 
 const nextConfig: NextConfig = {
   // Canonical URLs never have a trailing slash. Next doesn't normalize this on its own, so a stray
@@ -13,6 +14,12 @@ const nextConfig: NextConfig = {
       ...moved.moved.map((m) => ({
         source: `/rentals/${m.from}/${m.id}`,
         destination: `/rentals/${m.to}/${m.id}`,
+        permanent: true,
+      })),
+      // Items whose id used to bake the vendor's price into the slug (2026-12-27); see src/data/renamed-items.json.
+      ...renamed.renamed.map((r) => ({
+        source: `/rentals/${r.category}/${r.from}`,
+        destination: `/rentals/${r.category}/${r.to}`,
         permanent: true,
       })),
       // Retired Nov 4 2026 when customer prices became our own prices.

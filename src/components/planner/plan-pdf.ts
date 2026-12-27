@@ -2,11 +2,9 @@
 import { assessment, extras, getPlannerEvent, settings, spaceNeeded, styleName, timeline, type PlanInput } from "@/lib/event-plan";
 import { site } from "@/lib/site";
 
-type Line = { name: string; qty: number; unit: string; price: number; group: string };
+type Line = { name: string; qty: number; unit: string; group: string };
 /** A party idea the visitor picked, with the setup text that fits their setting. */
 export type PdfIdea = { name: string; setup: string; activities: string[]; props: string[] };
-
-const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 100 ? 2 : 0 });
 
 export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { input: PlanInput; lines: Line[]; name?: string; ideas?: PdfIdea[] }) {
   const { jsPDF } = await import("jspdf");
@@ -48,7 +46,6 @@ export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { inpu
   };
 
   const ev = getPlannerEvent(input.event);
-  const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const space = spaceNeeded(input);
   const when = input.date ? new Date(`${input.date}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date to be decided";
 
@@ -63,10 +60,10 @@ export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { inpu
   );
   if (input.extras.length) text(`Add-ons: ${input.extras.map((x) => extras.find((e) => e.id === x)?.name).join(", ")}`, 10, muted);
   y += 6;
-  text(`Estimated rentals: ${money(total)} (${money(input.guests ? total / input.guests : 0)} per guest), before delivery, setup and tax.`, 11, ink, "bold");
+  text(`Your quote request is with our team. We'll send your price within one business day.`, 11, ink, "bold");
 
   heading("Assessment");
-  for (const n of assessment(input, total)) text(`${n.tone === "good" ? "+" : "!"}  ${n.text}`, 10, ink, "normal", 4);
+  for (const n of assessment(input, 0)) text(`${n.tone === "good" ? "+" : "!"}  ${n.text}`, 10, ink, "normal", 4);
 
   heading("Your rental list");
   const groups = [...new Set(lines.map((l) => l.group))];
@@ -79,20 +76,11 @@ export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { inpu
       doc.setFontSize(10);
       doc.setTextColor(...ink);
       doc.text(`${l.qty.toLocaleString()} × ${l.name}`, M + 8, y);
-      doc.setTextColor(...muted);
-      doc.text(`${money(l.price)} ${l.unit === "each" ? "ea" : l.unit}`, W - M - 90, y, { align: "right" });
-      doc.setTextColor(...ink);
-      doc.text(money(l.price * l.qty), W - M, y, { align: "right" });
       y += 14;
     }
     y += 4;
   }
-  ensure(20);
-  doc.setFont("helvetica", "bold");
-  doc.text("Estimated total", M + 8, y);
-  doc.text(money(total), W - M, y, { align: "right" });
-  y += 16;
-  text("Prices are current rental rates. Your proposal confirms availability, delivery, setup, damage waiver and tax for your venue.", 8.5, muted);
+  text("Your proposal confirms availability, pricing, delivery, setup, damage waiver and tax for your venue.", 8.5, muted);
 
   if (ideas.length) {
     heading("Your party ideas");

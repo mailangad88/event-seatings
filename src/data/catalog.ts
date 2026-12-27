@@ -12,6 +12,7 @@ import { customerPrice, type CatalogItem as BaseItem } from "@/lib/catalog-types
 import { categories, products, type CategoryId, type Product } from "./catalog-products";
 import inventory from "./catalog-inventory.json";
 import { isInServiceArea, vendors, type Vendor } from "./vendors";
+import { resolveItemId } from "@/lib/legacy-item-ids";
 
 export { vendors, categories, products, customerPrice };
 export type { Vendor, CategoryId, Product };
@@ -453,7 +454,10 @@ export const catalogItems: CatalogItem[] = [
   ...(inventory.items as InventoryRow[]).filter((r) => !curatedIds.has(r.id)).map(buildInventory),
 ];
 
-export const getCatalogItem = (id: string) => catalogItems.find((i) => i.id === id);
+export const getCatalogItem = (id: string) => {
+  const resolved = resolveItemId(id);
+  return catalogItems.find((i) => i.id === resolved);
+};
 
 /** Group requested item ids by the vendor that should receive the lead. */
 export function routeItems(itemIds: string[]) {

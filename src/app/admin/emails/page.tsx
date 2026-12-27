@@ -93,7 +93,6 @@ export default async function EmailPreviewsPage() {
       el: createElement(QuoteConfirmationEmail, {
         name: sampleLead.name,
         items: sampleLead.items ?? [],
-        subtotal: sampleLead.quote_subtotal,
         eventDateLabel: "Fri, Jun 12, 2027",
         guestCount: sampleLead.guest_count,
         viewUrl: `${site.url}/account`,

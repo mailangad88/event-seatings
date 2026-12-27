@@ -16,17 +16,18 @@ import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { readyPackages } from "@/lib/packages";
 import { seo } from "@/lib/seo";
+import { resolveItemId } from "@/lib/legacy-item-ids";
 
 export const metadata: Metadata = seo({
-  title: "Instant Event Rental Quote: Chairs, Tables, Linens & More",
-  description: `Build your event rental list and see a live price. Chairs, tables, linens, tableware, tents and more for weddings and events in ${site.market} and the suburbs.`,
+  title: "Event Rental Quote: Chairs, Tables, Linens & More",
+  description: `Build your event rental list and send it to us for a price. Chairs, tables, linens, tableware, tents and more for weddings and events in ${site.market} and the suburbs.`,
   alternates: { canonical: "/quote" },
 });
 
 const faqs: Faq[] = [
   {
-    q: "How accurate is the instant estimate?",
-    a: "It uses current rental rates for each item and your quantities. Your final proposal confirms availability for your date and adds delivery, setup, damage waiver and tax for your venue, so the rental total itself rarely moves.",
+    q: "How is my quote put together?",
+    a: "We price your list for your date and venue, then add delivery, setup, damage waiver and tax. You'll see the full breakdown in the proposal we send you, usually within one business day.",
   },
   {
     q: "Do I pay anything when I send a quote request?",
@@ -51,7 +52,7 @@ const faqs: Faq[] = [
 ];
 
 const steps = [
-  { title: "Pick your rentals", text: "Choose items and quantities and watch the total update.", icon: "chair" as const },
+  { title: "Pick your rentals", text: "Choose items and quantities for your event.", icon: "chair" as const },
   { title: "Send your list", text: "Add your date and venue. No payment, no commitment.", icon: "calendar" as const },
   { title: "Get a confirmed proposal", text: "We check availability for your date, usually within a day.", icon: "quote" as const },
   { title: "Delivered and set up", text: "Everything arrives, gets set up and is picked up after.", icon: "truck" as const },
@@ -69,7 +70,7 @@ export default async function QuotePage(props: PageProps<"/quote">) {
   // Old links pass chair slugs (?chairs=ghost,bentwood); catalog pages pass ids (?items=round-60).
   const initial = [
     ...list(sp.chairs).map((s) => catalogItems.find((i) => i.chairSlug === s)?.id),
-    ...list(sp.items),
+    ...list(sp.items).map(resolveItemId),
   ].filter((id): id is string => !!id && ids.has(id));
 
   const guestsParam = Math.min(5000, Math.max(0, Math.floor(Number(sp.guests) || 0)));
@@ -92,8 +93,12 @@ export default async function QuotePage(props: PageProps<"/quote">) {
     const variants = (photoFirst ? [] : imagesFor(i.id))
       .filter((img) => img.kind === "variant" && img.variant)
       .map((img) => ({ key: img.variant!, label: img.variant!.replace(/-/g, " "), src: img.src, alt: img.alt }));
+    // price dropped here: the planner/builder never show or need it (the server recomputes the
+    // real price from id + qty when a quote request is submitted), so it never reaches the browser.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { price, ...pub } = toPublicItem(i);
     const item: QuoteItem = {
-      ...toPublicItem(i),
+      ...pub,
       ...(!i.featured && { description: undefined }),
       categoryId: i.categoryId,
       featured: i.featured,
@@ -143,26 +148,28 @@ export default async function QuotePage(props: PageProps<"/quote">) {
           itemListElement: items.slice(0, 60).map((i) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Product", name: i.name, category: i.category },
-            price: i.price.toFixed(2),
+            // No price shown publicly (quoted per order); priceSpecification satisfies schema.org's
+            // Offer requirement without a number, same as the validity check in scripts/seo-audit.mjs.
             priceCurrency: "USD",
+            priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "USD", valueAddedTaxIncluded: false },
             areaServed: site.market,
           })),
         }}
       />
       <PageHero
-        eyebrow={planner ? "Free event planner" : "Instant quote"}
-        title={planner ? "Plan your event in a few taps" : "Price your event in minutes"}
+        eyebrow={planner ? "Free event planner" : "Request a quote"}
+        title={planner ? "Plan your event in a few taps" : "Build your event rental list"}
         intro={
           planner ? (
             <>
               Tell us the occasion, guest count and style, or pick a ready-made package. We&apos;ll build your rental list
-              with pictures and prices<span className="hidden sm:inline">, then give you a free plan: checklist, floor plan and budget</span>.
+              with pictures<span className="hidden sm:inline">, then give you a free plan: checklist, floor plan and budget</span>.
               No payment, no commitment.
             </>
           ) : (
           <>
-            Pick chairs, tables, linens, tableware and more, set quantities and watch your total add up. Send it when
-            you&apos;re ready and we&apos;ll confirm availability with a personal proposal. No payment, no commitment.
+            Pick chairs, tables, linens, tableware and more and set quantities. Send it when
+            you&apos;re ready and we&apos;ll confirm availability and price with a personal proposal. No payment, no commitment.
           </>
           )
         }
@@ -191,8 +198,6 @@ export default async function QuotePage(props: PageProps<"/quote">) {
               setting: p.setting,
               style: p.style,
               guests: p.guests,
-              allIn: p.allIn,
-              perGuest: p.perGuest,
               image: p.image,
               alt: p.alt,
               href: p.href,
