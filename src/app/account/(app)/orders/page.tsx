@@ -21,7 +21,7 @@ export default async function AccountOrders() {
                 <p className="text-sm text-muted">{[fmtDay(e.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" }), daysLabel(e.daysLeft), e.guests ? `${e.guests} guests` : undefined].filter(Boolean).join(" · ")}</p>
               </div>
               <div className="text-right">
-                <p className="text-lg font-semibold tabular-nums">{usd(e.subtotal)}</p>
+                <p className="text-lg font-semibold tabular-nums">{e.proposalUrl ? usd(e.subtotal) : "Quote pending"}</p>
                 <p className="text-xs text-muted">{eventStages[e.stage]}</p>
               </div>
             </div>

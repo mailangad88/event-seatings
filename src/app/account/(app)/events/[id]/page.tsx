@@ -29,6 +29,8 @@ export default async function AccountEvent(props: PageProps<"/account/events/[id
   }
 
 
+  // No price shows until we've sent a quote: before that, this is just a request with our team.
+  const priced = Boolean(e.proposalUrl);
   // The payment plan for this order: a deposit, maybe a second installment, then the balance.
   const plan = paymentPlanFor(e.subtotal, e.date);
   const installment = plan.length === 3 ? plan[1] : undefined;
@@ -70,12 +72,20 @@ export default async function AccountEvent(props: PageProps<"/account/events/[id
                     : `One order, arriving in ${e.parts.length} deliveries. Each has its own time, and we keep it all in one place for you.`}
                 </p>
                 <div className="space-y-3">
-                  {e.parts.map((p, i) => <PartCard key={p.key} part={p} open={i === 0} />)}
+                  {e.parts.map((p, i) => <PartCard key={p.key} part={p} open={i === 0} priced={priced} />)}
                 </div>
-                <dl className="mt-5 space-y-1.5 border-t border-line pt-4 text-sm">
-                  <div className="flex justify-between border-t border-line pt-2 font-semibold"><dt>Rentals total</dt><dd className="tabular-nums">{usd(e.subtotal)}</dd></div>
-                </dl>
-                <PriceDisclaimer className="mt-3" />
+                {priced ? (
+                  <>
+                    <dl className="mt-5 space-y-1.5 border-t border-line pt-4 text-sm">
+                      <div className="flex justify-between border-t border-line pt-2 font-semibold"><dt>Rentals total</dt><dd className="tabular-nums">{usd(e.subtotal)}</dd></div>
+                    </dl>
+                    <PriceDisclaimer className="mt-3" />
+                  </>
+                ) : (
+                  <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
+                    We&apos;re checking availability and will send your price within one business day.
+                  </p>
+                )}
               </>
             ) : (
               <p className="text-sm text-muted">Your coordinator is putting the item list together. It shows up here as soon as it&apos;s ready.</p>
@@ -89,18 +99,24 @@ export default async function AccountEvent(props: PageProps<"/account/events/[id
               <p className="text-sm text-muted">{e.fee.label}</p>
               <FeeStatus fee={e.fee} />
             </div>
-            <p className="mt-2 text-3xl font-semibold tabular-nums">{usd(e.fee.status === "paid" ? (e.fee.amount ?? 0) : (e.fee.due ?? 0))}</p>
-            <p className="mt-1 text-xs text-muted">
-              {e.fee.status === "paid"
-                ? `Paid ${fmtDay(e.fee.paidAt?.slice(0, 10)) ?? ""}. Your items are reserved for your date.`
-                : `Reserves your items. Fully refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`}
-            </p>
-            {e.proposalUrl && e.fee.status === "unpaid" && <Link href={e.proposalUrl} className="btn-primary btn-sm mt-4 w-full">Pay deposit</Link>}
-            <p className="mt-4 border-t border-line pt-3 text-xs leading-5 text-muted">
-              {installment && <>A second payment of {usd(installment.amount)} is due {byDate(installment.dueDate, PAYMENT_SCHEDULE.secondDueDaysBefore)}, and the{" "}</>}
-              {!installment && "The"} balance, with delivery, setup, damage waiver and tax, is due {byDate(finalDueDate, PAYMENT_SCHEDULE.finalDueDaysBefore)}. See{" "}
-              <Link href="/account/payments" className="link">Payments</Link>.
-            </p>
+            {priced ? (
+              <>
+                <p className="mt-2 text-3xl font-semibold tabular-nums">{usd(e.fee.status === "paid" ? (e.fee.amount ?? 0) : (e.fee.due ?? 0))}</p>
+                <p className="mt-1 text-xs text-muted">
+                  {e.fee.status === "paid"
+                    ? `Paid ${fmtDay(e.fee.paidAt?.slice(0, 10)) ?? ""}. Your items are reserved for your date.`
+                    : `Reserves your items. Fully refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`}
+                </p>
+                {e.proposalUrl && e.fee.status === "unpaid" && <Link href={e.proposalUrl} className="btn-primary btn-sm mt-4 w-full">Pay deposit</Link>}
+                <p className="mt-4 border-t border-line pt-3 text-xs leading-5 text-muted">
+                  {installment && <>A second payment of {usd(installment.amount)} is due {byDate(installment.dueDate, PAYMENT_SCHEDULE.secondDueDaysBefore)}, and the{" "}</>}
+                  {!installment && "The"} balance, with delivery, setup, damage waiver and tax, is due {byDate(finalDueDate, PAYMENT_SCHEDULE.finalDueDaysBefore)}. See{" "}
+                  <Link href="/account/payments" className="link">Payments</Link>.
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-muted">We&apos;ll show your deposit amount here once we send your quote.</p>
+            )}
           </Card>
 
           <Card title="Messages" id="messages">

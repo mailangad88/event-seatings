@@ -159,7 +159,7 @@ export async function sendConfirmation(lead: Lead): Promise<SentEmail | undefine
   const date = prettyDate(lead.event_date);
   const body: Record<string, string[]> = {
     quote: [
-      `Thanks, we have your quote request${date ? ` for ${date}` : ""}${lead.quote_subtotal ? ` (estimate ${usd(lead.quote_subtotal, 0)})` : ""}.`,
+      `Thanks, we have your quote request${date ? ` for ${date}` : ""}.`,
       "",
       "What happens next:",
       "1. We check your date and every item on your list.",
@@ -185,7 +185,7 @@ export async function sendConfirmation(lead: Lead): Promise<SentEmail | undefine
     chat: [
       "Thanks for your question. We read every message and will reply by email, usually within one business day.",
       "",
-      `While you wait, you can price everything for your date in one list: ${site.url}/quote`,
+      `While you wait, you can build your rental list for your date here: ${site.url}/quote`,
     ],
   };
   const subject = lead.kind === "quote" ? "We got your quote request" : lead.kind === "call" ? "We got your call request" : "We got your question";
@@ -198,7 +198,6 @@ export async function sendConfirmation(lead: Lead): Promise<SentEmail | undefine
           createElement(QuoteConfirmationEmail, {
             name: lead.name,
             items: lead.items,
-            subtotal: lead.quote_subtotal,
             eventDateLabel: date,
             guestCount: lead.guest_count,
             viewUrl: accountsEnabled() ? `${site.url}/account` : `${site.url}/quote`,
@@ -225,10 +224,8 @@ export async function sendSavedList(lead: Lead): Promise<SentEmail | undefined> 
     "",
     "Here is the rental list you saved, so you can pick it up later:",
     "",
-    ...lead.items.slice(0, 40).map((l) => `- ${l.qty.toLocaleString()} x ${l.name} (${usd(l.line_total, 0)})`),
+    ...lead.items.slice(0, 40).map((l) => `- ${l.qty.toLocaleString()} x ${l.name}`),
     ...(lead.items.length > 40 ? [`- and ${lead.items.length - 40} more`] : []),
-    "",
-    lead.quote_subtotal ? `Rentals: about ${usd(lead.quote_subtotal, 0)}, before delivery, setup, damage waiver and tax.` : "",
     "",
     `Open your list: ${site.url}/quote?${qs.toString()}`,
     "",

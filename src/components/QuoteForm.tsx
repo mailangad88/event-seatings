@@ -11,7 +11,6 @@ import { attributionFields } from "@/lib/attribution";
 import { blockedMessage, useBlockedDates } from "@/lib/use-blocked-dates";
 import { trackLead } from "@/lib/analytics";
 import { sortCategories, suggestedQty, type PublicItem } from "@/lib/catalog-types";
-import { DELIVERY_MINIMUM_ORDER, allInEstimate } from "@/lib/fees";
 import { firstBookingOfferEligible, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { site } from "@/lib/site";
 import { BookingCta } from "./BookingCta";
@@ -20,8 +19,6 @@ import { GuestCount } from "./guests/GuestCount";
 import { RentalIcon } from "./rentals/RentalIcon";
 // Direct imports, not the "./ui" barrel: the barrel also holds server cards that load the full image list.
 import { Icon, type IconName } from "./ui/Icon";
-import { PriceDisclaimer } from "./ui/PriceDisclaimer";
-import { PriceTag, formatPrice } from "./ui/PriceTag";
 import { ThumbZoom } from "./ui/ThumbZoom";
 import { postLead } from "@/lib/lead-client";
 import { trackActivity } from "@/lib/activity-client";
@@ -161,9 +158,8 @@ export function Stepper({
   );
 }
 
-// Quote builder: pick items and quantities, see a live estimate, then send the enquiry.
-// Prices shown are the customer price (supplier rate + MARKUP), computed on the server.
-// The server re-prices everything on submit, so the totals here are only for display.
+// Quote builder: pick items and quantities, then send the enquiry. No price shows here; our team
+// prices the list and sends a proposal once we've checked availability for the date and venue.
 export function QuoteForm({
   items,
   starters = [],
@@ -260,30 +256,10 @@ export function QuoteForm({
   // Frozen quantities for a shareable link, so what the other person opens matches what's on screen
   // right now even if their guest count differs (auto-scaled quantities would otherwise drift).
   const shareItems = useMemo(() => Object.fromEntries(lines.map((l) => [l.item.id, { qty: l.qty, auto: false }])), [lines]);
+  // Kept for eligibility checks only (e.g. the first-booking offer); never shown to the visitor.
   const subtotal = lines.reduce((s, l) => s + l.item.price * l.qty, 0);
   const pieces = lines.reduce((s, l) => s + l.qty, 0);
-  const anyEstimated = lines.some((l) => l.item.estimated);
-  const [withSetup, setWithSetup] = useState(true);
-  // Rental rates exclude delivery, setup, waiver and tax; show the realistic delivered total.
-  const chairLines = lines.filter((l) => l.item.categoryId === "chairs");
-  const allIn = allInEstimate(subtotal, {
-    categoryIds: lines.map((l) => l.item.categoryId ?? ""),
-    setup: withSetup,
-    chairQty: chairLines.reduce((s, l) => s + l.qty, 0),
-    chairRentals: chairLines.reduce((s, l) => s + l.item.price * l.qty, 0),
-  });
   const addedIn = (c: string) => lines.filter((l) => l.item.category === c).length;
-
-  // What a starter would cost at the current guest count (or 100), for the cards.
-  const starterTotal = (s: StarterPreset) => {
-    const g = guests || 100;
-    return s.lines.reduce((sum, l) => {
-      const item = byId.get(l.id);
-      if (!item) return sum;
-      const qty = l.qty ?? suggestedQty({ perGuest: l.ratio ?? item.perGuest, minQty: item.minQty }, g);
-      return sum + item.price * qty;
-    }, 0);
-  };
 
   const q = search.trim().toLowerCase();
   const matching = items.filter(
@@ -363,9 +339,8 @@ export function QuoteForm({
         </span>
         <h2 className="display-2 mt-6">Your quote is in</h2>
         <p className="lede mx-auto mt-6 max-w-xl">
-          We saved your estimate of about <strong className="text-ink">{formatPrice(allIn.total)}</strong> all-in ({formatPrice(subtotal)} in rentals) for {lines.length}{" "}
-          {lines.length === 1 ? "item" : "items"}. We&apos;ll check availability for your date
-          and email a confirmed proposal, usually within one business day. Nothing is charged or held until you confirm.
+          We saved your list of {lines.length} {lines.length === 1 ? "item" : "items"}. We&apos;ll check availability for your date
+          and email a confirmed proposal with your price, usually within one business day. Nothing is charged or held until you confirm.
         </p>
         <ul className="mx-auto mt-8 flex max-w-xl flex-wrap justify-center gap-2">
           {lines.slice(0, 12).map(({ item, qty }) => {
@@ -433,9 +408,7 @@ export function QuoteForm({
             {colours[item.id] && (
               <span className="block text-xs text-muted capitalize">{item.variants?.find((v) => v.key === colours[item.id])?.label}</span>
             )}
-            <span className="block text-xs text-muted tabular-nums">
-              {formatPrice(item.price)} / {item.unit} · {formatPrice(item.price * qty)}
-            </span>
+            <span className="block text-xs text-muted tabular-nums">Qty {qty} {item.unit}</span>
           </span>
           <Stepper name={item.name} qty={qty} onChange={(n) => setQty(item.id, n)} size="sm" />
         </li>
@@ -453,41 +426,16 @@ export function QuoteForm({
               {lines.length} {lines.length === 1 ? "item" : "items"} · {pieces.toLocaleString()} pieces
             </span>
           </dt>
-          <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
         </div>
-        {allIn.lines.map((l) => (
-          <div key={l.label} className="flex justify-between gap-3 text-muted">
-            <dt>
-              {l.label}
-              {l.note && <span className="block text-xs">{l.note}</span>}
-            </dt>
-            <dd className="tabular-nums">{formatPrice(l.amount)}</dd>
-          </div>
-        ))}
       </dl>
-      <label className="flex items-center gap-2 text-xs text-muted">
-        <input type="checkbox" checked={withSetup} onChange={(e) => setWithSetup(e.target.checked)} />
-        Include setup &amp; teardown
-      </label>
-      <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
-        <span className="text-sm text-muted">Estimated all-in</span>
-        <span aria-live="polite">
-          <PriceTag amount={allIn.total} unit="" size="lg" />
-        </span>
-      </div>
       {firstBookingOfferEligible(subtotal) && (
         <p className="flex items-center gap-1.5 text-sm font-medium text-gold">
           <Icon name="check" size={14} /> {FIRST_BOOKING_OFFER_LABEL}, applied to your deposit
         </p>
       )}
       <p className="hint text-xs leading-5">
-        {anyEstimated ? "Some prices are market estimates. " : ""}
-        {subtotal > 0 && subtotal < DELIVERY_MINIMUM_ORDER
-          ? `Most vendors need about ${formatPrice(DELIVERY_MINIMUM_ORDER)} in rentals for delivery. `
-          : ""}
-        Fees are typical Chicago-area rates; your proposal confirms each one for your date and venue.
+        We&apos;ll check availability and send your itemized price for your date and venue.
       </p>
-      <PriceDisclaimer />
     </>
   );
 
@@ -557,7 +505,7 @@ export function QuoteForm({
                       <span>
                         <span className="block font-medium">{s.name}</span>
                         <span className="text-xs text-muted">
-                          {s.lines.length} items · about {formatPrice(Math.round(starterTotal(s)))} for {guests || 100} guests
+                          {s.lines.length} items for {guests || 100} guests
                         </span>
                       </span>
                       <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${on ? "bg-green text-white" : "bg-accent text-accent-ink"}`} aria-hidden>
@@ -704,10 +652,6 @@ export function QuoteForm({
                         )}
                       </div>
                     )}
-                    <div className="mt-auto flex items-baseline justify-between gap-2 pt-2">
-                      <PriceTag amount={item.price} unit={item.unit} size="sm" />
-                      {qty > 0 && <span className="text-sm font-semibold tabular-nums">{formatPrice(item.price * qty)}</span>}
-                    </div>
                   </div>
                 </li>
               );
@@ -766,10 +710,10 @@ export function QuoteForm({
                 ))}
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-semibold tabular-nums">{formatPrice(allIn.total)} all-in</span>
-                <span className="block text-xs text-muted underline">
-                  {lines.length} {lines.length === 1 ? "item" : "items"} · view list
+                <span className="block text-base font-semibold tabular-nums">
+                  {lines.length} {lines.length === 1 ? "item" : "items"}
                 </span>
+                <span className="block text-xs text-muted underline">view list</span>
               </span>
             </button>
             <button type="button" onClick={toDetails} className="btn-primary shrink-0">Continue</button>
@@ -886,13 +830,13 @@ export function QuoteForm({
         <div className="max-w-xl">
           {lines.length > 0 && (
             <div className="flex items-baseline gap-3">
-              <span className="text-sm text-muted">Estimated all-in</span>
-              <PriceTag amount={allIn.total} unit="" size="md" />
-              <span className="text-xs text-muted">({formatPrice(subtotal)} rentals + delivery, setup, waiver, tax)</span>
+              <span className="text-sm text-muted">
+                {lines.length} {lines.length === 1 ? "item" : "items"} on your list
+              </span>
             </div>
           )}
           <p className="hint">
-            We check your date and send one itemized proposal. No payment and no commitment until you approve it.{" "}
+            We check your date and send one itemized proposal with your price. No payment and no commitment until you approve it.{" "}
             <Link href="/booking-promise" className="link" target="_blank">How payments work</Link>
           </p>
           {firstBookingOfferEligible(subtotal) && (

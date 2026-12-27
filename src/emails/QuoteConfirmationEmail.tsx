@@ -1,5 +1,5 @@
 import { Body, Container, Head, Html, Img, Link, Preview, Section, Text } from "@react-email/components";
-import { usd, type QuoteLine } from "@/lib/catalog-types";
+import type { QuoteLine } from "@/lib/catalog-types";
 import { rentalImage } from "@/data/rental-images";
 import { site } from "@/lib/site";
 import { brand } from "./Layout";
@@ -93,11 +93,8 @@ function ItemRow({ line, last }: { line: QuoteLine; last: boolean }) {
                 {line.variant ? ` (${line.variant})` : ""}
                 <br />
                 <span style={{ color: brand.muted }}>
-                  {line.qty.toLocaleString()} × {usd(line.unit_price, 0)} {line.unit}
+                  Qty {line.qty.toLocaleString()} {line.unit}
                 </span>
-              </td>
-              <td valign="top" align="right" style={{ paddingLeft: 10, fontSize: 13, fontWeight: 700, color: brand.ink, fontFamily: brand.sans, whiteSpace: "nowrap" }}>
-                {usd(line.line_total, 0)}
               </td>
             </tr>
           </tbody>
@@ -110,7 +107,6 @@ function ItemRow({ line, last }: { line: QuoteLine; last: boolean }) {
 export function QuoteConfirmationEmail({
   name,
   items,
-  subtotal,
   eventDateLabel,
   guestCount,
   viewUrl,
@@ -118,7 +114,6 @@ export function QuoteConfirmationEmail({
 }: {
   name?: string;
   items: QuoteLine[];
-  subtotal?: number;
   eventDateLabel?: string;
   guestCount?: number;
   viewUrl: string;
@@ -184,7 +179,7 @@ export function QuoteConfirmationEmail({
                   <tr>
                     <StatTile label="Event date" value={eventDateLabel ?? "TBD"} />
                     <StatTile label="Guests" value={guestCount ? guestCount.toLocaleString() : "TBD"} />
-                    <StatTile label="Estimate" value={subtotal ? usd(subtotal, 0) : "—"} />
+                    <StatTile label="Items" value={items.length ? items.length.toLocaleString() : "—"} />
                   </tr>
                 </tbody>
               </table>
@@ -206,11 +201,9 @@ export function QuoteConfirmationEmail({
                       + {extra} more item{extra === 1 ? "" : "s"} on your list
                     </Text>
                   )}
-                  {subtotal != null && (
-                    <Text className="eq-muted" style={{ fontSize: 12, color: brand.muted, margin: "0 0 20px" }}>
-                      Rentals: {usd(subtotal, 0)}, before delivery, setup, damage waiver and tax. Nothing is charged yet.
-                    </Text>
-                  )}
+                  <Text className="eq-muted" style={{ fontSize: 12, color: brand.muted, margin: "0 0 20px" }}>
+                    We&apos;ll price this list for your date and venue. Nothing is charged yet.
+                  </Text>
                 </>
               )}
 

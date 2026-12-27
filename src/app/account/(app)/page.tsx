@@ -121,7 +121,7 @@ export default async function AccountOverview() {
                       <p className="font-semibold">{e.title}</p>
                       <p className="text-xs text-muted">{[fmtDay(e.date), daysLabel(e.daysLeft)].filter(Boolean).join(" · ")}</p>
                     </div>
-                    <span className="text-sm font-semibold tabular-nums">{usd(e.subtotal, 0)}</span>
+                    <span className="text-sm font-semibold tabular-nums">{e.proposalUrl ? usd(e.subtotal, 0) : "Quote pending"}</span>
                   </div>
                   <div className="mt-4"><StageTrack stage={e.stage} compact /></div>
                   <p className="mt-2 text-xs text-muted">{e.stageNote}</p>
