@@ -83,7 +83,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Sea
         intro="Every open customer by stage. Cards that have waited too long in a stage turn red. Use the arrows to move a customer along."
         actions={
           <>
-            <Link href="/admin/calls" className="btn-ghost btn-sm">Today&apos;s calls</Link>
+            <Link href="/admin/customers" className="btn-ghost btn-sm">Customers</Link>
             <Link href="/admin/leads" className="btn-ghost btn-sm">Customer list</Link>
           </>
         }

@@ -121,7 +121,8 @@ export default async function BusinessPage(props: PageProps<"/admin/business">) 
         )}
         {current.id === "vendors" && (
           <p className="mt-6 text-xs text-muted">
-            Statuses: {partnerStatuses.map((s) => s.label).join(", ")}.
+            Statuses: {partnerStatuses.map((s) => s.label).join(", ")}.{" "}
+            <Link href="/admin/calls" className="text-accent">Vendor and event-day calls →</Link>
           </p>
         )}
       </section>

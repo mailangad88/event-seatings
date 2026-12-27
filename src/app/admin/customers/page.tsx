@@ -57,7 +57,12 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
         group="Customers"
         title="Customers"
         intro="Every customer in one list: a status you can set yourself, a note you can keep current, and a quick way to call, text or email."
-        actions={<a href="/admin/export" className="btn-ghost btn-sm">Download CSV</a>}
+        actions={
+          <>
+            <Link href="/admin/calls/new" className="btn-ghost btn-sm">Add a customer who called</Link>
+            <a href="/admin/export" className="btn-ghost btn-sm">Download CSV</a>
+          </>
+        }
       />
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
