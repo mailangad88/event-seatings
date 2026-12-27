@@ -1,13 +1,16 @@
 import { catalogItems } from "@/data/catalog";
+import type { LiveCatalogItem } from "@/lib/catalog-live";
 import { rentalImage } from "@/data/rental-images";
 import { addDays, chicagoDay, isConfirmed } from "@/lib/admin-view";
 import { customerPrice } from "@/lib/catalog-types";
 import type { Lead } from "@/lib/store";
 
-// Pricing rows shared by /admin/pricing and its "items to recheck" and full-catalog downloads.
+// Pricing rows shared by /admin/pricing (and its "items to recheck" and full-catalog downloads) and
+// the new /admin/catalog "Prices" tab, which passes the live, admin-edited items instead of the
+// default (the base catalog as it was last deployed).
 
 export type PriceRow = {
-  i: (typeof catalogItems)[number];
+  i: LiveCatalogItem;
   ours: number; // customer price
   cut: number; // our part of the customer price, per unit
   cutPercent: number; // our part, as a % of the customer price
@@ -19,9 +22,9 @@ export type PriceRow = {
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 
-export function priceRows(today = chicagoDay()): PriceRow[] {
+export function priceRows(items: LiveCatalogItem[] = catalogItems, today = chicagoDay()): PriceRow[] {
   const staleBefore = addDays(today, -90);
-  return catalogItems.map((i) => {
+  return items.map((i) => {
     const cheapest = (i.altOffers ?? []).filter((o) => o.vendorPrice > 0 && o.vendorPrice < i.vendorPrice).sort((a, b) => a.vendorPrice - b.vendorPrice)[0];
     const ours = customerPrice(i);
     const cut = cents(ours - i.vendorPrice);
@@ -39,8 +42,8 @@ export function priceRows(today = chicagoDay()): PriceRow[] {
 }
 
 /** Every category name in the catalog, in catalog order, for the category filter. */
-export function priceCategories(): string[] {
-  return [...new Set(catalogItems.map((i) => i.category))];
+export function priceCategories(items: LiveCatalogItem[] = catalogItems): string[] {
+  return [...new Set(items.map((i) => i.category))];
 }
 
 // Why an item's price should be checked again, in plain words (empty = fine).

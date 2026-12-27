@@ -579,40 +579,75 @@ export async function getLeadByProposalToken(token: string): Promise<Lead | unde
 // if another write won the race, we re-read the now-current lead and retry, up to a few times.
 const UPDATE_RETRIES = 4;
 
+// The fallback (no-database) path below has no real compare-and-swap like Supabase's .eq("updated_at", ...)
+// does, so a bare read-then-write still has a gap two truly simultaneous calls can both slip through. Chained
+// per-id so only one update for the same lead runs its read-modify-write at a time in this server instance.
+const fallbackLocks = new Map<string, Promise<unknown>>();
+function withFallbackLock<T>(id: string, fn: () => Promise<T>): Promise<T> {
+  const run = (fallbackLocks.get(id) ?? Promise.resolve()).then(fn, fn);
+  fallbackLocks.set(
+    id,
+    run.catch(() => {}),
+  );
+  return run;
+}
+
+function activityAndChanges(lead: Lead, patch: LeadPatch, log: (Omit<LeadActivity, "at"> & { at?: string })[]) {
+  const now = new Date().toISOString();
+  const activity = [...(lead.activity ?? []), ...log.map((a) => ({ ...a, at: a.at ?? now }))].sort((a, b) => a.at.localeCompare(b.at));
+  // Supabase needs explicit nulls to clear a column; undefined would be skipped.
+  const changes: Record<string, unknown> = { updated_at: now, activity };
+  for (const [k, v] of Object.entries(patch)) changes[k] = v === undefined || v === "" ? null : v;
+  const merged = () => {
+    const next = { ...lead, ...changes } as Record<string, unknown>;
+    for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
+    return next as Lead;
+  };
+  return { changes, merged };
+}
+
 export async function updateLead(id: string, patch: LeadPatch, log: (Omit<LeadActivity, "at"> & { at?: string })[] = []) {
   const client = sb();
+  if (!client) return withFallbackLock(id, () => updateLeadFallback(id, patch, log));
   for (let attempt = 0; ; attempt++) {
     const lead = await getLead(id);
     if (!lead) throw new Error(`Lead ${id} not found`);
-    const now = new Date().toISOString();
-    const activity = [...(lead.activity ?? []), ...log.map((a) => ({ ...a, at: a.at ?? now }))].sort((a, b) => a.at.localeCompare(b.at));
-    // Supabase needs explicit nulls to clear a column; undefined would be skipped.
-    const changes: Record<string, unknown> = { updated_at: now, activity };
-    for (const [k, v] of Object.entries(patch)) changes[k] = v === undefined || v === "" ? null : v;
-    const merged = () => {
-      const next = { ...lead, ...changes } as Record<string, unknown>;
-      for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
-      return next as Lead;
-    };
+    const { changes, merged } = activityAndChanges(lead, patch, log);
 
-    if (client) {
-      let query = client.from("leads").update(changes).eq("id", id);
-      query = lead.updated_at ? query.eq("updated_at", lead.updated_at) : query.is("updated_at", null);
-      const { data, error } = await query.select("id");
-      if (error) throw error;
-      if (data?.length) return;
-      // No row matched the id + updated_at pair: either someone else just wrote this lead (retry with the
-      // fresh copy), or it's only in the backup so far (move it into the database with this change).
-      const { data: inDb } = await client.from("leads").select("id").eq("id", id).maybeSingle();
-      if (backupConfigured() && !inDb) {
-        const next = merged();
-        if (await importLead(next).then(() => true, () => false)) {
-          await backupDeleteLead(id).catch((e) => console.error("backup delete failed", id, e));
-        } else {
-          await backupPutLead(next);
-        }
-        return;
+    let query = client.from("leads").update(changes).eq("id", id);
+    query = lead.updated_at ? query.eq("updated_at", lead.updated_at) : query.is("updated_at", null);
+    const { data, error } = await query.select("id");
+    if (error) throw error;
+    if (data?.length) return;
+    // No row matched the id + updated_at pair: either someone else just wrote this lead (retry with the
+    // fresh copy), or it's only in the backup so far (move it into the database with this change).
+    const { data: inDb } = await client.from("leads").select("id").eq("id", id).maybeSingle();
+    if (backupConfigured() && !inDb) {
+      const next = merged();
+      if (await importLead(next).then(() => true, () => false)) {
+        await backupDeleteLead(id).catch((e) => console.error("backup delete failed", id, e));
+      } else {
+        await backupPutLead(next);
       }
+      return;
+    }
+    if (attempt < UPDATE_RETRIES) continue;
+    throw new Error(`Lead ${id} changed concurrently; gave up after ${UPDATE_RETRIES + 1} attempts`);
+  }
+}
+
+// No database: same idea as the Supabase branch above, by hand, since the Blob/local backup has no
+// conditional write of its own. Callers are serialized per id by withFallbackLock, so this read-modify-write
+// cannot race against another updateLead() call for the same lead within this server instance (e.g. the status
+// dropdown and the notes field saving within the same second) — only against a write from a different instance,
+// which the updated_at check below still catches and retries on.
+async function updateLeadFallback(id: string, patch: LeadPatch, log: (Omit<LeadActivity, "at"> & { at?: string })[]) {
+  for (let attempt = 0; ; attempt++) {
+    const lead = await getLead(id);
+    if (!lead) throw new Error(`Lead ${id} not found`);
+    const { merged } = activityAndChanges(lead, patch, log);
+    const current = await fallbackGet(id);
+    if (current && current.updated_at !== lead.updated_at) {
       if (attempt < UPDATE_RETRIES) continue;
       throw new Error(`Lead ${id} changed concurrently; gave up after ${UPDATE_RETRIES + 1} attempts`);
     }

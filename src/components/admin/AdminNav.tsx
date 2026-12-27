@@ -32,7 +32,7 @@ export const adminNav: OfficeNavGroup[] = [
       { href: "/admin/orders", label: "Orders by vendor", icon: "route" },
       { href: "/admin/vendors", label: "Vendors", icon: "truck" },
       { href: "/admin/applications", label: "Applications", icon: "plus" },
-      { href: "/admin/pricing", label: "Pricing", icon: "chart" },
+      { href: "/admin/catalog", label: "Catalog", icon: "chart" },
     ],
   },
   {

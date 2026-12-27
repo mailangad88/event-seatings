@@ -2,6 +2,7 @@ import { vendors } from "@/data/vendors";
 import { checkAdmin } from "@/lib/admin-auth";
 import { chicagoDay } from "@/lib/admin-view";
 import { csvCell } from "@/lib/ledger";
+import { getLiveCatalogItems } from "@/lib/catalog-live";
 import { priceRows } from "../rows";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ export async function GET(request: Request) {
   const vendor = sp.get("vendor") ?? "";
   const category = sp.get("category") ?? "";
 
-  const rows = priceRows()
+  const rows = priceRows(await getLiveCatalogItems())
     .filter(
       (r) =>
         (!q || `${r.i.name} ${r.i.category} ${r.i.id}`.toLowerCase().includes(q)) &&

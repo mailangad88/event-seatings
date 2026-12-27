@@ -7,7 +7,7 @@ import { getIdea, plannerIdeas } from "@/data/party-ideas";
 import { rentalAlt, rentalImagePath, similarAlt } from "@/components/rentals/RentalVisual";
 import { similarPhoto } from "@/data/similar-photo";
 import { Figure, FaqList, JsonLd, PageHero, StepFlow, type Faq } from "@/components/ui";
-import { catalogItems } from "@/data/catalog";
+import { getLiveVisibleCatalogItems } from "@/lib/catalog-live";
 import { events, getEventPreset, getLook, looks } from "@/data/quote-presets";
 import { imagesFor, rentalImage } from "@/data/rental-images";
 import { isPhotoFirst, photosForItem } from "@/data/stock-photos";
@@ -60,6 +60,7 @@ const steps = [
 
 export default async function QuotePage(props: PageProps<"/quote">) {
   const sp = await props.searchParams;
+  const catalogItems = await getLiveVisibleCatalogItems();
   const str = (v: unknown) => (typeof v === "string" ? v : undefined);
   const list = (v: unknown) => str(v)?.split(",") ?? [];
   const ids = new Set(catalogItems.map((i) => i.id));

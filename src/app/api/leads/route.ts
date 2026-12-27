@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { getChair } from "@/data/chairs";
-import { catalogItems } from "@/data/catalog";
+import { getLiveCatalogItems } from "@/lib/catalog-live";
 import { imagesFor } from "@/data/rental-images";
 import { priceQuote } from "@/lib/catalog-types";
 import { syncToCrm } from "@/lib/crm";
@@ -162,8 +162,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please check your phone number. It should have 10 digits, like 312-555-0123." }, { status: 400 });
   }
 
-  // Quote builder picks: re-priced here from the catalog, never from numbers the browser sent.
+  // Quote builder picks: re-priced here from the catalog (with any admin price edits applied), never
+  // from numbers the browser sent.
   if (Array.isArray(body.items)) {
+    const catalogItems = await getLiveCatalogItems();
     const picks = body.items
       .slice(0, 200)
       .filter((p: unknown): p is { id: string; qty: number } => !!p && typeof (p as { id?: unknown }).id === "string")

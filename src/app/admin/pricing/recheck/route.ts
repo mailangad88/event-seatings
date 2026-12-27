@@ -2,6 +2,7 @@ import { vendors } from "@/data/vendors";
 import { checkAdmin } from "@/lib/admin-auth";
 import { chicagoDay } from "@/lib/admin-view";
 import { csvCell } from "@/lib/ledger";
+import { getLiveCatalogItems } from "@/lib/catalog-live";
 import { priceRows, recheckReasons } from "../rows";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
     return new Response("Authentication required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Beyond Chiavari admin"' } });
   }
   const vendor = new URL(request.url).searchParams.get("vendor") ?? "";
-  const rows = priceRows()
+  const rows = priceRows(await getLiveCatalogItems())
     .filter((r) => (!vendor || r.i.vendorId === vendor) && recheckReasons(r).length > 0)
     .sort((a, b) => a.i.vendorId.localeCompare(b.i.vendorId) || (a.i.priceCheckedAt ?? "").localeCompare(b.i.priceCheckedAt ?? "") || a.i.name.localeCompare(b.i.name));
   const lines = rows.map((r) => {
