@@ -23,6 +23,7 @@ import { ThumbZoom } from "./ui/ThumbZoom";
 import { postLead } from "@/lib/lead-client";
 import { trackActivity } from "@/lib/activity-client";
 import { clearList, readList, writeList } from "@/lib/quote-list";
+import { resolveItemId } from "@/lib/legacy-item-ids";
 import { SaveListByEmail } from "./SaveListByEmail";
 import { ShareQuoteLink } from "./ShareQuoteLink";
 
@@ -203,10 +204,15 @@ export function QuoteForm({
   const [restored, setRestored] = useState(false);
   useEffect(() => {
     const saved = readList();
-    const ids = Object.keys(saved.items).filter((id) => items.some((i) => i.id === id));
+    // A saved list or a shared link may still carry an old id whose slug baked in a price; resolve it to
+    // the current id so it keeps matching an item on this page.
+    const resolvedSavedItems = Object.fromEntries(
+      Object.entries(saved.items).map(([id, qty]) => [resolveItemId(id), qty]),
+    );
+    const ids = Object.keys(resolvedSavedItems).filter((id) => items.some((i) => i.id === id));
     if (ids.length) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser storage after hydration
-      setPicks((p) => ({ ...p, ...Object.fromEntries(ids.map((id) => [id, saved.items[id]])) }));
+      setPicks((p) => ({ ...p, ...Object.fromEntries(ids.map((id) => [id, resolvedSavedItems[id]])) }));
       if (saved.colours) setColours((c) => ({ ...saved.colours, ...c }));
     }
     if (!initialGuests && saved.guests) setGuests(saved.guests);

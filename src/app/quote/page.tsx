@@ -16,6 +16,7 @@ import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { readyPackages } from "@/lib/packages";
 import { seo } from "@/lib/seo";
+import { resolveItemId } from "@/lib/legacy-item-ids";
 
 export const metadata: Metadata = seo({
   title: "Event Rental Quote: Chairs, Tables, Linens & More",
@@ -69,7 +70,7 @@ export default async function QuotePage(props: PageProps<"/quote">) {
   // Old links pass chair slugs (?chairs=ghost,bentwood); catalog pages pass ids (?items=round-60).
   const initial = [
     ...list(sp.chairs).map((s) => catalogItems.find((i) => i.chairSlug === s)?.id),
-    ...list(sp.items),
+    ...list(sp.items).map(resolveItemId),
   ].filter((id): id is string => !!id && ids.has(id));
 
   const guestsParam = Math.min(5000, Math.max(0, Math.floor(Number(sp.guests) || 0)));

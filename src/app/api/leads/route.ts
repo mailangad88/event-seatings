@@ -17,6 +17,7 @@ import { spamReason } from "@/lib/lead-spam";
 import { bodyTooLarge, limitRequest } from "@/lib/rate-limit";
 import { linkVisitor, saveNewLead, trackingFields, updateLead, type Lead, type LeadKind, type NewLead } from "@/lib/store";
 import { TERMS_VERSION } from "@/lib/terms";
+import { resolveItemId } from "@/lib/legacy-item-ids";
 
 const kinds: LeadKind[] = ["quote", "waitlist", "quiz", "call", "chat", "partner"];
 
@@ -166,14 +167,14 @@ export async function POST(request: Request) {
     const picks = body.items
       .slice(0, 200)
       .filter((p: unknown): p is { id: string; qty: number } => !!p && typeof (p as { id?: unknown }).id === "string")
-      .map((p: { id: string; qty: unknown }) => ({ id: p.id, qty: Number(p.qty) }));
+      .map((p: { id: string; qty: unknown }) => ({ id: resolveItemId(p.id), qty: Number(p.qty) }));
     const quote = priceQuote(picks, catalogItems);
     // Colour choices: only keys that exist as a rendered variant of that item are kept.
     const colours = new Map<string, string>(
       body.items
         .slice(0, 200)
         .filter((p: { id?: unknown; variant?: unknown }) => typeof p?.id === "string" && typeof p?.variant === "string")
-        .map((p: { id: string; variant: string }) => [p.id, p.variant]),
+        .map((p: { id: string; variant: string }) => [resolveItemId(p.id), p.variant]),
     );
     for (const line of quote.lines) {
       const v = colours.get(line.id);
