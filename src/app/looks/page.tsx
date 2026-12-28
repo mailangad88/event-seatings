@@ -144,7 +144,7 @@ export default function LooksPage() {
             {[
               ["Pick a look", "Choose the look you saved on Instagram, Facebook or YouTube, or the one that made you stop scrolling here."],
               ["Get the board", "We email the full recipe for that look with chair pricing for your date and guest count. Free."],
-              ["15 minutes, then relax", "A quick call to fit it to your venue. On the day we deliver, place every chair and collect afterward."],
+              ["Send your date", "Tell us your venue and guest count and we'll confirm it fits. On the day our partners deliver, place every chair and collect afterward."],
             ].map(([t, d], i) => (
               <li key={t}>
                 <span className="headline text-6xl text-gold/70">0{i + 1}</span>
@@ -154,7 +154,7 @@ export default function LooksPage() {
             ))}
           </ol>
           <div className="mt-14 flex flex-wrap items-center gap-6">
-            <Link href="/book?from=looks" className="btn-primary">Book a free 15-min call</Link>
+            <Link href="/quote?from=looks" className="btn-primary">Get a free quote</Link>
             <Link href="/chairs" className="link-line">See every chair</Link>
           </div>
         </div>

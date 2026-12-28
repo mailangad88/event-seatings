@@ -76,7 +76,7 @@ export default async function IdeaPage(props: PageProps<"/party-ideas/[type]/[id
       <PageHero
         eyebrow={`${t.name} idea`}
         title={i.name}
-        intro={fullAnswer(i.summary, `Below you will find the palette, backyard and indoor setups, activities, props and the rentals for ${guests} guests with live ${site.market} prices, ready to open in the free planner.`)}
+        intro={fullAnswer(i.summary, `Below you will find the palette, backyard and indoor setups, activities, props and the rentals for ${guests} guests, ready to open in the free planner and send as a quote request.`)}
         breadcrumbs={[
           { name: "Party ideas", href: "/party-ideas" },
           { name: t.name, href: typePath(t.slug) },

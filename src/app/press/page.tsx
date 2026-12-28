@@ -56,6 +56,16 @@ const angles = [
     text: "Free calculators for tent size, tables and chairs, bar supplies and venue capacity that anyone can use or embed.",
     href: "/tools",
   },
+  {
+    title: "Why Chicago hosts are skipping the vendor phone tag",
+    text: "How one rental list and one itemized quote replaces calling five or ten separate companies for a single event.",
+    href: "/how-it-works",
+  },
+  {
+    title: "Inside a 150+ guest order",
+    text: "What changes operationally once an event crosses into Big Celebrations territory: coordinating partners, delivery windows and one point of contact.",
+    href: "/big-celebrations",
+  },
 ];
 
 const topics = [

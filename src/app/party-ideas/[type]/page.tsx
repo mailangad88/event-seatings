@@ -53,7 +53,7 @@ export default async function PartyTypePage(props: PageProps<"/party-ideas/[type
       <PageHero
         eyebrow={`${t.name} ideas`}
         title={`${t.name}: themes, setups and activities`}
-        intro={fullAnswer(t.intro, `This page lists ${list.length} ${t.single} themes, each with a palette, setups for backyards, tents and indoor rooms, activities, and the rentals it needs with live ${site.market} prices.`)}
+        intro={fullAnswer(t.intro, `This page lists ${list.length} ${t.single} themes, each with a palette, setups for backyards, tents and indoor rooms, activities, and the rentals it needs, ready to open in the free planner.`)}
         breadcrumbs={[
           { name: "Party ideas", href: "/party-ideas" },
           { name: t.name, href: typePath(t.slug) },

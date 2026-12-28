@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 const faqs: Faq[] = [
   { q: "How do I pick a party theme?", a: "Start with the format (seated dinner, cocktail party or open house), then pick a palette of three or four colours. The theme follows from the chair, linen and lighting in those colours." },
-  { q: "Can I add a theme's rentals to my quote?", a: "Yes. Every idea has a 'Plan this party' button that opens the planner with the theme selected, and you can also pick ideas on the planner's Add-ons step. Prices update for your guest count." },
-  { q: "Are the prices on these pages final?", a: "They are live rental prices for each item. Your proposal confirms availability for your date and adds delivery, setup and tax for your address." },
+  { q: "Can I add a theme's rentals to my quote?", a: "Yes. Every idea has a 'Plan this party' button that opens the planner with the theme selected, and you can also pick ideas on the planner's Add-ons step. Your list updates for your guest count." },
+  { q: "Do these pages show real prices?", a: "No. Send your list as a free quote request and we'll check it against your date, venue and our vetted partners, then send back one itemized, accurate price, usually within a business day." },
   { q: "Do you supply the props and crafts too?", a: "We rent the furniture, tableware, lighting, tents, games and equipment. Props marked DIY, such as favours, signs and craft supplies, are things you buy or make." },
 ];
 
