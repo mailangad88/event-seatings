@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkAdmin } from "@/lib/admin-auth";
-import { archiveLead, deleteLead, getLead, isLeadStatus, statusLabel, unarchiveLead, updateLead, type LeadActivity } from "@/lib/store";
+import { scoreLead } from "@/lib/lead-score";
+import { archiveLead, deleteLead, getLead, isLeadStatus, saveNewLead, statusLabel, unarchiveLead, updateLead, type Lead, type LeadActivity, type NewLead } from "@/lib/store";
 
 async function requireAdmin() {
   if (checkAdmin((await headers()).get("authorization")) !== "ok") throw new Error("Unauthorized");
@@ -16,6 +17,41 @@ const ids = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.split("
 function revalidate() {
   revalidatePath("/admin/customers");
   revalidatePath("/admin");
+}
+
+// Manually adds someone who called, texted, or was referred, instead of filling out the website form.
+// Needs just a name and one way to reach them. Never sends them anything — it only saves the record.
+export async function addCustomer(formData: FormData) {
+  await requireAdmin();
+  const name = text(formData.get("name"), 120);
+  const phone = text(formData.get("phone"), 40);
+  const email = text(formData.get("email"), 160);
+  const event_date = text(formData.get("event_date"), 10);
+  const notes = text(formData.get("notes"), 2000);
+  if (!name || !(phone || email)) redirect("/admin/customers/new?error=contact");
+
+  const now = new Date().toISOString();
+  const lead: NewLead = {
+    kind: "call",
+    source: "manual:admin",
+    name,
+    phone: phone || undefined,
+    email, // Lead.email can't be blank in the database; phone-only customers get "" until they give one.
+    event_date: event_date || undefined,
+    call_consent: !!phone,
+    email_consent: false,
+    consent_at: now,
+    status: "contacted",
+    message: notes || "Added by hand.",
+    activity: [{ at: now, type: "note", text: notes ? `Added by hand. ${notes}` : "Added by hand." }],
+  };
+  const score = scoreLead({ ...lead, id: "", created_at: now } as Lead);
+  lead.lead_score = score.grade;
+  lead.lead_score_reasons = score.reasons.join(", ");
+
+  await saveNewLead(lead);
+  revalidate();
+  redirect("/admin/customers");
 }
 
 export async function setStatus(formData: FormData) {

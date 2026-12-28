@@ -12,7 +12,7 @@ import { ago, eventLine, prettyDay } from "@/lib/admin-view";
 import { usd } from "@/lib/catalog-types";
 import { buildOutreach, prefillIntake } from "@/lib/intake";
 import { getLead, statusLabel } from "@/lib/store";
-import { saveCallScript, sendDetailsEmail } from "../../../calls/actions";
+import { saveCallScript, sendDetailsEmail } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Call script", robots: { index: false } };

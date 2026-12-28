@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       })),
       // Retired Nov 4 2026 when customer prices became our own prices.
       { source: "/how-we-work", destination: "/how-it-works", permanent: true },
+      // Retired Dec 28 2026: the call list and "new phone call" form folded into Customers.
+      { source: "/admin/calls", destination: "/admin/customers", permanent: true },
+      { source: "/admin/calls/new", destination: "/admin/customers", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

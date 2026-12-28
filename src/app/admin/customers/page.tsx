@@ -59,7 +59,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
         intro="Every customer in one list: a status you can set yourself, a note you can keep current, and a quick way to call, text or email."
         actions={
           <>
-            <Link href="/admin/calls/new" className="btn-ghost btn-sm">Add a customer who called</Link>
+            <Link href="/admin/customers/new" className="btn-primary btn-sm">Add customer</Link>
             <a href="/admin/export" className="btn-ghost btn-sm">Download CSV</a>
           </>
         }

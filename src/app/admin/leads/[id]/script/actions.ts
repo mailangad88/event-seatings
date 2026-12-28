@@ -6,12 +6,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addDays, chicagoDay } from "@/lib/admin-view";
 import { checkAdmin } from "@/lib/admin-auth";
-import { callLogText, callTitles, isCallOutcome, type CallKind } from "@/lib/call-list";
 import { changedAnswers, intakeText, parseIntakeForm, prefillIntake, splitAnswers, type Intake } from "@/lib/intake";
-import { scoreLead } from "@/lib/lead-score";
 import { log as logLine } from "@/lib/log";
 import { sendEmail } from "@/lib/notify";
-import { getLead, saveNewLead, statusLabel, updateLead, type Lead, type LeadActivity, type LeadPatch, type NewLead } from "@/lib/store";
+import { getLead, statusLabel, updateLead, type LeadActivity, type LeadPatch } from "@/lib/store";
 
 // Server Actions can be POSTed to from any URL, so each one checks the admin password itself.
 async function requireAdmin() {
@@ -19,56 +17,9 @@ async function requireAdmin() {
 }
 
 const text = (v: FormDataEntryValue | null, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const kinds: CallKind[] = ["new", "follow_up", "task", "vendor"];
-
-// Logs the outcome of a call from /admin/calls on the lead's timeline.
-// Reached: a new customer moves to Contacted, and an event call ticks its task off.
-// No answer / Left voicemail: try the customer again in 2 days. Wrong number: clear the follow-up.
-export async function logCall(formData: FormData) {
-  await requireAdmin();
-  const id = text(formData.get("id"), 64);
-  const outcome = formData.get("outcome");
-  const kind = text(formData.get("kind"), 16) as CallKind;
-  if (!isCallOutcome(outcome) || !kinds.includes(kind)) return;
-  const lead = await getLead(id);
-  if (!lead || lead.kind === "partner") return;
-
-  const key = text(formData.get("task_key"), 40);
-  const taskKey = (kind === "task" || kind === "vendor") && /^[a-z0-9+-]+$/.test(key) ? key : "";
-  const title = taskKey ? text(formData.get("task_title"), 160) : callTitles[kind as "new" | "follow_up"];
-
-  const patch: LeadPatch = {};
-  const log: Omit<LeadActivity, "at">[] = [{ type: "call", text: callLogText(kind, outcome, title) }];
-  const customer = kind !== "vendor";
-
-  if (outcome === "reached") {
-    if (customer && (lead.status ?? "new") === "new") {
-      patch.status = "contacted";
-      log.push({ type: "status", text: `Stage: ${statusLabel(lead.status)} → ${statusLabel("contacted")}` });
-    }
-    if (taskKey) {
-      patch.tasks_done = { ...(lead.tasks_done ?? {}), [taskKey]: new Date().toISOString() };
-      log.push({ type: "note", text: `Done: ${title || taskKey}` });
-    }
-  } else if (customer && (outcome === "no_answer" || outcome === "voicemail")) {
-    patch.follow_up_at = addDays(chicagoDay(), 2);
-    log.push({ type: "follow_up", text: `Follow-up set for ${patch.follow_up_at}` });
-  } else if (customer && outcome === "wrong_number" && lead.follow_up_at) {
-    patch.follow_up_at = "";
-    log.push({ type: "follow_up", text: "Follow-up cleared" });
-  }
-
-  await updateLead(id, patch, log);
-  revalidatePath("/admin/calls");
-  revalidatePath("/admin/pipeline");
-  revalidatePath("/admin/leads");
-  revalidatePath(`/admin/leads/${id}`);
-  revalidatePath("/admin");
-  revalidatePath("/admin/week");
-}
 
 function revalidateLead(id: string) {
-  for (const p of ["/admin/calls", "/admin/pipeline", "/admin/leads", "/admin/customers", "/admin", "/admin/week", `/admin/leads/${id}`, `/admin/leads/${id}/script`]) revalidatePath(p);
+  for (const p of ["/admin/pipeline", "/admin/leads", "/admin/customers", "/admin", "/admin/week", `/admin/leads/${id}`, `/admin/leads/${id}/script`]) revalidatePath(p);
 }
 
 // True when Supabase refused the write because supabase/schema.sql hasn't been re-run (no leads.intake yet).
@@ -122,49 +73,6 @@ export async function saveCallScript(formData: FormData) {
   }
   revalidateLead(id);
   redirect(`/admin/leads/${id}/script?saved=1`);
-}
-
-// Someone phoned in. Creates a lead from the call script so it shows in the pipeline like any form.
-export async function createCallLead(formData: FormData) {
-  await requireAdmin();
-  const answers = parseIntakeForm(formData);
-  const { core, extra } = splitAnswers(answers);
-  const name = String(core.name ?? "");
-  const phone = String(core.phone ?? "");
-  const email = String(core.email ?? "");
-  if (!name && !phone && !email) redirect("/admin/calls/new?error=contact");
-
-  const now = new Date().toISOString();
-  const notes = intakeText(answers);
-  const lead: NewLead = {
-    kind: "call",
-    source: "phone:inbound",
-    name: name || undefined,
-    phone: phone || undefined,
-    // The database needs an email. Phone-only callers get a blank one until they give it.
-    email,
-    event_type: String(core.event_type ?? "") || undefined,
-    event_date: String(core.event_date ?? "") || undefined,
-    guest_count: core.guest_count ? Number(core.guest_count) : undefined,
-    city: String(core.city ?? "") || undefined,
-    venue: String(core.venue ?? "") || undefined,
-    follow_up_at: String(core.follow_up_at ?? "") || undefined,
-    // They called us, so calling back is fine. Marketing email waits until they agree to it.
-    call_consent: true,
-    email_consent: false,
-    consent_at: now,
-    status: "contacted",
-    message: notes ? `Taken by phone:\n${notes}` : "Taken by phone.",
-    intake: { answers: extra, saved_at: now, calls: 1 },
-    activity: [{ at: now, type: "call", text: "Phone call logged with the call script." }],
-  };
-  const score = scoreLead({ ...lead, id: "", created_at: now } as Lead);
-  lead.lead_score = score.grade;
-  lead.lead_score_reasons = score.reasons.join(", ");
-
-  const { lead: saved } = await saveNewLead(lead, { id: text(formData.get("submission_id"), 64) });
-  revalidateLead(saved.id);
-  redirect(`/admin/leads/${saved.id}/script?saved=new`);
 }
 
 // Sends the "a few quick questions" email from the call script and logs it on the timeline.
