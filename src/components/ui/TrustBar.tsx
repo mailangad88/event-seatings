@@ -4,7 +4,7 @@ import { Icon, type IconName } from "./Icon";
 const items: { icon: IconName; title: string; text: string }[] = [
   { icon: "quote", title: "One quote for everything", text: "Chairs, tables, linens and dishes on one list" },
   { icon: "truck", title: "Coordinated delivery", text: `Through vetted partners across ${site.market} and the suburbs` },
-  { icon: "shield", title: "Nothing hidden", text: "Every item priced in your free quote. No separate booking fee" },
+  { icon: "shield", title: "Nothing hidden", text: "One itemized quote, with no separate booking fee" },
   { icon: "chat", title: "One point of contact", text: "From your first question to pickup" },
 ];
 
