@@ -1,5 +1,5 @@
 // The call script: the same questions, in the same order, for every customer we talk to.
-// Used on /admin/leads/<id>/script (a lead that came in from a form) and /admin/calls/new (someone who phoned).
+// Used on /admin/leads/<id>/script for a lead that came in from a form or was added by hand.
 //
 // Answers that already sit on the lead (name, date, guests, city...) are filled in from the lead's own columns,
 // so the script edits those columns directly. Everything else is saved in leads.intake (jsonb).

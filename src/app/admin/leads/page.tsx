@@ -80,7 +80,7 @@ export default async function LeadsPage(props: PageProps<"/admin/leads">) {
           <h1 className="display-2 mt-1">Lead pipeline</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/admin/calls/new" className="btn-primary btn-sm">New phone call</Link>
+          <Link href="/admin/customers/new" className="btn-primary btn-sm">Add customer</Link>
           <a href="/admin/export" className="btn-ghost btn-sm">Download CSV</a>
         </div>
       </div>

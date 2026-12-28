@@ -4,7 +4,8 @@ import type { Lead, VendorPartner } from "./store";
 import { chicagoDay, prettyDay, stage } from "./admin-view";
 import { allTasks } from "./event-tasks";
 
-// Today's call list behind /admin/calls: who to phone, why, and what to say. Pure, so the Today page can show a count.
+// Who's due a call today and why. The dedicated call-list page was retired (Dec 28); this now only powers the
+// "calls to make" count on the dashboard and the call-outcome options on a lead's own page.
 //
 // Order: new customers who left a number and haven't heard from us, then follow-ups due today or overdue, then
 // event calls from lib/event-tasks.ts (customer calls first, rental partner calls last).
