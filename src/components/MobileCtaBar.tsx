@@ -8,9 +8,14 @@ import { track } from "@/lib/analytics";
 // Item pages (add to quote), /looks/* (get this look), /quote (continue) and the admin have their own.
 const hidden = [/^\/quote/, /^\/admin/, /^\/embed/, /^\/rentals\/[^/]+\/[^/]+/, /^\/looks\/[^/]+/, /^\/book/, /^\/partners/];
 
+// The call button only earns a spot here for Big Celebrations (150+ guests) and corporate/gala
+// events; every other page is quote-only.
+const callFirstRoutes = [/^\/big-celebrations/, /^\/events\/corporate-events/, /^\/events\/galas-fundraisers/];
+
 export function MobileCtaBar() {
   const pathname = usePathname() ?? "/";
   if (hidden.some((r) => r.test(pathname))) return null;
+  const showCall = callFirstRoutes.some((r) => r.test(pathname));
   return (
     <>
       {/* Keeps the footer's last links clear of the bar. */}
@@ -23,13 +28,15 @@ export function MobileCtaBar() {
         >
           Get a free quote
         </Link>
-        <Link
-          href="/book"
-          className="btn-ghost btn-sm"
-          onClick={() => track("cta_click", { cta: "mobile_bar_call", page: pathname })}
-        >
-          Book a call
-        </Link>
+        {showCall && (
+          <Link
+            href="/book"
+            className="btn-ghost btn-sm"
+            onClick={() => track("cta_click", { cta: "mobile_bar_call", page: pathname })}
+          >
+            Book a call
+          </Link>
+        )}
       </nav>
     </>
   );

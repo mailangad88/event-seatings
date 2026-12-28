@@ -38,7 +38,7 @@ const needs: { id: string; name: string; blurb: string }[] = [
 ];
 
 const doForYou = [
-  { icon: "quote" as const, title: "One written quote", text: "Every item priced out for you, with delivery, setup, damage waiver and tax shown." },
+  { icon: "quote" as const, title: "One written quote", text: "One itemized quote for your whole event, with delivery, setup, damage waiver and tax shown." },
   { icon: "phone" as const, title: "We check every item", text: "We check your date for every item on your list and suggest swaps if something is booked." },
   { icon: "calendar" as const, title: "Times lined up", text: "Tent first, then floor, then tables and chairs, then linens. Pickup times that fit your venue's rules." },
   { icon: "list" as const, title: "Changes handled", text: `Guest count went up by 40? Tell us once. We update your order until ${termsPolicy.changeCutoffDays} days out.` },

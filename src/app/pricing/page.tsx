@@ -125,7 +125,6 @@ export default function PricingPage() {
         actions={
           <>
             <Link href="/quote?from=pricing" className="btn-primary">Get my free all-in quote</Link>
-            <Link href="/book?from=pricing" className="btn-ghost">Book a free call</Link>
           </>
         }
         media={<Figure {...scenes.midnightLongTable} ratio="4/5" priority sizes="(max-width: 1024px) 100vw, 40vw" className="mx-auto max-w-md" />}

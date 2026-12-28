@@ -107,7 +107,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
               <Link href="/quote?from=local-page" className="btn-primary">
                 Get a free quote
               </Link>
-              <CallButton label="Or book a free call" className="link-line" />
+              {CALL_FIRST_EVENTS.has(ev.slug) && <CallButton label="Or book a free call" className="link-line" />}
             </div>
             <LaunchOffer from={`events-${ev.slug}`} />
           </div>

@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { DecoFrame } from "@/components/DecoFrame";
 import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs } from "@/components/geo/Breadcrumbs";
-import { CallButton, CallCta } from "@/components/geo/CallCta";
+import { CallCta } from "@/components/geo/CallCta";
 import { JsonLd } from "@/components/geo/JsonLd";
 import {
   countyOf,
@@ -134,7 +134,6 @@ export default function AreasPage() {
               <Link href="/quote?from=local-page" className="btn-primary">
                 Get a free quote
               </Link>
-              <CallButton label="Or book a free call" className="link-line" />
             </div>
             <DecoFrame label="Areas we serve" className="mt-14">
               <AreaMap />
