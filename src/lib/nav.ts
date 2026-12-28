@@ -2,6 +2,7 @@
 // (src/data/catalog-products.ts) so the menu always matches /rentals/<id>.
 import type { IconName } from "@/components/ui/Icon";
 import { categories, type CategoryId } from "@/data/catalog-products";
+import { customerAccountsEnabled } from "./account-auth";
 import { priceComparisonPagesEnabled } from "./price-pages";
 import type { MenuTone } from "./menu-style";
 
@@ -115,7 +116,9 @@ export const menus: Menu[] = [
           { href: "/tools/rental-calculator", label: "Rental calculator", blurb: "Guest count in, full list out", icon: "chart" },
           { href: "/my-events", label: "My events", blurb: "Countdown and dated checklist", icon: "calendar" },
           { href: "/tools", label: "All free tools", blurb: "Calculators and checklists", icon: "sliders" },
-          { href: "/account", label: "Your account", blurb: "Orders, deliveries, payments, messages", icon: "users" },
+          ...(customerAccountsEnabled()
+            ? [{ href: "/account", label: "Your account", blurb: "Orders, deliveries, payments, messages", icon: "users" as const }]
+            : []),
         ],
       },
     ],
