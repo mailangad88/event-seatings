@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { buildAlerts, countAlerts } from "./admin-alerts";
+import { listDismissedAlertIds } from "./admin-alert-dismissals";
 import { chicagoDay, stage } from "./admin-view";
 import { buildCallList } from "./call-list";
 import { listReviews } from "./reviews";
@@ -11,13 +12,14 @@ import { listVendorApplications } from "./vendor-applications";
 // Wrapped in React cache(), so the layout and the page share one database round per request.
 export const adminSnapshot = cache(async () => {
   const today = chicagoDay();
-  const [leads, partners, applications, reviews] = await Promise.all([
+  const [leads, partners, applications, reviews, dismissed] = await Promise.all([
     listLeads(),
     listPartners(),
     listVendorApplications().catch(() => []),
     listReviews().catch(() => []),
+    listDismissedAlertIds(),
   ]);
-  const alerts = buildAlerts({ leads, partners, applications, reviews, today });
+  const alerts = buildAlerts({ leads, partners, applications, reviews, today }).filter((a) => !dismissed.has(a.id));
   return {
     today,
     leads,
