@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/public-files.mjs && npm run build:search-index",
+    "predev": "tsx scripts/sync-catalog-overrides.ts && node scripts/public-files.mjs && npm run build:search-index",
     "dev": "next dev",
-    "prebuild": "node scripts/public-files.mjs && npm run build:search-index",
+    "prebuild": "tsx scripts/sync-catalog-overrides.ts && node scripts/public-files.mjs && npm run build:search-index",
     "build:search-index": "tsx scripts/build-search-index.ts",
     "build": "next build",
     "start": "next start",

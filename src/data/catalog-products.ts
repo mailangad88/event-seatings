@@ -3,6 +3,8 @@
 // and the quote builder. `estimate` is a Chicago-market vendor price used only when no
 // partner vendor publishes a price for the item (see src/data/catalog.ts).
 
+import { readCatalogSync } from "@/lib/catalog-sync-read";
+
 export type CategoryId =
   | "chairs"
   | "tables"
@@ -411,8 +413,14 @@ export const categories: Category[] = [
   },
 ];
 
-/** Categories shown sitewide at launch. Set `active: false` on a category above to hide it without deleting its data. */
-export const activeCategories: Category[] = categories.filter((c) => c.active !== false);
+/**
+ * Categories shown sitewide at launch. Set `active: false` on a category above to hide it without
+ * deleting its data — or, once scripts/sync-catalog-overrides.ts has run, flip it live from
+ * /admin/catalog's category toggle and redeploy; the synced override here wins over the code
+ * default above, but only ever an on/off flag, nothing else about a category comes from Blob.
+ */
+const categorySync = readCatalogSync().categories;
+export const activeCategories: Category[] = categories.filter((c) => (categorySync[c.id] ?? c.active) !== false);
 
 const P = (
   id: string,
