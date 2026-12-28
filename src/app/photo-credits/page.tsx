@@ -32,8 +32,8 @@ export default function PhotoCreditsPage() {
         <p className="eyebrow">Credits</p>
         <h1 className="display-1 mt-6">Photo credits</h1>
         <p className="mt-6 text-lg leading-8">
-          Alongside our 3D renders, {site.name} shows real photos of event rentals in use so you can picture your day. These
-          photos come from photographers on{" "}
+          Alongside the representative images we make to show each item&rsquo;s style, {site.name} shows real photos of
+          event rentals in use so you can picture your day. These photos come from photographers on{" "}
           <a href={UNSPLASH_URL} className="link-line" rel="noopener">
             Unsplash
           </a>{" "}
@@ -45,11 +45,12 @@ export default function PhotoCreditsPage() {
         </p>
         <p className="mt-4 text-muted">
           They are marked &ldquo;Example photo&rdquo; because they show the type of item, not the
-          exact piece you&rsquo;ll get. Want to see the actual piece? Ask in your{" "}
+          exact piece you&rsquo;ll get. Catalog images marked &ldquo;Representative image&rdquo; work the same way: they
+          show the style, not a photo of the exact piece. Want to see the actual piece? Ask in your{" "}
           <Link href="/quote?from=photo-credits" className="link-line">
             quote request
           </Link>{" "}
-          and we&rsquo;ll send photos of the actual items.
+          and we&rsquo;ll send real photos from the partner fulfilling your order.
         </p>
       </div>
       <ul className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
