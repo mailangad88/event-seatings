@@ -6,7 +6,7 @@
 //   "tent rental naperville", "table and chair rentals evanston", "bounce house rental aurora",
 //   "party rentals oak park", "event rentals near me", "how much does a tent rental cost in chicago".
 
-import type { CategoryId } from "./catalog-products";
+import { activeCategories, type CategoryId } from "./catalog-products";
 
 export const LOCAL_RENTALS_UPDATED = "2026-11-03";
 
@@ -292,6 +292,10 @@ export const localCategories: LocalCategory[] = [
     },
   },
 ];
+
+const activeCategoryIds = new Set(activeCategories.map((c) => c.id));
+/** Local category pages only for categories active at launch (src/data/catalog-products.ts). */
+export const activeLocalCategories: LocalCategory[] = localCategories.filter((c) => activeCategoryIds.has(c.id));
 
 export const getLocalCategory = (slug: string) => localCategories.find((c) => c.slug === slug);
 export const localCategoryPath = (areaSlug: string, c: Pick<LocalCategory, "slug">) => `/party-rentals/${areaSlug}/${c.slug}`;

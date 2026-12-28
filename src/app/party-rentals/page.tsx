@@ -4,14 +4,14 @@ import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs, FaqList, Figure, JsonLd, QuoteCta, Section } from "@/components/ui";
 import { visibleCatalogItems } from "@/data/catalog";
 import { type Location } from "@/data/geo";
-import { areaRentalsPath, localAreas as locations, localCategories, localCategoryPath } from "@/data/local-rentals";
+import { activeLocalCategories, areaRentalsPath, localAreas as locations, localCategoryPath } from "@/data/local-rentals";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 
 export const metadata: Metadata = seo({
   title: "Party Rentals Near You: Chicago and Suburbs by Town",
-  description: `Party and event rentals in ${locations.length} Chicago neighborhoods and suburbs: tents, tables, linens, dance floors, bounce houses and more, with local prices and one free quote.`,
+  description: `Party and event rentals in ${locations.length} Chicago neighborhoods and suburbs: tents, tables, linens, dance floors, lighting and more, with local prices and one free quote.`,
   alternates: { canonical: "/party-rentals" },
 });
 
@@ -58,7 +58,7 @@ export default function PartyRentalsHub() {
               </h1>
               <p className="lede mt-6 max-w-2xl" data-answer>
                 {site.name} arranges party and event rentals across {locations.length} Chicago neighborhoods and suburbs:
-                tents, tables, chairs, linens, dance floors, bounce houses, lighting and more, {visibleCatalogItems.length.toLocaleString()} items
+                tents, tables, chairs, linens, dance floors, lighting and more, {visibleCatalogItems.length.toLocaleString()} items
                 . Pick your town to see local prices, venue notes and delivery tips, then send one free quote.
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function PartyRentalsHub() {
                   <li key={l.slug} className="py-3">
                     <Link href={areaRentalsPath(l.slug)} className="font-medium hover:text-gold">Party rentals in {l.name}</Link>
                     <p className="mt-1 text-xs text-muted">
-                      {localCategories.slice(0, 4).map((c, i) => (
+                      {activeLocalCategories.slice(0, 4).map((c, i) => (
                         <span key={c.slug}>
                           {i > 0 && " · "}
                           <Link href={c.thin ? `/rentals/${c.id}` : localCategoryPath(l.slug, c)} className="hover:text-gold">{c.label.split(" ")[0]}</Link>

@@ -11,7 +11,7 @@ import { looks } from "@/data/looks";
 import { coverImage, downloads } from "@/data/downloads";
 import { families } from "@/lib/guide-content";
 import { GUIDES_UPDATED } from "@/lib/planning";
-import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, costCategories, costPath, localCategories, localCategoryPath } from "@/data/local-rentals";
+import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, costCategories, costPath, activeLocalCategories, localCategoryPath } from "@/data/local-rentals";
 import { site } from "@/lib/site";
 import { isVendorPage } from "@/lib/vendor-pages";
 import { ideaPath, ideas, PARTY_IDEAS_UPDATED, partyTypes, typePath } from "@/data/party-ideas";
@@ -113,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const localPages = [
     { url: `${site.url}/party-rentals`, priority: 0.8, lastModified: LOCAL_RENTALS_UPDATED },
     ...localAreas.map((l) => ({ url: `${site.url}${areaRentalsPath(l.slug)}`, priority: 0.75, lastModified: LOCAL_RENTALS_UPDATED })),
-    ...localAreas.flatMap((l) => localCategories.filter((c) => !c.thin).map((c) => ({ url: `${site.url}${localCategoryPath(l.slug, c)}`, priority: 0.6, lastModified: LOCAL_RENTALS_UPDATED }))),
+    ...localAreas.flatMap((l) => activeLocalCategories.filter((c) => !c.thin).map((c) => ({ url: `${site.url}${localCategoryPath(l.slug, c)}`, priority: 0.6, lastModified: LOCAL_RENTALS_UPDATED }))),
     ...(priceComparisonPagesEnabled()
       ? [
           { url: `${site.url}/rental-cost`, priority: 0.75, lastModified: LOCAL_RENTALS_UPDATED },

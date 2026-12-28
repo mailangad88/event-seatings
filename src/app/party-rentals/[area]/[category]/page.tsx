@@ -15,7 +15,7 @@ import {
   getLocalCategory,
   localAreas,
   guestRows,
-  localCategories,
+  activeLocalCategories,
   localCategoryPath,
   settingKind,
   costPath,
@@ -37,7 +37,7 @@ const PREBUILT_AREAS = new Set([
 export function generateStaticParams() {
   return localAreas
     .filter((l) => PREBUILT_AREAS.has(l.slug))
-    .flatMap((l) => localCategories.filter((c) => !c.thin).map((c) => ({ area: l.slug, category: c.slug })));
+    .flatMap((l) => activeLocalCategories.filter((c) => !c.thin).map((c) => ({ area: l.slug, category: c.slug })));
 }
 
 type Props = { params: Promise<{ area: string; category: string }> };
@@ -67,7 +67,7 @@ function pick(items: CatalogItem[], n: number, seed: string): CatalogItem[] {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const d = await load(props);
-  if (!d || d.lc.thin) return {};
+  if (!d || d.lc.thin || d.cat.active === false) return {};
   const { loc, lc, cat, place, items } = d;
   const path = localCategoryPath(loc.slug, lc);
   // cat.name (e.g. "Concessions") instead of the longer lc.label keeps most titles under fitTitle's
@@ -87,7 +87,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function AreaCategoryPage(props: Props) {
   const d = await load(props);
   if (!d) notFound();
-  if (d.lc.thin) redirect(areaRentalsPath(d.loc.slug));
+  if (d.lc.thin || d.cat.active === false) redirect(areaRentalsPath(d.loc.slug));
   const { loc, lc, cat, items, place } = d;
   const path = localCategoryPath(loc.slug, lc);
   const url = `${site.url}${path}`;
@@ -95,7 +95,7 @@ export default async function AreaCategoryPage(props: Props) {
   const shown = pick(items, 6, loc.slug);
   const rows = guestRows(lc);
   const nearby = loc.nearby.flatMap((s) => localAreas.find((l) => l.slug === s) ?? []);
-  const others = localCategories.filter((c) => c.slug !== lc.slug);
+  const others = activeLocalCategories.filter((c) => c.slug !== lc.slug);
   const lower = lc.label.toLowerCase();
 
   // Direct answer for answer engines: 40-60 words, every number computed from the catalog.
@@ -104,7 +104,7 @@ export default async function AreaCategoryPage(props: Props) {
   // Settings in this area with what changes for this category there.
   const settings = loc.settings.map((s) => ({ ...s, tip: lc.tips[settingKind(s.name)] }));
   // Two delivery notes for the area, rotated by category so sibling pages differ.
-  const k = localCategories.indexOf(lc);
+  const k = activeLocalCategories.indexOf(lc);
   const logistics = [loc.logistics[k % loc.logistics.length], loc.logistics[(k + 1) % loc.logistics.length]];
   // Two paragraphs of local copy, also rotated by category, so area pages for the same category don't read alike.
   const story = loc.story[k % loc.story.length];
