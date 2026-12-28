@@ -66,6 +66,15 @@ export function toPublicItem(i: CatalogItem): PublicItem {
 // estimate — see PublicItem/toPublicItem callers and the public /rentals and /chairs pages.
 export const MARKUP = 0.4;
 
+// Angad, Dec 27-28 2026: no customer may see a price by themselves anywhere, including per-item
+// prices, running quote totals and the catalog/package pages — admin prices every request and sends
+// it back as a quote. This flag is the single switch for that: false hides every per-item price and
+// running total in the catalog, packages and quote builder (see RentalCard/PriceBars in
+// src/components/rentals/parts.tsx and the first-booking-offer gate in src/lib/offers.ts). The
+// underlying price fields and calculations (toPublicItem, customerPrice, priceQuote) are untouched
+// so flipping this back to true brings live pricing straight back, with no data model changes.
+export const SHOW_LIVE_PRICING = false;
+
 const cents = (n: number) => Math.round(n * 100) / 100;
 
 // `eventDate` minus `n` days, as a YYYY-MM-DD string. UTC noon arithmetic sidesteps DST.

@@ -12,7 +12,7 @@ It scans `src/` and `content/` for the banned phrases below and fails if it find
 
 ## The rules
 
-1. **Say what happens, in plain words.** "We check your date with local rental companies" beats "We coordinate with our vetted vendor network."
+1. **Say what happens, in plain words.** "We check your date with our vetted Chicago rental partners" beats "We coordinate with our ecosystem of best-in-class vendors." ("Vetted" is fine; Angad uses it himself.)
 2. **Headings describe the section.** "How booking works", "Planning guides", "Browse by category". Not slogans like "Plan smarter" or "Every rental, one place".
 3. **No slogan tricks.** Avoid "X, not Y" taglines ("Plan in minutes, not phone calls"), three-beat fragments ("One list. One quote. Every rental handled."), "No X. No Y. Just Z.", and cute labels that need a second read ("Real humans").
 4. **No hype adjectives.** Describe the thing instead: "padded velvet seat" instead of "a touch of luxury".
@@ -28,7 +28,6 @@ It scans `src/` and `content/` for the banned phrases below and fails if it find
 | Don't write | Write instead |
 | --- | --- |
 | real humans, real people | talk to us, a person on our team |
-| vetted vendors | established local rental companies |
 | seamless, effortless, hassle-free, stress-free, worry-free | easy, simple, or say what we do for them |
 | elevate, elevated | dress up, make it look finished |
 | curated | picked, chosen |

@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How does pricing work?",
-    a: "Pick any item and quantity you need and send it to us as a free request. We check your date and send back one itemized quote, usually within a business day: our own per-piece or per-set rental price, no separate booking fee, plus delivery, setup, damage waiver and tax. A 20% deposit reserves your date, with the rest paid in stages before your event.",
+    a: "Pick any item and quantity you need and send it to us as a free request. We check it against delivery distance, venue access, tent staking and setup, and date availability with our vetted partners, then send back one accurate, date-verified quote, usually within a business day, itemized with no separate booking fee or surprise add-ons: our own per-piece or per-set rental price, plus delivery, setup, damage waiver and tax. A 20% deposit reserves your date, with the rest paid in stages before your event.",
   },
   {
     q: "Do I pay anything to get a quote?",
@@ -61,17 +61,18 @@ export default function Home() {
             <p className="eyebrow">
               <Icon name="pin" size={14} /> Event rentals in Chicago and the suburbs
             </p>
-            <h1 className="display-1 mt-5">Rent everything for your event in one quote</h1>
+            <h1 className="display-1 mt-5">Skip the 10 phone calls. Build one list, get one quote.</h1>
             <p className="lede mt-6 max-w-xl" data-answer>
-              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs. Pick
-              what you need and get your price in one free quote. We handle delivery, setup and pickup, and
-              there&apos;s no separate booking fee.
+              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs, all in
+              one place. Build your whole rental list, send it once, and we check it against our vetted Chicago
+              partners and send back one itemized quote and a single invoice, usually within a business day.
+              No separate booking fee.
             </p>
             <div className="cta-row mt-8 items-center">
               <Link href="/quote?from=home-hero" className="btn-primary btn-lg">
-                Get a free quote <Icon name="arrow" size={18} />
+                Request your free quote <Icon name="arrow" size={18} />
               </Link>
-              <Link href="/rentals" className="link-line">Or browse rentals</Link>
+              <Link href="/rentals" className="link-line">Or build your rental list</Link>
             </div>
             <LaunchOffer from="brand-home" />
           </div>
@@ -143,8 +144,8 @@ export default function Home() {
             <span className="eyebrow">150 to 400 guests</span>
             <span className="display-2 mt-3 block">Planning a big wedding, sangeet or quinceañera?</span>
             <span className="lede mt-4 block">
-              Big celebrations need chairs, tables, linens, a tent and more. We put it all on one order, line up delivery
-              times and check every delivery on the day.
+              Big celebrations need chairs, tables, linens, a tent and more. We put it all on one order and line up
+              delivery times with our vetted Chicago partners, with one point of contact from quote to pickup.
             </span>
             <span className="link-line mt-6 inline-flex">
               How we handle big celebrations <Icon name="arrow" size={16} />
@@ -163,12 +164,12 @@ export default function Home() {
         action={<Link href="/how-it-works" className="link-line">More detail <Icon name="arrow" size={16} /></Link>}
       >
         <StepFlow
-          caption={`How booking event rentals with ${site.name} works: pick your rentals, send a free request, we confirm your date, then everything is delivered, set up and collected.`}
+          caption={`How booking event rentals with ${site.name} works: build one list, send your date and location, get one all-in quote, then coordinated delivery and pickup.`}
           steps={[
-            { icon: "search", title: "Pick your rentals", text: "Browse by category or start from a package." },
-            { icon: "quote", title: "Send a free request", text: "No payment, no commitment." },
-            { icon: "users", title: "We confirm it", text: "We check your date and send a written quote." },
-            { icon: "truck", title: "Delivered & set up", text: "Dropped off, set up and picked up after." },
+            { icon: "search", title: "Build one list", text: "Browse all categories or start from a guest-count package." },
+            { icon: "quote", title: "Send your date & location", text: "Takes minutes. No calling around to multiple vendors." },
+            { icon: "users", title: "Get one all-in quote", text: "We check availability with vetted partners, usually within a business day." },
+            { icon: "truck", title: "Coordinated delivery & pickup", text: "Book with a deposit; our partners deliver, set up and pick up." },
           ]}
         />
       </Section>

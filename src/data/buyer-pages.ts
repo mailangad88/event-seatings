@@ -362,8 +362,8 @@ export const buyerPages: BuyerPage[] = [
       caption: "How the two routes compare. Our terms are from /booking-promise and /how-it-works.",
       head: ["", "Calling several stores", "One order with Beyond Chiavari"],
       rows: [
-        ["Price", "Each store's price", "Our price for each item, shown on the site"],
-        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "Live prices on 2,500+ items"],
+        ["Price", "Each store's price", "Our price for each item, itemized in your free quote"],
+        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "A full itemized quote, usually within one business day"],
         ["Categories per quote", "What that store carries", "19 categories on one list"],
         ["Contacts", "One per store", "One person"],
         ["If an item falls through", "You find a replacement", "Same or better at the agreed price, or a refund (Booking Promise)"],
@@ -472,10 +472,10 @@ export const buyerPages: BuyerPage[] = [
       { q: "Can I buy a few chairs and rent the rest?", a: "Yes. Some venues and churches buy enough chairs for their everyday seating and rent extras only for larger events, which keeps storage small while still covering peak attendance." },
       { q: "Does the break-even change by chair style?", a: "Yes. Basic folding chairs are cheap to buy and rent, so they break even sooner. Specialty chairs cost much more to buy, so even frequent hosts often keep renting those and only buy the plain chairs they use every time." },
     ],
-    cta: { title: "Price chairs for your date", text: "See current rental prices for every chair style in Chicago." },
+    cta: { title: "Price chairs for your date", text: "Build your list and get your exact price in a free quote." },
     related: [
       { href: "/rentals/chairs", label: "Chair rentals" },
-      { href: "/chair-rental-cost", label: "Chair rental cost guides" },
+      { href: "/quote", label: "Get a free quote" },
       { href: "/tools/rental-calculator", label: "Rental quantity calculator" },
     ],
   },

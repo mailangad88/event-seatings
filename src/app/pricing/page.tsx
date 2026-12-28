@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { CallCta } from "@/components/CallCta";
 import { Callout, FaqList, Figure, Icon, JsonLd, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
 import { DEPOSIT_LABEL, PAYMENT_SCHEDULE, usd } from "@/lib/catalog-types";
-import { DAMAGE_WAIVER } from "@/lib/fees";
+import { DAMAGE_WAIVER, ORDER_MINIMUM } from "@/lib/fees";
 import { readyPackages } from "@/lib/packages";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
@@ -70,7 +70,11 @@ const faqs: Faq[] = [
   },
   {
     q: "Are the prices in my quote final?",
-    a: "They're our prices for a one-day rental. Your written quote confirms them for your date, with delivery and setup worked out for your venue. Once you pay the deposit, the item prices on your quote are locked.",
+    a: "Yes, once we send it. Your written quote is checked against your date and venue before it goes out, so it's an accurate number from the start, not a placeholder. Once you pay the deposit, the item prices on your quote are locked.",
+  },
+  {
+    q: "Why does my quote take a day instead of showing instantly?",
+    a: "Because a real number depends on things a page can't know on its own: how far delivery is from your venue, whether there are stairs or a loading dock, whether a tent needs staking or ballast, and whether your date is actually open. We check all of that before we send your quote, so the number you get is accurate and date-verified, not a rough guess with surprises added later.",
   },
   {
     q: "What if an item isn't available for my date?",
@@ -78,7 +82,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a minimum order?",
-    a: "No. There's no minimum order with us. Order exactly what you need, and delivery is priced for your order size and address.",
+    a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. We still take smaller requests: send your list and we'll tell you what's possible for your order and address.`,
   },
   {
     q: "Do I need to call around and compare prices?",
@@ -199,10 +203,10 @@ export default function PricingPage() {
             ))}
           </ul>
           <Callout kind="check" title="We're new, and we say so">
-            {site.name} started in 2026. That&apos;s why every price is on the site, every quote is in writing, and your deposit is
+            {site.name} started in 2026. That&apos;s why every quote is written out in full before you pay anything, and your deposit is
             refundable for {PAYMENT_SCHEDULE.refundHours} hours. Read the full <Link href="/booking-promise" className="link">Booking Promise</Link>,
             see <Link href="/how-it-works" className="link">how booking works</Link>, or browse{" "}
-            <Link href="/rentals" className="link">every rental and its price</Link>.
+            <Link href="/rentals" className="link">every rental we can bring to your event</Link>.
           </Callout>
         </div>
       </Section>

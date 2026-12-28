@@ -21,7 +21,7 @@ const BANNED = [
   [/\b(look no further|say goodbye to|got you covered)\b/i, "cut it"],
   [/\b(delve|deep dive|dive in|tapestry|testament to|game[- ]changer|next level|unparalleled|world[- ]class|best[- ]in[- ]class|cutting[- ]edge|synergy)\b/i, "cut it"],
   [/\belevate your\b|\ba touch of (luxury|glamour|elegance|class)\b/i, "describe the thing"],
-  [/\b(vetted|pre-qualified|acquisition cost|long-tail|answer engines?)\b/i, "plain words: established, customers, orders"],
+  [/\b(pre-qualified|acquisition cost|long-tail|answer engines?)\b/i, "plain words: established, customers, orders"],
 ];
 
 const VISIBLE_JSON_KEYS = /"(alt|caption|title|text|intro|description|summary|q|a|answer|blurb|label|note|why|tip|body)"\s*:\s*"((?:[^"\\]|\\.)*)"/g;

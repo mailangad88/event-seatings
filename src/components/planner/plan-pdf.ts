@@ -118,7 +118,7 @@ export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { inpu
   heading("Next steps");
   text("1. We confirm availability and delivery for your date within one business day.", 10);
   text("2. Approve your proposal to reserve your rentals.", 10);
-  text("3. Send your final guest count about a week before; we deliver, set up and pick up.", 10);
+  text("3. Send your final guest count about a week before; our vetted partners deliver, set up and pick up.", 10);
   y += 6;
   text(`Questions? ${site.email}${site.phone ? ` · ${site.phone}` : ""} · ${site.url.replace(/^https?:\/\//, "")}/book`, 10, gold, "bold");
 
