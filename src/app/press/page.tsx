@@ -2,6 +2,7 @@ import Link from "@/components/Link";
 import { FaqList, Figure, JsonLd, PageHero, Section } from "@/components/ui";
 import { catalogItems } from "@/data/catalog";
 import { PRICE_INDEX_SLUG, priceIndex, priceIndexCompanies } from "@/data/price-index";
+import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 import { scenes } from "@/lib/scenes";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -20,7 +21,7 @@ const avgGap = Math.round(priceIndex.reduce((s, r) => s + r.gapPct, 0) / priceIn
 const pressMail = `mailto:${site.email}?subject=Press%20question`;
 
 const facts: [string, string][] = [
-  ["What we are", `A Chicago-area event rental company. Hosts build one quote for chairs, tables, linens, dinnerware, tents and more, and we handle delivery, setup and pickup.`],
+  ["What we are", `A Chicago-area event rental company. Hosts build one quote for chairs, tables, linens, dinnerware, tents and more, and we coordinate delivery, setup and pickup through our vetted Chicago rental partners.`],
   ["Based in", `${site.city}, serving Chicago and the suburbs`],
   ["Started", "2026"],
   ["Founder", site.owner.name],
@@ -31,16 +32,20 @@ const facts: [string, string][] = [
 ];
 
 const angles = [
-  {
-    title: "Why the same rental chair costs twice as much across town",
-    text: `Our price index compares ${priceIndex.length} items at ${priceIndexCompanies} Chicago-area rental companies. On average the highest price is ${avgGap}% above the lowest for the same item.`,
-    href: PRICE_INDEX_SLUG,
-  },
-  {
-    title: "What a backyard party for 100 really costs in Chicago",
-    text: "Item-by-item rental costs, plus the delivery, setup, damage waiver and tax that most people forget to budget for.",
-    href: "/rental-cost",
-  },
+  ...(priceComparisonPagesEnabled()
+    ? [
+        {
+          title: "Why the same rental chair costs twice as much across town",
+          text: `Our price index compares ${priceIndex.length} items at ${priceIndexCompanies} Chicago-area rental companies. On average the highest price is ${avgGap}% above the lowest for the same item.`,
+          href: PRICE_INDEX_SLUG,
+        },
+        {
+          title: "What a backyard party for 100 really costs in Chicago",
+          text: "Item-by-item rental costs, plus the delivery, setup, damage waiver and tax that most people forget to budget for.",
+          href: "/rental-cost",
+        },
+      ]
+    : []),
   {
     title: "Planning an outdoor party around Chicago weather",
     text: "When to book a tent, how big it needs to be and what a rain plan costs, by month.",
@@ -64,7 +69,9 @@ const topics = [
 
 const faqs = [
   { q: "How fast do you reply to press questions?", a: `Email ${site.email} with "Press" in the subject. We reply within one business day. Tell us your deadline and we will do our best to meet it.` },
-  { q: "Can I use your price data?", a: `Yes. The price index and its CSV are free to use with credit to ${site.name} and a link to the page.` },
+  ...(priceComparisonPagesEnabled()
+    ? [{ q: "Can I use your price data?", a: `Yes. The price index and its CSV are free to use with credit to ${site.name} and a link to the page.` }]
+    : []),
   { q: "Can I use your photos?", a: "Most images on the site are our own renders and generated event scenes, and some are licensed stock photos. Ask us and we will send ones you can use with credit." },
   { q: "Can you comment on a specific story or local trend?", a: `Yes. Tell us the angle and your deadline when you email ${site.email}, and we can speak to pricing, booking timelines or what Chicago-area hosts are asking for this season.` },
 ];
@@ -99,7 +106,9 @@ export default function PressPage() {
         actions={
           <div className="flex flex-wrap gap-3">
             <a href={pressMail} className="btn-primary">Email a press question</a>
-            <Link href={PRICE_INDEX_SLUG} className="btn-ghost">See the price data</Link>
+            {priceComparisonPagesEnabled() && (
+              <Link href={PRICE_INDEX_SLUG} className="btn-ghost">See the price data</Link>
+            )}
           </div>
         }
         media={<Figure {...scenes.gildedIvory} ratio="4/3" priority sizes="(max-width: 1024px) 100vw, 45vw" />}

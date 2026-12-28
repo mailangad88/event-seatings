@@ -10,12 +10,12 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "About Us: Chicago Event Rentals in One Order",
-  description: `${site.name} is a locally owned Chicago-area event rental company. One quote for chairs, tables, linens, dinnerware, tents and more, with delivery, setup and pickup.`,
+  description: `${site.name} is a locally owned Chicago-area event rental company. One quote for chairs, tables, linens, dinnerware, tents and more, with delivery and setup coordinated through our vetted rental partners.`,
   alternates: { canonical: "/about" },
 });
 
 const values = [
-  { icon: "quote", title: "Prices you can see", text: "Every item shows its price. Your quote totals as you go, with delivery and setup itemized." },
+  { icon: "quote", title: "One quote, nothing hidden", text: "Every item, delivery and setup itemized on the one quote we send you." },
   { icon: "users", title: "Everything in one order", text: "Chairs, tables, linens, dishes and tents on one quote, with one person to call." },
   { icon: "chat", title: "One point of contact", text: "From the first question to pickup, you deal with one person instead of five companies." },
   { icon: "pin", title: "Locally owned", text: `Based in ${site.city}, serving the whole Chicago area from the Loop to the Fox Valley.` },
@@ -24,7 +24,7 @@ const values = [
 const aboutFaqs = [
   {
     q: `What is ${site.name}?`,
-    a: `${site.name} is a Chicago-area event rental company. You pick chairs, tables, linens, dinnerware, tents and more in one quote, and we handle delivery, setup and pickup as your single point of contact.`,
+    a: `${site.name} is a Chicago-area event rental company. You pick chairs, tables, linens, dinnerware, tents and more in one quote, and we coordinate delivery, setup and pickup through our vetted Chicago rental partners, as your single point of contact.`,
   },
   {
     q: "How do you make money?",
@@ -62,9 +62,9 @@ export default function AboutPage() {
               windows.
             </p>
             <p>
-              So we built one site for all of it. You browse everything an event needs, see prices up front and send one quote
-              request. We confirm availability, handle delivery, setup and pickup, and
-              stay your single point of contact.
+              So we built one site for all of it. You browse everything an event needs and send one quote
+              request. We confirm availability and coordinate delivery, setup and pickup through our
+              vetted Chicago rental partners, and stay your single point of contact.
             </p>
             <h2>Where we deliver</h2>
             <p>

@@ -1,6 +1,6 @@
-// Ready-made rental packages: a typical party, already sized and priced, that opens in the planner
+// Ready-made rental packages: a typical party, already sized, that opens in the planner
 // with the list built. They use the same rules as the step-by-step planner (src/lib/event-plan.ts),
-// so the price on the card is the price the visitor sees after one tap.
+// so the price in a visitor's quote matches the package they opened.
 import { catalogItems } from "@/data/catalog";
 import { toPublicItem } from "@/lib/catalog-types";
 import { MAX_GUESTS, MIN_GUESTS, packageHref, quotePackage, type PackageItemInfo, type PackageQuote } from "@/lib/package-price";

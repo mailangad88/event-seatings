@@ -23,7 +23,7 @@ const afterCall: [string, string][] = [
   ["We send your quote", "A written, itemized quote lands in your inbox the same day, priced for your guest count."],
   ["You approve and reserve", "Reserve your date with 20% down. It's refundable if you cancel within 72 hours."],
   ["We stay in touch", "Reminders before your remaining payments are due and a check-in as your date gets close."],
-  ["We deliver and set up", "We deliver, set up and pick up on your event day, so you just show up to a ready room."],
+  ["Coordinated delivery", "Our vetted Chicago partners deliver, set up and pick up on your event day, so you just show up to a ready room."],
 ];
 
 const faqs: [string, string][] = [

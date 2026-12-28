@@ -27,7 +27,7 @@ function item(id: string): CalcItem {
 const faqs: Faq[] = [
   { q: "How many tables do I need for 100 guests?", a: "Thirteen 60-inch rounds at 8 guests each, or ten at 10 guests each. Eight per table leaves room for chargers and centerpieces." },
   { q: "How many plates do I rent per guest?", a: "For a plated dinner, one dinner plate and one salad plate per guest, plus a charger if you want one. Add dessert plates if dessert is served separately." },
-  { q: "Where do I see the price?", a: "'Get your price for this list' opens the quote builder with these items and your guest count already filled in. It prices everything, with delivery, setup, damage waiver and tax itemized and no separate booking fee." },
+  { q: "Where do I see the price?", a: "'Get your price for this list' opens the quote builder with these items and your guest count already filled in. Send it as a free request and we send back one quote with delivery, setup, damage waiver and tax itemized and no separate booking fee." },
   { q: "Can I change the list before I send it?", a: "Yes. The quote builder opens with these items and your guest count, and you can change anything there." },
 ];
 

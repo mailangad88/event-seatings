@@ -6,7 +6,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { attributionFields } from "@/lib/attribution";
 import { trackLead } from "@/lib/analytics";
 import { bookingUrl } from "@/lib/booking";
-import { sortCategories } from "@/lib/catalog-types";
+import { sortCategories, usd } from "@/lib/catalog-types";
+import { ORDER_MINIMUM } from "@/lib/fees";
 import {
   assessment,
   essentialGroups,
@@ -880,6 +881,7 @@ export function EventPlanner({
                 </ul>
                 <p className="mt-3 text-xs text-muted">
                   Your list ({rows.length} items) goes to our team as a quote request. No payment, no commitment; we&apos;ll send your price within one business day.
+                  Our delivery partners set a {usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery, but send your list either way and we&apos;ll tell you what&apos;s possible.
                 </p>
                 {firstBookingOfferEnabled() && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gold">
@@ -940,7 +942,7 @@ export function EventPlanner({
           )}
         </div>
       )}
-      {/* Phones: Back, the running total and Next stay on screen, so nobody scrolls a long list to find the button. */}
+      {/* Phones: Back and Next stay on screen, so nobody scrolls a long list to find the button. */}
       {step > 0 && step < 6 && (
         <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur sm:hidden">
           <div className="flex items-center gap-3">
@@ -1292,7 +1294,7 @@ function PlanView({
           {[
             ["We check your date", "We confirm stock for your date and send a proposal with delivery and setup for your venue."],
             ["You approve", "Change anything you like. Approving the proposal reserves your rentals."],
-            ["Delivered and set up", "Send your final count about a week out. We deliver, set up and pick everything up after."],
+            ["Delivered and set up", "Send your final count about a week out. Our vetted partners deliver, set up and pick everything up after."],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-2xl border border-line bg-surface p-5">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-gold text-sm font-semibold text-accent-ink">{i + 1}</span>
@@ -1414,19 +1416,40 @@ function PlanView({
         </div>
       </section>
 
+      {/* The free call stays the lead action only for big celebrations (150+ guests) and corporate/gala
+          events; everyone else sees the self-serve quote first, with the call as a fallback. */}
       <section className="mt-12 rounded-3xl bg-espresso p-6 sm:p-10">
-        <h3 className="display-3">Want a second pair of eyes?</h3>
-        <p className="mt-2 max-w-2xl text-muted">
-          A 15-minute call with us covers quantities, layout and where to save. Free, no obligation, and your planner is welcome to join.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a href={call} target={call.startsWith("http") ? "_blank" : undefined} rel="noopener" className="btn-primary">
-            Book a free call
-          </a>
-          <button type="button" className="btn-ghost" onClick={download}>
-            Download my plan
-          </button>
-        </div>
+        {input.guests >= 150 || input.event === "corporate" ? (
+          <>
+            <h3 className="display-3">Want a second pair of eyes?</h3>
+            <p className="mt-2 max-w-2xl text-muted">
+              A 15-minute call with us covers quantities, layout and where to save. Free, no obligation, and your planner is welcome to join.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href={call} target={call.startsWith("http") ? "_blank" : undefined} rel="noopener" className="btn-primary">
+                Book a free call
+              </a>
+              <button type="button" className="btn-ghost" onClick={download}>
+                Download my plan
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h3 className="display-3">Download your plan to keep</h3>
+            <p className="mt-2 max-w-2xl text-muted">
+              Take your list and budget breakdown with you, or send it as a free quote request whenever you&apos;re ready.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <button type="button" className="btn-primary" onClick={download}>
+                Download my plan
+              </button>
+              <a href={call} target={call.startsWith("http") ? "_blank" : undefined} rel="noopener" className="btn-ghost">
+                Or book a free call
+              </a>
+            </div>
+          </>
+        )}
       </section>
     </div>
   );

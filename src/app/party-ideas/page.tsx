@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Party Ideas by Occasion, With Rentals",
-  description: `${ideas.length} party themes with setups, activities and the rentals to make each one, priced live for ${site.market}.`,
+  description: `${ideas.length} party themes with setups, activities and the rentals to make each one, ready to quote for free in ${site.market}.`,
   alternates: { canonical: "/party-ideas" },
 };
 
@@ -43,7 +43,7 @@ export default function PartyIdeasHub() {
         intro={
           <>
             {ideas.length} themes across {partyTypes.length} kinds of party, each with a colour palette, backyard and indoor setups, activities,
-            games and props, and the exact rentals with live prices. Tap any idea to add it to your plan.
+            games and props, and the exact rentals to quote for free. Tap any idea to add it to your plan.
           </>
         }
         breadcrumbs={[{ name: "Party ideas", href: "/party-ideas" }]}
@@ -99,7 +99,7 @@ export default function PartyIdeasHub() {
       <Section eyebrow="Questions" title="Planning with party ideas">
         <FaqList faqs={faqs} className="max-w-3xl" />
       </Section>
-      <QuoteCta title="Turn an idea into a priced plan" text="Pick your occasion, guests and a theme. We'll build the rental list with live prices and a free planning checklist." source="party-ideas" />
+      <QuoteCta title="Turn an idea into a quoted plan" text="Pick your occasion, guests and a theme. We'll build the rental list, send a free request, and give you a planning checklist." source="party-ideas" />
     </>
   );
 }

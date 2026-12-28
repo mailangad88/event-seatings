@@ -57,7 +57,7 @@ async function build(): Promise<SearchEntry[]> {
   // A handful of key static pages people might type the name of.
   add("/", "Beyond Chiavari", "Every event rental in Chicago, one quote.", "page");
   add("/rentals", "All rentals", "Browse every category of event rental we offer in Chicago.", "page");
-  add("/quote", "Build a quote", "Pick items and see prices as you go.", "page");
+  add("/quote", "Build a quote", "Pick items and send a free request for a quote.", "page");
   add("/book", "Book a call", "Talk through your event and get help picking rentals.", "page");
   add("/faq", "FAQ", "Answers to common questions about booking event rentals.", "page");
   add("/how-it-works", "How it works", "How booking and delivery works, start to finish.", "page");

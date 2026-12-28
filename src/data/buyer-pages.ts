@@ -40,7 +40,7 @@ export const buyerPages: BuyerPage[] = [
     description:
       "Get chairs, tables, linens, dishes and tents priced on one list in Chicago, instead of calling five rental companies and waiting days for answers.",
     answer:
-      "List every item with quantities, your date, guest count and venue, then send the same list to every rental company so the quotes match. The fastest route is one itemized list that is priced as you build it. Our quote builder does that for 2,500+ Chicago rental items and confirms your date within one business day.",
+      "List every item with quantities, your date, guest count and venue, then send the same list to every rental company so the quotes match. The fastest route is one itemized list that we price as soon as you send it. Our quote builder does that for 2,500+ Chicago rental items and confirms your date within one business day.",
     icon: "quote",
     before: {
       title: "Calling around",
@@ -54,7 +54,7 @@ export const buyerPages: BuyerPage[] = [
     after: {
       title: "One priced list",
       points: [
-        "Every category on one list with live prices",
+        "Every category on one list, one free quote",
         "Quantities suggested from your guest count",
         "One proposal, usually within one business day",
         "Delivery, setup and waiver shown line by line",
@@ -81,12 +81,12 @@ export const buyerPages: BuyerPage[] = [
       },
     ],
     faqs: [
-      { q: "How long does an event rental quote take in Chicago?", a: "Companies that quote by phone or form often reply in one to three business days. Our builder shows prices as you pick, and the confirmed proposal for your date usually arrives within one business day." },
+      { q: "How long does an event rental quote take in Chicago?", a: "Companies that quote by phone or form often reply in one to three business days. Our builder lets you build the whole list in one place, and the confirmed proposal for your date usually arrives within one business day." },
       { q: "Do I have to pay to get a quote?", a: "No. A quote is free and holds nothing. With us, nothing is charged until we confirm your date and you approve your written quote." },
       { q: "Can I get one quote for chairs, tables, linens and tents?", a: "Yes. Our catalog covers 19 categories from Chicago-area rental houses, so one list can include chairs, tables, linens, tableware, tents, lighting and more." },
       { q: "What if an item I want is not on the site?", a: "Add it to the notes on your quote. We look for it and include it in your quote if we can get it." },
     ],
-    cta: { title: "Price your whole list now", text: "Pick items, see prices as you go, and send it once. No payment until you approve." },
+    cta: { title: "Price your whole list now", text: "Pick items, then send it once. No payment until you approve." },
     related: [
       { href: "/solutions/compare-event-rental-quotes", label: "How to compare two rental quotes" },
       { href: "/tools/rental-calculator", label: "Rental quantity calculator" },
@@ -344,10 +344,10 @@ export const buyerPages: BuyerPage[] = [
     description:
       "An honest comparison: renting everything for a Chicago event in one order from Beyond Chiavari vs calling several rental stores. Cost, time, choice and who to call when things go wrong.",
     answer:
-      `Calling a rental store you already know works well for a simple order, like 100 folding chairs. For an event that needs chairs, tables, linens, dishes and maybe a tent, one order with Beyond Chiavari saves you comparing and chasing several companies. Every item is priced as you build your free quote, delivery, setup, damage waiver and tax are on one written quote, and you book with a ${depositPct}% deposit, refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`,
+      `Calling a rental store you already know works well for a simple order, like 100 folding chairs. For an event that needs chairs, tables, linens, dishes and maybe a tent, one order with Beyond Chiavari saves you comparing and chasing several companies. Every item is priced when we send your free quote, delivery, setup, damage waiver and tax are on one written quote, and you book with a ${depositPct}% deposit, refundable for ${PAYMENT_SCHEDULE.refundHours} hours.`,
     icon: "users",
     before: { title: "Calling several stores", points: ["Prices often only by phone", "Several quotes to compare", "Several contracts and contacts", "You handle it if one cancels"] },
-    after: { title: "One order with us", points: ["One quote, priced as you build it", "Delivery, setup and tax itemized", "One person to call", "Booking Promise if an item falls through"] },
+    after: { title: "One order with us", points: ["One quote, priced when you send it", "Delivery, setup and tax itemized", "One person to call", "Booking Promise if an item falls through"] },
     sections: [
       {
         h: "When calling a store yourself makes sense",
@@ -362,8 +362,8 @@ export const buyerPages: BuyerPage[] = [
       caption: "How the two routes compare. Our terms are from /booking-promise and /how-it-works.",
       head: ["", "Calling several stores", "One order with Beyond Chiavari"],
       rows: [
-        ["Price", "Each store's price", "Our price for each item, shown on the site"],
-        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "Live prices on 2,500+ items"],
+        ["Price", "Each store's price", "Our price for each item, itemized in your free quote"],
+        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "A full itemized quote, usually within one business day"],
         ["Categories per quote", "What that store carries", "19 categories on one list"],
         ["Contacts", "One per store", "One person"],
         ["If an item falls through", "You find a replacement", "Same or better at the agreed price, or a refund (Booking Promise)"],
@@ -472,10 +472,10 @@ export const buyerPages: BuyerPage[] = [
       { q: "Can I buy a few chairs and rent the rest?", a: "Yes. Some venues and churches buy enough chairs for their everyday seating and rent extras only for larger events, which keeps storage small while still covering peak attendance." },
       { q: "Does the break-even change by chair style?", a: "Yes. Basic folding chairs are cheap to buy and rent, so they break even sooner. Specialty chairs cost much more to buy, so even frequent hosts often keep renting those and only buy the plain chairs they use every time." },
     ],
-    cta: { title: "Price chairs for your date", text: "See current rental prices for every chair style in Chicago." },
+    cta: { title: "Price chairs for your date", text: "Build your list and get your exact price in a free quote." },
     related: [
       { href: "/rentals/chairs", label: "Chair rentals" },
-      { href: "/chair-rental-cost", label: "Chair rental cost guides" },
+      { href: "/quote", label: "Get a free quote" },
       { href: "/tools/rental-calculator", label: "Rental quantity calculator" },
     ],
   },

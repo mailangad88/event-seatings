@@ -16,19 +16,19 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6efe4",
-          color: "#2a1519",
+          background: "#fdfbfc",
+          color: "#4a2f5c",
           padding: 80,
-          borderBottom: "18px solid #7a1f2e",
+          borderBottom: "18px solid #834ea0",
           fontFamily: "serif",
         }}
       >
         <img src={logoDataUri("light")} alt={`${site.name} logo`} width={logoWidth(120)} height={120} />
         <div style={{ fontSize: 64, lineHeight: 1.1, display: "flex", flexDirection: "column" }}>
           <span>Chairs, tables, linens and tents</span>
-          <span style={{ color: "#7a1f2e" }}>for every Chicago event.</span>
+          <span style={{ color: "#834ea0" }}>for every Chicago event.</span>
         </div>
-        <div style={{ fontSize: 30, color: "#835a12", display: "flex" }}>Free quotes from local rental shops · beyondchiavari.com</div>
+        <div style={{ fontSize: 30, color: "#9a66ae", display: "flex" }}>Free quotes from local rental shops · beyondchiavari.com</div>
       </div>
     ),
     size,

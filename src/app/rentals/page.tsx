@@ -9,6 +9,8 @@ import { RentalIcon } from "@/components/rentals/RentalIcon";
 import { Faqs, JsonLd, faqJsonLd } from "@/components/rentals/parts";
 import { catalogItems, categories } from "@/data/catalog";
 import { sampleBudgets } from "@/data/sample-budgets";
+import { usd } from "@/lib/catalog-types";
+import { ORDER_MINIMUM } from "@/lib/fees";
 import { Icon, PriceDisclaimer } from "@/components/ui";
 import { categoryTile, scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
@@ -39,7 +41,7 @@ const faqs = [
   },
   {
     q: "Is there a minimum order?",
-    a: "No. There's no minimum order with us. Order exactly what you need, and delivery is priced for your order size and address.",
+    a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. That doesn't stop you from sending a smaller request: tell us what you need and we'll tell you what's possible for your order and address.`,
   },
   {
     q: "What if I damage or lose something?",
@@ -83,7 +85,7 @@ export default function RentalsPage() {
             </p>
             <div className="cta-row mt-8">
               <Link href="/quote?from=rentals-hero" className="btn-primary btn-lg">
-                Get a free quote
+                Build your rental list
               </Link>
             </div>
           </div>

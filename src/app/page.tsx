@@ -6,7 +6,7 @@ import { CategoryTile, FaqList, Icon, QuoteCta, Section, StepFlow, TrustBar, typ
 import { LaunchOffer } from "@/components/LaunchOffer";
 import { rentalCategories } from "@/lib/nav";
 import { catalogItems } from "@/data/catalog";
-import { categoryTile } from "@/lib/scenes";
+import { categoryTile, scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
@@ -15,7 +15,7 @@ import { eventPath, getEventType } from "@/data/geo";
 export const metadata: Metadata = seo({
   title: { absolute: "Beyond Chiavari | Chicago Event Rentals: Chairs, Tables, Tents" },
   description:
-    "Chicago event rentals in one quote: chairs, tables, linens, dinnerware, tents and more, with prices up front and delivery and setup.",
+    "Chicago event rentals in one quote: chairs, tables, linens, dinnerware, tents and more, with delivery and setup.",
   alternates: { canonical: "/", languages: { "en-US": "/", "es-US": "/es", "x-default": "/" } },
 });
 
@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How does pricing work?",
-    a: "Every item shows its rental price per piece or per set, and your quote totals as you pick. Item prices are our own prices for a one-day rental, and there's no separate booking fee. Delivery, setup, damage waiver and tax are itemized before you book, and a 20% deposit reserves your date, with the rest paid in stages before your event.",
+    a: "Pick any item and quantity you need and send it to us as a free request. We check it against delivery distance, venue access, tent staking and setup, and date availability with our vetted partners, then send back one accurate, date-verified quote, usually within a business day, itemized with no separate booking fee or surprise add-ons: our own per-piece or per-set rental price, plus delivery, setup, damage waiver and tax. A 20% deposit reserves your date, with the rest paid in stages before your event.",
   },
   {
     q: "Do I pay anything to get a quote?",
@@ -47,12 +47,9 @@ const faqs: Faq[] = [
 // seasonal searches have a clear path in from the home page.
 const holidaySlugs = ["thanksgiving-friendsgiving", "holiday-office-parties", "christmas-new-years-eve", "diwali-parties", "hanukkah-parties"];
 
-// The hero uses our own rendered tablescape (not the styled Gemini version, which has guests in it)
-// so the home page opens on an empty, just-set-up table.
-const hero = {
-  src: "/images/scenes/blush-garden-tablescape.webp",
-  alt: `Blush garden wedding tablescape rendered by ${site.name}: rose-gold bamboo chairs with ivory cushions, a blush linen banquet table, taper candles and a low white floral runner in front of a twinkle-light drape`,
-};
+// The hero: a bright spring tablescape (clear acrylic chairs, lilac and blush florals, no guests),
+// matching the site's spring palette. See src/lib/scenes.ts (scenes.springGarden).
+const hero = scenes.springGarden;
 
 export default function Home() {
   return (
@@ -64,17 +61,18 @@ export default function Home() {
             <p className="eyebrow">
               <Icon name="pin" size={14} /> Event rentals in Chicago and the suburbs
             </p>
-            <h1 className="display-1 mt-5">Rent everything for your event in one quote</h1>
+            <h1 className="display-1 mt-5">Skip the 10 phone calls. Build one list, get one quote.</h1>
             <p className="lede mt-6 max-w-xl" data-answer>
-              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs. Pick
-              what you need and get your price in one free quote. We handle delivery, setup and pickup, and
-              there&apos;s no separate booking fee.
+              Chairs, tables, linens, dishes, tents and lighting for events across {site.market} and the suburbs, all in
+              one place. Build your whole rental list, send it once, and we check it against our vetted Chicago
+              partners and send back one itemized quote and a single invoice, usually within a business day.
+              No separate booking fee.
             </p>
             <div className="cta-row mt-8 items-center">
               <Link href="/quote?from=home-hero" className="btn-primary btn-lg">
-                Get a free quote <Icon name="arrow" size={18} />
+                Request your free quote <Icon name="arrow" size={18} />
               </Link>
-              <Link href="/rentals" className="link-line">Or browse rentals</Link>
+              <Link href="/rentals" className="link-line">Or build your rental list</Link>
             </div>
             <LaunchOffer from="brand-home" />
           </div>
@@ -92,6 +90,8 @@ export default function Home() {
 
       {/* Categories: the eight most asked for, the rest one tap away. */}
       <Section
+        tone="blush"
+        floral
         eyebrow="Shop by category"
         title="What do you need?"
         action={<Link href="/rentals" className="link-line">All {rentalCategories.length} categories <Icon name="arrow" size={16} /></Link>}
@@ -119,9 +119,10 @@ export default function Home() {
       {/* Ready-made packages */}
       <Section
         tone="sand"
+        floral
         eyebrow="Short on time?"
         title="Start from a ready-made package"
-        intro="Typical parties, already sized and priced with delivery, setup, waiver and tax. Start with a ready-made package and customize it to your needs."
+        intro="Typical parties, already sized with delivery, setup, waiver and tax included in the quote. Start with a ready-made package and customize it to your needs."
         action={<Link href="/packages" className="link-line">All packages <Icon name="arrow" size={16} /></Link>}
       >
         <ReadyPackages ids={["backyard-birthday-50", "graduation-80", "wedding-150", "corporate-120"]} compact />
@@ -143,8 +144,8 @@ export default function Home() {
             <span className="eyebrow">150 to 400 guests</span>
             <span className="display-2 mt-3 block">Planning a big wedding, sangeet or quinceañera?</span>
             <span className="lede mt-4 block">
-              Big celebrations need chairs, tables, linens, a tent and more. We put it all on one order, line up delivery
-              times and check every delivery on the day.
+              Big celebrations need chairs, tables, linens, a tent and more. We put it all on one order and line up
+              delivery times with our vetted Chicago partners, with one point of contact from quote to pickup.
             </span>
             <span className="link-line mt-6 inline-flex">
               How we handle big celebrations <Icon name="arrow" size={16} />
@@ -155,18 +156,20 @@ export default function Home() {
 
       {/* How it works */}
       <Section
+        tone="sage"
+        floral
         eyebrow="How it works"
         title="How booking works"
         intro="Instead of calling around, make one list and send it to us."
         action={<Link href="/how-it-works" className="link-line">More detail <Icon name="arrow" size={16} /></Link>}
       >
         <StepFlow
-          caption={`How booking event rentals with ${site.name} works: pick your rentals, see prices, we confirm your date, then everything is delivered, set up and collected.`}
+          caption={`How booking event rentals with ${site.name} works: build one list, send your date and location, get one all-in quote, then coordinated delivery and pickup.`}
           steps={[
-            { icon: "search", title: "Pick your rentals", text: "Browse by category or start from a package." },
-            { icon: "quote", title: "See prices as you go", text: "Your quote adds up as you pick." },
-            { icon: "users", title: "We confirm it", text: "We check your date and send a written quote." },
-            { icon: "truck", title: "Delivered & set up", text: "Dropped off, set up and picked up after." },
+            { icon: "search", title: "Build one list", text: "Browse all categories or start from a guest-count package." },
+            { icon: "quote", title: "Send your date & location", text: "Takes minutes. No calling around to multiple vendors." },
+            { icon: "users", title: "Get one all-in quote", text: "We check availability with vetted partners, usually within a business day." },
+            { icon: "truck", title: "Coordinated delivery & pickup", text: "Book with a deposit; our partners deliver, set up and pick up." },
           ]}
         />
       </Section>
@@ -198,7 +201,7 @@ export default function Home() {
       <QuoteCta source="home" />
 
       {/* FAQ */}
-      <Section tone="sand">
+      <Section tone="sand" floral>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <p className="eyebrow">Questions</p>

@@ -10,33 +10,33 @@ import { termsPolicy } from "@/lib/terms";
 
 export const metadata: Metadata = seo({
   title: "How Event Rentals Work: One Quote for Everything",
-  description: `How ${site.name} works: build one itemized quote for chairs, tables, linens, tents and more, book with a deposit, and we handle delivery, setup and pickup.`,
+  description: `How ${site.name} works: build one itemized quote for chairs, tables, linens, tents and more, book with a deposit, and we coordinate delivery, setup and pickup through our vetted Chicago partners.`,
   alternates: { canonical: "/how-it-works" },
 });
 
 const detail = [
   {
     icon: "search",
-    title: "1. Build your list",
-    text: "Browse rentals by category or start from a styled look. Add quantities as you go; your running total updates instantly.",
-    points: ["14 categories, chairs to tents", "Styled looks you can price in one click", "Save and come back any time"],
+    title: "1. Build one list",
+    text: "Browse all 19 categories or start from a guest-count package. Add quantities as you go, then send your list whenever you're ready.",
+    points: ["19 categories, chairs to tents", "Guest-count packages you can start from in one click", "Save and come back any time"],
   },
   {
     icon: "quote",
-    title: "2. Send your quote request",
-    text: "Tell us your date, venue and guest count. It takes about two minutes and there is no charge or obligation.",
-    points: ["Itemized prices", "Delivery and setup shown separately", "Venue notes for the crew"],
+    title: "2. Send your date & location",
+    text: "Tell us your date, venue and guest count. It takes about two minutes, no calling around to multiple vendors, and there is no charge or obligation.",
+    points: ["One list for your whole event", "Delivery and setup shown separately", "Venue notes for the crew"],
   },
   {
     icon: "users",
-    title: "3. We confirm your date",
-    text: "After a quick call, we check every item for your date and send one itemized proposal, usually within one business day.",
-    points: ["Every price and policy shown up front", "Substitutes if something is booked", "One contact for everything"],
+    title: "3. Get one all-in quote",
+    text: "We check availability with our vetted Chicago partners and send one itemized written quote, usually within one business day, including delivery, setup and tax.",
+    points: ["Every price and policy spelled out on your quote", "Substitutes if something is booked", "One contact for everything"],
   },
   {
     icon: "truck",
-    title: "4. Approve, then relax",
-    text: `Approve your proposal and pay a ${DEPOSIT_LABEL} to reserve your items. The rest comes due in stages, the last of it ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before your event. We handle delivery, setup and pickup.`,
+    title: "4. Coordinated delivery & pickup",
+    text: `Book with a ${DEPOSIT_LABEL} to reserve your items. The rest comes due in stages, the last of it ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before your event. Our vetted partners deliver, set up and pick up on schedule, with one point of contact.`,
     points: ["Prices locked once you book", "Replacement if an item falls through", "Pickup the same night or next morning"],
   },
 ] as const;
@@ -62,7 +62,7 @@ export default function HowItWorksPage() {
         breadcrumbs={[{ name: "How it works", href: "/how-it-works" }]}
         eyebrow="How it works"
         title="How booking your rentals works"
-        intro={`Booking with ${site.name} takes four steps: pick your rentals and see live prices, send one free quote request, approve the proposal we confirm for your date, then get delivery, setup and pickup. Here is what happens at each step.`}
+        intro={`Booking with ${site.name} takes four steps: pick your rentals, send one free quote request, approve the proposal we confirm for your date, then get delivery, setup and pickup. Here is what happens at each step.`}
         actions={
           <>
             <Link href="/quote?from=how-it-works" className="btn-primary">Start my quote</Link>

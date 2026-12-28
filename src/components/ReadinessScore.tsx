@@ -229,9 +229,12 @@ export function ReadinessScore({
                 {focus ? `Want help with ${focus.name.toLowerCase()}?` : "Ready to reserve your chairs?"}
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
-                A free 15-minute call. We&apos;ll go through your result and leave you with a chair count, a style shortlist and a timeline.
+                Build your rental list from your result, or talk it through on a free 15-minute call first.
               </p>
-              <a href={callHref} className="btn-primary mt-5 w-full justify-center">Book a free seating call</a>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/quote?from=readiness-score" className="btn-primary flex-1 justify-center">Build my rental list</Link>
+                <a href={callHref} className="btn-ghost flex-1 justify-center">Book a free call</a>
+              </div>
             </div>
           )}
 

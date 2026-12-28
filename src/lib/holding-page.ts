@@ -53,7 +53,7 @@ export function holdingPageHtml() {
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 ${verificationTags()}
 <style>
-:root{--bg:#f6efe4;--surface:#fff;--ink:#1f1916;--muted:#5c5247;--line:#dccfbb;--wine:#7a1f2e;--wine-deep:#5c1521;--gold:#835a12;--green:#2d6a3e;--rose:#a3302b;color-scheme:light}
+:root{--bg:#fdfbfc;--surface:#fff;--ink:#241f2c;--muted:#5f5769;--line:#e3dcee;--wine:#834ea0;--wine-deep:#6a3480;--gold:#9a66ae;--green:#2d6a3e;--rose:#a3302b;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px 28px;box-shadow:0 2px 4px rgb(42 21 25/.05),0 24px 48px -20px rgb(42 21 25/.32);text-align:center}

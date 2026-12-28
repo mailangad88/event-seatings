@@ -68,6 +68,16 @@ const baseScenes = {
     width: 1800,
     height: 1067,
   },
+  // Gemini-styled, built the same way as scripts/styled-scenes.py (prompt, Gemini image model,
+  // model-written alt text) rather than a Blender render, so it's marked ai: true below.
+  springGarden: {
+    src: "/images/scenes/spring-garden-tablescape.webp",
+    alt: "A spring garden tablescape with clear acrylic chairs and lilac, blush and white florals is arranged for an elegant outdoor wedding reception beneath blooming spring orchard trees.",
+    caption: "Spring Garden: clear acrylic chairs, lilac and blush florals under blossoming trees.",
+    width: 900,
+    height: 1600,
+    ai: true,
+  },
 } satisfies Record<string, Scene>;
 export const scenes = withStyled(baseScenes);
 

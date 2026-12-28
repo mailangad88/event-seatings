@@ -9,11 +9,11 @@ import { brand } from "./Layout";
 // only lays out the same lines that go in the plain-text email, plus the step's heading and CTA.
 
 const dark = {
-  bg: "#15130f",
-  surface: "#201c16",
-  ink: "#f3ede1",
-  muted: "#b4a996",
-  line: "#3a3327",
+  bg: "#4a2f5c",
+  surface: "#573a69",
+  ink: "#faf5fc",
+  muted: "#d9c6e3",
+  line: "#6f4a82",
 };
 
 const heroImage = {

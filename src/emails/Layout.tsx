@@ -2,14 +2,15 @@ import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text }
 import { site } from "@/lib/site";
 
 // Shared frame for every Beyond Chiavari email (React Email, MIT). Colours mirror the site's tokens:
-// ivory paper, ink text, brass accents. Email clients ignore CSS variables, so the hex values live here.
+// near-white paper, ink text, soft purple accents. Email clients ignore CSS variables, so the hex
+// values live here. "brass" keeps its old name so every template that imports it still works.
 export const brand = {
-  paper: "#faf7f2",
+  paper: "#fdfbfc",
   surface: "#ffffff",
-  ink: "#1d1a16",
-  muted: "#6b6258",
-  line: "#e7dfd3",
-  brass: "#8a6628",
+  ink: "#241f2c",
+  muted: "#5f5769",
+  line: "#e3dcee",
+  brass: "#834ea0",
   serif: "Georgia, 'Times New Roman', serif",
   sans: "'Helvetica Neue', Helvetica, Arial, sans-serif",
 };

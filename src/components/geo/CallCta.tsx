@@ -10,8 +10,16 @@ export function CallButton({ label = "Schedule a planning call", className = "bt
   );
 }
 
-// Full-width closing band: the page's main conversion moment.
-export function CallCta({ heading, place }: { heading: React.ReactNode; place?: string }) {
+// Full-width closing band: the page's main conversion moment. `callFirst` leads with the free
+// call instead of the quote — reserved for Big Celebrations (150+ guests) and corporate/gala
+// event pages, per Angad (Dec 28 2026); everywhere else the self-serve quote stays primary.
+export function CallCta({ heading, place, callFirst = false }: { heading: React.ReactNode; place?: string; callFirst?: boolean }) {
+  const quoteBtn = (
+    <Link href="/quote?from=local-page" className={callFirst ? "btn-ghost" : "btn-accent"}>
+      Get a free quote
+    </Link>
+  );
+  const callBtn = <CallButton label="Book a free 15-minute call" className={callFirst ? "btn-accent" : "btn-ghost"} />;
   return (
     <section className="relative mt-32 -mb-32 overflow-hidden bg-espresso">
       <div
@@ -24,20 +32,18 @@ export function CallCta({ heading, place }: { heading: React.ReactNode; place?: 
         <p className="eyebrow mt-8 justify-center before:hidden">{site.launch.seasonLabel}</p>
         <h2 className="display-2 mx-auto mt-8 max-w-4xl">{heading}</h2>
         <p className="mx-auto mt-6 max-w-xl leading-8 text-muted">
-          Pick your rentals and see prices as you go, or tell us your guest count, chair styles and delivery window
+          Pick your rentals and send a free quote request, or tell us your guest count, chair styles and delivery window
           {place ? ` for your ${place} venue` : ""} on a quick call.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-          <Link href="/quote?from=local-page" className="btn-accent">
-            Get a free quote
-          </Link>
-          <CallButton label="Book a free 15-minute call" className="btn-ghost" />
+          {callFirst ? callBtn : quoteBtn}
+          {callFirst ? quoteBtn : callBtn}
         </div>
         <ol className="mx-auto mt-16 grid max-w-3xl gap-8 text-left sm:grid-cols-3">
           {[
             ["Tell us the basics", "Date, guest count and the look you want."],
             ["Get a clear quote", "Chairs, delivery, setup and pickup, itemized."],
-            ["We handle the rest", "Placed before guests arrive, collected after."],
+            ["Coordinated for you", "Placed before guests arrive, collected after."],
           ].map(([t, d], i) => (
             <li key={t} className="border-t border-gold/40 pt-4">
               <span className="font-heading font-semibold text-lg text-gold">{["I", "II", "III"][i]}.</span>

@@ -42,8 +42,8 @@ export function guideRoute(family: GuideFamily) {
 export function ogCard(title: string, eyebrow: string) {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f7f3ec", color: "#1b1815", padding: 70, fontFamily: "serif" }}>
-        <div style={{ fontSize: 26, letterSpacing: 6, color: "#a88a5a", textTransform: "uppercase", display: "flex" }}>{eyebrow}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#fdfbfc", color: "#241f2c", padding: 70, fontFamily: "serif" }}>
+        <div style={{ fontSize: 26, letterSpacing: 6, color: "#9a66ae", textTransform: "uppercase", display: "flex" }}>{eyebrow}</div>
         <div style={{ fontSize: title.length > 70 ? 54 : 66, lineHeight: 1.1, display: "flex" }}>{title}</div>
         <div style={{ fontSize: 30, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -102,10 +102,10 @@ export const menus: Menu[] = [
       {
         title: "Get started",
         links: [
-          { href: "/quote", label: "Get a quote", blurb: "Pick items, see prices as you go", icon: "quote" },
+          { href: "/quote", label: "Get a quote", blurb: "Pick items, send a free request", icon: "quote" },
           { href: "/packages", label: "Ready-made packages", blurb: "Sets sized for your guest count", icon: "gift" },
           { href: "/how-it-works", label: "How it works", blurb: "From quote to delivery day", icon: "list" },
-          { href: "/pricing", label: "Pricing", blurb: "Every item priced, no booking fee", icon: "wallet" },
+          { href: "/pricing", label: "Pricing", blurb: "One written quote, no booking fee", icon: "wallet" },
           { href: "/big-celebrations", label: "Big celebrations", blurb: "150+ guests, everything on one order", icon: "users" },
         ],
       },
@@ -119,7 +119,7 @@ export const menus: Menu[] = [
         ],
       },
     ],
-    promo: { title: "Not sure where to start?", cta: "Book a free call", href: "/book", scene: "farm-table-dinner" },
+    promo: { title: "Not sure where to start?", cta: "Get a free quote", href: "/quote", scene: "farm-table-dinner" },
   },
   {
     id: "ideas",
@@ -141,7 +141,9 @@ export const menus: Menu[] = [
         title: "Guides",
         links: [
           { href: "/blog", label: "Planning guides", blurb: "Step-by-step help by topic", icon: "book" },
-          { href: "/chair-rental-cost", label: "What rentals cost", blurb: "Chicago prices, explained", icon: "wallet" },
+          ...(priceComparisonPagesEnabled()
+            ? [{ href: "/chair-rental-cost", label: "What rentals cost", blurb: "Chicago prices, explained", icon: "wallet" as const }]
+            : []),
           { href: "/downloads", label: "Free checklists", blurb: "Printable planning kits", icon: "download" },
           { href: "/faq", label: "FAQ", blurb: "Booking, delivery and payment", icon: "help" },
         ],
@@ -174,7 +176,7 @@ export const menus: Menu[] = [
         ],
       },
     ],
-    promo: { title: "Questions? Talk to us", cta: "Book a free call", href: "/book", scene: "cocktail-hour" },
+    promo: { title: "Questions? Talk to us", cta: "Contact us", href: "/book", scene: "cocktail-hour" },
   },
 ];
 

@@ -4,8 +4,8 @@ import { ARCH, ARCH_LINE, CHAIR_THICK, CHAIR_THIN, FINIALS, FINIAL_R, LINE_GAP, 
 // social share images (next/og), emails. Same drawing as <BrandMark> + <BrandName> and public/brand/*.svg.
 
 const THEMES = {
-  light: { arch: "#7a1f2e", chair: "#d9b26a", name: "#2a1519", tag: "#835a12" },
-  dark: { arch: "#d9b26a", chair: "#2a1519", name: "#f6ece2", tag: "#d9b26a" },
+  light: { arch: "#834ea0", chair: "#d9bfe8", name: "#4a2f5c", tag: "#9a66ae" },
+  dark: { arch: "#d9bfe8", chair: "#4a2f5c", name: "#faf5fc", tag: "#d9bfe8" },
 };
 
 export function logoSvg(theme: keyof typeof THEMES = "light") {

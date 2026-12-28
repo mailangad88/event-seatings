@@ -44,6 +44,8 @@ export async function generateMetadata(props: PageProps<"/events/[slug]">): Prom
 
 // Big event types that get the one-quote callout.
 const BIG_EVENTS = new Set(["weddings", "south-asian-weddings", "quinceaneras", "galas-fundraisers"]);
+// Angad, Dec 28 2026: reserve the free call as the lead CTA for corporate/gala events, not ordinary ones.
+const CALL_FIRST_EVENTS = new Set(["corporate-events", "galas-fundraisers"]);
 
 export default async function EventPage(props: PageProps<"/events/[slug]">) {
   const ev = getEventType((await props.params).slug);
@@ -268,6 +270,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
             Let&apos;s talk <em className="text-gold">{ev.shortName.toLowerCase()}</em> seating
           </>
         }
+        callFirst={CALL_FIRST_EVENTS.has(ev.slug)}
       />
 
       <section className="container-x mt-24">
