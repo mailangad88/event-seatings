@@ -36,7 +36,7 @@ describe("getLiveCatalogItems", () => {
   it("returns the base catalog untouched when there are no overrides", async () => {
     overrides = [];
     const { getLiveCatalogItems } = await import("@/lib/catalog-live");
-    expect(await getLiveCatalogItems()).toEqual([base]);
+    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [] }]);
   });
 
   it("applies a vendor price edit without touching anything else", async () => {
@@ -69,6 +69,6 @@ describe("getLiveCatalogItems", () => {
     // list, which this layer already treats the same as "no overrides yet".
     overrides = [];
     const { getLiveCatalogItems } = await import("@/lib/catalog-live");
-    expect(await getLiveCatalogItems()).toEqual([base]);
+    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [] }]);
   });
 });
