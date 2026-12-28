@@ -13,6 +13,7 @@ import { activeCategories, categories, products, type CategoryId, type Product }
 import inventory from "./catalog-inventory.json";
 import { isInServiceArea, vendors, type Vendor } from "./vendors";
 import { resolveItemId } from "@/lib/legacy-item-ids";
+import { readCatalogSync } from "@/lib/catalog-sync-read";
 
 export { vendors, categories, activeCategories, products, customerPrice };
 export type { Vendor, CategoryId, Product };
@@ -463,16 +464,37 @@ const curatedIds = new Set(curated.map((i) => i.id));
 
 const activeCategoryIds = new Set(activeCategories.map((c) => c.id));
 
+// scripts/sync-catalog-overrides.ts's build-time output of admin's saved edits — only the fields it
+// allowlisted as safe for public data (name/description/specs/image/imageAlt/unit, plus whether the
+// item is shown at all). Never vendor names, vendor prices or partner photo URLs — those stay in the
+// Blob store, read only by src/lib/catalog-live.ts for /admin and /quote. See src/lib/catalog-sync-read.ts.
+const itemSync = readCatalogSync().items;
+
 export const catalogItems: CatalogItem[] = [
   ...curated,
   ...(inventory.items as InventoryRow[]).filter((r) => !curatedIds.has(r.id)).map(buildInventory),
-].map((i) =>
-  // A category that isn't active at launch (src/data/catalog-products.ts) hides every item in it the
-  // same way an out-of-area vendor's items are hidden: nothing is deleted, admin's Catalog page still
-  // lists it marked hidden, and the item's own URL still resolves for an old link.
-  activeCategoryIds.has(i.categoryId) ? i : { ...i, hidden: true },
-);
-
+].map((i) => {
+  const sync = itemSync[i.id];
+  const merged: CatalogItem = sync
+    ? {
+        ...i,
+        ...(sync.name !== undefined && { name: sync.name }),
+        ...(sync.description !== undefined && { description: sync.description }),
+        ...(sync.specs !== undefined && { specs: sync.specs }),
+        ...(sync.image !== undefined && { image: sync.image }),
+        ...(sync.imageAlt !== undefined && { imageAlt: sync.imageAlt }),
+        ...(sync.unit !== undefined && { unit: sync.unit }),
+      }
+    : i;
+  // Three independent reasons an item can be hidden, same as the live admin view in catalog-live.ts:
+  // its vendor is outside the service area (set on `i.hidden` above in buildInventory/build), its
+  // category isn't active at launch (activeCategoryIds, already merged with any live admin override
+  // above), or admin turned "Show on the website" off for this one item (sync.showOnSite === false).
+  // Each can only ever ADD `hidden: true` — nothing here can turn an already-hidden item back on, so
+  // a synced edit can never un-hide an out-of-area (e.g. Wisconsin-only) item.
+  const hidden = Boolean(merged.hidden) || !activeCategoryIds.has(merged.categoryId) || sync?.showOnSite === false;
+  return hidden === merged.hidden ? merged : { ...merged, hidden };
+});
 /** Everything customers should see: catalog pages, search, sitemap, structured data, the quote
  * builder and ready-made packages all read this, not `catalogItems`. Admin, saved quotes and past
  * leads still need the full list (via `catalogItems`/getCatalogItem) so an already-sent quote that
