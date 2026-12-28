@@ -24,7 +24,7 @@ const groups: { title: string; rows: { name: string; what: string; ok: boolean; 
       { name: "Google review request", what: "5 days after each event, asks the customer for a Google review. Sent as one of the automatic event emails above, so it also needs those on. See who got one on Scheduled emails and on the lead's own page.", ok: on("NEXT_PUBLIC_GOOGLE_REVIEW_URL"), keys: "NEXT_PUBLIC_GOOGLE_REVIEW_URL (your Google Business Profile's \"Get more reviews\" link)" },
       { name: "Reminder emails", what: "Daily reminders from what people click after sending a form: unfinished quote list, an item they keep viewing, an event date coming up.", ok: process.env.REMINDERS_ENABLED === "true" && on("CRON_SECRET"), keys: "REMINDERS_ENABLED=true, CRON_SECRET" },
       { name: "Admin password", what: "Locks this back office.", ok: on("ADMIN_PASSWORD"), keys: "ADMIN_PASSWORD" },
-      { name: "Renter accounts", what: "Real sign-in for /account (emailed link). Needs the database too, or renters won't see their real events.", ok: on("ACCOUNT_SECRET") && on("RESEND_API_KEY", "NOTIFY_FROM"), keys: "ACCOUNT_SECRET, RESEND_API_KEY, NOTIFY_FROM" },
+      { name: "Renter accounts", what: "Real sign-in for /account (emailed link). Turned off sitewide for now (2026-12-28) — set NEXT_PUBLIC_CUSTOMER_ACCOUNTS=on and redeploy to bring it back, on top of the database and the keys below.", ok: process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS === "on" && on("ACCOUNT_SECRET") && on("RESEND_API_KEY", "NOTIFY_FROM"), keys: "NEXT_PUBLIC_CUSTOMER_ACCOUNTS=on, ACCOUNT_SECRET, RESEND_API_KEY, NOTIFY_FROM" },
     ],
   },
   {

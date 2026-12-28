@@ -18,7 +18,12 @@ const SESSION_DAYS = 30;
 const dev = process.env.NODE_ENV === "development";
 const secret = () => process.env.ACCOUNT_SECRET || (dev ? "local-dev-only-account-secret" : undefined);
 
-export const accountsEnabled = () => Boolean(secret());
+// Customer account sign-in (the emailed link) turned off for now, per Angad 2026-12-28. Code and any
+// saved customer account data stay as they are. Turn back on by setting NEXT_PUBLIC_CUSTOMER_ACCOUNTS=on
+// in Vercel (needs a redeploy, same as NEXT_PUBLIC_PRICE_COMPARISON_PAGES in src/lib/price-pages.ts).
+export const customerAccountsEnabled = () => process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS === "on";
+
+export const accountsEnabled = () => customerAccountsEnabled() && Boolean(secret());
 export const canEmailLinks = () => Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_FROM);
 // Real sign-in is open when we can sign tokens and either send email or show the link (development).
 export const signInOpen = () => accountsEnabled() && (canEmailLinks() || dev);

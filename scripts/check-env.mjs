@@ -59,13 +59,14 @@ const groups = [
     badText: "Daily jobs are refused (no CRON_SECRET).",
   },
   {
-    title: "5. Renter accounts (/account)",
+    title: "5. Renter accounts (/account) — turned off sitewide for now (2026-12-28)",
     items: [
+      ["NEXT_PUBLIC_CUSTOMER_ACCOUNTS", "Set to `on` (and redeploy) to bring sign-in back."],
       ["ACCOUNT_SECRET", "Any long random string (e.g. `openssl rand -base64 32`). Switches on real sign-in."],
     ],
-    ok: () => has("ACCOUNT_SECRET") && has("RESEND_API_KEY") && has("NOTIFY_FROM"),
+    ok: () => process.env.NEXT_PUBLIC_CUSTOMER_ACCOUNTS === "on" && has("ACCOUNT_SECRET") && has("RESEND_API_KEY") && has("NOTIFY_FROM"),
     okText: "Renters can sign in with a real emailed link and see their real events.",
-    badText: "The sample account works, but real sign-in needs ACCOUNT_SECRET plus email sending (RESEND_API_KEY, NOTIFY_FROM) above.",
+    badText: "Renter sign-in is off (NEXT_PUBLIC_CUSTOMER_ACCOUNTS is not `on`). Flip that on and redeploy, plus ACCOUNT_SECRET and email sending (RESEND_API_KEY, NOTIFY_FROM) above, to bring it back.",
   },
   {
     title: "6. Nice to have",

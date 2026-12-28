@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
+import { customerAccountsEnabled } from "@/lib/account-auth";
 import { Icon, PriceDisclaimer } from "@/components/ui";
 import { PAYMENT_SCHEDULE, paymentPlanFor, usd } from "@/lib/catalog-types";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
@@ -188,10 +189,12 @@ export default async function ProposalPage(props: PageProps<"/proposal/[token]">
             <Link href="/booking-promise" className="underline underline-offset-2">Booking Promise</Link> and{" "}
             <Link href="/terms" className="underline underline-offset-2">terms</Link>.
           </p>
-          <p className="px-1 text-xs leading-5 text-muted">
-            Follow delivery times, payments and messages in{" "}
-            <Link href="/account" className="underline underline-offset-2">your account</Link>. Sign in with the email this proposal was sent to.
-          </p>
+          {customerAccountsEnabled() && (
+            <p className="px-1 text-xs leading-5 text-muted">
+              Follow delivery times, payments and messages in{" "}
+              <Link href="/account" className="underline underline-offset-2">your account</Link>. Sign in with the email this proposal was sent to.
+            </p>
+          )}
         </aside>
       </div>
     </div>
