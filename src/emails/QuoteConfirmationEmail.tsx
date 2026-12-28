@@ -16,15 +16,6 @@ const dark = {
   line: "#6f4a82",
 };
 
-// One wide, people-free render (src/app/page.tsx uses the portrait version of the same set for the
-// home hero) so the banner always shows an empty, just-set-up table, never a stock photo of guests.
-const heroImage = {
-  src: `${site.url}/images/scenes/three-looks-wide.webp`,
-  alt: `Three Beyond Chiavari event looks: a gilded ivory chair, a midnight gold reception table and a blush garden wedding table, all set and empty`,
-  width: 1200,
-  height: 712,
-};
-
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ marginBottom: 12 }}>
@@ -159,13 +150,6 @@ export function QuoteConfirmationEmail({
           </Section>
 
           <Section className="eq-surface" style={{ backgroundColor: brand.surface, border: `1px solid ${brand.line}`, borderRadius: 16, overflow: "hidden" }}>
-            <Img
-              src={heroImage.src}
-              alt={heroImage.alt}
-              width={580}
-              height={344}
-              style={{ width: "100%", height: "auto", display: "block" }}
-            />
             <div className="eq-pad" style={{ padding: "24px 24px 20px" }}>
               <Text className="eq-ink" style={{ fontFamily: brand.serif, fontSize: 24, lineHeight: "30px", margin: "0 0 10px", color: brand.ink }}>
                 We&apos;ve got your quote request
