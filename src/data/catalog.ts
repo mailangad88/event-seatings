@@ -455,7 +455,7 @@ function buildInventory(r: InventoryRow): CatalogItem {
     keywords: [`${r.name.toLowerCase()} rental chicago`],
     featured: false,
     section: r.section,
-    hidden: vendor ? !isInServiceArea(vendor) : false,
+    hidden: vendor ? !isInServiceArea(vendor) || Boolean(vendor.hiddenFromSite) : false,
   };
 }
 
