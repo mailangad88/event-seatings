@@ -59,7 +59,7 @@ function DecisionRow({ a }: { a: AdminAlert }) {
         </p>
       </div>
       <span className="hidden shrink-0 text-xs text-muted sm:inline">{ago(a.at)}</span>
-      <Link href={a.href} className={`${a.level === "urgent" ? "btn-primary" : "btn-ghost"} btn-sm shrink-0`}>{a.action ?? "Open"}</Link>
+      <Link href={a.href} className={`${a.level === "urgent" ? "btn-primary" : "btn-ghost"} btn-sm shrink-0`}>Open</Link>
     </li>
   );
 }

@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { levelBadge, levelLabel, type AdminAlert } from "@/lib/admin-alerts";
 import { adminSnapshot } from "@/lib/admin-snapshot";
 import { ago } from "@/lib/admin-view";
+import { dismissAlertAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Notifications", robots: { index: false } };
@@ -27,7 +28,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
       <AdminHeader
         group="Daily"
         title="Notifications"
-        intro="Everything the site noticed: problems to fix, calls only you can make, heads-ups, and things that went through on their own. Each one clears itself once the job is done."
+        intro="Everything the site noticed: problems to fix, calls only you can make, heads-ups, and things that went through on their own. Most clear themselves once the job is done; if you've already dealt with one yourself, clear it with Dismiss."
       />
       <OfficeTabs
         base="/admin/alerts"
@@ -76,7 +77,12 @@ function Row({ a }: { a: AdminAlert }) {
         <p className="mt-1 text-sm text-muted">{a.detail}</p>
       </div>
       <span className="flex items-center gap-1 text-xs text-muted"><Icon name="clock" size={14} />{ago(a.at)}</span>
-      <Link href={a.href} className="btn-ghost btn-sm">{a.action ?? "Open"}</Link>
+      <Link href={a.href} className="btn-ghost btn-sm">Open</Link>
+      <form action={dismissAlertAction.bind(null, a.id)}>
+        <button type="submit" className="btn-ghost btn-sm" title="Already dealt with this — clear it for good">
+          Dismiss
+        </button>
+      </form>
     </li>
   );
 }

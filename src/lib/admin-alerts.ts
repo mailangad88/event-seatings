@@ -11,7 +11,9 @@ import { addDays, eventLine, isConfirmed, money0, prettyDay, stage } from "./adm
 // Everything the back office should tell the owner, worked out from the data on every page load:
 // problems to fix now (urgent), things only the owner can decide (decision), heads-ups (info) and
 // things that happened on their own (done). Feeds the Today briefing, the bell and /admin/alerts.
-// Nothing is stored: an alert goes away once the data behind it changes.
+// Nothing is stored here: an alert goes away once the data behind it changes. For when Angad has
+// already handled something himself and the data can't show that, lib/admin-alert-dismissals.ts
+// lets him clear one by hand (the "Dismiss" button on /admin/alerts); admin-snapshot.ts applies it.
 
 export type AlertLevel = "urgent" | "decision" | "info" | "done";
 export type AdminAlert = {
@@ -21,7 +23,6 @@ export type AdminAlert = {
   detail: string;
   href: string;
   at: string; // ISO time, for sorting and "2 h ago"
-  action?: string; // button label for decisions: Review, Approve, Call…
   area: "customers" | "vendors" | "money" | "events" | "site";
 };
 
@@ -73,7 +74,6 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
           detail: `${[eventLine(l), ev && prettyDay(ev)].filter(Boolean).join(" · ") || "New request"}. Came in ${Math.round(h)} hours ago.`,
           href: leadHref(l),
           at: l.created_at,
-          action: "Call",
         });
       } else {
         out.push({ id: `fresh-${l.id}`, level: "info", area: "customers", title: `New request from ${who(l)}`, detail: eventLine(l) || "Check the lead for details.", href: leadHref(l), at: l.created_at });
@@ -81,37 +81,37 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
     }
 
     if (l.follow_up_at && l.follow_up_at < today) {
-      out.push({ id: `fu-${l.id}`, level: "urgent", area: "customers", title: `Follow-up with ${who(l)} is overdue`, detail: `It was due ${prettyDay(l.follow_up_at)}.`, href: leadHref(l), at: `${l.follow_up_at}T14:00:00Z`, action: "Follow up" });
+      out.push({ id: `fu-${l.id}`, level: "urgent", area: "customers", title: `Follow-up with ${who(l)} is overdue`, detail: `It was due ${prettyDay(l.follow_up_at)}.`, href: leadHref(l), at: `${l.follow_up_at}T14:00:00Z` });
     }
 
     // Booked orders that a rental partner hasn't said yes to.
     if (isBooked(l) && ev && ev >= today) {
       if (!parts.length) {
-        out.push({ id: `novendor-${l.id}`, level: ev <= addDays(today, 7) ? "urgent" : "decision", area: "vendors", title: `Pick a rental partner for ${who(l)}`, detail: `Booked for ${prettyDay(ev)} with no rental company assigned.`, href: leadHref(l), at: l.fee_paid_at ?? l.created_at, action: "Assign" });
+        out.push({ id: `novendor-${l.id}`, level: ev <= addDays(today, 7) ? "urgent" : "decision", area: "vendors", title: `Pick a rental partner for ${who(l)}`, detail: `Booked for ${prettyDay(ev)} with no rental company assigned.`, href: leadHref(l), at: l.fee_paid_at ?? l.created_at });
       }
       const allYes = ["vendor_confirmed", "booked"].includes(s);
       for (const p of parts) {
         if (p.answer === "no") {
-          out.push({ id: `vno-${l.id}-${p.id}`, level: "urgent", area: "vendors", title: `${vendorName(p.id)} can't do their part of ${who(l)}'s order`, detail: `${prettyDay(ev)}${p.decline_reason ? `. They said: "${p.decline_reason}"` : ""}. Move those items to another rental partner.`, href: `/admin/orders/${l.id}`, at: p.answered_at ?? nowIso, action: "Reassign" });
+          out.push({ id: `vno-${l.id}-${p.id}`, level: "urgent", area: "vendors", title: `${vendorName(p.id)} can't do their part of ${who(l)}'s order`, detail: `${prettyDay(ev)}${p.decline_reason ? `. They said: "${p.decline_reason}"` : ""}. Move those items to another rental partner.`, href: `/admin/orders/${l.id}`, at: p.answered_at ?? nowIso });
         } else if (!allYes && p.answer !== "yes" && p.status !== "cancelled" && ev <= addDays(today, 7)) {
-          out.push({ id: `vwait-${l.id}-${p.id}`, level: "urgent", area: "vendors", title: `${vendorName(p.id)} hasn't confirmed ${who(l)}'s order`, detail: `The event is ${prettyDay(ev)}. Call them for a written yes.`, href: `/admin/orders/${l.id}`, at: l.fee_paid_at ?? l.created_at, action: "Call" });
+          out.push({ id: `vwait-${l.id}-${p.id}`, level: "urgent", area: "vendors", title: `${vendorName(p.id)} hasn't confirmed ${who(l)}'s order`, detail: `The event is ${prettyDay(ev)}. Call them for a written yes.`, href: `/admin/orders/${l.id}`, at: l.fee_paid_at ?? l.created_at });
         }
       }
     }
 
     // Close dates that aren't booked yet.
     if (!isBooked(l) && ev && ev >= today && ev <= addDays(today, 10) && s !== "new") {
-      out.push({ id: `close-${l.id}`, level: "decision", area: "customers", title: `${who(l)}'s event is ${prettyDay(ev)} and not booked`, detail: "Call to lock it in, or mark it lost.", href: leadHref(l), at: `${addDays(ev, -10)}T14:00:00Z`, action: "Call" });
+      out.push({ id: `close-${l.id}`, level: "decision", area: "customers", title: `${who(l)}'s event is ${prettyDay(ev)} and not booked`, detail: "Call to lock it in, or mark it lost.", href: leadHref(l), at: `${addDays(ev, -10)}T14:00:00Z` });
     }
 
     // A priced quote with no proposal yet.
     if ((l.quote_subtotal ?? 0) > 0 && !l.proposal_token && ["contacted", "consult_booked"].includes(s)) {
-      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.`, href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at, action: "Review" });
+      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.`, href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at });
     }
 
     // Proposals that sit unpaid.
     if (l.proposal_token && (l.fee_status ?? "unpaid") === "unpaid" && l.proposal_created_at && hoursSince(l.proposal_created_at, now) > 24 * 5) {
-      out.push({ id: `unpaid-${l.id}`, level: "decision", area: "money", title: `${who(l)} hasn't paid the deposit`, detail: `Proposal sent ${prettyDay(l.proposal_created_at.slice(0, 10))}${l.fee_amount ? `, ${money0(l.fee_amount)}` : ""}. Follow up or mark it lost.`, href: "/admin/proposals", at: l.proposal_created_at, action: "Review" });
+      out.push({ id: `unpaid-${l.id}`, level: "decision", area: "money", title: `${who(l)} hasn't paid the deposit`, detail: `Proposal sent ${prettyDay(l.proposal_created_at.slice(0, 10))}${l.fee_amount ? `, ${money0(l.fee_amount)}` : ""}. Follow up or mark it lost.`, href: "/admin/proposals", at: l.proposal_created_at });
     }
 
     // Heads-ups and things that went through on their own.
@@ -141,7 +141,7 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
   const soon = buildStops(people).filter((x) => x.day >= today && x.day <= addDays(today, 2));
   for (const x of soon) {
     if (!x.window && x.vendorId) {
-      out.push({ id: `nowin-${x.id}`, level: "decision", area: "events", title: `Get a ${x.kind === "delivery" ? "drop-off" : "pickup"} time from ${x.vendorName}`, detail: `${who(x.lead)} · ${prettyDay(x.day)} · ${x.address || "no address yet"}. Tell the customer the window.`, href: `/admin/deliveries?day=${x.day}`, at: x.lead.fee_paid_at ?? x.lead.created_at, action: "Call" });
+      out.push({ id: `nowin-${x.id}`, level: "decision", area: "events", title: `Get a ${x.kind === "delivery" ? "drop-off" : "pickup"} time from ${x.vendorName}`, detail: `${who(x.lead)} · ${prettyDay(x.day)} · ${x.address || "no address yet"}. Tell the customer the window.`, href: `/admin/deliveries?day=${x.day}`, at: x.lead.fee_paid_at ?? x.lead.created_at });
     }
   }
   const limit = eventsPerDay();
@@ -155,16 +155,16 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
   // Rental companies asking to join.
   for (const a of applications) {
     if (a.status === "submitted") {
-      out.push({ id: `app-${a.id}`, level: "decision", area: "vendors", title: `Approve or decline ${a.company}`, detail: "A rental company filled in the partner sign-up.", href: `/admin/applications/${a.id}`, at: a.created_at, action: "Approve" });
+      out.push({ id: `app-${a.id}`, level: "decision", area: "vendors", title: `Approve or decline ${a.company}`, detail: "A rental company filled in the partner sign-up.", href: `/admin/applications/${a.id}`, at: a.created_at });
     }
   }
   for (const l of leads.filter((x) => x.kind === "partner" && stage(x) === "new")) {
-    out.push({ id: `papp-${l.id}`, level: "decision", area: "vendors", title: `Reply to ${who(l)} about partnering`, detail: "Short partner form from the website.", href: leadHref(l), at: l.created_at, action: "Review" });
+    out.push({ id: `papp-${l.id}`, level: "decision", area: "vendors", title: `Reply to ${who(l)} about partnering`, detail: "Short partner form from the website.", href: leadHref(l), at: l.created_at });
   }
 
   // Reviews waiting to go live.
   for (const r of reviews.filter((x) => x.status === "pending")) {
-    out.push({ id: `rev-${r.id}`, level: "decision", area: "site", title: `Approve a new review`, detail: "A customer left a review. Approve it to show it on the site.", href: "/admin/reviews", at: r.created_at, action: "Approve" });
+    out.push({ id: `rev-${r.id}`, level: "decision", area: "site", title: `Approve a new review`, detail: "A customer left a review. Approve it to show it on the site.", href: "/admin/reviews", at: r.created_at });
   }
 
   // Commission statements ready to send (month is over, nothing sent yet).
@@ -173,7 +173,7 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
     if (st.month >= month || st.commission <= 0) continue;
     const log = partners.find((p) => p.vendor_id === st.vendorId)?.commission_log?.[st.month];
     if (!log?.sent_at && !log?.paid_at) {
-      out.push({ id: `stmt-${st.vendorId}-${st.month}`, level: "decision", area: "money", title: `Send ${vendorName(st.vendorId)} their ${st.month} statement`, detail: `${money0(st.commission)} commission on ${st.orders.length} order${st.orders.length === 1 ? "" : "s"}.`, href: "/admin/invoices", at: `${st.month}-28T12:00:00Z`, action: "Review" });
+      out.push({ id: `stmt-${st.vendorId}-${st.month}`, level: "decision", area: "money", title: `Send ${vendorName(st.vendorId)} their ${st.month} statement`, detail: `${money0(st.commission)} commission on ${st.orders.length} order${st.orders.length === 1 ? "" : "s"}.`, href: "/admin/invoices", at: `${st.month}-28T12:00:00Z` });
     }
   }
 
