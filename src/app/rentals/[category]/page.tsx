@@ -30,6 +30,13 @@ const itemsIn = (id: string) => visibleCatalogItems.filter((i) => i.categoryId =
 export async function generateMetadata(props: PageProps<"/rentals/[category]">): Promise<Metadata> {
   const c = getCategory((await props.params).category);
   if (!c) return {};
+  if (c.active === false) {
+    return seo({
+      title: `${c.name} Rental ${site.market}: Available by Custom Request`,
+      description: `${c.name} for events in ${site.market} and the suburbs, sourced through established Chicago-area rental companies for full-event orders. Add it to your quote notes.`,
+      alternates: { canonical: `/rentals/${c.id}` },
+    });
+  }
   const items = itemsIn(c.id);
   const first = items.map((i) => rentalImagePath(i.id, i.categoryId)).find(Boolean);
   const photo = categoryPhotos(c.id)[0];
@@ -47,6 +54,29 @@ export async function generateMetadata(props: PageProps<"/rentals/[category]">):
 export default async function CategoryPage(props: PageProps<"/rentals/[category]">) {
   const c = getCategory((await props.params).category);
   if (!c) notFound();
+  if (c.active === false) {
+    return (
+      <div className="container-x py-14">
+        <Breadcrumb trail={[{ name: "Rentals", href: "/rentals" }, { name: c.name }]} />
+        <div className="mx-auto mt-14 max-w-2xl rounded-2xl border border-line bg-surface p-10 text-center">
+          <p className="eyebrow">{c.name}</p>
+          <h1 className="display-2 mt-4">Available by custom request</h1>
+          <p className="mt-5 text-lg leading-8 text-muted">
+            We source {c.name.toLowerCase()} through established Chicago-area rental companies for full-event
+            orders. Add it to your quote notes and we&rsquo;ll include it.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link href="/quote?from=rentals-custom-request" className="btn-primary">
+              Start a quote
+            </Link>
+            <Link href="/rentals" className="btn-ghost">
+              Browse what we offer
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const items = itemsIn(c.id);
   const featured = items.filter((i) => i.featured);
   const inventory = items.filter((i) => !i.featured);

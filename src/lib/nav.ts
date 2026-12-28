@@ -1,7 +1,7 @@
 // Navigation for the rental marketplace. Categories come straight from the catalog
 // (src/data/catalog-products.ts) so the menu always matches /rentals/<id>.
 import type { IconName } from "@/components/ui/Icon";
-import { categories, type CategoryId } from "@/data/catalog-products";
+import { activeCategories, type CategoryId } from "@/data/catalog-products";
 import { customerAccountsEnabled } from "./account-auth";
 import { priceComparisonPagesEnabled } from "./price-pages";
 import type { MenuTone } from "./menu-style";
@@ -33,19 +33,22 @@ const menu: Record<CategoryId, [IconName, string]> = {
   "fencing-crowd-control": ["shield", "Stanchions, barricades, carpets"],
 };
 
-export const rentalCategories: NavCategory[] = categories.map((c) => ({
+export const rentalCategories: NavCategory[] = activeCategories.map((c) => ({
   id: c.id,
   name: c.name,
   blurb: menu[c.id][1],
   icon: menu[c.id][0],
 }));
-// Rental categories grouped the way people shop for an event. Every catalog id must sit in one group;
-// any new id that is missing lands in "More for your event" so it never drops out of the menu.
+// Rental categories grouped the way people shop for an event, launch-focus only (src/data/catalog-products.ts
+// `active` flag). Any catalog id missing from a group lands in "More for your event" so it never drops out
+// of the menu if a new category is added without a group.
 const rentalGroupIds: { title: string; ids: CategoryId[] }[] = [
-  { title: "Seating & tables", ids: ["chairs", "tables", "lounge"] },
-  { title: "Table settings & food", ids: ["linens", "dinnerware", "flatware", "glassware", "catering-equipment"] },
-  { title: "Tents, floors & power", ids: ["tents", "dance-floors-staging", "heating-cooling", "lighting", "restrooms-power", "fencing-crowd-control"] },
-  { title: "Fun & decor", ids: ["decor", "photo-booths", "games-kids", "concessions", "av-sound"] },
+  { title: "Chairs", ids: ["chairs"] },
+  { title: "Tables", ids: ["tables"] },
+  { title: "Linens", ids: ["linens"] },
+  { title: "Tents & Lighting", ids: ["tents", "lighting"] },
+  { title: "Decor & Backdrops", ids: ["decor"] },
+  { title: "Dance Floors & Tabletop", ids: ["dance-floors-staging", "dinnerware", "flatware", "glassware"] },
 ];
 
 export type MenuLink = { href: string; label: string; blurb?: string; icon: IconName };
