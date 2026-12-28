@@ -89,6 +89,8 @@ export default function Home() {
 
       {/* Categories: the eight most asked for, the rest one tap away. */}
       <Section
+        tone="blush"
+        floral
         eyebrow="Shop by category"
         title="What do you need?"
         action={<Link href="/rentals" className="link-line">All {rentalCategories.length} categories <Icon name="arrow" size={16} /></Link>}
@@ -153,6 +155,8 @@ export default function Home() {
 
       {/* How it works */}
       <Section
+        tone="sage"
+        floral
         eyebrow="How it works"
         title="How booking works"
         intro="Instead of calling around, make one list and send it to us."

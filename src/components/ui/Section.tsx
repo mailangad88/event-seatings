@@ -1,19 +1,23 @@
 import Image from "next/image";
 import { Reveal } from "../Reveal";
 
-export type Tone = "default" | "sand" | "dark" | "white";
+export type Tone = "default" | "sand" | "blush" | "sage" | "dark" | "white";
 
 const tones: Record<Tone, string> = {
   default: "",
   white: "bg-surface",
   sand: "tone-sand",
+  blush: "tone-blush",
+  sage: "tone-sage",
   dark: "tone-dark bg-espresso",
 };
+const floralTones = new Set<Tone>(["sand", "blush", "sage"]);
 
-// Hand-painted watercolor floral spray (public/brand/floral-spray.webp), used as a soft corner accent
-// on sand-toned sections: a real design touch rather than a flat tint. Decorative only (aria-hidden),
-// kept out of the document flow so it never crowds the text or buttons above it.
-function FloralAccent({ corner }: { corner: "tl" | "br" }) {
+// Hand-painted watercolor floral spray (public/brand/floral-spray.webp), used as a soft accent on
+// pastel-toned sections: a real design touch rather than a flat tint. Decorative only (aria-hidden),
+// pinned to the section's outer edge (not the text column) and hidden below lg, so it never sits
+// over the eyebrow/title or crowds a phone or tablet layout.
+function FloralAccent({ side }: { side: "left" | "right" }) {
   return (
     <Image
       src="/brand/floral-spray.webp"
@@ -21,8 +25,8 @@ function FloralAccent({ corner }: { corner: "tl" | "br" }) {
       aria-hidden
       width={360}
       height={360}
-      className={`pointer-events-none absolute hidden h-auto w-40 select-none opacity-80 sm:block md:w-56 ${
-        corner === "tl" ? "-top-8 -left-8" : "-bottom-8 -right-8 rotate-180"
+      className={`pointer-events-none absolute top-1/2 hidden w-24 -translate-y-1/2 select-none opacity-60 lg:block lg:w-32 ${
+        side === "left" ? "-left-6" : "-right-6 rotate-180"
       }`}
     />
   );
@@ -48,7 +52,7 @@ export function Section({
   action?: React.ReactNode;
   tone?: Tone;
   center?: boolean;
-  /** Adds a soft watercolor floral accent in the section's corners (sand-toned sections only). */
+  /** Adds a soft watercolor floral accent at the section's outer edges (pastel tones only). */
   floral?: boolean;
   className?: string;
   children?: React.ReactNode;
@@ -56,10 +60,10 @@ export function Section({
   const hasHead = eyebrow || title || intro || action;
   return (
     <section id={id} className={`relative overflow-hidden ${tones[tone]} ${className}`}>
-      {floral && tone === "sand" && (
+      {floral && floralTones.has(tone) && (
         <>
-          <FloralAccent corner="tl" />
-          <FloralAccent corner="br" />
+          <FloralAccent side="left" />
+          <FloralAccent side="right" />
         </>
       )}
       <div className="container-x section-y relative">

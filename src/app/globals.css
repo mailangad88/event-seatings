@@ -30,6 +30,7 @@
   --gold: #9a66ae; /* orchid accents, ornaments, icons (4.6:1 on bg) */
   --gold-bright: #d9bfe8; /* orchid on dark bands */
   --gold-soft: #f6eef9; /* icon wells, badges */
+  --blush-soft: #fbe7f2; /* blush tint, paired with wine-soft for the "blush" gradient tone */
   --espresso: #4a2f5c; /* dark bands: soft plum (kept light enough it never reads as black) */
 
   /* Status (text colour on bg / surface / its own -soft tint, all AA) */
@@ -57,33 +58,34 @@
   color-scheme: light;
 }
 
-/* Dark band scope. Any element with a bg-espresso class, or .tone-dark, flips its tokens.
-   Kept to a soft plum rather than near-black, so the footer doesn't read as the heaviest
-   thing on the page. */
+/* "Dark" band scope (name kept for .tone-dark/bg-espresso call sites; it's a pale lilac band now,
+   not a dark one — the footer and CTA bands read as too heavy even at a soft plum, so this went
+   the rest of the way to a light band with dark text instead, like the rest of the spring palette). */
 .tone-dark,
 [class*="bg-espresso"] {
-  --bg: #4a2f5c;
-  --surface: #573a69;
-  --surface-2: #624277;
-  --ink: #faf5fc;
-  --muted: #d9c6e3;
-  --line: #6f4a82;
-  --gold: #e9d8f0;
-  --gold-soft: #5c3d6f;
-  --wine: #f1e4f7;
-  --wine-soft: #5c3d6f;
-  --green: #9fd3a8;
-  --amber: #f2c27a;
-  --rose: #f4a59d;
-  --blue: #a9c9e3;
-  --brand-arch: #e9d8f0;
-  --brand-chair: #4a2f5c;
-  --brand-name: #faf5fc;
-  --accent: #e9d8f0; /* orchid buttons on dark bands */
-  --accent-deep: #f1e4f7;
-  --accent-ink: #4a2f5c;
-  --accent-soft: #5c3d6f;
-  color-scheme: dark;
+  --bg: #f6eef9;
+  --surface: #ffffff;
+  --surface-2: #efe0f3;
+  --ink: #2a1733;
+  --muted: #6a3480;
+  --line: #e4d2ec;
+  --gold: #6a3480;
+  --gold-soft: #f3e8f7;
+  --wine: #834ea0;
+  --wine-soft: #f3e8f7;
+  --green: #2d6a3e;
+  --amber: #9a4f0a;
+  --rose: #a3302b;
+  --blue: #2b5878;
+  --brand-arch: #834ea0;
+  --brand-chair: #ecdcf5;
+  --brand-name: #2a1733;
+  --accent: #834ea0;
+  --accent-deep: #6a3480;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3e8f7;
+  background-color: var(--bg);
+  color-scheme: light;
   color: var(--ink);
 }
 
@@ -94,6 +96,29 @@
   --surface: #ffffff;
   --surface-2: #e9dff2;
   background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* Soft gradient bands for the spring palette: lilac-into-blush and a pale sage, each fading from
+   white so they stay airy rather than a flat tint. Used by Section's tone="blush" | "sage". */
+.tone-blush {
+  --bg: #fdfbfc;
+  --surface: #ffffff;
+  --surface-2: #f3e3ee;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 140% at 0% 0%, var(--wine-soft) 0%, transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, var(--blush-soft) 0%, transparent 60%);
+  color: var(--ink);
+}
+.tone-sage {
+  --bg: #fdfbfc;
+  --surface: #ffffff;
+  --surface-2: #e4efe2;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 140% at 0% 0%, var(--green-soft) 0%, transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, var(--green-soft) 0%, transparent 65%);
   color: var(--ink);
 }
 
