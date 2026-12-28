@@ -16,22 +16,22 @@ export function ogCard({ eyebrow, title, footer }: { eyebrow: string; title: str
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#12100d",
-          color: "#efe4cf",
+          background: "#4a2f5c",
+          color: "#f6eef9",
           padding: 80,
           fontFamily: "serif",
-          border: "14px solid #1a1713",
+          border: "14px solid #3a2449",
         }}
       >
-        <div style={{ fontSize: 24, letterSpacing: 8, color: "#c9a96a", textTransform: "uppercase", display: "flex" }}>
+        <div style={{ fontSize: 24, letterSpacing: 8, color: "#d9bfe8", textTransform: "uppercase", display: "flex" }}>
           {eyebrow}
         </div>
         <div style={{ fontSize: 86, lineHeight: 1.05, display: "flex", flexWrap: "wrap" }}>
           <span>{before}</span>
-          {em ? <span style={{ color: "#c9a96a", fontStyle: "italic", margin: "0 18px" }}>{em}</span> : null}
+          {em ? <span style={{ color: "#d9bfe8", fontStyle: "italic", margin: "0 18px" }}>{em}</span> : null}
           {after ? <span>{after}</span> : null}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#a89d87" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28, color: "#c6aed6" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoDataUri("dark")} alt={`${site.name} logo`} width={logoWidth(56)} height={56} />
           <span>{footer}</span>

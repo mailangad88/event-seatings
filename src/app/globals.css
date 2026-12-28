@@ -3,33 +3,34 @@
 /*
   Beyond Chiavari design system
   ------------------------------------------------------------------
-  Warm and premium, with clear colour: cream paper, ink type, deep wine for
-  the main actions and headings' labels, gold for accents, and a small set of
-  status colours (green = money in / done, amber = waiting, rose = problem,
-  blue = info / dates). Every colour is a token, so a section can re-theme
-  itself by changing tokens in a scope (.tone-dark, .tone-sand, any
-  bg-espresso band). Utility names (btn-primary, eyebrow, stat-card, badge-*,
-  field, chip, card…) are the public API: pages should use them instead of
-  one-off styles. See docs/DESIGN_SYSTEM.md. All text pairs below pass WCAG AA
-  (4.5:1) on bg, surface, surface-2 and their own -soft tint.
+  Spring and fresh, with clear colour: near-white paper, ink type, a soft
+  purple for the main actions and headings' labels, a lighter orchid for
+  accents, and a small set of status colours (green = money in / done,
+  amber = waiting, rose = problem, blue = info / dates). Every colour is a
+  token, so a section can re-theme itself by changing tokens in a scope
+  (.tone-dark, .tone-sand, any bg-espresso band). Utility names (btn-primary,
+  eyebrow, stat-card, badge-*, field, chip, card…) are the public API: pages
+  should use them instead of one-off styles. See docs/DESIGN_SYSTEM.md. All
+  text pairs below pass WCAG AA (4.5:1) on bg, surface, surface-2 and their
+  own -soft tint.
 */
 
 :root {
-  --bg: #f6efe4; /* cream paper */
+  --bg: #fdfbfc; /* near-white paper */
   --surface: #ffffff; /* cards, inputs */
-  --surface-2: #ede3d2; /* sand bands, image wells */
-  --ink: #1f1916; /* type */
-  --muted: #5c5247; /* secondary type (6:1 on surface-2) */
-  --line: #dccfbb; /* hairlines, borders */
+  --surface-2: #f3eef8; /* lilac bands, image wells */
+  --ink: #241f2c; /* type */
+  --muted: #5f5769; /* secondary type (6.7:1 on bg) */
+  --line: #e3dcee; /* hairlines, borders */
 
   /* Brand */
-  --wine: #7a1f2e; /* primary: main buttons, eyebrows, links, active states (8.9:1 on cream) */
-  --wine-deep: #5c1521; /* hover / pressed */
-  --wine-soft: #f7e4e4; /* tinted wells, selected rows */
-  --gold: #835a12; /* gold accents, ornaments, icons (5.3:1 on cream, 4.8:1 on sand) */
-  --gold-bright: #d9b26a; /* gold on dark bands */
-  --gold-soft: #f6e8cc; /* icon wells, badges */
-  --espresso: #2a1519; /* dark bands: deep wine-black */
+  --wine: #834ea0; /* primary: main buttons, eyebrows, links, active states (5.7:1 on bg) */
+  --wine-deep: #6a3480; /* hover / pressed */
+  --wine-soft: #f3e8f7; /* tinted wells, selected rows */
+  --gold: #9a66ae; /* orchid accents, ornaments, icons (4.6:1 on bg) */
+  --gold-bright: #d9bfe8; /* orchid on dark bands */
+  --gold-soft: #f6eef9; /* icon wells, badges */
+  --espresso: #4a2f5c; /* dark bands: soft plum (kept light enough it never reads as black) */
 
   /* Status (text colour on bg / surface / its own -soft tint, all AA) */
   --green: #2d6a3e; /* money in, paid, booked, done */
@@ -43,53 +44,55 @@
   --sage: var(--green); /* old name, kept so existing pages keep working */
 
   /* Logo (src/components/brand/BrandLogo.tsx) */
-  --brand-arch: #7a1f2e;
-  --brand-chair: #d9b26a;
-  --brand-name: #2a1519;
+  --brand-arch: #834ea0;
+  --brand-chair: #ecdcf5;
+  --brand-name: #241f2c;
 
   --accent: var(--wine);
   --accent-deep: var(--wine-deep);
   --accent-ink: #ffffff;
   --accent-soft: var(--wine-soft);
-  --shadow: 0 1px 2px rgb(42 21 25 / 0.05), 0 8px 24px -12px rgb(42 21 25 / 0.2);
-  --shadow-lg: 0 2px 4px rgb(42 21 25 / 0.05), 0 24px 48px -20px rgb(42 21 25 / 0.32);
+  --shadow: 0 1px 2px rgb(74 47 92 / 0.05), 0 8px 24px -12px rgb(74 47 92 / 0.2);
+  --shadow-lg: 0 2px 4px rgb(74 47 92 / 0.05), 0 24px 48px -20px rgb(74 47 92 / 0.32);
   color-scheme: light;
 }
 
-/* Dark band scope. Any element with a bg-espresso class, or .tone-dark, flips its tokens. */
+/* Dark band scope. Any element with a bg-espresso class, or .tone-dark, flips its tokens.
+   Kept to a soft plum rather than near-black, so the footer doesn't read as the heaviest
+   thing on the page. */
 .tone-dark,
 [class*="bg-espresso"] {
-  --bg: #2a1519;
-  --surface: #351c21;
-  --surface-2: #3f232a;
-  --ink: #f6ece2;
-  --muted: #c9b2aa;
-  --line: #57343b;
-  --gold: #d9b26a;
-  --gold-soft: #43291f;
-  --wine: #f0a8b0;
-  --wine-soft: #4a2028;
+  --bg: #4a2f5c;
+  --surface: #573a69;
+  --surface-2: #624277;
+  --ink: #faf5fc;
+  --muted: #d9c6e3;
+  --line: #6f4a82;
+  --gold: #e9d8f0;
+  --gold-soft: #5c3d6f;
+  --wine: #f1e4f7;
+  --wine-soft: #5c3d6f;
   --green: #9fd3a8;
   --amber: #f2c27a;
   --rose: #f4a59d;
   --blue: #a9c9e3;
-  --brand-arch: #d9b26a;
-  --brand-chair: #2a1519;
-  --brand-name: #f6ece2;
-  --accent: #d9b26a; /* gold buttons on dark bands */
-  --accent-deep: #e8c98e;
-  --accent-ink: #2a1519;
-  --accent-soft: #43291f;
+  --brand-arch: #e9d8f0;
+  --brand-chair: #4a2f5c;
+  --brand-name: #faf5fc;
+  --accent: #e9d8f0; /* orchid buttons on dark bands */
+  --accent-deep: #f1e4f7;
+  --accent-ink: #4a2f5c;
+  --accent-soft: #5c3d6f;
   color-scheme: dark;
   color: var(--ink);
 }
 
-/* Sand band scope (was "paper" marble in the old theme; kept as an alias). */
+/* Lilac band scope (was a sand/marble tint in the old theme; kept as an alias). */
 .tone-sand,
 .paper {
-  --bg: #efe6d7;
-  --surface: #fdf9f3;
-  --surface-2: #e5d9c5;
+  --bg: #f3eef8;
+  --surface: #ffffff;
+  --surface-2: #e9dff2;
   background-color: var(--bg);
   color: var(--ink);
 }
@@ -596,11 +599,11 @@ body:has([data-office]) > footer {
 @utility office-nav-on {
   @apply bg-surface-2 font-medium text-ink;
 }
-/* The morning briefing: a wine band with a soft gold glow on the right. */
+/* The morning briefing: a wine band with a soft orchid glow on the right. */
 .briefing-band {
   background-image:
-    radial-gradient(120% 140% at 100% 0%, rgb(217 178 106 / 0.35), transparent 55%),
-    linear-gradient(120deg, #2a1519 0%, #5c1521 55%, #7a1f2e 100%);
+    radial-gradient(120% 140% at 100% 0%, rgb(217 191 232 / 0.35), transparent 55%),
+    linear-gradient(120deg, #4a2f5c 0%, #6a3480 55%, #834ea0 100%);
 }
 /* Link tabs (OfficeTabs). */
 @utility office-tab {

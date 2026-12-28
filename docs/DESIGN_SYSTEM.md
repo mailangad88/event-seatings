@@ -1,9 +1,9 @@
 # Beyond Chiavari design system
 
-The site is a premium, highly visual **event rental marketplace** for Chicago and the suburbs: light, gallery-like
-pages (warm cream paper, ink type, deep wine actions, gold accents and clear status colours), white product cards, rounded imagery and dark espresso bands
-for conversion moments. Everything is built from tokens and a small UI kit so that every thread's pages look like one
-site.
+The site is a premium, highly visual **event rental marketplace** for Chicago and the suburbs: light, airy,
+spring-garden pages (near-white paper, ink type, soft purple actions, orchid accents, pastel lilac bands and clear
+status colours), white product cards, rounded imagery and soft plum bands for conversion moments. Everything is
+built from tokens and a small UI kit so that every thread's pages look like one site.
 
 **Rule of thumb:** build pages from `@/components/ui` and the utility classes below. Do not hard-code colours or
 invent new card/button styles. If you need something new, add it to the kit.
@@ -12,16 +12,16 @@ invent new card/button styles. If you need something new, add it to the kit.
 
 | Token | Light (default) | Use |
 |---|---|---|
-| `bg` | `#f6efe4` cream | page background |
+| `bg` | `#fdfbfc` near-white | page background |
 | `surface` | `#ffffff` | cards, inputs |
-| `surface-2` | `#ede3d2` sand | image wells, sand bands |
-| `ink` | `#1f1916` | text |
-| `muted` | `#5c5247` | secondary text (AA) |
-| `line` | `#dccfbb` | borders, dividers |
-| `wine` / `wine-deep` / `wine-soft` | `#7a1f2e` / `#5c1521` / `#f7e4e4` | **primary**: main buttons, eyebrows, links, selected states, prices |
-| `accent` / `accent-deep` / `accent-soft` | wine on light pages, gold on dark bands | use these in shared components so they flip inside `tone-dark` |
-| `gold` / `gold-soft` | `#835a12` / `#f6e8cc` | gold accents, ornaments, icon wells, tips |
-| `espresso` | `#2a1519` | dark bands (deep wine-black) |
+| `surface-2` | `#f3eef8` lilac | image wells, lilac bands |
+| `ink` | `#241f2c` | text |
+| `muted` | `#5f5769` | secondary text (AA) |
+| `line` | `#e3dcee` | borders, dividers |
+| `wine` / `wine-deep` / `wine-soft` | `#834ea0` / `#6a3480` / `#f3e8f7` | **primary**: main buttons, eyebrows, links, selected states, prices |
+| `accent` / `accent-deep` / `accent-soft` | wine on light pages, orchid on dark bands | use these in shared components so they flip inside `tone-dark` |
+| `gold` / `gold-soft` | `#9a66ae` / `#f6eef9` | orchid accents, ornaments, icon wells, tips |
+| `espresso` | `#4a2f5c` | dark bands (soft plum, kept light so it never reads as black) |
 | `green` / `green-soft` | `#2d6a3e` / `#e2efe0` | money in, paid, booked, done (`sage` is an alias) |
 | `amber` / `amber-soft` | `#9a4f0a` / `#fbeacd` | waiting, balance owed, needs a reply |
 | `rose` / `rose-soft` | `#a3302b` / `#f9e1dd` | problems, overdue, form errors |
@@ -35,8 +35,8 @@ Use them as Tailwind colours: `bg-surface`, `text-muted`, `border-line`, `text-g
 
 **Tone scopes** re-theme everything inside them, no extra classes needed:
 
-- `tone-dark` (or any `bg-espresso…` class): dark wine-black band, light text, gold buttons.
-- `tone-sand` (alias `.paper`): sand band.
+- `tone-dark` (or any `bg-espresso…` class): soft plum band, light text, orchid buttons.
+- `tone-sand` (alias `.paper`): lilac band.
 
 ### Fonts (Nov 3: readability first)
 
@@ -89,15 +89,15 @@ why and includes `design-ok`.
 | `lede` | large muted intro paragraph |
 | `eyebrow` | small brass uppercase label above headings |
 | `cta-row` | wrapper for hero/section buttons: full-width stacked buttons on phones, inline from `sm` |
-| `btn-primary` | wine pill (gold on dark bands), main action ("Build your quote") |
-| `btn-accent` | gold pill, secondary highlight action |
+| `btn-primary` | wine pill (orchid on dark bands), main action ("Build your quote") |
+| `btn-accent` | orchid pill, secondary highlight action |
 | `btn-ghost` | outline pill, secondary action |
 | `btn-light` | white pill on images |
 | `btn-sm` / `btn-lg` | size modifiers |
 | `link-line` / `link` | underlined text links |
 | `card` + `card-hover` | white rounded card with soft shadow, lift on hover |
-| `well` | sand rounded panel |
-| `media` | rounded image frame with sand fill |
+| `well` | lilac rounded panel |
+| `media` | rounded image frame with lilac fill |
 | `field` / `label` / `hint` | form inputs, labels, helper text |
 | `chip` / `chip-active` / `badge` | filter chips, tags, small labels |
 | `badge-wine` / `badge-green` / `badge-amber` / `badge-rose` / `badge-blue` | status pills, colour = meaning (see above) |

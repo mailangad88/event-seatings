@@ -9,11 +9,11 @@ import { brand } from "./Layout";
 // names or pricing breakdown here, since we don't yet know the exact quantities they left with.
 
 const dark = {
-  bg: "#15130f",
-  surface: "#201c16",
-  ink: "#f3ede1",
-  muted: "#b4a996",
-  line: "#3a3327",
+  bg: "#4a2f5c",
+  surface: "#573a69",
+  ink: "#faf5fc",
+  muted: "#d9c6e3",
+  line: "#6f4a82",
 };
 
 const heroImage = {

@@ -6,7 +6,7 @@ import { CategoryTile, FaqList, Icon, QuoteCta, Section, StepFlow, TrustBar, typ
 import { LaunchOffer } from "@/components/LaunchOffer";
 import { rentalCategories } from "@/lib/nav";
 import { catalogItems } from "@/data/catalog";
-import { categoryTile } from "@/lib/scenes";
+import { categoryTile, scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
@@ -47,12 +47,9 @@ const faqs: Faq[] = [
 // seasonal searches have a clear path in from the home page.
 const holidaySlugs = ["thanksgiving-friendsgiving", "holiday-office-parties", "christmas-new-years-eve", "diwali-parties", "hanukkah-parties"];
 
-// The hero uses our own rendered tablescape (not the styled Gemini version, which has guests in it)
-// so the home page opens on an empty, just-set-up table.
-const hero = {
-  src: "/images/scenes/blush-garden-tablescape.webp",
-  alt: `Blush garden wedding tablescape rendered by ${site.name}: rose-gold bamboo chairs with ivory cushions, a blush linen banquet table, taper candles and a low white floral runner in front of a twinkle-light drape`,
-};
+// The hero: a bright spring tablescape (clear acrylic chairs, lilac and blush florals, no guests),
+// matching the site's spring palette. See src/lib/scenes.ts (scenes.springGarden).
+const hero = scenes.springGarden;
 
 export default function Home() {
   return (
@@ -119,6 +116,7 @@ export default function Home() {
       {/* Ready-made packages */}
       <Section
         tone="sand"
+        floral
         eyebrow="Short on time?"
         title="Start from a ready-made package"
         intro="Typical parties, already sized with delivery, setup, waiver and tax included in the quote. Start with a ready-made package and customize it to your needs."
@@ -198,7 +196,7 @@ export default function Home() {
       <QuoteCta source="home" />
 
       {/* FAQ */}
-      <Section tone="sand">
+      <Section tone="sand" floral>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <p className="eyebrow">Questions</p>

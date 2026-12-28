@@ -22,9 +22,9 @@ const jobs = [
   ["app-icon.svg", "logo-512.png", 512, 512, null], // square logo for schema.org / Google
   ["app-icon.svg", "../../src/app/apple-icon.png", 180, 180, null],
   ["logo-horizontal-light.svg", "logo-horizontal-light.png", 1800, 0, null],
-  ["logo-horizontal-dark.svg", "logo-horizontal-dark.png", 1800, 0, "#2a1519"],
-  ["logo-stacked-light.svg", "logo-stacked-light.png", 1200, 0, "#f6efe4"],
-  ["logo-stacked-dark.svg", "logo-stacked-dark.png", 1200, 0, "#2a1519"],
+  ["logo-horizontal-dark.svg", "logo-horizontal-dark.png", 1800, 0, "#4a2f5c"],
+  ["logo-stacked-light.svg", "logo-stacked-light.png", 1200, 0, "#fdfbfc"],
+  ["logo-stacked-dark.svg", "logo-stacked-dark.png", 1200, 0, "#4a2f5c"],
   ["favicon.svg", "favicon-16.png", 16, 16, null],
   ["favicon.svg", "favicon-32.png", 32, 32, null],
   ["favicon.svg", "favicon-48.png", 48, 48, null],

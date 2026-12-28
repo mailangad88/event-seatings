@@ -9,11 +9,11 @@ import { brand } from "./Layout";
 // Outlook and Apple Mail, with a light dark-mode pass. Preview this at /admin/emails.
 
 const dark = {
-  bg: "#15130f",
-  surface: "#201c16",
-  ink: "#f3ede1",
-  muted: "#b4a996",
-  line: "#3a3327",
+  bg: "#4a2f5c",
+  surface: "#573a69",
+  ink: "#faf5fc",
+  muted: "#d9c6e3",
+  line: "#6f4a82",
 };
 
 // One wide, people-free render (src/app/page.tsx uses the portrait version of the same set for the
