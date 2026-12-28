@@ -2,6 +2,17 @@
 // into a recommended rental list and a personalised plan (checklist, timeline, layout, budget notes).
 // Pure functions with no server or vendor data, so they run in the browser as the visitor answers.
 
+import { activeCategories, getProduct } from "@/data/catalog-products";
+
+const activeCategoryIds = new Set(activeCategories.map((c) => c.id));
+// True when the item either isn't one of our defined products (e.g. a full-inventory id) or belongs
+// to a category that's active at launch. Items in a hidden category never get added to a plan or
+// ready-made package, so this stays in sync automatically if a category is ever turned back on.
+const isAddable = (id: string) => {
+  const p = getProduct(id);
+  return !p || activeCategoryIds.has(p.category);
+};
+
 export type StyleId = "simple" | "classic" | "lavish";
 export type SettingId = "venue" | "backyard" | "tent" | "park";
 export type ExtraId = "ceremony" | "dancing" | "bar" | "buffet" | "speeches" | "photos" | "kids" | "lounge";
@@ -134,7 +145,7 @@ export function recommend(input: PlanInput): RecLine[] {
   const outdoor = input.setting !== "venue";
   const out: RecLine[] = [];
   const add = (id: string, qty: number, group: string, why: string) => {
-    if (qty > 0) out.push({ id, qty: up(qty), group, why });
+    if (qty > 0 && isAddable(id)) out.push({ id, qty: up(qty), group, why });
   };
 
   // Seating

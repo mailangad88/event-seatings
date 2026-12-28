@@ -18,14 +18,14 @@ type PackageDef = {
 };
 
 const defs: PackageDef[] = [
-  { id: "backyard-birthday-50", name: "Backyard birthday", event: "birthday", guests: 50, setting: "backyard", style: "simple", blurb: "Chairs, long tables, a tent for shade or rain and a drinks setup for a party at home." },
+  { id: "backyard-birthday-50", name: "Backyard birthday", event: "birthday", guests: 50, setting: "backyard", style: "simple", blurb: "Chairs, long tables and a tent for shade or rain for a party at home." },
   { id: "graduation-80", name: "Graduation open house", event: "graduation", guests: 80, setting: "backyard", style: "simple", blurb: "Long tables, chairs, a buffet line and a canopy for the yard." },
   { id: "shower-40", name: "Bridal or baby shower", event: "shower", guests: 40, setting: "venue", style: "classic", blurb: "Garden chairs, full linens and a brunch buffet." },
-  { id: "kids-party-30", name: "Kids' party", event: "kids", guests: 30, setting: "backyard", style: "simple", blurb: "Kid-size tables and chairs, seats for parents and a bounce house." },
-  { id: "wedding-150", name: "Wedding reception", event: "wedding", guests: 150, setting: "venue", style: "classic", blurb: "Rounds, floor-length linens, full place settings, bar and dance floor." },
+  { id: "kids-party-30", name: "Kids' party", event: "kids", guests: 30, setting: "backyard", style: "simple", blurb: "Kid-size tables and chairs, plus seats for the parents." },
+  { id: "wedding-150", name: "Wedding reception", event: "wedding", guests: 150, setting: "venue", style: "classic", blurb: "Rounds, floor-length linens, full place settings and a dance floor." },
   { id: "tent-wedding-150", name: "Tented wedding", event: "wedding", guests: 150, setting: "tent", style: "classic", blurb: "Everything in the reception package, plus a tent, lights and power." },
-  { id: "sangeet-250", name: "Indian wedding or sangeet", event: "indian-wedding", guests: 250, setting: "venue", style: "lavish", blurb: "Gold Chiavari chairs, sequin linens, lounge seating and a big dance floor." },
-  { id: "corporate-120", name: "Company dinner or gala", event: "corporate", guests: 120, setting: "venue", style: "classic", blurb: "Padded chairs, rounds, a bar, standing tables and a sound system." },
+  { id: "sangeet-250", name: "Indian wedding or sangeet", event: "indian-wedding", guests: 250, setting: "venue", style: "lavish", blurb: "Gold Chiavari chairs, sequin linens and a big dance floor." },
+  { id: "corporate-120", name: "Company dinner or gala", event: "corporate", guests: 120, setting: "venue", style: "classic", blurb: "Padded chairs, rounds and standing tables for mingling." },
 ];
 
 export type ReadyPackage = PackageDef &
