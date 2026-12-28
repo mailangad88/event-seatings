@@ -98,19 +98,11 @@ export async function generateMetadata(props: PageProps<"/rentals/[category]/[it
   });
 }
 
-/** Quantities to show in the "how many" table: by guest count when the item scales with guests. */
+/** Quantities to show in the "how many" table, for items that scale with guest count. */
 function quantityRows(i: CatalogItem) {
-  if (i.perGuest) {
-    return [50, 100, 150, 200, 250].map((g) => {
-      const qty = Math.max(i.minQty ?? 1, Math.ceil(g * i.perGuest!));
-      return { label: `${g} guests`, qty };
-    });
-  }
-  const base = i.minQty ?? 1;
-  const steps = customerPrice(i) >= 100 ? [1, 2, 3, 4] : customerPrice(i) >= 10 ? [1, 5, 10, 20] : [25, 50, 100, 200];
-  return steps.map((n) => {
-    const qty = Math.max(n, base);
-    return { label: i.unit === "each" ? `${qty} ${qty === 1 ? "unit" : "units"}` : `${qty} × ${i.unit.replace(/^per /, "")}`, qty };
+  return [50, 100, 150, 200, 250].map((g) => {
+    const qty = Math.max(i.minQty ?? 1, Math.ceil(g * i.perGuest!));
+    return { label: `${g} guests`, qty };
   });
 }
 
@@ -156,7 +148,7 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
   const imageType = "representative" as const;
   const visualRisk = defaultVisualRisk(i.categoryId);
   const price = customerPrice(i);
-  const rows = quantityRows(i);
+  const rows = i.perGuest ? quantityRows(i) : [];
   const faqs = itemFaqs(i);
   // Related: the next items in the same category (wrapping round), so every item links to different
   // neighbours instead of every page showing the same first four.
@@ -344,35 +336,35 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
           </section>
         )}
 
-        <section className="mt-28 max-w-3xl" aria-labelledby="howmany">
-          <figure>
-            <p className="eyebrow">Quantity</p>
-            <h2 id="howmany" className="headline mt-6 text-4xl">
-              {i.perGuest ? `How many you need` : "Common order sizes"}
-            </h2>
-            <figcaption className="mt-3 text-sm text-muted">
-              {i.perGuest
-                ? "Suggested quantity by guest count. Get your price for any of these in a free quote."
-                : "Common quantities for this item. Get your price for any of these in a free quote."}
-            </figcaption>
-            <table className="mt-6 w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs tracking-[0.18em] text-muted uppercase">
-                  <th className="pb-2 font-medium">{i.perGuest ? "Event size" : "Quantity"}</th>
-                  <th className="pb-2 text-right font-medium">Qty</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.label} className="border-t border-line">
-                    <td className="py-3">{r.label}</td>
-                    <td className="py-3 text-right tabular-nums">{r.qty}</td>
+        {i.perGuest && (
+          <section className="mt-28 max-w-3xl" aria-labelledby="howmany">
+            <figure>
+              <p className="eyebrow">Quantity</p>
+              <h2 id="howmany" className="headline mt-6 text-4xl">
+                How many you need
+              </h2>
+              <figcaption className="mt-3 text-sm text-muted">
+                Suggested quantity by guest count. Get your price for any of these in a free quote.
+              </figcaption>
+              <table className="mt-6 w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs tracking-[0.18em] text-muted uppercase">
+                    <th className="pb-2 font-medium">Event size</th>
+                    <th className="pb-2 text-right font-medium">Qty</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </figure>
-        </section>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.label} className="border-t border-line">
+                      <td className="py-3">{r.label}</td>
+                      <td className="py-3 text-right tabular-nums">{r.qty}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </figure>
+          </section>
+        )}
 
         <section className="mt-28 max-w-4xl" aria-labelledby="faq">
           <p className="eyebrow">Questions</p>
