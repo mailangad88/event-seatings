@@ -421,7 +421,6 @@ export const categories: Category[] = [
  */
 const categorySync = readCatalogSync().categories;
 export const activeCategories: Category[] = categories.filter((c) => (categorySync[c.id] ?? c.active) !== false);
-
 const P = (
   id: string,
   category: CategoryId,

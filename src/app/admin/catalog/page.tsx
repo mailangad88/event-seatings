@@ -62,8 +62,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
             name, description, specs, photo, unit or on/off switch also reaches the public catalog pages (the
             Rentals menu, the category pages, search and the homepage) the next time the site is redeployed
             &mdash; never on its own, and never before then. The rental company&apos;s price never does; that
-            stays here and in the quote builder, same as always.
-          </>
+            stays here and in the quote builder, same as always.          </>
         }
       />
 
@@ -84,8 +83,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
           Catalog page &mdash; nothing is deleted, and you can switch it back any time. It reaches the Rentals
           menu, homepage, category pages and search the next time the site is redeployed, not before &mdash; so
           the quote builder and this page can be a step ahead of what customers see on the rest of the site
-          until the next deploy goes out.
-        </p>
+          until the next deploy goes out.        </p>
         <ul className="mt-3 divide-y divide-line">
           {liveCategories.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-4 py-2">
@@ -165,8 +163,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
               </label>
               <p className="-mt-2 text-xs text-muted">
                 Takes effect here and in the quote builder right away. Reaches the public Rentals catalog pages
-                the next time the site is redeployed, not before.
-              </p>
+                the next time the site is redeployed, not before.              </p>
               <label>
                 <span className="label">Photo type</span>
                 <select name="image_type" defaultValue={editing.imageType ?? "representative"} className="field w-full">

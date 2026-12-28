@@ -495,7 +495,6 @@ export const catalogItems: CatalogItem[] = [
   const hidden = Boolean(merged.hidden) || !activeCategoryIds.has(merged.categoryId) || sync?.showOnSite === false;
   return hidden === merged.hidden ? merged : { ...merged, hidden };
 });
-
 /** Everything customers should see: catalog pages, search, sitemap, structured data, the quote
  * builder and ready-made packages all read this, not `catalogItems`. Admin, saved quotes and past
  * leads still need the full list (via `catalogItems`/getCatalogItem) so an already-sent quote that
