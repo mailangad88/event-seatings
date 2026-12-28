@@ -12,9 +12,9 @@ export const partyTypes: PartyType[] = [
     scene: "wedding-reception",
     sceneAlt: "Wedding reception with round tables, gold Chiavari chairs and candlelight",
     metaTitle: "Wedding Reception Ideas and Rental Setups",
-    metaDescription: "Wedding theme ideas, reception layouts for tents, backyards and halls, guest activities, and the rentals each look needs, with live prices for Chicago weddings.",
+    metaDescription: "Wedding theme ideas, reception layouts for tents, backyards and halls, guest activities, and the rentals each look needs, ready to quote for free for Chicago weddings.",
     intro:
-      "A wedding look comes down to four choices: the chair, the table shape, the linen and the light. Pick a theme below to see the palette, the setup for an indoor hall or a tented lawn, guest activities, and the exact rentals with live prices. Every theme can be added to your plan in one tap.",
+      "A wedding look comes down to four choices: the chair, the table shape, the linen and the light. Pick a theme below to see the palette, the setup for an indoor hall or a tented lawn, guest activities, and the exact rentals, ready to quote for free. Every theme can be added to your plan in one tap.",
     setups: [
       { title: "Classic rounds", where: "Indoors", text: "60-inch rounds seating eight, floor-length cloths and a sweetheart table facing the dance floor. The easiest layout for 100 to 250 guests and the one most Chicago banquet halls are built around.", rentals: ["round-60", "round-floor-length", "sweetheart-table", "dance-floor"] },
       { title: "Long family-style rows", where: "Tent or lawn", text: "Rows of farm or banquet tables under a frame tent read as one long dinner party. Plan about 10 square feet per guest plus a 5-foot aisle between rows so servers can pass.", rentals: ["farm-table", "banquet-8ft", "frame-tent-30x60", "string-lights"] },
@@ -43,7 +43,7 @@ export const partyTypes: PartyType[] = [
     scene: "sweetheart-stage",
     sceneAlt: "Decorated stage with a sweetheart sofa for a sangeet or reception",
     metaTitle: "Indian Wedding and Sangeet Party Ideas",
-    metaDescription: "Mehndi, sangeet and reception ideas: stage and lounge setups, colour palettes, dance-floor sizes, activities and the rentals for each, priced live for Chicagoland.",
+    metaDescription: "Mehndi, sangeet and reception ideas: stage and lounge setups, colour palettes, dance-floor sizes, activities and the rentals for each, ready to quote for free in Chicagoland.",
     intro:
       "South Asian weddings are several events in one, each with its own look. A mehndi wants low lounge seating and bright colour, a sangeet needs a stage and a big dance floor, and the reception is a formal dinner for hundreds. Here are setups and ideas for each, with the rentals they take.",
     setups: [
@@ -132,7 +132,7 @@ export const partyTypes: PartyType[] = [
     scene: "baby-shower",
     sceneAlt: "Baby shower brunch table with florals and pastel linens",
     metaTitle: "Baby Shower Ideas, Setups and Rentals",
-    metaDescription: "Baby shower themes, brunch and tea setups for homes and rented rooms, shower games and props, and the rentals for each with live prices for Chicagoland.",
+    metaDescription: "Baby shower themes, brunch and tea setups for homes and rented rooms, shower games and props, and the rentals for each ready to quote for free in Chicagoland.",
     intro:
       "Showers are short, daytime and centred on one table: food, gifts and a backdrop for photos. Pick a theme for the palette and centrepieces, then add the setup, games and rentals that fit your room.",
     setups: [
@@ -161,7 +161,7 @@ export const partyTypes: PartyType[] = [
     scene: "farm-table-dinner",
     sceneAlt: "Long farm table set for a brunch with florals and candles",
     metaTitle: "Bridal Shower and Brunch Ideas",
-    metaDescription: "Bridal shower and brunch themes, table setups, games and props, with the rentals for each look and live prices for Chicago and the suburbs.",
+    metaDescription: "Bridal shower and brunch themes, table setups, games and props, with the rentals for each look and a free quote for Chicago and the suburbs.",
     intro:
       "A bridal shower is really a styled brunch. The table is the star, so the ideas below focus on the tablescape, a photo moment and one or two easy activities, each with the rentals to match.",
     setups: [
@@ -216,7 +216,7 @@ export const partyTypes: PartyType[] = [
     scene: "dance-party",
     sceneAlt: "Quinceañera dance floor with uplighting",
     metaTitle: "Quinceañera Ideas, Setups and Rentals",
-    metaDescription: "Quinceañera theme ideas, hall and tent setups, traditions and activities, and the rentals for each (throne chairs, dance floors, uplights) with live prices.",
+    metaDescription: "Quinceañera theme ideas, hall and tent setups, traditions and activities, and the rentals for each (throne chairs, dance floors, uplights) ready to quote for free.",
     intro:
       "A quinceañera is a formal dinner and a dance, with a few traditions that need space: the grand entrance, the waltz, and the throne for the quinceañera. Pick a theme for the colours, then the setup and rentals.",
     setups: [
@@ -242,7 +242,7 @@ export const partyTypes: PartyType[] = [
     scene: "corporate-gala",
     sceneAlt: "Corporate gala room with rounds, uplighting and a stage",
     metaTitle: "Corporate Event Ideas and Rentals",
-    metaDescription: "Corporate event and gala ideas: room setups, team activities, branding moments and the rentals for each, with live prices for Chicago offices and venues.",
+    metaDescription: "Corporate event and gala ideas: room setups, team activities, branding moments and the rentals for each, ready to quote for free for Chicago offices and venues.",
     intro:
       "Company events have a job to do: thank the team, launch something or raise money. The setups below match the format, and each idea lists activities and the rentals that make it run smoothly.",
     setups: [
@@ -270,7 +270,7 @@ export const partyTypes: PartyType[] = [
     scene: "tent-reception-dusk",
     sceneAlt: "Frame tent in a backyard lit with bistro lights at dusk",
     metaTitle: "Backyard Party Ideas and Setups",
-    metaDescription: "Backyard party ideas for BBQs, block parties and summer nights: layouts, lighting, games, and the rentals for each with live prices across Chicagoland.",
+    metaDescription: "Backyard party ideas for BBQs, block parties and summer nights: layouts, lighting, games, and the rentals for each ready to quote for free across Chicagoland.",
     intro:
       "A backyard party needs four things a venue gives you for free: cover, light, seating and restrooms. The ideas below show how to set up each, plus games and themes, with the rentals priced for your guest count.",
     setups: [
@@ -324,7 +324,7 @@ export const partyTypes: PartyType[] = [
     scene: "cocktail-hour",
     sceneAlt: "Cocktail hour with highboy tables and soft lighting",
     metaTitle: "Anniversary and Retirement Party Ideas",
-    metaDescription: "Ideas for milestone anniversaries and retirement parties: themes, dinner and cocktail setups, toasts and activities, and the rentals for each with live prices.",
+    metaDescription: "Ideas for milestone anniversaries and retirement parties: themes, dinner and cocktail setups, toasts and activities, and the rentals for each ready to quote for free.",
     intro:
       "Anniversaries and retirements are about the people and their story, so the ideas below make room for toasts, photos and memories alongside a dinner or cocktail party.",
     setups: [

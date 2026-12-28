@@ -27,7 +27,7 @@ export async function generateMetadata(props: PageProps<"/party-ideas/[type]/[id
   const sc = ideaScene(i.scene, i.sceneAlt);
   const withSuffix = `${i.name} Ideas and Rentals`;
   const title = withSuffix.length <= 47 ? withSuffix : `${i.name} Ideas`;
-  const description = `${i.tagline}. ${t.single[0].toUpperCase()}${t.single.slice(1)} theme with the rentals and setup to make it, priced live for ${site.market}.`;
+  const description = `${i.tagline}. ${t.single[0].toUpperCase()}${t.single.slice(1)} theme with the rentals and setup to make it, ready to quote for free in ${site.market}.`;
   return {
     title,
     description: description.slice(0, 300),

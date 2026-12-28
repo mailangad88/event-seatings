@@ -82,7 +82,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Do I need to call around and compare prices?",
-    a: "You can, but you don't need to. Every price is already on our site, and your quote spells out delivery, setup, the damage waiver and tax before you book anything. If another quote comes in lower once those are added in, tell us and we'll take a look.",
+    a: "You can, but you don't need to. Send us your list once and your quote spells out the item prices, delivery, setup, the damage waiver and tax before you book anything. If another quote comes in lower once those are added in, tell us and we'll take a look.",
   },
   {
     q: `You're new. Why should I trust ${site.name}?`,

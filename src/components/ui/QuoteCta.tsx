@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 // Sitewide conversion band: build a quote or book a call. Put one near the end of every page.
 export function QuoteCta({
   title = "Get a price for your whole event",
-  text = "Pick chairs, tables, linens, dinnerware and more, see live prices, and get a written quote checked for your date.",
+  text = "Pick chairs, tables, linens, dinnerware and more, send it as a free request, and get a written quote checked for your date.",
   source,
 }: {
   title?: React.ReactNode;
@@ -27,7 +27,7 @@ export function QuoteCta({
           <ul className="mt-6 grid gap-2 text-sm text-ink/85 sm:grid-cols-2">
             {[
               ...(firstBookingOfferEnabled() ? [FIRST_BOOKING_OFFER_LABEL] : []),
-              "Live pricing as you pick",
+              "Free request, no payment now",
               "Delivery & setup included in quote",
               "One person to call",
               "Reply within one business day",

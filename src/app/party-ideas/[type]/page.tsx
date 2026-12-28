@@ -66,7 +66,7 @@ export default async function PartyTypePage(props: PageProps<"/party-ideas/[type
         media={<Figure src={sc.src} alt={sc.alt} caption={sc.caption} width={sc.width} height={sc.height} ratio="4/3" priority />}
       />
 
-      <Section eyebrow="Themes" title={`${list.length} ${t.single} themes`} intro="Each theme lists a palette, decor, setups, activities, props and the rentals with live prices.">
+      <Section eyebrow="Themes" title={`${list.length} ${t.single} themes`} intro="Each theme lists a palette, decor, setups, activities, props and the rentals, ready to quote for free.">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((i) => (
             <IdeaCard key={i.slug} idea={i} />

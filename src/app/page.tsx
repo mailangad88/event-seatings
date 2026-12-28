@@ -15,7 +15,7 @@ import { eventPath, getEventType } from "@/data/geo";
 export const metadata: Metadata = seo({
   title: { absolute: "Beyond Chiavari | Chicago Event Rentals: Chairs, Tables, Tents" },
   description:
-    "Chicago event rentals in one quote: chairs, tables, linens, dinnerware, tents and more, with prices up front and delivery and setup.",
+    "Chicago event rentals in one quote: chairs, tables, linens, dinnerware, tents and more, with delivery and setup.",
   alternates: { canonical: "/", languages: { "en-US": "/", "es-US": "/es", "x-default": "/" } },
 });
 
@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How does pricing work?",
-    a: "Every item shows its rental price per piece or per set, and your quote totals as you pick. Item prices are our own prices for a one-day rental, and there's no separate booking fee. Delivery, setup, damage waiver and tax are itemized before you book, and a 20% deposit reserves your date, with the rest paid in stages before your event.",
+    a: "Pick any item and quantity you need and send it to us as a free request. We check your date and send back one itemized quote, usually within a business day: our own per-piece or per-set rental price, no separate booking fee, plus delivery, setup, damage waiver and tax. A 20% deposit reserves your date, with the rest paid in stages before your event.",
   },
   {
     q: "Do I pay anything to get a quote?",
@@ -119,7 +119,7 @@ export default function Home() {
         floral
         eyebrow="Short on time?"
         title="Start from a ready-made package"
-        intro="Typical parties, already sized and priced with delivery, setup, waiver and tax. Start with a ready-made package and customize it to your needs."
+        intro="Typical parties, already sized with delivery, setup, waiver and tax included in the quote. Start with a ready-made package and customize it to your needs."
         action={<Link href="/packages" className="link-line">All packages <Icon name="arrow" size={16} /></Link>}
       >
         <ReadyPackages ids={["backyard-birthday-50", "graduation-80", "wedding-150", "corporate-120"]} compact />
@@ -159,10 +159,10 @@ export default function Home() {
         action={<Link href="/how-it-works" className="link-line">More detail <Icon name="arrow" size={16} /></Link>}
       >
         <StepFlow
-          caption={`How booking event rentals with ${site.name} works: pick your rentals, see prices, we confirm your date, then everything is delivered, set up and collected.`}
+          caption={`How booking event rentals with ${site.name} works: pick your rentals, send a free request, we confirm your date, then everything is delivered, set up and collected.`}
           steps={[
             { icon: "search", title: "Pick your rentals", text: "Browse by category or start from a package." },
-            { icon: "quote", title: "See prices as you go", text: "Your quote adds up as you pick." },
+            { icon: "quote", title: "Send a free request", text: "No payment, no commitment." },
             { icon: "users", title: "We confirm it", text: "We check your date and send a written quote." },
             { icon: "truck", title: "Delivered & set up", text: "Dropped off, set up and picked up after." },
           ]}
