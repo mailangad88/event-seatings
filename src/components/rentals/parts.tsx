@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import { QuickAdd } from "@/components/QuickAdd";
 import { customerPrice, formatPrice, type CatalogItem } from "@/data/catalog";
+import { SHOW_LIVE_PRICING } from "@/lib/catalog-types";
 import { RentalVisual } from "./RentalVisual";
 
 // Server-only building blocks for the /rentals pages. They receive full catalog items but
@@ -17,8 +18,10 @@ export const itemHref = (i: Pick<CatalogItem, "categoryId" | "id">) => `/rentals
 // `showPrice` defaults to false (hidden, per the 2026-11-09 price-hiding pass) but can be set true
 // on the few pages that are deliberately price-focused and already show a real $ elsewhere on the
 // same page (e.g. next to PriceBars on /rental-cost and /party-rentals), so every card on that page
-// doesn't collapse to the same boilerplate "get a quote" text.
+// doesn't collapse to the same boilerplate "get a quote" text. Gated on SHOW_LIVE_PRICING too, so a
+// page that still passes showPrice can't show a dollar figure while that flag is off.
 export function RentalCard({ item, showPrice = false }: { item: CatalogItem; showPrice?: boolean }) {
+  const show = showPrice && SHOW_LIVE_PRICING;
   return (
     <article className="group relative row-span-4 grid h-full grid-rows-subgrid gap-y-0">
       <RentalVisual
@@ -32,7 +35,7 @@ export function RentalCard({ item, showPrice = false }: { item: CatalogItem; sho
       </h3>
       <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted sm:text-sm sm:leading-6">{item.specs}</p>
       <p className="mt-3 flex flex-wrap items-baseline gap-x-2 self-end border-t border-line pt-3">
-        {showPrice ? (
+        {show ? (
           <span className="text-sm text-muted">
             {formatPrice(customerPrice(item))} {item.unit === "each" ? "each" : item.unit}
           </span>
@@ -45,9 +48,11 @@ export function RentalCard({ item, showPrice = false }: { item: CatalogItem; sho
   );
 }
 
-/** Horizontal bar chart comparing customer prices. Used on /rental-cost and /party-rentals, which
- * are deliberately price-focused pages and are out of scope for the 2026-11-09 price-hiding pass. */
+/** Horizontal bar chart comparing customer prices. Used on /rental-cost, which is itself hidden
+ * behind priceComparisonPagesEnabled() — this extra SHOW_LIVE_PRICING check is defense in depth so
+ * no future caller can show a dollar figure while pricing is meant to stay off the public site. */
 export function PriceBars({ items, caption }: { items: CatalogItem[]; caption: string }) {
+  if (!SHOW_LIVE_PRICING) return null;
   const rows = items.map((i) => ({ item: i, price: customerPrice(i) })).sort((a, b) => a.price - b.price);
   const max = Math.max(...rows.map((r) => r.price), 1);
   return (

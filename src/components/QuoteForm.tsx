@@ -10,7 +10,8 @@ import { stockPhotos, stockSrc, stockSrcSet, type StockPhotoKey } from "@/data/s
 import { attributionFields } from "@/lib/attribution";
 import { blockedMessage, useBlockedDates } from "@/lib/use-blocked-dates";
 import { trackLead } from "@/lib/analytics";
-import { sortCategories, suggestedQty, type PublicItem } from "@/lib/catalog-types";
+import { sortCategories, suggestedQty, usd, type PublicItem } from "@/lib/catalog-types";
+import { ORDER_MINIMUM } from "@/lib/fees";
 import { firstBookingOfferEnabled, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { site } from "@/lib/site";
 import { BookingCta } from "./BookingCta";
@@ -440,7 +441,8 @@ export function QuoteForm({
         </p>
       )}
       <p className="hint text-xs leading-5">
-        We&apos;ll check availability and send your itemized price for your date and venue.
+        We&apos;ll check availability and send your itemized price for your date and venue. Our delivery partners set a{" "}
+        {usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery, but send your list either way and we&apos;ll tell you what&apos;s possible.
       </p>
     </>
   );

@@ -42,7 +42,7 @@ const doForYou = [
   { icon: "phone" as const, title: "We check every item", text: "We check your date for every item on your list and suggest swaps if something is booked." },
   { icon: "calendar" as const, title: "Times lined up", text: "Tent first, then floor, then tables and chairs, then linens. Pickup times that fit your venue's rules." },
   { icon: "list" as const, title: "Changes handled", text: `Guest count went up by 40? Tell us once. We update your order until ${termsPolicy.changeCutoffDays} days out.` },
-  { icon: "truck" as const, title: "Morning-of check", text: "On the day, we check every delivery is on its way and call you only if something changes." },
+  { icon: "truck" as const, title: "Coordinated delivery", text: "Delivery, setup and pickup coordinated through our vetted Chicago partners, with one point of contact who calls you only if something changes." },
   { icon: "shield" as const, title: "If an item falls through", text: "We replace it with the same or better at the price you agreed, or refund what you paid for it." },
 ];
 
@@ -81,7 +81,7 @@ export default function BigCelebrationsPage() {
         breadcrumbs={[{ name: "Big celebrations", href: "/big-celebrations" }]}
         eyebrow={`Big celebrations, 150 to 400 guests`}
         title={<>One order for everything your <em className="text-gold">celebration</em> needs</>}
-        intro={`Big weddings, sangeets, quinceañeras and milestone parties need chairs, tables, linens, a tent, a floor and lighting, all arriving in the right order. We put it on one quote, line up delivery times and check every delivery on the morning of your event. No separate booking fee.`}
+        intro={`Big weddings, sangeets, quinceañeras and milestone parties need chairs, tables, linens, a tent, a floor and lighting, all arriving in the right order. We put it on one quote and coordinate delivery times with our vetted Chicago partners, with one point of contact from quote to pickup. No separate booking fee.`}
         actions={
           <>
             <a href="#tell-us" className="btn-primary">

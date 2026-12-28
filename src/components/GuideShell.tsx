@@ -91,7 +91,7 @@ export function GuideShell(p: GuideProps) {
             <p className="text-xs tracking-[0.2em] text-gold uppercase">Quick answer</p>
             <h2 className="display-3 mt-3">{p.quick.q}</h2>
             <p className="mt-4 leading-7" data-answer>{p.quick.a}</p>
-            <Link href={`/book?from=${p.source}`} className="btn-primary mt-6 inline-block">Book a free call</Link>
+            <Link href={`/quote?from=${p.source}`} className="btn-primary mt-6 inline-block">Get a free quote</Link>
           </aside>
         </div>
 

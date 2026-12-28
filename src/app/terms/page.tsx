@@ -40,7 +40,7 @@ const steps = [
   { title: "Quote", text: "You send a list. We send prices. Nothing is held yet.", icon: "list" },
   { title: "Deposit", text: `You agree to these terms and pay ${t.depositPercent}% (${t.lateDepositPercent}% if booking within ${t.secondDueDays} days of the event).`, icon: "check" },
   { title: "Installments", text: `The rest comes due in stages: ${t.secondPercent}% ${t.secondDueDays} days out, the balance ${t.balanceDueDays} days before.`, icon: "calendar" },
-  { title: "Event day", text: "We deliver, set up and pick up in the agreed windows.", icon: "truck" },
+  { title: "Event day", text: "Our vetted partners deliver, set up and pick up in the agreed windows.", icon: "truck" },
 ] as const;
 
 const faqs: Faq[] = [

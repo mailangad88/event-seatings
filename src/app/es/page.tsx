@@ -9,7 +9,7 @@ import { termsPolicy } from "@/lib/terms";
 
 const title = "Renta de Sillas y Mobiliario para Eventos en Chicago";
 const description =
-  "Renta de sillas, mesas, mantelería y más para bodas, quinceañeras, bautizos y fiestas en Chicago y los suburbios. Precios claros, una sola cotización y nosotros coordinamos la entrega.";
+  "Renta de sillas, mesas, mantelería y más para bodas, quinceañeras, bautizos y fiestas en Chicago y los suburbios. Arma una sola lista, recibe una cotización clara, y nosotros coordinamos la entrega con nuestros socios de Chicago.";
 
 export const metadata: Metadata = seo({
   title,
@@ -64,7 +64,7 @@ const faqs: Faq[] = [
   },
   {
     q: "¿Cómo funcionan los precios?",
-    a: "Cada silla, mesa y artículo tiene su precio en el sitio. Tu cotización suma lo que elijas más entrega, montaje, el seguro de daños y el impuesto. No hay un cargo aparte por reservar.",
+    a: "Elige los artículos y la cantidad que necesites y envíanos tu lista gratis. Revisamos tu fecha con nuestros socios de Chicago y te mandamos una cotización detallada, normalmente en un día hábil: el precio de cada artículo, más entrega, montaje, el seguro de daños y el impuesto. No hay un cargo aparte por reservar.",
   },
   {
     q: "¿Cuánto hay que pagar para reservar la fecha?",
@@ -117,7 +117,7 @@ export default function SpanishHomePage() {
             Todo lo que necesitas para tu evento, en <em className="text-gold">una sola cotización</em>
           </>
         }
-        intro="Rentamos sillas, mesas, mantelería, vajilla, carpas y más para bodas, quinceañeras, bautizos y fiestas en Chicago y los suburbios. Ves los precios antes de reservar, armas tu lista en una sola cotización por escrito, y nosotros coordinamos la entrega y el montaje para el día de tu evento."
+        intro="Rentamos sillas, mesas, mantelería, vajilla, carpas y más para bodas, quinceañeras, bautizos y fiestas en Chicago y los suburbios. Armas tu lista, recibes una cotización clara por escrito, y nosotros coordinamos la entrega y el montaje con nuestros socios de Chicago para el día de tu evento."
         actions={
           <>
             <Link href="/quote?from=es-home" className="btn-primary">
@@ -170,7 +170,7 @@ export default function SpanishHomePage() {
               title: "Reserva con un depósito",
               text: `${DEPOSIT_LABEL}, reembolsable por completo dentro de ${PAYMENT_SCHEDULE.refundHours} horas.`,
             },
-            { icon: "truck", title: "Entrega y montaje", text: "Revisamos cada entrega la mañana de tu evento." },
+            { icon: "truck", title: "Entrega y montaje", text: "Coordinamos la entrega y el montaje con nuestros socios de Chicago." },
           ]}
         />
       </Section>
@@ -181,12 +181,12 @@ export default function SpanishHomePage() {
             <p className="eyebrow">Cotización gratis · sin compromiso</p>
             <h2 className="display-2 mt-4 max-w-xl">Pide el precio de todo tu evento</h2>
             <p className="lede mt-5 max-w-lg">
-              Elige sillas, mesas, mantelería, vajilla y más, mira los precios al momento, y recibe una cotización por escrito
+              Elige sillas, mesas, mantelería, vajilla y más, arma tu lista, y recibe una cotización por escrito
               para tu fecha.
             </p>
             <ul className="mt-6 grid gap-2 text-sm text-ink/85 sm:grid-cols-2">
               {[
-                "Precios al momento de elegir",
+                "Un precio claro por cada artículo en tu cotización",
                 "Entrega y montaje incluidos en la cotización",
                 "Una sola persona para contactar",
                 "Respuesta dentro de un día hábil",

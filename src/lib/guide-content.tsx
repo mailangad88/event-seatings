@@ -5,6 +5,7 @@ import type { GuideProps } from "@/components/GuideShell";
 import { chairs, getChair, type Chair } from "@/data/chairs";
 import { getSeatingEvent, seatingEvents, type SeatingEvent } from "@/data/seating-events";
 import { banquetLayout, plural, priceRange, roomCapacity, theaterLayout, usd } from "@/lib/planning";
+import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 
 export type GuideFamily = {
   key: string;
@@ -479,8 +480,12 @@ function buildCompare(slug: string): GuideProps | null {
     related: [
       { href: `/chairs/${a.slug}`, label: `${a.name}` },
       { href: `/chairs/${b.slug}`, label: `${b.name}` },
-      { href: `/chair-rental-cost/${a.slug}-100-chairs`, label: `${short(a)} cost for 100 chairs` },
-      { href: `/chair-rental-cost/${b.slug}-100-chairs`, label: `${short(b)} cost for 100 chairs` },
+      ...(priceComparisonPagesEnabled()
+        ? [
+            { href: `/chair-rental-cost/${a.slug}-100-chairs`, label: `${short(a)} cost for 100 chairs` },
+            { href: `/chair-rental-cost/${b.slug}-100-chairs`, label: `${short(b)} cost for 100 chairs` },
+          ]
+        : []),
       { href: "/chair-comparisons", label: "All chair comparisons" },
     ],
     source: `compare-${a.slug}-${b.slug}`,
@@ -715,7 +720,7 @@ function buildFit(slug: string): GuideProps | null {
     related: [
       { href: `/chairs/${c.slug}`, label: c.name },
       { href: `/seating-layouts/${e.slug}-${rep}-guests`, label: `${e.name} seating for ${rep} guests` },
-      { href: `/chair-rental-cost/${c.slug}-100-chairs`, label: `${short(c)} cost for 100 chairs` },
+      ...(priceComparisonPagesEnabled() ? [{ href: `/chair-rental-cost/${c.slug}-100-chairs`, label: `${short(c)} cost for 100 chairs` }] : []),
       ...fitPairs.filter(([x, y]) => y === e && x !== c).slice(0, 2).map(([x]) => ({ href: `/chair-fit/${fitSlug(x, e)}`, label: `${short(x)} for ${e.name.toLowerCase()}` })),
       { href: "/chair-fit", label: "All chair fit guides" },
     ],

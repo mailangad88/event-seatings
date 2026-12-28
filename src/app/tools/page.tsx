@@ -366,13 +366,16 @@ export default function ToolsPage() {
 
       <section className="mt-28 grid items-center gap-10 border border-line bg-surface p-10 md:grid-cols-[1fr_auto]">
         <div>
-          <h2 className="display-2">Rather talk it through?</h2>
+          <h2 className="display-2">Ready to build your list?</h2>
           <p className="mt-3 max-w-xl leading-7 text-muted">
-            A free 15-minute seating call. Bring your guest count and venue, and leave with a chair count, a style
-            shortlist and a timeline.
+            Use what these tools told you about your guest count and venue to build your rental list, or talk it
+            through first on a free 15-minute call.
           </p>
         </div>
-        <a href={book} className="btn-primary">Book a free seating call</a>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/quote?from=tools-hub" className="btn-primary">Build my rental list</Link>
+          <a href={book} className="btn-ghost">Or book a free call</a>
+        </div>
       </section>
     </div>
   );

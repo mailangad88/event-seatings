@@ -182,24 +182,23 @@ export function ContactDock() {
                 ))}
               </div>
             )}
-            {contact.bookingUrl ? (
+            <Link
+              href="/quote"
+              onClick={() => setOpen(false)}
+              className="block bg-gold py-3 text-center text-xs font-medium tracking-[0.22em] text-accent-ink uppercase transition-opacity hover:opacity-90"
+            >
+              Request a free quote
+            </Link>
+            {contact.bookingUrl && (
               <a
                 href={contact.bookingUrl}
                 target="_blank"
                 rel="noopener"
                 onClick={() => track("contact_click", { method: "booking", page: pathname })}
-                className="block bg-gold py-3 text-center text-xs font-medium tracking-[0.22em] text-accent-ink uppercase transition-opacity hover:opacity-90"
+                className="mt-2 block py-2 text-center text-xs tracking-[0.18em] text-muted uppercase underline-offset-4 hover:text-gold hover:underline"
               >
-                Book a free 15-minute seating call
+                Or book a free 15-minute call
               </a>
-            ) : (
-              <Link
-                href="/quote"
-                onClick={() => setOpen(false)}
-                className="block bg-gold py-3 text-center text-xs font-medium tracking-[0.22em] text-accent-ink uppercase transition-opacity hover:opacity-90"
-              >
-                Request a free quote
-              </Link>
             )}
           </div>
         </div>
