@@ -7,8 +7,8 @@ import { brand } from "./Layout";
 // The owner's alert for a new enquiry, laid out as cards: outreach, what they sent, consent, qualifying answers,
 // quote and who to call, where they came from, and the pages they visited. Built from lib/lead-alert.ts.
 
-const night = "#1d1a16";
-const gold = "#e2b65b";
+const night = "#4a2f5c";
+const gold = "#d9bfe8";
 const tone = { good: "#2f6b3a", bad: "#a3341c", note: brand.muted };
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
@@ -70,7 +70,7 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
     <Html lang="en">
       <Head />
       <Preview>{`${a.grade} · ${a.badge}: ${a.name}${a.summary ? ` · ${a.summary}` : ""}`}</Preview>
-      <Body style={{ backgroundColor: "#f1ece4", margin: 0, padding: "20px 0", fontFamily: brand.sans, color: brand.ink }}>
+      <Body style={{ backgroundColor: "#f3eef8", margin: 0, padding: "20px 0", fontFamily: brand.sans, color: brand.ink }}>
         <Container style={{ maxWidth: 620, margin: "0 auto", padding: "0 12px" }}>
           <Section style={{ backgroundColor: night, borderRadius: "16px 16px 0 0", padding: "22px 24px" }}>
             <Text style={{ margin: 0 }}>
@@ -82,20 +82,20 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
               <Link href={`mailto:${a.email}`} style={{ color: "#fff", textDecoration: "underline" }}>{a.email}</Link>
               {a.phone && (
                 <>
-                  <span style={{ color: "#bfb5a8" }}> · </span>
+                  <span style={{ color: "#c6aed6" }}> · </span>
                   <Link href={`tel:${a.phone.replace(/[^\d+]/g, "")}`} style={{ color: "#fff", textDecoration: "underline" }}>{a.phone}</Link>
                 </>
               )}
             </Text>
             {a.summary && <Text style={{ margin: "8px 0 0", fontSize: 15, color: gold, fontWeight: 600 }}>{a.summary}</Text>}
           </Section>
-          <Section style={{ backgroundColor: "#f8f5f0", borderRadius: "0 0 16px 16px", padding: "18px 14px 6px" }}>
+          <Section style={{ backgroundColor: "#faf7fb", borderRadius: "0 0 16px 16px", padding: "18px 14px 6px" }}>
             <Card title="Outreach">
               <Text style={{ fontSize: 15, lineHeight: "22px", margin: "0 0 10px" }}>
                 <strong>Next step:</strong> {a.outreach.nextStep}
               </Text>
               {a.outreach.warning && (
-                <Text style={{ backgroundColor: "#fdf0d6", borderRadius: 8, padding: "8px 12px", fontSize: 13, margin: "0 0 10px" }}>{a.outreach.warning}</Text>
+                <Text style={{ backgroundColor: "#f6eef9", borderRadius: 8, padding: "8px 12px", fontSize: 13, margin: "0 0 10px" }}>{a.outreach.warning}</Text>
               )}
               <Text style={{ borderLeft: `3px solid ${gold}`, backgroundColor: brand.paper, padding: "8px 12px", fontSize: 14, lineHeight: "21px", margin: "0 0 12px" }}>
                 <span style={{ color: brand.muted }}>Opener to adapt: </span>
@@ -183,8 +183,8 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
                         </td>
                         <td style={{ verticalAlign: "top", padding: "8px 8px 8px 0", borderBottom: `1px solid ${brand.line}` }}>
                           <Link href={`${siteUrl}${s.path}`} style={{ color: night, fontWeight: 700, fontSize: 14, textDecoration: "underline" }}>{s.title}</Link>
-                          {s.landed && <span style={pill("#e6e3f7", "#3b3470")}>Landed here</span>}
-                          {s.submitted && <span style={pill("#fdf0d6", "#7a5410")}>Sent the form here</span>}
+                          {s.landed && <span style={pill("#e9dff2", "#4a2f5c")}>Landed here</span>}
+                          {s.submitted && <span style={pill("#f6eef9", "#6a3480")}>Sent the form here</span>}
                           <div style={{ fontSize: 12, color: brand.muted }}>{s.path}{s.visit > 1 ? ` · visit ${s.visit}` : ""}</div>
                         </td>
                         <td style={{ verticalAlign: "top", padding: "8px 0", fontSize: 12, color: brand.muted, textAlign: "right", whiteSpace: "nowrap", borderBottom: `1px solid ${brand.line}` }}>{s.at}</td>
