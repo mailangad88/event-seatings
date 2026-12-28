@@ -10,7 +10,7 @@ import { RentalVisual, rentalAlt, rentalImagePath, similarAlt } from "@/componen
 import { similarPhoto } from "@/data/similar-photo";
 import { Breadcrumb, Faqs, JsonLd, RentalCard, Steps, faqJsonLd, itemHref } from "@/components/rentals/parts";
 import { PriceList, type PriceListRow } from "@/components/rentals/PriceList";
-import { categories, visibleCatalogItems } from "@/data/catalog";
+import { activeCategories, categories, visibleCatalogItems } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { categoryPhotos, photosForItem, stockAlt, stockImageJsonLd, stockSrc } from "@/data/stock-photos";
 import { ExampleChip, PhotoCredit, StockImg } from "@/components/rentals/StockPhoto";
@@ -55,15 +55,41 @@ export default async function CategoryPage(props: PageProps<"/rentals/[category]
   const c = getCategory((await props.params).category);
   if (!c) notFound();
   if (c.active === false) {
+    const name = c.name.toLowerCase();
+    const crossSell = activeCategories.slice(0, 6).filter((x) => x.id !== c.id);
+    const fallbackFaqs = [
+      {
+        q: `Can I still rent ${name} through ${site.name}?`,
+        a: `Yes. ${c.name} isn&rsquo;t part of our regular browsable catalog right now, so we source it per order through an established Chicago-area rental partner instead of stocking it ourselves. Mention it in your quote notes and we&rsquo;ll add pricing and availability for your date.`,
+      },
+      ...c.faqs,
+      {
+        q: `Why isn&rsquo;t ${name} shown as its own category?`,
+        a: `We&rsquo;re keeping the main catalog focused on our core rental categories for now. ${c.name} is still something we can arrange, just by custom request rather than a standard listing.`,
+      },
+    ];
     return (
       <div className="container-x py-14">
         <Breadcrumb trail={[{ name: "Rentals", href: "/rentals" }, { name: c.name }]} />
-        <div className="mx-auto mt-14 max-w-2xl rounded-2xl border border-line bg-surface p-10 text-center">
-          <p className="eyebrow">{c.name}</p>
+        <JsonLd data={faqJsonLd(fallbackFaqs)} />
+        <div className="mx-auto mt-10 max-w-3xl text-center">
+          <div className="mx-auto grid h-24 w-24 place-items-center rounded-2xl bg-gold-soft">
+            <RentalIcon category={c.id} className="h-12 w-12 text-gold" title={`${c.name} icon`} />
+          </div>
+          <p className="eyebrow mt-6">{c.name}</p>
           <h1 className="display-2 mt-4">Available by custom request</h1>
-          <p className="mt-5 text-lg leading-8 text-muted">
-            We source {c.name.toLowerCase()} through established Chicago-area rental companies for full-event
-            orders. Add it to your quote notes and we&rsquo;ll include it.
+          <p className="answer mt-5 text-lg leading-8 text-muted" data-answer>
+            Yes &mdash; {site.name} can still arrange {name} for your Chicago-area event. It isn&rsquo;t part of our
+            standard browsable catalog right now, so we source it per order through an established local rental
+            partner. Add a note when you request your quote and we&rsquo;ll include pricing and availability for
+            your date.
+          </p>
+          <p className="mt-5 leading-7 text-muted">{c.intro}</p>
+          <p className="mt-5 leading-7 text-muted">
+            Tell us the guest count, date and venue for your event, and whether you need {name} delivered, set up or
+            just picked up, and we&rsquo;ll check it against what our Chicago-area partners have open that week.
+            There&rsquo;s no cost to ask, and you&rsquo;re never charged until you approve the itemized quote we send
+            back.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/quote?from=rentals-custom-request" className="btn-primary">
@@ -74,6 +100,41 @@ export default async function CategoryPage(props: PageProps<"/rentals/[category]
             </Link>
           </div>
         </div>
+
+        <section className="mx-auto mt-20 max-w-3xl">
+          <h2 className="headline text-2xl">Planning {name}</h2>
+          <div className="mt-6">
+            <Steps steps={c.planning} compact />
+          </div>
+        </section>
+
+        <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="custom-request-faq">
+          <h2 id="custom-request-faq" className="headline text-2xl">
+            {c.name} FAQs
+          </h2>
+          <div className="mt-6">
+            <Faqs faqs={fallbackFaqs} />
+          </div>
+        </section>
+
+        <section className="mx-auto mt-20 max-w-3xl" aria-labelledby="more">
+          <h2 id="more" className="headline text-2xl">
+            What we do carry
+          </h2>
+          <ul className="mt-6 flex flex-wrap justify-center gap-3">
+            {crossSell.map((x) => (
+              <li key={x.id}>
+                <Link href={`/rentals/${x.id}`} className="inline-flex items-center gap-3 border border-line px-4 py-3 text-sm hover:border-gold">
+                  <RentalIcon category={x.id} className="h-6 w-6 text-gold" />
+                  {x.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-sm text-muted">
+            Or see every town we deliver to on <Link href="/party-rentals" className="underline hover:text-gold">party rentals near you</Link>.
+          </p>
+        </section>
       </div>
     );
   }

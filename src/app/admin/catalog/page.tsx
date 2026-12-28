@@ -57,9 +57,11 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
         title="Catalog"
         intro={
           <>
-            What you sell (Products) and what it costs (Prices). Edit either yourself &mdash; changes to Products reach the
-            website on their own; changes to Prices feed every quote built after you save, but never touch a quote
-            that&apos;s already been sent to a customer.
+            What you sell (Products) and what it costs (Prices). Edit either yourself &mdash; changes to Products
+            and Prices show up here and in the quote builder right away, with no deploy needed. The public catalog
+            pages (the Rentals menu, the category pages, search and the homepage) are built straight from the
+            site&apos;s code, not from what you edit here, so an edit here never changes what shows on those pages
+            &mdash; that takes an edit to the code itself, followed by a redeploy.
           </>
         }
       />
@@ -77,9 +79,12 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
             : "All categories are on"}
         </summary>
         <p className="mt-2">
-          Turning a category off hides it sitewide &mdash; nothing in it is deleted, and you can turn it back on any time.
-          Items in it still show in your quote builder picker and this Catalog page right away; the public category page,
-          navigation and search pick up the change on the next deploy.
+          Turning a category off or on here takes effect right away in your quote builder picker and on this Catalog
+          page &mdash; nothing is deleted, and you can switch it back any time. It does not change the Rentals menu,
+          homepage, category pages or search, which are built straight from the site&apos;s code. To change what
+          shows there, a category&apos;s <code>active</code> flag in <code>src/data/catalog-products.ts</code> has to
+          be edited in the code and the site redeployed &mdash; this switch here is a separate, faster control for the
+          quote side only.
         </p>
         <ul className="mt-3 divide-y divide-line">
           {liveCategories.map((c) => (
@@ -158,6 +163,10 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
               <label className="flex items-center gap-2 text-sm font-medium">
                 <input type="checkbox" name="show_on_site" defaultChecked={!editing.hidden} /> Show on the website
               </label>
+              <p className="-mt-2 text-xs text-muted">
+                Controls the quote builder and this admin page only, right away. It does not add or remove this item
+                from the public Rentals catalog pages, which come from the code.
+              </p>
               <label>
                 <span className="label">Photo type</span>
                 <select name="image_type" defaultValue={editing.imageType ?? "representative"} className="field w-full">
