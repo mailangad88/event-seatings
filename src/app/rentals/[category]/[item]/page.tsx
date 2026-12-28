@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AddToQuoteButton } from "@/components/AddToQuoteButton";
 import { AvailabilityHint } from "@/components/AvailabilityHint";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CallCta } from "@/components/CallCta";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import { RecordRecentlyViewed } from "@/components/RecordRecentlyViewed";
 import { SaveIdea } from "@/components/myevents/SaveIdea";
 import { RentalVisual, rentalAlt, rentalImagePath } from "@/components/rentals/RentalVisual";
 import { Breadcrumb, Faqs, JsonLd, RentalCard, faqJsonLd, itemHref } from "@/components/rentals/parts";
-import { canonicalItem, catalogItems, customerPrice, getCatalogItem, type CatalogItem } from "@/data/catalog";
+import { canonicalItem, catalogItems, customerPrice, getCatalogItem, visibleCatalogItems, type CatalogItem } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { categoryPhotos, isPhotoFirst, photosForItem, stockAlt, stockImageJsonLd, stockSrc } from "@/data/stock-photos";
 import { imagesFor, originalImage, rentalImage, rentalImageJsonLd, soloImage, styledImage } from "@/data/rental-images";
@@ -24,7 +24,7 @@ import { seo } from "@/lib/seo";
 // with the whole page for visitors and search engines. Ids that aren't in the catalog still 404 (see `load`).
 const PREBUILT_CATEGORIES = new Set(["chairs", "tables", "linens", "tents"]);
 export function generateStaticParams() {
-  return catalogItems
+  return visibleCatalogItems
     .filter((i) => i.featured || PREBUILT_CATEGORIES.has(i.categoryId))
     .map((i) => ({ category: i.categoryId, item: i.id }));
 }
@@ -81,7 +81,7 @@ function answerExtras(i: CatalogItem): string {
 
 export async function generateMetadata(props: PageProps<"/rentals/[category]/[item]">): Promise<Metadata> {
   const i = await load(props);
-  if (!i) return {};
+  if (!i || i.hidden) return {};
   const img = isPhotoFirst(i.id) && !rentalImage(i.id)?.ai ? undefined : rentalImagePath(i.id, i.categoryId);
   const real = photosForItem(i);
   const og = img
@@ -145,13 +145,16 @@ function itemFaqs(i: CatalogItem) {
 export default async function ItemPage(props: PageProps<"/rentals/[category]/[item]">) {
   const i = await load(props);
   if (!i) notFound();
+  // Hidden items (sole-sourced from a vendor outside the service area) keep their data for saved
+  // quotes/leads, but an old link to the page itself goes to the category instead of showing it.
+  if (i.hidden) redirect(`/rentals/${i.categoryId}`);
   const c = getCategory(i.categoryId)!;
   const price = customerPrice(i);
   const rows = quantityRows(i);
   const faqs = itemFaqs(i);
   // Related: the next items in the same category (wrapping round), so every item links to different
   // neighbours instead of every page showing the same first four.
-  const siblings = catalogItems.filter((x) => x.categoryId === i.categoryId);
+  const siblings = visibleCatalogItems.filter((x) => x.categoryId === i.categoryId);
   const at = siblings.findIndex((x) => x.id === i.id);
   const related = [1, 2, 3, 4].map((n) => siblings[(at + n) % siblings.length]).filter((x, n, a) => x.id !== i.id && a.indexOf(x) === n);
   const pageUrl = `${site.url}${itemHref(i)}`;

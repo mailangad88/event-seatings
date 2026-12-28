@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { PriceBars, RentalCard, itemHref } from "@/components/rentals/parts";
 import { rentalImagePath } from "@/components/rentals/RentalVisual";
 import { Breadcrumbs, FaqList, Figure, JsonLd, PriceDisclaimer, QuoteCta, Section, StatRow } from "@/components/ui";
-import { catalogItems, customerPrice, formatPrice, type CatalogItem } from "@/data/catalog";
+import { customerPrice, formatPrice, visibleCatalogItems, type CatalogItem } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { LOCAL_RENTALS_UPDATED, localAreas, costCategories, costPath, getCostCategory, localCategories, localCategoryPath } from "@/data/local-rentals";
 import { allInEstimate } from "@/lib/fees";
@@ -30,7 +30,7 @@ function load(id: string) {
   const cc = getCostCategory(id);
   const cat = cc && getCategory(cc.id);
   if (!cc || !cat) return null;
-  const items = catalogItems.filter((i) => i.categoryId === cc.id);
+  const items = visibleCatalogItems.filter((i) => i.categoryId === cc.id);
   const prices = items.map(customerPrice).sort((a, b) => a - b);
   return { cc, cat, items, prices, low: prices[0], q1: pct(prices, 0.25), median: pct(prices, 0.5), q3: pct(prices, 0.75), high: prices[prices.length - 1] };
 }

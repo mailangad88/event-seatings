@@ -22,7 +22,9 @@ function applyOverride(item: CatalogItem, o: CatalogOverride | undefined): LiveC
     ...(o.unit !== undefined && { unit: o.unit }),
     ...(o.vendorPrice !== undefined && { vendorPrice: o.vendorPrice }),
     ...(o.vendorId !== undefined && { vendorId: o.vendorId }),
-    hidden: o.showOnSite === false,
+    // A row already hidden in the base catalog (its only source is out of the service area) stays
+    // hidden even if this override doesn't itself set "Show on the website" to off.
+    hidden: item.hidden || o.showOnSite === false,
   };
 }
 

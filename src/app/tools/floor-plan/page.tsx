@@ -2,7 +2,7 @@ import Link from "@/components/Link";
 import { FloorPlanBuilder } from "@/components/floorplan/FloorPlanBuilder";
 import { FaqList, Figure, JsonLd, PageHero, Section, type Faq } from "@/components/ui";
 import { toolMetadata } from "@/components/tools/ToolShell";
-import { catalogItems } from "@/data/catalog";
+import { visibleCatalogItems } from "@/data/catalog";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 
@@ -36,7 +36,7 @@ const faqs: Faq[] = [
 ];
 
 export default function FloorPlanPage() {
-  const quotableIds = catalogItems.map((i) => i.id);
+  const quotableIds = visibleCatalogItems.map((i) => i.id);
   return (
     <>
       <JsonLd

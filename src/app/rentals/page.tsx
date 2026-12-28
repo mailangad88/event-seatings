@@ -7,7 +7,7 @@ import { BudgetExample } from "@/components/rentals/BudgetExample";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import { RentalIcon } from "@/components/rentals/RentalIcon";
 import { Faqs, JsonLd, faqJsonLd } from "@/components/rentals/parts";
-import { catalogItems, categories } from "@/data/catalog";
+import { categories, visibleCatalogItems } from "@/data/catalog";
 import { sampleBudgets } from "@/data/sample-budgets";
 import { usd } from "@/lib/catalog-types";
 import { ORDER_MINIMUM } from "@/lib/fees";
@@ -51,7 +51,7 @@ const faqs = [
 
 export default function RentalsPage() {
   const byCategory = categories.map((c) => {
-    const items = catalogItems.filter((i) => i.categoryId === c.id);
+    const items = visibleCatalogItems.filter((i) => i.categoryId === c.id);
     return { c, items };
   });
 
@@ -79,7 +79,7 @@ export default function RentalsPage() {
               Everything for your event, <em className="text-gold">in one quote</em>
             </h1>
             <p className="lede mt-6 max-w-2xl">
-              {catalogItems.length.toLocaleString("en-US")} rental items across {categories.length} categories, from
+              {visibleCatalogItems.length.toLocaleString("en-US")} rental items across {categories.length} categories, from
               chairs and tables to dishes, glassware, tents and dance floors. Build your list, then get your price on one
               itemized quote delivered anywhere in {site.marketLong}.
             </p>

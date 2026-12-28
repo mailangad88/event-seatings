@@ -6,7 +6,7 @@ import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs, FaqList, Figure, IconCards, JsonLd, LinkCards, PriceDisclaimer, QuoteCta, Section } from "@/components/ui";
 import { LaunchOffer } from "@/components/LaunchOffer";
 import { iconFor } from "@/lib/icon-for";
-import { catalogItems, categories } from "@/data/catalog";
+import { categories, visibleCatalogItems } from "@/data/catalog";
 import { getEventType, getLocation, locationPath, eventPath } from "@/data/geo";
 import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, localCategories, localCategoryPath, settingKind, costPath } from "@/data/local-rentals";
 import { render } from "@/lib/scenes";
@@ -21,7 +21,7 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ area: string }> };
 
-const count = (id: string) => catalogItems.filter((i) => i.categoryId === id).length;
+const count = (id: string) => visibleCatalogItems.filter((i) => i.categoryId === id).length;
 
 // What each kind of setting usually needs, so the area hub can say what to rent for its own venues.
 const kitFor: Record<ReturnType<typeof settingKind>, string> = {
@@ -55,7 +55,7 @@ export default async function AreaRentalsPage(props: Props) {
   const place = loc.kind === "neighborhood" ? `${loc.name}, Chicago` : `${loc.name}, IL`;
   const path = areaRentalsPath(loc.slug);
   const scene = render("hero-celebrations");
-  const total = catalogItems.length;
+  const total = visibleCatalogItems.length;
   const events = loc.popularEvents.flatMap((s) => getEventType(s) ?? []);
   const nearby = loc.nearby.flatMap((s) => localAreas.find((l) => l.slug === s) ?? []);
   const kinds = [...new Set(loc.settings.map((s) => settingKind(s.name)))];

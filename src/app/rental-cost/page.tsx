@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { redirect } from "next/navigation";
 import { Breadcrumbs, FaqList, Figure, JsonLd, QuoteCta, Section } from "@/components/ui";
-import { catalogItems, customerPrice, formatPrice } from "@/data/catalog";
+import { customerPrice, formatPrice, visibleCatalogItems } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { costCategories, costPath } from "@/data/local-rentals";
 import { priceComparisonPagesEnabled } from "@/lib/price-pages";
@@ -24,7 +24,7 @@ export const metadata: Metadata = priceComparisonPagesEnabled()
 export default function RentalCostHub() {
   if (!priceComparisonPagesEnabled()) redirect("/quote");
   const rows = costCategories.map((c) => {
-    const prices = catalogItems.filter((i) => i.categoryId === c.id).map(customerPrice).sort((a, b) => a - b);
+    const prices = visibleCatalogItems.filter((i) => i.categoryId === c.id).map(customerPrice).sort((a, b) => a - b);
     return { c, name: getCategory(c.id)?.name ?? c.id, low: prices[0], median: prices[Math.floor(prices.length / 2)], n: prices.length };
   });
   const scene = render("hero-layouts");
@@ -73,7 +73,7 @@ export default function RentalCostHub() {
               <h1 className="display-1 mt-4">What event rentals <em className="text-gold">cost</em> in Chicago</h1>
               <p className="lede mt-6 max-w-2xl" data-answer>
                 Event rentals in Chicago range from under a dollar for a napkin or fork to thousands for a large tent. Each guide below
-                shows the real price range for one category, from {catalogItems.length.toLocaleString()} priced items, plus what delivery,
+                shows the real price range for one category, from {visibleCatalogItems.length.toLocaleString()} priced items, plus what delivery,
                 setup, a damage waiver and tax add to a delivered order.
               </p>
             </div>
