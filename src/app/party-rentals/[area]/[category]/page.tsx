@@ -6,7 +6,7 @@ import { RentalCard, itemHref } from "@/components/rentals/parts";
 import { rentalImagePath } from "@/components/rentals/RentalVisual";
 import { Breadcrumbs, CheckList, FaqList, Figure, IconCards, JsonLd, LinkCards, QuoteCta, ReadMore, Section, StatRow } from "@/components/ui";
 import { LaunchOffer } from "@/components/LaunchOffer";
-import { catalogItems, type CatalogItem } from "@/data/catalog";
+import { visibleCatalogItems, type CatalogItem } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { getLocation, locationPath } from "@/data/geo";
 import {
@@ -49,7 +49,7 @@ async function load(props: Props) {
   const lc = getLocalCategory(category);
   const cat = lc && getCategory(lc.id);
   if (!loc || !lc || !cat) return null;
-  const items = catalogItems.filter((i) => i.categoryId === lc.id);
+  const items = visibleCatalogItems.filter((i) => i.categoryId === lc.id);
   const place = loc.kind === "neighborhood" ? `${loc.name}, Chicago` : `${loc.name}, IL`;
   return { loc, lc, cat, items, place };
 }

@@ -1,7 +1,7 @@
 import { buyerPages } from "@/data/buyer-pages";
 import type { MetadataRoute } from "next";
 import { rentalImagePath } from "@/components/rentals/RentalVisual";
-import { canonicalItem, catalogItems, categories, PRICES_CHECKED_AT } from "@/data/catalog";
+import { canonicalItem, categories, PRICES_CHECKED_AT, visibleCatalogItems } from "@/data/catalog";
 import { chairImage, chairs, getChair } from "@/data/chairs";
 import { eventPath, eventTypes, geoContentUpdated, locationPath, locations } from "@/data/geo";
 import { imagesFor, rentalImages, soloImage, styledImage } from "@/data/rental-images";
@@ -63,14 +63,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // The category header and "real events" strip photos, then the item images shown in its grid.
       images: [
         ...categoryPhotos(c.id).slice(0, 4).map((p) => stockSrc(p, 1200, 800)),
-        ...catalogItems
+        ...visibleCatalogItems
           .filter((i) => i.categoryId === c.id && (!isPhotoFirst(i.id) || !!rentalImagePath(i.id, i.categoryId)?.includes("/styled/")))
           .map((i) => rentalImagePath(i.id, i.categoryId))
           .filter((src): src is string => !!src)
           .map((src) => `${site.url}${src}`),
       ],
     })),
-    ...catalogItems.filter((i) => canonicalItem(i) === i).map((i) => {
+    ...visibleCatalogItems.filter((i) => canonicalItem(i) === i).map((i) => {
       // Every image on the item page: its own render (main, colour variants, second angle) unless a real
       // photo leads, the chair art, then the real event photos in its gallery.
       const own = isPhotoFirst(i.id) && !rentalImagePath(i.id, i.categoryId)?.includes("/styled/")

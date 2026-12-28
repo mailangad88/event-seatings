@@ -37,6 +37,16 @@ export type CatalogItem = BaseItem & {
   featured: boolean;
   /** Vendor's own section heading, for grouping full-inventory items on category pages. */
   section?: string;
+  /**
+   * True when this item's only source is a vendor outside the 75-mile service area (see
+   * isInServiceArea in ./vendors) — currently the ~161 decor/photo-booth/lighting/etc. rows
+   * sourced solely from Easy Breezy Bash Co. (Oak Creek, WI). Dropped from everything customers
+   * see (catalog pages, search, sitemap, structured data, the quote builder, ready-made packages)
+   * but kept in the data and in `catalogItems`/getCatalogItem, so a saved quote or past lead that
+   * already includes one still opens, and admin's Catalog page still lists it, marked hidden.
+   * Reverses itself automatically if a nearer vendor ever supplies the same row.
+   */
+  hidden?: boolean;
 };
 
 const AR = "https://www.arlingtonrental.com/pricing";
@@ -425,6 +435,7 @@ type InventoryRow = {
 
 function buildInventory(r: InventoryRow): CatalogItem {
   const cat = categories.find((c) => c.id === r.categoryId)!;
+  const vendor = vendors.find((v) => v.id === r.vendorId);
   return {
     id: r.id,
     name: r.name,
@@ -443,6 +454,7 @@ function buildInventory(r: InventoryRow): CatalogItem {
     keywords: [`${r.name.toLowerCase()} rental chicago`],
     featured: false,
     section: r.section,
+    hidden: vendor ? !isInServiceArea(vendor) : false,
   };
 }
 
@@ -453,6 +465,12 @@ export const catalogItems: CatalogItem[] = [
   ...curated,
   ...(inventory.items as InventoryRow[]).filter((r) => !curatedIds.has(r.id)).map(buildInventory),
 ];
+
+/** Everything customers should see: catalog pages, search, sitemap, structured data, the quote
+ * builder and ready-made packages all read this, not `catalogItems`. Admin, saved quotes and past
+ * leads still need the full list (via `catalogItems`/getCatalogItem) so an already-sent quote that
+ * includes a now-hidden item still opens. */
+export const visibleCatalogItems: CatalogItem[] = catalogItems.filter((i) => !i.hidden);
 
 export const getCatalogItem = (id: string) => {
   const resolved = resolveItemId(id);
@@ -481,6 +499,13 @@ export const formatPrice = (n: number) =>
  * and stay out of the sitemap, so search engines see one page per real item.
  */
 const firstByKey = new Map<string, CatalogItem>();
+// Hidden rows never become the canonical page for a duplicate (that would canonicalize a visible
+// item to a URL that just redirects away); a hidden row's own duplicates, if any, still get it.
+for (const i of catalogItems) {
+  if (i.hidden) continue;
+  const key = `${i.categoryId}|${i.name.toLowerCase()}|${(i.specs ?? "").toLowerCase()}`;
+  if (!firstByKey.has(key)) firstByKey.set(key, i);
+}
 for (const i of catalogItems) {
   const key = `${i.categoryId}|${i.name.toLowerCase()}|${(i.specs ?? "").toLowerCase()}`;
   if (!firstByKey.has(key)) firstByKey.set(key, i);

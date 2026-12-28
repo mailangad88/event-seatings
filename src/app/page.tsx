@@ -5,7 +5,7 @@ import { ReadyPackages } from "@/components/ReadyPackages";
 import { CategoryTile, FaqList, Icon, QuoteCta, Section, StepFlow, TrustBar, type Faq } from "@/components/ui";
 import { LaunchOffer } from "@/components/LaunchOffer";
 import { rentalCategories } from "@/lib/nav";
-import { catalogItems } from "@/data/catalog";
+import { visibleCatalogItems } from "@/data/catalog";
 import { categoryTile, scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
@@ -107,7 +107,7 @@ export default function Home() {
                   blurb={c.blurb}
                   icon={c.icon}
                   image={categoryTile(c.id)}
-                  count={catalogItems.filter((x) => x.categoryId === c.id).length || undefined}
+                  count={visibleCatalogItems.filter((x) => x.categoryId === c.id).length || undefined}
                 />
               </Reveal>,
             ];

@@ -10,7 +10,7 @@ import { RentalVisual, rentalAlt, rentalImagePath, similarAlt } from "@/componen
 import { similarPhoto } from "@/data/similar-photo";
 import { Breadcrumb, Faqs, JsonLd, RentalCard, Steps, faqJsonLd, itemHref } from "@/components/rentals/parts";
 import { PriceList, type PriceListRow } from "@/components/rentals/PriceList";
-import { catalogItems, categories } from "@/data/catalog";
+import { categories, visibleCatalogItems } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { categoryPhotos, photosForItem, stockAlt, stockImageJsonLd, stockSrc } from "@/data/stock-photos";
 import { ExampleChip, PhotoCredit, StockImg } from "@/components/rentals/StockPhoto";
@@ -25,7 +25,7 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-const itemsIn = (id: string) => catalogItems.filter((i) => i.categoryId === id);
+const itemsIn = (id: string) => visibleCatalogItems.filter((i) => i.categoryId === id);
 
 export async function generateMetadata(props: PageProps<"/rentals/[category]">): Promise<Metadata> {
   const c = getCategory((await props.params).category);

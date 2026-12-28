@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs, FaqList, Figure, JsonLd, QuoteCta, Section } from "@/components/ui";
-import { catalogItems } from "@/data/catalog";
+import { visibleCatalogItems } from "@/data/catalog";
 import { type Location } from "@/data/geo";
 import { areaRentalsPath, localAreas as locations, localCategories, localCategoryPath } from "@/data/local-rentals";
 import { seo } from "@/lib/seo";
@@ -58,7 +58,7 @@ export default function PartyRentalsHub() {
               </h1>
               <p className="lede mt-6 max-w-2xl" data-answer>
                 {site.name} arranges party and event rentals across {locations.length} Chicago neighborhoods and suburbs:
-                tents, tables, chairs, linens, dance floors, bounce houses, lighting and more, {catalogItems.length.toLocaleString()} items
+                tents, tables, chairs, linens, dance floors, bounce houses, lighting and more, {visibleCatalogItems.length.toLocaleString()} items
                 . Pick your town to see local prices, venue notes and delivery tips, then send one free quote.
               </p>
             </div>
