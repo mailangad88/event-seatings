@@ -4,7 +4,9 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { checkAdmin } from "@/lib/admin-auth";
 import { deleteOverride, getOverride, putOverride, undoOverride } from "@/lib/catalog-overrides";
+import { setCategoryActive } from "@/lib/category-overrides";
 import { getCatalogItem } from "@/data/catalog";
+import { categories, type CategoryId } from "@/data/catalog-products";
 
 // Server Actions can be POSTed to from any URL, so each one checks the admin password itself.
 async function requireAdmin() {
@@ -107,5 +109,18 @@ export async function removeNewProduct(formData: FormData) {
   const o = await getOverride(id);
   if (!o?.isNew) return;
   await deleteOverride(id);
+  revalidateCatalog();
+}
+
+// Turns a whole category on or off for launch, with no deploy needed. Items in it reflect the change
+// immediately in /quote and this Catalog page (see src/lib/catalog-live.ts); the static nav, homepage
+// grid, public category page and search still read the code default in src/data/catalog-products.ts
+// and only pick up the change on the next deploy.
+export async function setCategoryVisibility(formData: FormData) {
+  await requireAdmin();
+  const id = text(formData.get("id"), 60) as CategoryId;
+  if (!categories.some((c) => c.id === id)) return;
+  const active = formData.get("active") === "on";
+  await setCategoryActive(id, active);
   revalidateCatalog();
 }

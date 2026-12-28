@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/Link";
 import { AdminHeader, Empty, Table, Tile } from "@/components/admin/AdminUi";
-import { categories as allCategories } from "@/data/catalog-products";
 import { vendors } from "@/data/vendors";
 import { getLiveCatalogItems, type LiveCatalogItem } from "@/lib/catalog-live";
+import { getCategoriesWithLiveState } from "@/lib/category-overrides";
 import { getOverride } from "@/lib/catalog-overrides";
 import { customerPrice, MARKUP } from "@/lib/catalog-types";
 import { money2 } from "@/lib/admin-view";
-import { addProduct, removeNewProduct, saveProduct, saveVendorPrice, undoItem } from "./actions";
+import { addProduct, removeNewProduct, saveProduct, saveVendorPrice, setCategoryVisibility, undoItem } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Catalog", robots: { index: false } };
@@ -38,7 +38,8 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
       (!category || i.category === category),
   );
   const hiddenCount = items.filter((i) => i.hidden).length;
-  const hiddenCategories = allCategories.filter((c) => c.active === false);
+  const liveCategories = await getCategoriesWithLiveState();
+  const hiddenCategories = liveCategories.filter((c) => !c.liveActive);
 
   const href = (p: Record<string, string>) => {
     const u = new URLSearchParams({ tab, ...(q && { q }), ...(category && { category }), ...p });
@@ -69,14 +70,35 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
         <Tile tone="gold" label="Current markup" value={`${Math.round(MARKUP * 100)}%`} note="Applies to every item" />
       </div>
 
-      {hiddenCategories.length > 0 && (
-        <p className="card mt-4 border-wine/30 p-4 text-sm text-muted">
-          <strong className="font-medium text-ink">{hiddenCategories.length} categories are off for launch:</strong>{" "}
-          {hiddenCategories.map((c) => c.name).join(", ")}. Nothing in them is deleted &mdash; flip <code>active</code> back
-          to <code>true</code> for a category in <code>src/data/catalog-products.ts</code> and redeploy to turn it back
-          on.
+      <details className="card mt-4 p-4 text-sm text-muted" open={hiddenCategories.length > 0}>
+        <summary className="cursor-pointer font-medium text-ink">
+          {hiddenCategories.length > 0
+            ? `${hiddenCategories.length} ${hiddenCategories.length === 1 ? "category is" : "categories are"} off for launch`
+            : "All categories are on"}
+        </summary>
+        <p className="mt-2">
+          Turning a category off hides it sitewide &mdash; nothing in it is deleted, and you can turn it back on any time.
+          Items in it still show in your quote builder picker and this Catalog page right away; the public category page,
+          navigation and search pick up the change on the next deploy.
         </p>
-      )}
+        <ul className="mt-3 divide-y divide-line">
+          {liveCategories.map((c) => (
+            <li key={c.id} className="flex items-center justify-between gap-4 py-2">
+              <span>
+                {c.name}
+                {c.overridden && <span className="ml-2 text-xs text-gold">(admin override)</span>}
+              </span>
+              <form action={setCategoryVisibility}>
+                <input type="hidden" name="id" value={c.id} />
+                <input type="hidden" name="active" value={c.liveActive ? "off" : "on"} />
+                <button type="submit" className={c.liveActive ? "btn-ghost btn-sm" : "btn-primary btn-sm"}>
+                  {c.liveActive ? "Turn off" : "Turn on"}
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <nav aria-label="Catalog tab" className="mt-8 flex flex-wrap gap-2">
         <Link href={href({ tab: "products", edit: "" })} className={tab === "products" ? "chip-active" : "chip"}>Products</Link>

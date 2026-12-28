@@ -1,7 +1,17 @@
 import "server-only";
 import { catalogItems as baseCatalogItems, categories, type CatalogItem } from "@/data/catalog";
+import { isInServiceArea, vendors } from "@/data/vendors";
 import { listOverrides, type CatalogOverride } from "./catalog-overrides";
+import { getActiveCategoryIds } from "./category-overrides";
 import { defaultVisualRisk, type VisualRisk } from "./visual-risk";
+
+/** Whether an item's vendor is outside the 75-mile service area — the OTHER reason an item can be
+ * hidden (see src/data/catalog.ts), kept separate from the category-active reason so a live admin
+ * toggle on a category (below) can override just its own reason without undoing this one. */
+function vendorAreaHidden(item: CatalogItem): boolean {
+  const vendor = vendors.find((v) => v.id === item.vendorId);
+  return vendor ? !isInServiceArea(vendor) : false;
+}
 
 /** A catalog item with admin's edits applied, plus whether it's hidden from public pages. */
 export type LiveCatalogItem = CatalogItem & {
@@ -44,9 +54,6 @@ function applyOverride(item: CatalogItem, o: CatalogOverride | undefined): LiveC
     ...(o.imageType !== undefined && { imageType: o.imageType }),
     ...(o.visualRisk !== undefined && { visualRisk: o.visualRisk }),
     ...(o.vendorPhotoUrls !== undefined && { vendorPhotoUrls: o.vendorPhotoUrls }),
-    // A row already hidden in the base catalog (its only source is out of the service area) stays
-    // hidden even if this override doesn't itself set "Show on the website" to off.
-    hidden: item.hidden || o.showOnSite === false,
   };
 }
 
@@ -72,7 +79,6 @@ function newItemFromOverride(o: CatalogOverride): LiveCatalogItem {
     priceCheckedAt: (o.updated_at ?? new Date().toISOString()).slice(0, 10),
     keywords: [`${name.toLowerCase()} rental chicago`],
     featured: false,
-    hidden: o.showOnSite === false,
     imageType: o.imageType ?? "representative",
     visualRisk: o.visualRisk ?? defaultVisualRisk(categoryIdFor(category)),
     vendorPhotoUrls: o.vendorPhotoUrls ?? [],
@@ -86,13 +92,21 @@ function newItemFromOverride(o: CatalogOverride): LiveCatalogItem {
  * page; it just serves the last deployed prices until the store is reachable again.
  */
 export async function getLiveCatalogItems(): Promise<LiveCatalogItem[]> {
-  const overrides = await listOverrides();
-  if (overrides.length === 0) return baseCatalogItems.map(withDefaults);
+  const [overrides, activeCategoryIds] = await Promise.all([listOverrides(), getActiveCategoryIds()]);
   const byId = new Map(overrides.map((o) => [o.id, o]));
-  const merged = baseCatalogItems.map((i) => applyOverride(i, byId.get(i.id)));
-  const mergedIds = new Set(merged.map((i) => i.id));
+
+  const base = baseCatalogItems.map((i) => applyOverride(i, byId.get(i.id)));
+  const mergedIds = new Set(base.map((i) => i.id));
   const added = overrides.filter((o) => o.isNew && !mergedIds.has(o.id)).map(newItemFromOverride);
-  return [...merged, ...added];
+
+  // Three independent reasons an item can be hidden: its vendor is outside the service area, its
+  // category is off (checked live against src/lib/category-overrides.ts, not just the code default
+  // it was deployed with — so a category admin flips back on shows up here right away), or admin set
+  // "Show on the website" off for this one item. Any one of them hides it.
+  return [...base, ...added].map((i) => ({
+    ...i,
+    hidden: vendorAreaHidden(i) || !activeCategoryIds.has(i.categoryId) || byId.get(i.id)?.showOnSite === false,
+  }));
 }
 
 /** Only the items customers should see: drops anything admin hid with "Show on the website" off. */

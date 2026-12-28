@@ -9,6 +9,18 @@ vi.mock("@/lib/catalog-overrides", () => ({
   listOverrides: async () => overrides,
 }));
 
+// Category-level visibility (src/lib/category-overrides.ts) is checked separately from per-item
+// overrides above; stub it so this file can also check a category toggle hides/shows an item live.
+let activeCategoryIds = new Set(["chairs"]);
+vi.mock("@/lib/category-overrides", () => ({
+  getActiveCategoryIds: async () => activeCategoryIds,
+}));
+
+vi.mock("@/data/vendors", () => ({
+  vendors: [],
+  isInServiceArea: () => true,
+}));
+
 const base = {
   id: "gold-chiavari",
   name: "Gold Chiavari Chair",
@@ -36,7 +48,7 @@ describe("getLiveCatalogItems", () => {
   it("returns the base catalog untouched when there are no overrides", async () => {
     overrides = [];
     const { getLiveCatalogItems } = await import("@/lib/catalog-live");
-    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [] }]);
+    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [], hidden: false }]);
   });
 
   it("applies a vendor price edit without touching anything else", async () => {
@@ -69,6 +81,14 @@ describe("getLiveCatalogItems", () => {
     // list, which this layer already treats the same as "no overrides yet".
     overrides = [];
     const { getLiveCatalogItems } = await import("@/lib/catalog-live");
-    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [] }]);
+    expect(await getLiveCatalogItems()).toEqual([{ ...base, imageType: "representative", visualRisk: "medium", vendorPhotoUrls: [], hidden: false }]);
+  });
+
+  it("hides every item in a category the admin has turned off live, with no per-item override needed", async () => {
+    overrides = [];
+    activeCategoryIds = new Set(); // "chairs" (this item's category) is off
+    const { getLiveCatalogItems } = await import("@/lib/catalog-live");
+    expect((await getLiveCatalogItems())[0].hidden).toBe(true);
+    activeCategoryIds = new Set(["chairs"]); // reset for later tests
   });
 });
