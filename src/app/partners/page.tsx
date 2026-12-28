@@ -110,7 +110,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Which areas and categories do you need?",
-    a: `All of ${site.marketLong}: chairs, tables, linens, dinnerware, tents, lounge, lighting, dance floors, photo booths, AV, restrooms, power and fencing. Specialty items and tents are especially in demand.`,
+    a: `All of ${site.marketLong}: chairs, tables, linens, dinnerware, tents, lighting, decor and dance floors. Specialty items and tents are especially in demand.`,
   },
 ];
 

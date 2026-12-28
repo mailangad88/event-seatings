@@ -20,7 +20,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
     id: "joining",
     title: "Signing up",
     faqs: [
-      { q: "Who can join?", a: `Any rental company that delivers event rentals somewhere in ${site.marketLong}: chairs, tables, linens, dinnerware, tents, lighting, dance floors, lounge furniture, photo booths, AV, restrooms, power or fencing. One category is enough.` },
+      { q: "Who can join?", a: `Any rental company that delivers event rentals somewhere in ${site.marketLong}: chairs, tables, linens, dinnerware, tents, lighting or dance floors. One category is enough.` },
       { q: "How do I sign up?", a: "Fill in the onboarding form at /partners/onboard. It takes about five minutes and asks for your company details, what you rent, where you deliver, your schedule, your prices and how customers pay you. Your answers save in your browser as you go." },
       { q: "What happens after I send the form?", a: "We call you within one business day to go over your details. Then we send the one-page partner agreement and a preview of your listing. Your listing goes live only after you've checked it." },
       { q: "Can I see where my application is?", a: "Yes. After you apply, you get a link to your own status page. It shows whether we've received it, are checking your details, need something from you, or have approved it. The same link is in your confirmation email." },
