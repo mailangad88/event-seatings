@@ -7,7 +7,7 @@ import { BudgetExample } from "@/components/rentals/BudgetExample";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import { RentalIcon } from "@/components/rentals/RentalIcon";
 import { Faqs, JsonLd, faqJsonLd } from "@/components/rentals/parts";
-import { categories, visibleCatalogItems } from "@/data/catalog";
+import { activeCategories, visibleCatalogItems } from "@/data/catalog";
 import { sampleBudgets } from "@/data/sample-budgets";
 import { usd } from "@/lib/catalog-types";
 import { ORDER_MINIMUM } from "@/lib/fees";
@@ -50,7 +50,7 @@ const faqs = [
 ];
 
 export default function RentalsPage() {
-  const byCategory = categories.map((c) => {
+  const byCategory = activeCategories.map((c) => {
     const items = visibleCatalogItems.filter((i) => i.categoryId === c.id);
     return { c, items };
   });
@@ -63,7 +63,7 @@ export default function RentalsPage() {
       url: `${site.url}/rentals`,
       about: "Event rental equipment: chairs, tables, linens, tableware, tents and decor",
       provider: { "@id": `${site.url}/#business` },
-      hasPart: categories.map((c) => ({ "@type": "WebPage", name: `${c.name} rental`, url: `${site.url}/rentals/${c.id}` })),
+      hasPart: activeCategories.map((c) => ({ "@type": "WebPage", name: `${c.name} rental`, url: `${site.url}/rentals/${c.id}` })),
     },
     faqJsonLd(faqs),
   ];
@@ -79,7 +79,7 @@ export default function RentalsPage() {
               Everything for your event, <em className="text-gold">in one quote</em>
             </h1>
             <p className="lede mt-6 max-w-2xl">
-              {visibleCatalogItems.length.toLocaleString("en-US")} rental items across {categories.length} categories, from
+              {visibleCatalogItems.length.toLocaleString("en-US")} rental items across {activeCategories.length} categories, from
               chairs and tables to dishes, glassware, tents and dance floors. Build your list, then get your price on one
               itemized quote delivered anywhere in {site.marketLong}.
             </p>
@@ -137,8 +137,8 @@ export default function RentalsPage() {
               <div>
                 <h3 className="display-3">Need something not listed?</h3>
                 <p className="mt-2 max-w-md text-sm text-muted">
-                  Generators, restrooms, staging, specialty linens, AV and more. Add it to your enquiry notes and we
-                  find it for you.
+                  Photo booths, heaters, catering gear and more. Mention it in your quote notes and we find it for
+                  your event.
                 </p>
               </div>
               <Link href="/quote?from=rentals-other" className="link-line self-start">

@@ -26,6 +26,16 @@ export type CatalogOverride = {
   vendorId?: string;
   showOnSite?: boolean; // false hides it from public pages; unset (or true) shows it, same as today
   isNew?: boolean; // true = a product admin added that isn't in the base catalog at all
+  // 'vendor_actual' once admin has swapped in a real partner photo for `image`; unset/'representative'
+  // (the default for the current catalog photos) shows the "Representative image" caption on the item.
+  imageType?: "representative" | "vendor_actual";
+  // How much a representative image could differ from the real piece a customer gets. Defaults by
+  // category when not set here (see src/lib/visual-risk.ts); admin can override per item.
+  visualRisk?: "low" | "medium" | "high";
+  // Real photos from the partner fulfilling this item, for admin to attach to a customer's quote.
+  // Never show the file name or URL to a customer, only the image itself, so a partner's identity
+  // isn't exposed (see src/lib/catalog-overrides.ts safeVendorPhotoName / admin quote editor).
+  vendorPhotoUrls?: string[];
   updated_at: string;
   // This same override's value right before this edit, for one-step Undo. Never nested more than one deep.
   previous?: Omit<CatalogOverride, "previous">;

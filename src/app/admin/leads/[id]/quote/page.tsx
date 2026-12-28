@@ -6,6 +6,7 @@ import { AdminHeader } from "@/components/admin/AdminUi";
 import { LeadFlow } from "@/components/admin/LeadFlow";
 import { eventLine, money2, prettyDay } from "@/lib/admin-view";
 import { MARKUP, paymentPlanFor } from "@/lib/catalog-types";
+import { getOverride } from "@/lib/catalog-overrides";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
 import { discountFor } from "@/lib/offers";
 import { amountDue, chargeLabel } from "@/lib/payments";
@@ -28,6 +29,10 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
   const grandTotal = Math.round((subtotal + feesTotal) * 100) / 100;
   const discount = discountFor(lead, paymentPlanFor(subtotal, lead.event_date)[0]?.amount ?? 0, subtotal);
   const vendorName = (v: string) => vendors.find((x) => x.id === v)?.name ?? v;
+  // Real partner photos saved for each line's item (src/lib/catalog-overrides.ts vendorPhotoUrls), so
+  // admin can attach one to this customer's quote. Shown to admin only as "Photo 1/2/3" — never the
+  // URL itself — and the customer never sees anything but the picture.
+  const linePhotoOptions = await Promise.all(lines.map((l) => getOverride(l.id).then((o) => o?.vendorPhotoUrls ?? [])));
 
   return (
     <div className="container-x py-10">
@@ -74,6 +79,17 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
                   <td className="py-2.5 pr-4">
                     {l.name}
                     <div className="text-xs text-muted">{[l.variant, l.unit, vendorName(l.vendor_id)].filter(Boolean).join(" · ")}</div>
+                    {linePhotoOptions[i].length > 0 && (
+                      <label className="mt-1 block text-xs">
+                        <span className="sr-only">Partner photo for {l.name}</span>
+                        <select name={`photo_${i}`} disabled={locked} defaultValue={l.photo_url ?? ""} className="field py-1 text-xs">
+                          <option value="">No partner photo attached</option>
+                          {linePhotoOptions[i].map((url, n) => (
+                            <option key={url} value={url}>Partner photo {n + 1}</option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
                   </td>
                   <td className="py-2.5 pr-4">
                     <label className="sr-only" htmlFor={`qty_${i}`}>Quantity of {l.name}</label>

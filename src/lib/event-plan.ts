@@ -2,6 +2,17 @@
 // into a recommended rental list and a personalised plan (checklist, timeline, layout, budget notes).
 // Pure functions with no server or vendor data, so they run in the browser as the visitor answers.
 
+import { activeCategories, getProduct } from "@/data/catalog-products";
+
+const activeCategoryIds = new Set(activeCategories.map((c) => c.id));
+// True when the item either isn't one of our defined products (e.g. a full-inventory id) or belongs
+// to a category that's active at launch. Items in a hidden category never get added to a plan or
+// ready-made package, so this stays in sync automatically if a category is ever turned back on.
+const isAddable = (id: string) => {
+  const p = getProduct(id);
+  return !p || activeCategoryIds.has(p.category);
+};
+
 export type StyleId = "simple" | "classic" | "lavish";
 export type SettingId = "venue" | "backyard" | "tent" | "park";
 export type ExtraId = "ceremony" | "dancing" | "bar" | "buffet" | "speeches" | "photos" | "kids" | "lounge";
@@ -54,15 +65,15 @@ export const settings: { id: SettingId; name: string; blurb: string; image: stri
   { id: "park", name: "Park or public space", blurb: "Chicago Park District or forest preserve shelters and lawns.", image: scene("set-park"), alt: "Park picnic shelter with tables, balloons and families on the lawn" },
 ];
 
+// Extras shown as pickable checkboxes on /quote. "speeches", "photos" and "lounge" are left out of this
+// list (though still valid ExtraId values) because every item they used to add is now in a launch-paused
+// category: showing the checkbox would let a visitor pick an option that adds nothing to their plan.
 export const extras: { id: ExtraId; name: string; icon: string; text: string }[] = [
   { id: "ceremony", name: "Ceremony on site", icon: "heart", text: "An arch to frame the vows" },
   { id: "dancing", name: "Dance floor", icon: "spark", text: "Sized for your crowd" },
   { id: "bar", name: "Bar & cocktail hour", icon: "glass", text: "Bars, highboys and glassware" },
-  { id: "buffet", name: "Buffet or food stations", icon: "chafer", text: "Chafers, platters, dispensers" },
-  { id: "speeches", name: "Speeches & sound", icon: "chat", text: "PA, mics and a podium" },
-  { id: "photos", name: "Photo booth", icon: "star", text: "Guests love it" },
-  { id: "kids", name: "Kids' corner", icon: "users", text: "Bounce house, games, small seats" },
-  { id: "lounge", name: "Lounge seating", icon: "sofa", text: "Sofas and armchairs" },
+  { id: "buffet", name: "Buffet or food stations", icon: "chafer", text: "Buffet tables and coffee service" },
+  { id: "kids", name: "Kids' corner", icon: "users", text: "Kid-size tables and chairs" },
 ];
 
 export const budgets: { id: BudgetId; name: string; max?: number }[] = [
@@ -134,7 +145,7 @@ export function recommend(input: PlanInput): RecLine[] {
   const outdoor = input.setting !== "venue";
   const out: RecLine[] = [];
   const add = (id: string, qty: number, group: string, why: string) => {
-    if (qty > 0) out.push({ id, qty: up(qty), group, why });
+    if (qty > 0 && isAddable(id)) out.push({ id, qty: up(qty), group, why });
   };
 
   // Seating

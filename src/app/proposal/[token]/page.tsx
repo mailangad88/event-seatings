@@ -85,7 +85,15 @@ export default async function ProposalPage(props: PageProps<"/proposal/[token]">
                 <tbody>
                   {lines.map((l) => (
                     <tr key={`${l.id}-${l.variant ?? ""}`} className="border-b border-line/60">
-                      <td className="py-2 pr-3">{l.name}</td>
+                      <td className="py-2 pr-3">
+                        <div className="flex items-center gap-2">
+                          {l.photo_url && (
+                            // eslint-disable-next-line @next/next/no-img-element -- an admin-pasted partner URL, not a known image domain
+                            <img src={l.photo_url} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                          )}
+                          {l.name}
+                        </div>
+                      </td>
                       <td className="py-2 text-right tabular-nums">{l.qty}</td>
                       <td className="py-2 text-right tabular-nums">{usd(l.unit_price)}</td>
                       <td className="py-2 text-right tabular-nums">{usd(l.line_total)}</td>

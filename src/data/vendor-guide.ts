@@ -117,8 +117,8 @@ export const roles: Role[] = [
     does: "Photo booths, games, bounce houses, performers.",
     book: "1-3 months out.",
     ask: ["How much floor space and power?", "Is an attendant included?"],
-    overlap: "Many booths and games are rentable items with delivery.",
-    link: { href: "/rentals/photo-booths", label: "Photo booth rentals" },
+    overlap: "Ask us about booths and games in your quote notes and we'll source them through a Chicago partner.",
+    link: { href: "/rentals/photo-booths", label: "Photo booth & games by custom request" },
   },
   {
     id: "permits", name: "Permits and the city", icon: "shield", monthsOut: 2,

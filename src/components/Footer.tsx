@@ -11,7 +11,7 @@ type FooterSection = { title: string; links: { href: string; label: string }[]; 
 const sections: FooterSection[] = [
   {
     title: "Rentals",
-    links: rentalCategories.slice(0, 8).map((c) => ({ href: `/rentals/${c.id}`, label: c.name })),
+    links: rentalCategories.map((c) => ({ href: `/rentals/${c.id}`, label: c.name })),
     more: { href: "/rentals", label: "All rentals" },
   },
   // One column per header menu, in the same order, so a page lives in the same place everywhere.

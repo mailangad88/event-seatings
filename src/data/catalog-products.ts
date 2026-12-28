@@ -28,6 +28,8 @@ export type Category = {
   id: CategoryId;
   /** Display name, also the `category` string on catalog items. */
   name: string;
+  /** False hides the category sitewide (nav, homepage, search, packages, quote builder) without deleting its data. Defaults to true when omitted. */
+  active?: boolean;
   /** Folder under public/rentals/ where renders live. */
   imageFolder: string;
   /** Short line for cards. */
@@ -173,6 +175,7 @@ export const categories: Category[] = [
   },
   {
     id: "catering-equipment",
+    active: false,
     name: "Catering equipment",
     imageFolder: "catering",
     blurb: "Chafing dishes, dispensers, coffee urns, trays and bars",
@@ -244,6 +247,7 @@ export const categories: Category[] = [
   },
   {
     id: "heating-cooling",
+    active: false,
     name: "Heating & cooling",
     imageFolder: "heating",
     blurb: "Patio heaters and forced-air tent heaters",
@@ -261,6 +265,7 @@ export const categories: Category[] = [
   },
   {
     id: "lounge",
+    active: false,
     name: "Lounge",
     imageFolder: "lounge",
     blurb: "Sofas, armchairs and coffee tables for lounge areas",
@@ -294,6 +299,7 @@ export const categories: Category[] = [
   },
   {
     id: "games-kids",
+    active: false,
     name: "Games & kids",
     imageFolder: "games",
     blurb: "Bounce houses, yard games and concession machines",
@@ -311,6 +317,7 @@ export const categories: Category[] = [
   },
   {
     id: "concessions",
+    active: false,
     name: "Concessions",
     imageFolder: "concessions",
     blurb: "Popcorn, cotton candy, snow cone and dessert carts",
@@ -330,6 +337,7 @@ export const categories: Category[] = [
   },
   {
     id: "photo-booths",
+    active: false,
     name: "Photo booths",
     imageFolder: "photo-booths",
     blurb: "360 booths, mirror booths, selfie stations and props",
@@ -348,6 +356,7 @@ export const categories: Category[] = [
   },
   {
     id: "av-sound",
+    active: false,
     name: "AV & sound",
     imageFolder: "av",
     blurb: "Projectors, screens, speakers, microphones and TVs",
@@ -365,6 +374,7 @@ export const categories: Category[] = [
   },
   {
     id: "restrooms-power",
+    active: false,
     name: "Restrooms & power",
     imageFolder: "restrooms-power",
     blurb: "Portable restrooms, restroom trailers and generators",
@@ -383,6 +393,7 @@ export const categories: Category[] = [
   },
   {
     id: "fencing-crowd-control",
+    active: false,
     name: "Fencing & crowd control",
     imageFolder: "fencing",
     blurb: "Stanchions, red carpets, barricades and fencing",
@@ -399,6 +410,9 @@ export const categories: Category[] = [
     ],
   },
 ];
+
+/** Categories shown sitewide at launch. Set `active: false` on a category above to hide it without deleting its data. */
+export const activeCategories: Category[] = categories.filter((c) => c.active !== false);
 
 const P = (
   id: string,

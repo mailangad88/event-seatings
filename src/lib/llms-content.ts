@@ -85,7 +85,7 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     "",
     "## Party rentals by area (venue notes, delivery tips)",
     `- [All areas](${site.url}/party-rentals)`,
-    ...localAreas.map((l) => `- [Party rentals in ${l.name}](${site.url}${areaRentalsPath(l.slug)}): tents, tables, linens, dance floors, bounce houses, photo booths, lighting, heaters, dinnerware and concessions`),
+    ...localAreas.map((l) => `- [Party rentals in ${l.name}](${site.url}${areaRentalsPath(l.slug)}): tents, tables, linens, dance floors, lighting and dinnerware`),
     "",
     ...(priceComparisonPagesEnabled()
       ? [

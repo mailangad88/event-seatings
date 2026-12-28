@@ -7,7 +7,7 @@ import { promises as fs } from "node:fs";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { categories, canonicalItem, visibleCatalogItems } from "../src/data/catalog";
+import { activeCategories, canonicalItem, visibleCatalogItems } from "../src/data/catalog";
 import { chairs } from "../src/data/chairs";
 import { venues, venuePath } from "../src/data/venues";
 import { locations, eventTypes, locationPath, eventPath } from "../src/data/geo";
@@ -77,7 +77,7 @@ async function build(): Promise<SearchEntry[]> {
   add("/blog", "Blog", "Planning guides and tips for Chicago events.", "page");
 
   // Rentals: category hubs, then each item (once per canonical item, skipping variants).
-  for (const c of categories) add(`/rentals/${c.id}`, c.name, c.blurb, "rental category");
+  for (const c of activeCategories) add(`/rentals/${c.id}`, c.name, c.blurb, "rental category");
   for (const i of visibleCatalogItems) {
     if (canonicalItem(i) !== i) continue;
     add(`/rentals/${i.categoryId}/${i.id}`, i.name, i.description, "rental");

@@ -9,12 +9,12 @@
 //   to a client component; map items through toPublicItem() from @/lib/catalog-types.
 
 import { customerPrice, type CatalogItem as BaseItem } from "@/lib/catalog-types";
-import { categories, products, type CategoryId, type Product } from "./catalog-products";
+import { activeCategories, categories, products, type CategoryId, type Product } from "./catalog-products";
 import inventory from "./catalog-inventory.json";
 import { isInServiceArea, vendors, type Vendor } from "./vendors";
 import { resolveItemId } from "@/lib/legacy-item-ids";
 
-export { vendors, categories, products, customerPrice };
+export { vendors, categories, activeCategories, products, customerPrice };
 export type { Vendor, CategoryId, Product };
 
 export const PRICES_CHECKED_AT = "2026-11-02";
@@ -461,10 +461,17 @@ function buildInventory(r: InventoryRow): CatalogItem {
 const curated = products.map(build);
 const curatedIds = new Set(curated.map((i) => i.id));
 
+const activeCategoryIds = new Set(activeCategories.map((c) => c.id));
+
 export const catalogItems: CatalogItem[] = [
   ...curated,
   ...(inventory.items as InventoryRow[]).filter((r) => !curatedIds.has(r.id)).map(buildInventory),
-];
+].map((i) =>
+  // A category that isn't active at launch (src/data/catalog-products.ts) hides every item in it the
+  // same way an out-of-area vendor's items are hidden: nothing is deleted, admin's Catalog page still
+  // lists it marked hidden, and the item's own URL still resolves for an old link.
+  activeCategoryIds.has(i.categoryId) ? i : { ...i, hidden: true },
+);
 
 /** Everything customers should see: catalog pages, search, sitemap, structured data, the quote
  * builder and ready-made packages all read this, not `catalogItems`. Admin, saved quotes and past

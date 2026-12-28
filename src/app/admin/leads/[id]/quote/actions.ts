@@ -81,7 +81,11 @@ export async function saveQuote(formData: FormData) {
       if (qty !== l.qty) changes.push(`${l.name}: qty ${l.qty} → ${qty}`);
       if (vendor_price !== l.vendor_price) changes.push(`${l.name}: vendor price ${usd(l.vendor_price)} → ${usd(vendor_price)}`);
       const unit_price = customerPrice({ vendorPrice: vendor_price });
-      lines.push({ ...l, qty, vendor_price, unit_price, line_total: cents(unit_price * qty) });
+      // The URL itself comes from this item's own catalog override (admin picked it from a dropdown
+      // that never shows the URL as text), so it's safe to trust as-is here.
+      const photo_url = text(formData.get(`photo_${i}`), 500) || undefined;
+      if (photo_url !== l.photo_url) changes.push(`${l.name}: ${photo_url ? "attached a partner photo" : "removed the partner photo"}`);
+      lines.push({ ...l, qty, vendor_price, unit_price, line_total: cents(unit_price * qty), photo_url });
     });
 
     const name = text(formData.get("new_name"), 120);

@@ -18,6 +18,7 @@ import { ExampleChip, PhotoCredit, StockImg } from "@/components/rentals/StockPh
 import { PriceDisclaimer } from "@/components/ui";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
+import { defaultVisualRisk } from "@/lib/visual-risk";
 
 // About 2,560 item pages. The featured items and the categories people browse most are built ahead; every other
 // item renders in full on its first visit and is then cached like a built page (ISR), so it still returns a 200
@@ -149,6 +150,11 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
   // quotes/leads, but an old link to the page itself goes to the category instead of showing it.
   if (i.hidden) redirect(`/rentals/${i.categoryId}`);
   const c = getCategory(i.categoryId)!;
+  // Static catalog photos are representative until admin swaps in a real partner photo for this item
+  // in /admin/catalog (src/lib/catalog-overrides.ts imageType), which takes effect at the next deploy
+  // the same as any other catalog edit to this page.
+  const imageType = "representative" as const;
+  const visualRisk = defaultVisualRisk(i.categoryId);
   const price = customerPrice(i);
   const rows = quantityRows(i);
   const faqs = itemFaqs(i);
@@ -242,6 +248,18 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
             {img && (
               <SaveIdea idea={{ src: img, alt: rentalAlt(i.name, i.specs, i.id), caption: i.name, href: `/rentals/${c.id}/${i.id}` }} className="absolute top-3 right-3 z-10" />
             )}
+            {imageType === "representative" &&
+              (visualRisk === "high" ? (
+                <p className="mt-3 rounded-lg bg-gold-soft px-4 py-3 text-sm leading-6 text-ink">
+                  <strong className="font-medium">Style inspiration</strong> &middot; Multiple local options available; we&rsquo;ll
+                  send exact photos of what&rsquo;s available on your date.
+                </p>
+              ) : (
+                <p className="mt-3 text-xs leading-5 text-muted">
+                  Representative image. Exact finish and real inventory photos for your date are confirmed with your
+                  custom quote.
+                </p>
+              ))}
           </div>
           <div className="md:py-4">
             <p className="font-heading font-semibold text-lg text-gold">{c.name} rental · {site.market}</p>
