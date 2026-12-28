@@ -46,7 +46,7 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "spark",
     title: "Your items listed for free",
-    text: "Your items in our catalog with 3D renders, a partner card, and reviews that say “Booked through Beyond Chiavari”.",
+    text: "Your items in our catalog with a style photo, a partner card, and reviews that say “Booked through Beyond Chiavari”.",
   },
 ];
 
