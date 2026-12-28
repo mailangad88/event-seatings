@@ -205,6 +205,10 @@ export type QuoteLine = {
   vendor_id: string;
   vendor_price: number; // our cost per unit, back office only
   variant?: string; // colour or finish the customer picked, e.g. "navy"
+  // A real photo from the fulfilling partner, picked by admin for this quote (src/lib/catalog-overrides.ts
+  // vendorPhotoUrls). Render it as an <img>, never show the URL/file name as text, so the partner's
+  // identity is never exposed to the customer.
+  photo_url?: string;
 };
 
 export type PricedQuote = { lines: QuoteLine[]; subtotal: number; cost: number; margin: number };
