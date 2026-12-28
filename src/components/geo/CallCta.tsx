@@ -32,12 +32,13 @@ export function CallCta({ heading, place, callFirst = false }: { heading: React.
         <p className="eyebrow mt-8 justify-center before:hidden">{site.launch.seasonLabel}</p>
         <h2 className="display-2 mx-auto mt-8 max-w-4xl">{heading}</h2>
         <p className="mx-auto mt-6 max-w-xl leading-8 text-muted">
-          Pick your rentals and send a free quote request, or tell us your guest count, chair styles and delivery window
-          {place ? ` for your ${place} venue` : ""} on a quick call.
+          {callFirst
+            ? `Tell us your guest count, chair styles and delivery window${place ? ` for your ${place} venue` : ""} on a quick call, or send a free quote request instead.`
+            : `Pick your rentals and send a free quote request${place ? ` for your ${place} venue` : ""}.`}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
           {callFirst ? callBtn : quoteBtn}
-          {callFirst ? quoteBtn : callBtn}
+          {callFirst && quoteBtn}
         </div>
         <ol className="mx-auto mt-16 grid max-w-3xl gap-8 text-left sm:grid-cols-3">
           {[

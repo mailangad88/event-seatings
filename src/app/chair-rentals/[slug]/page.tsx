@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { IconCards, LinkCards, ReadMore } from "@/components/ui";
 import { AreaMap } from "@/components/geo/AreaMap";
 import { Breadcrumbs } from "@/components/geo/Breadcrumbs";
-import { CallButton, CallCta } from "@/components/geo/CallCta";
+import { CallCta } from "@/components/geo/CallCta";
 import { Emphasis } from "@/components/geo/Emphasis";
 import { FaqList } from "@/components/geo/FaqList";
 import { JsonLd } from "@/components/geo/JsonLd";
@@ -119,7 +119,6 @@ export default async function LocationPage(props: PageProps<"/chair-rentals/[slu
               <Link href="/quote?from=local-page" className="btn-primary">
                 Get a free quote
               </Link>
-              <CallButton label="Or book a free call" className="link-line" />
             </div>
             <dl className="mt-12 grid grid-cols-3 border-y border-line text-center">
               {[

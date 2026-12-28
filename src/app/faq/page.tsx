@@ -37,7 +37,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Can I talk to a person before I decide?",
-        a: `Of course. Book a free ${site.callLength} planning call and we will help with quantities, styles and budget.`,
+        a: `Of course. Email us at ${site.email} with your date, guest count and venue, and we will help with quantities, styles and budget before you send a quote request.`,
       },
     ],
   },

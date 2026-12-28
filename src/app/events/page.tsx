@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { ChairArt } from "@/components/ChairArt";
 import { Reveal } from "@/components/Reveal";
 import { Breadcrumbs } from "@/components/geo/Breadcrumbs";
-import { CallButton, CallCta } from "@/components/geo/CallCta";
+import { CallCta } from "@/components/geo/CallCta";
 import { getChair } from "@/data/chairs";
 import { eventPath, eventTypes } from "@/data/geo";
 import { HubFaqs } from "@/components/ui";
@@ -34,7 +34,6 @@ export default function EventsPage() {
             <Link href="/quote?from=local-page" className="btn-primary">
               Get a free quote
             </Link>
-            <CallButton label="Or book a free call" className="link-line" />
           </div>
         </section>
         <div className="mt-20 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">

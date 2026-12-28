@@ -40,7 +40,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How fast will I hear back?",
-    a: "Usually within one business day. If you'd like to talk it through sooner, you can book a free 15-minute call after you send your list.",
+    a: `Usually within one business day. If you'd like to talk it through sooner, email us at ${site.email} with your list.`,
   },
   {
     q: "What if I don't see an item I need?",
