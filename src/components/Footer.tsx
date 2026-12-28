@@ -97,7 +97,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-muted sm:flex-row">
-          <span>© {new Date().getFullYear()} {site.name}. Prices shown are estimates until confirmed in your quote.</span>
+          <span>© {new Date().getFullYear()} {site.name}. Every quote is free, and nothing is charged until you approve it.</span>
           <span className="flex gap-6">
             <Link href="/privacy" className="inline-block py-1.5 hover:text-ink">Privacy</Link>
             <Link href="/terms" className="inline-block py-1.5 hover:text-ink">Terms</Link>

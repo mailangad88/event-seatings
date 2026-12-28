@@ -940,7 +940,7 @@ export function EventPlanner({
           )}
         </div>
       )}
-      {/* Phones: Back, the running total and Next stay on screen, so nobody scrolls a long list to find the button. */}
+      {/* Phones: Back and Next stay on screen, so nobody scrolls a long list to find the button. */}
       {step > 0 && step < 6 && (
         <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur sm:hidden">
           <div className="flex items-center gap-3">

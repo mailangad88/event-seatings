@@ -11,7 +11,7 @@ export const metadata = toolMetadata(slug, title, description);
 const faqs = [
   { q: "How should I split my event budget?", a: "Start with your top two priorities and give them the biggest share, then fit everything else around them. The tool begins with a placeholder split for each event type so you can see the idea, then you drag the sliders to match what matters to you." },
   { q: "Are the starting percentages averages?", a: "No. They are a reasonable starting point, not survey data, and we don't claim they match what other people spend. Change them freely." },
-  { q: "How much should I set aside for rentals?", a: "It depends on your venue. A venue that includes tables and chairs needs far less than a backyard or tent, where you rent nearly everything. Build a quick list in our quote builder to see real prices for your guest count." },
+  { q: "How much should I set aside for rentals?", a: "It depends on your venue. A venue that includes tables and chairs needs far less than a backyard or tent, where you rent nearly everything. Build a quick list in our quote builder and send it to get real prices for your guest count." },
   { q: "How do we split costs between two families?", a: "Set the number of hosts and each one's share. The tool shows what each pays. Some families split by percentage; others each take whole categories. Either way, writing it down early avoids awkward talks later." },
   { q: "Can I save or share my budget?", a: "Yes. The page link holds your total, guests, split and host shares. Copy it to share or bookmark it." },
 ];

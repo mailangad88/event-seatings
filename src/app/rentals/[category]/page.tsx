@@ -205,7 +205,7 @@ export default async function CategoryPage(props: PageProps<"/rentals/[category]
               <Icon name="plus" size={22} className="shrink-0 text-accent transition-transform group-open/fl:rotate-45" />
             </summary>
             <p className="mt-3 max-w-2xl text-muted">
-              {inventoryCount} more styles, sizes and finishes. Add any of these to your quote to see the price,
+              {inventoryCount} more styles, sizes and finishes. Add any of these to your quote and we&apos;ll send you the price,
               with delivery, setup, teardown, a damage waiver and tax itemized.
             </p>
             <div className="mt-10">

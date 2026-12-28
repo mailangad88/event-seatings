@@ -18,8 +18,8 @@ const detail = [
   {
     icon: "search",
     title: "1. Build your list",
-    text: "Browse rentals by category or start from a styled look. Add quantities as you go; your running total updates instantly.",
-    points: ["14 categories, chairs to tents", "Styled looks you can price in one click", "Save and come back any time"],
+    text: "Browse rentals by category or start from a styled look. Add quantities as you go, then send your list whenever you're ready.",
+    points: ["14 categories, chairs to tents", "Styled looks you can request in one click", "Save and come back any time"],
   },
   {
     icon: "quote",
@@ -31,7 +31,7 @@ const detail = [
     icon: "users",
     title: "3. We confirm your date",
     text: "After a quick call, we check every item for your date and send one itemized proposal, usually within one business day.",
-    points: ["Every price and policy shown up front", "Substitutes if something is booked", "One contact for everything"],
+    points: ["Every price and policy spelled out on your quote", "Substitutes if something is booked", "One contact for everything"],
   },
   {
     icon: "truck",
@@ -62,7 +62,7 @@ export default function HowItWorksPage() {
         breadcrumbs={[{ name: "How it works", href: "/how-it-works" }]}
         eyebrow="How it works"
         title="How booking your rentals works"
-        intro={`Booking with ${site.name} takes four steps: pick your rentals and see live prices, send one free quote request, approve the proposal we confirm for your date, then get delivery, setup and pickup. Here is what happens at each step.`}
+        intro={`Booking with ${site.name} takes four steps: pick your rentals, send one free quote request, approve the proposal we confirm for your date, then get delivery, setup and pickup. Here is what happens at each step.`}
         actions={
           <>
             <Link href="/quote?from=how-it-works" className="btn-primary">Start my quote</Link>
