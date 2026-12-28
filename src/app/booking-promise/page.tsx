@@ -167,7 +167,7 @@ export default function BookingPromisePage() {
           </table>
         </div>
         <Callout kind="note" title="Your total never surprises you" className="mt-8">
-          The prices you see on our site are the prices on your proposal. It lists every item, then delivery, setup,
+          Your proposal lists every item at the price we quoted you, then delivery, setup,
           damage waiver and tax for your venue. There&apos;s no booking fee on top, and nothing is charged until you book.
         </Callout>
       </Section>

@@ -45,7 +45,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
     faqs: [
       {
         q: "How much do event rentals cost?",
-        a: "Every item lists its per-piece or per-set price, and your quote totals live as you add items. Item prices are our own prices for a one-day rental, and there's no separate booking fee. Delivery, setup, damage waiver and any venue surcharges are itemized before you book.",
+        a: "Pick any item and quantity you need and send it to us as a free request. We send back one itemized quote with our own per-piece or per-set rental price, no separate booking fee, plus delivery, setup, damage waiver and any venue surcharges.",
       },
       {
         q: "Is the quote free?",
@@ -61,7 +61,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Should I get a few quotes before deciding?",
-        a: "You're welcome to. Most rental companies only give you a price after a call or a form, so it's hard to compare. With us, you can see your full itemized price right on the site before you talk to anyone, so you know what you're comparing against.",
+        a: "You're welcome to. Most rental companies only give you a price after a call or a form, so it's hard to compare. With us, you send one list and get back a full itemized quote, usually within a business day, before you talk to anyone, so you know what you're comparing against.",
       },
     ],
   },

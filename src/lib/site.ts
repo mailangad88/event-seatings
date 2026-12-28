@@ -8,7 +8,7 @@ export const site = {
   market: "Chicago",
   marketLong: "Chicago & suburbs",
   description:
-    "Beyond Chiavari rents chairs, tables, linens, dinnerware, glassware, tents, dance floors, lighting and more for events in Chicago. See prices upfront, build one quote, and we coordinate delivery and setup across Chicago and the suburbs.",
+    "Beyond Chiavari rents chairs, tables, linens, dinnerware, glassware, tents, dance floors, lighting and more for events in Chicago. Build one quote, send a free request, and we coordinate delivery and setup across Chicago and the suburbs.",
   // Where the business is based (used for the LocalBusiness address).
   city: "St. Charles, IL",
   locality: "St. Charles",

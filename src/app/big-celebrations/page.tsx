@@ -53,7 +53,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Can we see an example price first?",
-    a: "Yes. Our ready-made packages price a 150-guest wedding and a 250-guest sangeet from the catalog, and you can change the guest count to see your number.",
+    a: "Yes. Our ready-made packages are sized for a 150-guest wedding and a 250-guest sangeet from the catalog, and you can change the guest count and send it to get your own number in a free quote.",
   },
   {
     q: "We already have a decorator or planner. Can you still help?",

@@ -102,10 +102,10 @@ export const menus: Menu[] = [
       {
         title: "Get started",
         links: [
-          { href: "/quote", label: "Get a quote", blurb: "Pick items, see prices as you go", icon: "quote" },
+          { href: "/quote", label: "Get a quote", blurb: "Pick items, send a free request", icon: "quote" },
           { href: "/packages", label: "Ready-made packages", blurb: "Sets sized for your guest count", icon: "gift" },
           { href: "/how-it-works", label: "How it works", blurb: "From quote to delivery day", icon: "list" },
-          { href: "/pricing", label: "Pricing", blurb: "Every item priced, no booking fee", icon: "wallet" },
+          { href: "/pricing", label: "Pricing", blurb: "One written quote, no booking fee", icon: "wallet" },
           { href: "/big-celebrations", label: "Big celebrations", blurb: "150+ guests, everything on one order", icon: "users" },
         ],
       },
