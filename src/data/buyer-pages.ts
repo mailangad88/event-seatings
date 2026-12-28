@@ -362,8 +362,8 @@ export const buyerPages: BuyerPage[] = [
       caption: "How the two routes compare. Our terms are from /booking-promise and /how-it-works.",
       head: ["", "Calling several stores", "One order with Beyond Chiavari"],
       rows: [
-        ["Price", "Each store's price", "Our price for each item, shown on the site"],
-        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "Live prices on 2,500+ items"],
+        ["Price", "Each store's price", "Our price for each item, itemized in your free quote"],
+        ["Prices before you ask", "Most Chicago stores we checked do not publish them", "A full itemized quote, usually within one business day"],
         ["Categories per quote", "What that store carries", "19 categories on one list"],
         ["Contacts", "One per store", "One person"],
         ["If an item falls through", "You find a replacement", "Same or better at the agreed price, or a refund (Booking Promise)"],
