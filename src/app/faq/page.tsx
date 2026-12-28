@@ -144,7 +144,6 @@ export default async function FaqPage() {
         actions={
           <>
             <Link href="/quote?from=faq" className="btn-primary">Build your quote</Link>
-            <Link href="/book?from=faq" className="btn-ghost">Book a free call</Link>
           </>
         }
         media={<Figure {...scenes.blushLongTable} ratio="4/3" priority sizes="(max-width: 1024px) 100vw, 45vw" />}

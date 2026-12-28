@@ -355,16 +355,17 @@ export function SeatingPlanner() {
                 Here is your <em className="text-gold">full checklist</em>.
               </p>
               <p className="mt-2 leading-7 text-muted">
-                Want a second pair of eyes on your plan? Book a free 15-minute seating call and we&apos;ll suggest
-                chairs that suit your venue, season and budget. Holiday and 2027 dates are filling now.
+                Build your rental list from this checklist, or talk it through first on a free 15-minute call.
+                Holiday and 2027 dates are filling now.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
+                <Link href="/quote?from=seating-planner" className="btn-primary">Build my rental list</Link>
                 {bookingUrl ? (
-                  <a href={bookingUrl} target="_blank" rel="noopener" className="btn-primary">
+                  <a href={bookingUrl} target="_blank" rel="noopener" className="btn-ghost">
                     Book a free seating call
                   </a>
                 ) : (
-                  <Link href="/book?from=seating-planner" className="btn-primary">Book a free seating call</Link>
+                  <Link href="/book?from=seating-planner" className="btn-ghost">Book a free seating call</Link>
                 )}
                 <button type="button" onClick={() => window.print()} className="btn-ghost">
                   Print checklist

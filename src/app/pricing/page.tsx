@@ -24,14 +24,13 @@ const included: { icon: IconName; title: string; text: string }[] = [
   { icon: "quote", title: "A written all-in quote", text: "Every item, delivery, setup, damage waiver and tax itemized and priced for your venue." },
   { icon: "truck", title: "Delivery and pickup", text: "We arrange drop-off before your event and pickup after it, at times that work for your venue." },
   { icon: "users", title: "Setup if you want it", text: "Chairs placed, tables set and linens on. Leave it off your quote if you'd rather do it yourself." },
-  { icon: "phone", title: "One person to call", text: `A free ${site.callLength} call before you book, and the same person for every change after.` },
+  { icon: "phone", title: "One person to call", text: "One coordinator for your quote, and the same person for every change after." },
   { icon: "calendar", title: `Changes until ${termsPolicy.changeCutoffDays} days out`, text: `Add or drop quantities at no charge until ${termsPolicy.changeCutoffDays} days before your event, subject to stock.` },
   { icon: "shield", title: "If an item falls through", text: "We replace it with the same or better at the price you agreed, or refund what you paid for it." },
 ];
 
 const flow = [
   { icon: "quote" as const, title: "Free quote", text: "Build your list on the site or tell us the date, guests and venue." },
-  { icon: "phone" as const, title: "Free call", text: "We go through the plan, the venue and the delivery times." },
   { icon: "check" as const, title: `${pct}% deposit`, text: `Reserves your items. Fully refundable for ${PAYMENT_SCHEDULE.refundHours} hours.` },
   { icon: "calendar" as const, title: `${pct2}% installment`, text: `Due ${PAYMENT_SCHEDULE.secondDueDaysBefore} days before your event.` },
   { icon: "calendar" as const, title: "Balance", text: `Due ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before your event, once the final count is in.` },
@@ -180,7 +179,7 @@ export default function PricingPage() {
       <Section eyebrow="How it works" title="When you pay, step by step">
         <StepFlow
           steps={flow}
-          caption={`How paying works with ${site.name}: a free quote, a free call, a ${pct}% deposit to reserve your items, a ${pct2}% installment ${PAYMENT_SCHEDULE.secondDueDaysBefore} days before, the balance ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before, then delivery.`}
+          caption={`How paying works with ${site.name}: a free quote, a ${pct}% deposit to reserve your items, a ${pct2}% installment ${PAYMENT_SCHEDULE.secondDueDaysBefore} days before, the balance ${PAYMENT_SCHEDULE.finalDueDaysBefore} days before, then delivery.`}
         />
         <Callout kind="note" title="An example" className="mt-8 max-w-3xl">
           Say your quote comes to $4,000 in rentals plus delivery, setup, waiver and tax, more than {PAYMENT_SCHEDULE.secondDueDaysBefore} days out.

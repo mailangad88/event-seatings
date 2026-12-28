@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "@/components/Link";
 import { firstBookingOfferEnabled, FIRST_BOOKING_OFFER_LABEL } from "@/lib/offers";
 import { sceneFor } from "@/lib/scenes";
-import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 
-// Sitewide conversion band: build a quote or book a call. Put one near the end of every page.
+// Sitewide conversion band: quote-only. Put one near the end of every page. The free call is
+// reserved for Big Celebrations/corporate/gala pages, which use their own call-first CTAs, not
+// this component.
 export function QuoteCta({
   title = "Get a price for your whole event",
   text = "Pick chairs, tables, linens, dinnerware and more, send it as a free request, and get a written quote checked for your date.",
@@ -41,9 +42,6 @@ export function QuoteCta({
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={`/quote${q}`} className="btn-accent btn-lg">
               Build your quote <Icon name="arrow" size={18} />
-            </Link>
-            <Link href={`/book${q}`} className="btn border border-ink/25 text-ink hover:border-accent hover:bg-accent-soft hover:text-accent">
-              Book a free {site.callLength} call
             </Link>
           </div>
         </div>

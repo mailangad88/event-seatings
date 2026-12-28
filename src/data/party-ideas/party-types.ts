@@ -72,7 +72,7 @@ export const partyTypes: PartyType[] = [
     scene: "backyard-birthday",
     sceneAlt: "Backyard birthday party with long tables and string lights",
     metaTitle: "Adult Birthday Party Ideas and Rentals",
-    metaDescription: "Birthday party ideas for 30th, 40th, 50th and beyond: themes, backyard and indoor setups, games, props and the rentals for each with live Chicago prices.",
+    metaDescription: "Birthday party ideas for 30th, 40th, 50th and beyond: themes, backyard and indoor setups, games, props and the rentals for each with pricing in a free quote.",
     intro:
       "Most adult birthdays are a cocktail party, a dinner or a backyard bash. Pick the format first, then a theme. Each idea below lists the palette, how to set up a backyard or a rented room, games and props, and the rentals you can add to your quote in one tap.",
     setups: [
@@ -102,7 +102,7 @@ export const partyTypes: PartyType[] = [
     scene: "kids-party",
     sceneAlt: "Kids' party with a bounce house, small tables and games",
     metaTitle: "Kids' Birthday Party Ideas and Rentals",
-    metaDescription: "Kids' party themes, backyard and indoor setups, games, and the rentals for each (bounce houses, kids' tables, treat machines) with live Chicago prices.",
+    metaDescription: "Kids' party themes, backyard and indoor setups, games, and the rentals for each (bounce houses, kids' tables, treat machines) with pricing in a free quote.",
     intro:
       "A good kids' party has one big attraction, a treat station and somewhere for parents to sit. The ideas below pair a theme with games and props you can make at home, and the rentals that do the heavy lifting.",
     setups: [
@@ -188,7 +188,7 @@ export const partyTypes: PartyType[] = [
     scene: "graduation-party",
     sceneAlt: "Graduation party in a backyard with canopy, tables and food stations",
     metaTitle: "Graduation Party Ideas and Setups",
-    metaDescription: "Graduation party ideas for high school and college grads: open house setups, school-colour themes, games and the rentals for each with live Chicago prices.",
+    metaDescription: "Graduation party ideas for high school and college grads: open house setups, school-colour themes, games and the rentals for each with pricing in a free quote.",
     intro:
       "Most grad parties are open houses: guests come and go over three or four hours, so you need food that holds, shade, and seats for about half the guest list at once. These ideas cover the theme, setup and rentals.",
     setups: [
@@ -297,7 +297,7 @@ export const partyTypes: PartyType[] = [
     scene: "winter-tent",
     sceneAlt: "Heated winter tent with warm lighting for a holiday party",
     metaTitle: "Holiday Party Ideas and Rentals",
-    metaDescription: "Holiday and seasonal party ideas for offices and homes: themes, heated setups, activities and the rentals for each with live Chicago prices.",
+    metaDescription: "Holiday and seasonal party ideas for offices and homes: themes, heated setups, activities and the rentals for each with pricing in a free quote.",
     intro:
       "Chicago holiday parties are indoor or heated, run late and centre on food and drink. The ideas below cover company holiday parties, Friendsgiving, New Year's Eve and Diwali, with setups that work in December.",
     setups: [
