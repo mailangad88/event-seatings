@@ -13,6 +13,14 @@ export type Vendor = BaseVendor & {
   priceTransparency: "public-list" | "partial" | "quote-only";
   /** How we confirmed the business exists. */
   verifiedVia: "own website" | "directory listing";
+  /**
+   * Dec 28 2026, Angad: hide this vendor's full-inventory rows from the site for now (same
+   * "hide, don't delete" treatment as the Wisconsin rows in isInServiceArea/PR #232). Only
+   * buildInventory() reads this — curated/featured products still fall back to these vendors
+   * if they're the cheapest in-service offer, since none of the featured chairs/tables/decor
+   * items reach customers under a vendor name anyway.
+   */
+  hiddenFromSite?: boolean;
 };
 
 /** Vendors farther than this from Chicago never get suggested, even if they're the only one carrying a category. */
@@ -75,6 +83,7 @@ export const vendors: Vendor[] = [
     priceTransparency: "public-list",
     verifiedVia: "own website",
     notes: "Public prices on category pages for inflatables, water slides, games, concessions, tents, tables, chairs and extras (Luxury Wedding items unpriced). 6-hour rental, $25 per extra hour, $50 deposit for park events. IDOL-inspected inflatables; Chicago Park District approved.",
+    hiddenFromSite: true,
   },
   {
     id: "the-jumper-store",
@@ -89,6 +98,7 @@ export const vendors: Vendor[] = [
     priceTransparency: "public-list",
     verifiedVia: "own website",
     notes: "Online store with prices for bounce houses, water slides, games, concessions, tents, tables and chairs. Rentals include supplies for about 50 servings on concession machines. Delivery fee varies by date and address; obstacle courses are call-to-reserve.",
+    hiddenFromSite: true,
   },
   {
     id: "easy-breezy-bash-co",
@@ -116,6 +126,7 @@ export const vendors: Vendor[] = [
     priceTransparency: "quote-only",
     verifiedVia: "own website",
     notes: "Luxury furniture and decor. Earlier research: $3,500 minimum within 50 miles, 10% mandatory damage protection, 50% non-refundable deposit.",
+    hiddenFromSite: true,
   },
   {
     id: "big-tent-events",
@@ -239,6 +250,7 @@ export const vendors: Vendor[] = [
     priceTransparency: "quote-only",
     verifiedVia: "own website",
     notes: "Prices appear only after choosing a location and starting a quote.",
+    hiddenFromSite: true,
   },
   {
     id: "vintage-place-settings",
