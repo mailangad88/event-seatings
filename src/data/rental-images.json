@@ -2,7 +2,7 @@
   "pa-system": {
     "src": "/rentals/av/pa-system.webp",
     "category": "av",
-    "alt": "Portable PA system: two powered speakers on tripod stands, a small mixer and a microphone on a boom stand, for toasts, ceremonies and DJs, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Portable PA system: two powered speakers on tripod stands, a small mixer and a microphone on a boom stand, for toasts, ceremonies and DJs, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Portable PA system",
     "width": 1400,
@@ -12,7 +12,7 @@
   "pa-system--angle": {
     "src": "/rentals/av/pa-system--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of a portable PA system: two powered speakers on tripod stands, a small mixer and a microphone on a boom stand, for toasts, ceremonies and DJs",
+    "alt": "Portable PA system: two powered speakers on tripod stands, a small mixer and a microphone on a boom stand, for toasts, ceremonies and DJs, another angle",
     "setting": "classic",
     "caption": "Portable PA system (side view)",
     "width": 1200,
@@ -24,7 +24,7 @@
   "podium": {
     "src": "/rentals/av/podium.webp",
     "category": "av",
-    "alt": "Wood floor lectern podium with a slanted top and gooseneck microphone, for speeches and ceremonies, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Wood floor lectern podium with a slanted top and gooseneck microphone, for speeches and ceremonies, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Podium (floor lectern)",
     "width": 1400,
@@ -34,7 +34,7 @@
   "podium--angle": {
     "src": "/rentals/av/podium--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of a wood floor lectern podium with a slanted top and gooseneck microphone, for speeches and ceremonies",
+    "alt": "Wood floor lectern podium with a slanted top and gooseneck microphone, for speeches and ceremonies, another angle",
     "setting": "classic",
     "caption": "Podium (floor lectern) (side view)",
     "width": 1200,
@@ -46,7 +46,7 @@
   "projection-screen": {
     "src": "/rentals/av/projection-screen.webp",
     "category": "av",
-    "alt": "8-foot tripod projection screen with a black border for slideshows, ceremonies and corporate events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "8-foot tripod projection screen with a black border for slideshows, ceremonies and corporate events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "8' tripod projection screen",
     "width": 1400,
@@ -56,7 +56,7 @@
   "projection-screen--angle": {
     "src": "/rentals/av/projection-screen--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of an 8-foot tripod projection screen with a black border for slideshows, ceremonies and corporate events",
+    "alt": "8-foot tripod projection screen with a black border for slideshows, ceremonies and corporate events, another angle",
     "setting": "classic",
     "caption": "8' tripod projection screen (side view)",
     "width": 1200,
@@ -68,7 +68,7 @@
   "projector": {
     "src": "/rentals/av/projector.webp",
     "category": "av",
-    "alt": "White event projector with a front lens for slideshows and presentations, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "White event projector with a front lens for slideshows and presentations, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Projector",
     "width": 1400,
@@ -78,7 +78,7 @@
   "projector--angle": {
     "src": "/rentals/av/projector--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of a white event projector with a front lens for slideshows and presentations",
+    "alt": "White event projector with a front lens for slideshows and presentations, another angle",
     "setting": "classic",
     "caption": "Projector (side view)",
     "width": 1200,
@@ -90,7 +90,7 @@
   "tv-with-stand": {
     "src": "/rentals/av/tv-with-stand.webp",
     "category": "av",
-    "alt": "60-inch TV on a rolling stand with a shelf, for slideshows, sponsor loops and presentations, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "60-inch TV on a rolling stand with a shelf, for slideshows, sponsor loops and presentations, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "60\" TV with rolling stand",
     "width": 1400,
@@ -100,7 +100,7 @@
   "tv-with-stand--angle": {
     "src": "/rentals/av/tv-with-stand--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of a 60-inch TV on a rolling stand with a shelf, for slideshows, sponsor loops and presentations",
+    "alt": "60-inch TV on a rolling stand with a shelf, for slideshows, sponsor loops and presentations, another angle",
     "setting": "classic",
     "caption": "60\" TV with rolling stand (side view)",
     "width": 1200,
@@ -112,7 +112,7 @@
   "wireless-microphone": {
     "src": "/rentals/av/wireless-microphone.webp",
     "category": "av",
-    "alt": "Black handheld wireless microphone with its receiver, for wedding toasts and speeches, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Black handheld wireless microphone with its receiver, for wedding toasts and speeches, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Wireless microphone",
     "width": 1400,
@@ -122,7 +122,7 @@
   "wireless-microphone--angle": {
     "src": "/rentals/av/wireless-microphone--angle.webp",
     "category": "av",
-    "alt": "Another angle: 3D render of a black handheld wireless microphone with its receiver, for wedding toasts and speeches",
+    "alt": "Black handheld wireless microphone with its receiver, for wedding toasts and speeches, another angle",
     "setting": "classic",
     "caption": "Wireless microphone (side view)",
     "width": 1200,
@@ -134,7 +134,7 @@
   "beverage-dispenser": {
     "src": "/rentals/catering/beverage-dispenser.webp",
     "category": "catering",
-    "alt": "Glass beverage dispenser filled with lemonade on a silver stand, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Glass beverage dispenser filled with lemonade on a silver stand, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Glass beverage dispenser",
     "width": 1400,
@@ -144,7 +144,7 @@
   "beverage-dispenser--angle": {
     "src": "/rentals/catering/beverage-dispenser--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a glass beverage dispenser filled with lemonade on a silver stand",
+    "alt": "Glass beverage dispenser filled with lemonade on a silver stand, another angle",
     "setting": "classic",
     "caption": "Glass beverage dispenser (side view)",
     "width": 1200,
@@ -156,7 +156,7 @@
   "cake-stand": {
     "src": "/rentals/catering/cake-stand.webp",
     "category": "catering",
-    "alt": "Gold pedestal cake stand holding a two-tier white wedding cake with blush roses, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Gold pedestal cake stand holding a two-tier white wedding cake with blush roses, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Gold cake stand",
     "width": 1400,
@@ -166,7 +166,7 @@
   "cake-stand--angle": {
     "src": "/rentals/catering/cake-stand--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a gold pedestal cake stand holding a two-tier white wedding cake with blush roses",
+    "alt": "Gold pedestal cake stand holding a two-tier white wedding cake with blush roses, another angle",
     "setting": "classic",
     "caption": "Gold cake stand (side view)",
     "width": 1200,
@@ -178,7 +178,7 @@
   "chafing-dish": {
     "src": "/rentals/catering/chafing-dish.webp",
     "category": "catering",
-    "alt": "Stainless steel roll-top chafing dish with fuel cans for keeping buffet food hot, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Stainless steel roll-top chafing dish with fuel cans for keeping buffet food hot, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Roll-top chafing dish",
     "width": 1400,
@@ -188,7 +188,7 @@
   "chafing-dish--angle": {
     "src": "/rentals/catering/chafing-dish--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a stainless steel roll-top chafing dish with fuel cans for keeping buffet food hot",
+    "alt": "Stainless steel roll-top chafing dish with fuel cans for keeping buffet food hot, another angle",
     "setting": "classic",
     "caption": "Roll-top chafing dish (side view)",
     "width": 1200,
@@ -200,7 +200,7 @@
   "champagne-wall": {
     "src": "/rentals/catering/champagne-wall.webp",
     "category": "catering",
-    "alt": "White champagne wall holding 36 filled champagne flutes on gold holders for a welcome-drink display, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White champagne wall holding 36 filled champagne flutes on gold holders for a welcome-drink display, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Champagne wall (36 flutes)",
     "width": 1400,
@@ -210,7 +210,7 @@
   "champagne-wall--angle": {
     "src": "/rentals/catering/champagne-wall--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a white champagne wall holding 36 filled champagne flutes on gold holders for a welcome-drink display",
+    "alt": "White champagne wall holding 36 filled champagne flutes on gold holders for a welcome-drink display, another angle",
     "setting": "classic",
     "caption": "Champagne wall (36 flutes) (side view)",
     "width": 1200,
@@ -222,7 +222,7 @@
   "coffee-urn": {
     "src": "/rentals/catering/coffee-urn.webp",
     "category": "catering",
-    "alt": "Stainless steel 100-cup coffee urn for catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Stainless steel 100-cup coffee urn for catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "100-cup coffee urn",
     "width": 1400,
@@ -232,7 +232,7 @@
   "coffee-urn--angle": {
     "src": "/rentals/catering/coffee-urn--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a stainless steel 100-cup coffee urn for catered events",
+    "alt": "Stainless steel 100-cup coffee urn for catered events, another angle",
     "setting": "classic",
     "caption": "100-cup coffee urn (side view)",
     "width": 1200,
@@ -244,7 +244,7 @@
   "portable-bar": {
     "src": "/rentals/catering/portable-bar.webp",
     "category": "catering",
-    "alt": "6-foot portable event bar with a white front, brass trim and black stone top, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "6-foot portable event bar with a white front, brass trim and black stone top, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "6 ft portable bar",
     "width": 1400,
@@ -254,7 +254,7 @@
   "portable-bar--angle": {
     "src": "/rentals/catering/portable-bar--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a 6-foot portable event bar with a white front, brass trim and black stone top",
+    "alt": "6-foot portable event bar with a white front, brass trim and black stone top, another angle",
     "setting": "classic",
     "caption": "6 ft portable bar (side view)",
     "width": 1200,
@@ -266,7 +266,7 @@
   "serving-tray": {
     "src": "/rentals/catering/serving-tray.webp",
     "category": "catering",
-    "alt": "Round silver serving tray with three champagne flutes for passed drinks, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Round silver serving tray with three champagne flutes for passed drinks, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Silver serving tray",
     "width": 1400,
@@ -276,7 +276,7 @@
   "serving-tray--angle": {
     "src": "/rentals/catering/serving-tray--angle.webp",
     "category": "catering",
-    "alt": "Another angle: 3D render of a round silver serving tray with three champagne flutes for passed drinks",
+    "alt": "Round silver serving tray with three champagne flutes for passed drinks, another angle",
     "setting": "classic",
     "caption": "Silver serving tray (side view)",
     "width": 1200,
@@ -288,7 +288,7 @@
   "bar-stool": {
     "src": "/rentals/chairs/bar-stool.webp",
     "category": "chairs",
-    "alt": "Gold Chiavari bar stool with an ivory cushion for cocktail hours and bar seating, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold Chiavari bar stool with an ivory cushion for cocktail hours and bar seating, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold Chiavari bar stool",
     "width": 1400,
@@ -298,7 +298,7 @@
   "bar-stool--angle": {
     "src": "/rentals/chairs/bar-stool--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a gold Chiavari bar stool with an ivory cushion for cocktail hours and bar seating",
+    "alt": "Gold Chiavari bar stool with an ivory cushion for cocktail hours and bar seating, another angle",
     "setting": "classic",
     "caption": "Gold Chiavari bar stool (side view)",
     "width": 1200,
@@ -310,7 +310,7 @@
   "bentwood": {
     "src": "/rentals/chairs/bentwood.webp",
     "category": "chairs",
-    "alt": "Espresso bentwood bistro chair with a hoop back and round seat, a Parisian-cafe rental for Chicago weddings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Espresso bentwood bistro chair with a hoop back and round seat, a Parisian-cafe rental for Chicago weddings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Bentwood bistro chair (espresso)",
     "width": 1400,
@@ -320,7 +320,7 @@
   "bentwood--angle": {
     "src": "/rentals/chairs/bentwood--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of an espresso bentwood bistro chair with a hoop back and round seat, a Parisian-cafe rental for Chicago weddings",
+    "alt": "Espresso bentwood bistro chair with a hoop back and round seat, a Parisian-cafe rental for Chicago weddings, another angle",
     "setting": "classic",
     "caption": "Bentwood bistro chair (espresso) (side view)",
     "width": 1200,
@@ -332,7 +332,7 @@
   "bentwood--black": {
     "src": "/rentals/chairs/bentwood--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black bentwood bistro chair with a hoop back for Parisian-cafe themes",
+    "alt": "Black bentwood bistro chair with a hoop back for Parisian-cafe themes",
     "setting": "classic",
     "caption": "Bentwood chair in black",
     "width": 1200,
@@ -344,7 +344,7 @@
   "bentwood--natural": {
     "src": "/rentals/chairs/bentwood--natural.webp",
     "category": "chairs",
-    "alt": "3D render of a natural wood bentwood bistro chair with a hoop back",
+    "alt": "Natural wood bentwood bistro chair with a hoop back",
     "setting": "classic",
     "caption": "Bentwood chair in natural",
     "width": 1200,
@@ -356,7 +356,7 @@
   "black-padded-folding": {
     "src": "/rentals/chairs/black-padded-folding.webp",
     "category": "chairs",
-    "alt": "Black padded folding chair with a steel frame and black vinyl seat for corporate events and conferences, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Black padded folding chair with a steel frame and black vinyl seat for corporate events and conferences, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Black padded folding chair",
     "width": 1400,
@@ -366,7 +366,7 @@
   "black-padded-folding--angle": {
     "src": "/rentals/chairs/black-padded-folding--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a black padded folding chair with a steel frame and black vinyl seat for corporate events and conferences",
+    "alt": "Black padded folding chair with a steel frame and black vinyl seat for corporate events and conferences, another angle",
     "setting": "classic",
     "caption": "Black padded folding chair (side view)",
     "width": 1200,
@@ -378,7 +378,7 @@
   "cane-back": {
     "src": "/rentals/chairs/cane-back.webp",
     "category": "chairs",
-    "alt": "Natural wood cane-back chair with woven cane panel and linen seat cushion, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Natural wood cane-back chair with woven cane panel and linen seat cushion, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Cane-back chair (natural)",
     "width": 1400,
@@ -388,7 +388,7 @@
   "cane-back--angle": {
     "src": "/rentals/chairs/cane-back--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a natural wood cane-back chair with woven cane panel and linen seat cushion",
+    "alt": "Natural wood cane-back chair with woven cane panel and linen seat cushion, another angle",
     "setting": "classic",
     "caption": "Cane-back chair (natural) (side view)",
     "width": 1200,
@@ -400,7 +400,7 @@
   "cane-back--black": {
     "src": "/rentals/chairs/cane-back--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black cane-back chair with a woven cane panel and linen cushion",
+    "alt": "Black cane-back chair with a woven cane panel and linen cushion",
     "setting": "classic",
     "caption": "Cane-back chair in black",
     "width": 1200,
@@ -412,7 +412,7 @@
   "clear-chiavari": {
     "src": "/rentals/chairs/clear-chiavari.webp",
     "category": "chairs",
-    "alt": "Clear acrylic Chiavari chair (ice Chiavari) with a white cushion, a modern rental for Chicago weddings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Clear acrylic Chiavari chair (ice Chiavari) with a white cushion, a modern rental for Chicago weddings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Clear (ice) Chiavari chair",
     "width": 1400,
@@ -422,7 +422,7 @@
   "clear-chiavari--angle": {
     "src": "/rentals/chairs/clear-chiavari--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a clear acrylic Chiavari chair (ice Chiavari) with a white cushion, a modern rental for Chicago weddings",
+    "alt": "Clear acrylic Chiavari chair (ice Chiavari) with a white cushion, a modern rental for Chicago weddings, another angle",
     "setting": "classic",
     "caption": "Clear (ice) Chiavari chair (side view)",
     "width": 1200,
@@ -434,7 +434,7 @@
   "crossback": {
     "src": "/rentals/chairs/crossback.webp",
     "category": "chairs",
-    "alt": "Walnut wood crossback chair with a woven rattan seat, a rustic farmhouse wedding rental in the Chicago area, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Walnut wood crossback chair with a woven rattan seat, a rustic farmhouse wedding rental in the Chicago area, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Crossback chair in walnut with rattan seat",
     "width": 1400,
@@ -444,7 +444,7 @@
   "crossback--angle": {
     "src": "/rentals/chairs/crossback--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a walnut wood crossback chair with a woven rattan seat, a rustic farmhouse wedding rental in the Chicago area",
+    "alt": "Walnut wood crossback chair with a woven rattan seat, a rustic farmhouse wedding rental in the Chicago area, another angle",
     "setting": "classic",
     "caption": "Crossback chair in walnut with rattan seat (side view)",
     "width": 1200,
@@ -456,7 +456,7 @@
   "crossback--black": {
     "src": "/rentals/chairs/crossback--black.webp",
     "category": "chairs",
-    "alt": "3D render of a matte black crossback chair with a rattan seat for modern farmhouse events",
+    "alt": "Matte black crossback chair with a rattan seat for modern farmhouse events",
     "setting": "classic",
     "caption": "Crossback chair in matte black",
     "width": 1200,
@@ -468,7 +468,7 @@
   "crossback--natural": {
     "src": "/rentals/chairs/crossback--natural.webp",
     "category": "chairs",
-    "alt": "3D render of a natural oak crossback chair with a rattan seat for barn and vineyard weddings",
+    "alt": "Natural oak crossback chair with a rattan seat for barn and vineyard weddings",
     "setting": "classic",
     "caption": "Crossback chair in natural oak",
     "width": 1200,
@@ -480,7 +480,7 @@
   "garden-folding": {
     "src": "/rentals/chairs/garden-folding.webp",
     "category": "chairs",
-    "alt": "Slatted teak wood garden folding chair for outdoor ceremonies, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Slatted teak wood garden folding chair for outdoor ceremonies, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Wood garden folding chair",
     "width": 1400,
@@ -490,7 +490,7 @@
   "garden-folding--angle": {
     "src": "/rentals/chairs/garden-folding--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a slatted teak wood garden folding chair for outdoor ceremonies",
+    "alt": "Slatted teak wood garden folding chair for outdoor ceremonies, another angle",
     "setting": "classic",
     "caption": "Wood garden folding chair (side view)",
     "width": 1200,
@@ -502,7 +502,7 @@
   "ghost": {
     "src": "/rentals/chairs/ghost.webp",
     "category": "chairs",
-    "alt": "Clear Louis ghost chair with an oval medallion back, a modern acrylic rental for Chicago events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Clear Louis ghost chair with an oval medallion back, a modern acrylic rental for Chicago events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Clear Louis ghost chair",
     "width": 1400,
@@ -512,7 +512,7 @@
   "ghost--angle": {
     "src": "/rentals/chairs/ghost--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a clear Louis ghost chair with an oval medallion back, a modern acrylic rental for Chicago events",
+    "alt": "Clear Louis ghost chair with an oval medallion back, a modern acrylic rental for Chicago events, another angle",
     "setting": "classic",
     "caption": "Clear Louis ghost chair (side view)",
     "width": 1200,
@@ -524,7 +524,7 @@
   "ghost--smoke": {
     "src": "/rentals/chairs/ghost--smoke.webp",
     "category": "chairs",
-    "alt": "3D render of a smoke grey Louis ghost chair with an oval medallion back for moody, modern receptions",
+    "alt": "Smoke grey Louis ghost chair with an oval medallion back for moody, modern receptions",
     "setting": "classic",
     "caption": "Smoke ghost chair",
     "width": 1200,
@@ -536,7 +536,7 @@
   "gold-chiavari": {
     "src": "/rentals/chairs/gold-chiavari.webp",
     "category": "chairs",
-    "alt": "Gold Chiavari chair with an ivory seat cushion, the classic wedding reception chair, available to rent in Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold Chiavari chair with an ivory seat cushion, the classic wedding reception chair, available to rent in Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold Chiavari chair with ivory cushion",
     "width": 1400,
@@ -546,7 +546,7 @@
   "gold-chiavari--angle": {
     "src": "/rentals/chairs/gold-chiavari--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a gold Chiavari chair with an ivory seat cushion, the classic wedding reception chair, available to rent in Chicago",
+    "alt": "Gold Chiavari chair with an ivory seat cushion, the classic wedding reception chair, available to rent in Chicago, another angle",
     "setting": "classic",
     "caption": "Gold Chiavari chair with ivory cushion (side view)",
     "width": 1200,
@@ -558,7 +558,7 @@
   "gold-chiavari--black": {
     "src": "/rentals/chairs/gold-chiavari--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black Chiavari chair with a black cushion for modern black-tie events",
+    "alt": "Black Chiavari chair with a black cushion for modern black-tie events",
     "setting": "classic",
     "caption": "Black Chiavari chair",
     "width": 1200,
@@ -570,7 +570,7 @@
   "gold-chiavari--fruitwood": {
     "src": "/rentals/chairs/gold-chiavari--fruitwood.webp",
     "category": "chairs",
-    "alt": "3D render of a fruitwood (honey) Chiavari chair with an ivory cushion for rustic and garden weddings",
+    "alt": "Fruitwood (honey) Chiavari chair with an ivory cushion for rustic and garden weddings",
     "setting": "classic",
     "caption": "Fruitwood Chiavari chair",
     "width": 1200,
@@ -582,7 +582,7 @@
   "gold-chiavari--mahogany": {
     "src": "/rentals/chairs/gold-chiavari--mahogany.webp",
     "category": "chairs",
-    "alt": "3D render of a mahogany wood Chiavari chair with an ivory cushion for classic and fall weddings",
+    "alt": "Mahogany wood Chiavari chair with an ivory cushion for classic and fall weddings",
     "setting": "classic",
     "caption": "Mahogany Chiavari chair",
     "width": 1200,
@@ -594,7 +594,7 @@
   "infinity": {
     "src": "/rentals/chairs/infinity.webp",
     "category": "chairs",
-    "alt": "Gold infinity chair with looped back and ivory cushion, a modern alternative to the Chiavari, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold infinity chair with looped back and ivory cushion, a modern alternative to the Chiavari, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold infinity chair",
     "width": 1400,
@@ -604,7 +604,7 @@
   "infinity--angle": {
     "src": "/rentals/chairs/infinity--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a gold infinity chair with looped back and ivory cushion, a modern alternative to the Chiavari",
+    "alt": "Gold infinity chair with looped back and ivory cushion, a modern alternative to the Chiavari, another angle",
     "setting": "classic",
     "caption": "Gold infinity chair (side view)",
     "width": 1200,
@@ -616,7 +616,7 @@
   "infinity--black": {
     "src": "/rentals/chairs/infinity--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black infinity chair with a looped back and ivory cushion",
+    "alt": "Black infinity chair with a looped back and ivory cushion",
     "setting": "classic",
     "caption": "Black infinity chair",
     "width": 1200,
@@ -628,7 +628,7 @@
   "infinity--silver": {
     "src": "/rentals/chairs/infinity--silver.webp",
     "category": "chairs",
-    "alt": "3D render of a silver infinity chair with a looped back and ivory cushion",
+    "alt": "Silver infinity chair with a looped back and ivory cushion",
     "setting": "classic",
     "caption": "Silver infinity chair",
     "width": 1200,
@@ -640,7 +640,7 @@
   "kids-chair": {
     "src": "/rentals/chairs/kids-chair.webp",
     "category": "chairs",
-    "alt": "Child-size white folding chair for kids' tables at weddings, birthdays and showers, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Child-size white folding chair for kids' tables at weddings, birthdays and showers, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Kids' white folding chair",
     "width": 1400,
@@ -650,7 +650,7 @@
   "kids-chair--angle": {
     "src": "/rentals/chairs/kids-chair--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a child-size white folding chair for kids' tables at weddings, birthdays and showers",
+    "alt": "Child-size white folding chair for kids' tables at weddings, birthdays and showers, another angle",
     "setting": "classic",
     "caption": "Kids' white folding chair (side view)",
     "width": 1200,
@@ -662,7 +662,7 @@
   "louis-medallion": {
     "src": "/rentals/chairs/louis-medallion.webp",
     "category": "chairs",
-    "alt": "White and gold Louis medallion chair with an upholstered ivory oval back for elegant receptions, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White and gold Louis medallion chair with an upholstered ivory oval back for elegant receptions, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Louis medallion chair (white & gold)",
     "width": 1400,
@@ -672,7 +672,7 @@
   "louis-medallion--angle": {
     "src": "/rentals/chairs/louis-medallion--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a white and gold Louis medallion chair with an upholstered ivory oval back for elegant receptions",
+    "alt": "White and gold Louis medallion chair with an upholstered ivory oval back for elegant receptions, another angle",
     "setting": "classic",
     "caption": "Louis medallion chair (white & gold) (side view)",
     "width": 1200,
@@ -684,7 +684,7 @@
   "louis-medallion--grey-silver": {
     "src": "/rentals/chairs/louis-medallion--grey-silver.webp",
     "category": "chairs",
-    "alt": "3D render of a grey and silver Louis medallion chair with an upholstered oval back",
+    "alt": "Grey and silver Louis medallion chair with an upholstered oval back",
     "setting": "classic",
     "caption": "Louis medallion chair in grey & silver",
     "width": 1200,
@@ -696,7 +696,7 @@
   "rattan-garden": {
     "src": "/rentals/chairs/rattan-garden.webp",
     "category": "chairs",
-    "alt": "Honey rattan garden tub chair with a white cushion for boho lounges and garden parties, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Honey rattan garden tub chair with a white cushion for boho lounges and garden parties, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Rattan garden chair (honey)",
     "width": 1400,
@@ -706,7 +706,7 @@
   "rattan-garden--angle": {
     "src": "/rentals/chairs/rattan-garden--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a honey rattan garden tub chair with a white cushion for boho lounges and garden parties",
+    "alt": "Honey rattan garden tub chair with a white cushion for boho lounges and garden parties, another angle",
     "setting": "classic",
     "caption": "Rattan garden chair (honey) (side view)",
     "width": 1200,
@@ -718,7 +718,7 @@
   "shell": {
     "src": "/rentals/chairs/shell.webp",
     "category": "chairs",
-    "alt": "White molded shell chair on maple dowel legs for modern corporate events and lounges, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White molded shell chair on maple dowel legs for modern corporate events and lounges, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Molded shell chair (white)",
     "width": 1400,
@@ -728,7 +728,7 @@
   "shell--angle": {
     "src": "/rentals/chairs/shell--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a white molded shell chair on maple dowel legs for modern corporate events and lounges",
+    "alt": "White molded shell chair on maple dowel legs for modern corporate events and lounges, another angle",
     "setting": "classic",
     "caption": "Molded shell chair (white) (side view)",
     "width": 1200,
@@ -740,7 +740,7 @@
   "shell--black": {
     "src": "/rentals/chairs/shell--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black molded shell chair on maple legs for corporate events and launches",
+    "alt": "Black molded shell chair on maple legs for corporate events and launches",
     "setting": "classic",
     "caption": "Shell chair in black",
     "width": 1200,
@@ -752,7 +752,7 @@
   "shell--sage": {
     "src": "/rentals/chairs/shell--sage.webp",
     "category": "chairs",
-    "alt": "3D render of a sage green molded shell chair on maple legs for garden parties and showers",
+    "alt": "Sage green molded shell chair on maple legs for garden parties and showers",
     "setting": "classic",
     "caption": "Shell chair in sage",
     "width": 1200,
@@ -764,7 +764,7 @@
   "shell--terracotta": {
     "src": "/rentals/chairs/shell--terracotta.webp",
     "category": "chairs",
-    "alt": "3D render of a terracotta molded shell chair on maple legs for boho and desert-palette events",
+    "alt": "Terracotta molded shell chair on maple legs for boho and desert-palette events",
     "setting": "classic",
     "caption": "Shell chair in terracotta",
     "width": 1200,
@@ -776,7 +776,7 @@
   "silver-chiavari": {
     "src": "/rentals/chairs/silver-chiavari.webp",
     "category": "chairs",
-    "alt": "Silver Chiavari chair with a white seat cushion for weddings and galas in the Chicago area, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Silver Chiavari chair with a white seat cushion for weddings and galas in the Chicago area, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Silver Chiavari chair with white cushion",
     "width": 1400,
@@ -786,7 +786,7 @@
   "silver-chiavari--angle": {
     "src": "/rentals/chairs/silver-chiavari--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a silver Chiavari chair with a white seat cushion for weddings and galas in the Chicago area",
+    "alt": "Silver Chiavari chair with a white seat cushion for weddings and galas in the Chicago area, another angle",
     "setting": "classic",
     "caption": "Silver Chiavari chair with white cushion (side view)",
     "width": 1200,
@@ -798,7 +798,7 @@
   "throne-chair": {
     "src": "/rentals/chairs/throne-chair.webp",
     "category": "chairs",
-    "alt": "Tall gold royal throne chair with ivory tufted velvet, a statement rental for bridal showers, sweet sixteens and quinceaneras, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Tall gold royal throne chair with ivory tufted velvet, a statement rental for bridal showers, sweet sixteens and quinceaneras, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold and ivory throne chair",
     "width": 1400,
@@ -808,7 +808,7 @@
   "throne-chair--angle": {
     "src": "/rentals/chairs/throne-chair--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a tall gold royal throne chair with ivory tufted velvet, a statement rental for bridal showers, sweet sixteens and quinceaneras",
+    "alt": "Tall gold royal throne chair with ivory tufted velvet, a statement rental for bridal showers, sweet sixteens and quinceaneras, another angle",
     "setting": "classic",
     "caption": "Gold and ivory throne chair (side view)",
     "width": 1200,
@@ -820,7 +820,7 @@
   "velvet-dining": {
     "src": "/rentals/chairs/velvet-dining.webp",
     "category": "chairs",
-    "alt": "Emerald green velvet dining chair with gold legs for glam head tables, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Emerald green velvet dining chair with gold legs for glam head tables, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Velvet dining chair (emerald)",
     "width": 1400,
@@ -830,7 +830,7 @@
   "velvet-dining--angle": {
     "src": "/rentals/chairs/velvet-dining--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of an emerald green velvet dining chair with gold legs for glam head tables",
+    "alt": "Emerald green velvet dining chair with gold legs for glam head tables, another angle",
     "setting": "classic",
     "caption": "Velvet dining chair (emerald) (side view)",
     "width": 1200,
@@ -842,7 +842,7 @@
   "velvet-dining--blush": {
     "src": "/rentals/chairs/velvet-dining--blush.webp",
     "category": "chairs",
-    "alt": "3D render of a blush pink velvet dining chair with gold legs for romantic head tables and bridal showers",
+    "alt": "Blush pink velvet dining chair with gold legs for romantic head tables and bridal showers",
     "setting": "classic",
     "caption": "Velvet dining chair in blush",
     "width": 1200,
@@ -854,7 +854,7 @@
   "velvet-dining--champagne": {
     "src": "/rentals/chairs/velvet-dining--champagne.webp",
     "category": "chairs",
-    "alt": "3D render of a champagne velvet dining chair with gold legs for elegant receptions",
+    "alt": "Champagne velvet dining chair with gold legs for elegant receptions",
     "setting": "classic",
     "caption": "Velvet dining chair in champagne",
     "width": 1200,
@@ -866,7 +866,7 @@
   "velvet-dining--navy": {
     "src": "/rentals/chairs/velvet-dining--navy.webp",
     "category": "chairs",
-    "alt": "3D render of a navy velvet dining chair with gold legs for winter weddings and galas",
+    "alt": "Navy velvet dining chair with gold legs for winter weddings and galas",
     "setting": "classic",
     "caption": "Velvet dining chair in navy",
     "width": 1200,
@@ -878,7 +878,7 @@
   "white-chiavari": {
     "src": "/rentals/chairs/white-chiavari.webp",
     "category": "chairs",
-    "alt": "White Chiavari chair with an ivory cushion for garden weddings and ceremonies near Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White Chiavari chair with an ivory cushion for garden weddings and ceremonies near Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "White Chiavari chair",
     "width": 1400,
@@ -888,7 +888,7 @@
   "white-chiavari--angle": {
     "src": "/rentals/chairs/white-chiavari--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a white Chiavari chair with an ivory cushion for garden weddings and ceremonies near Chicago",
+    "alt": "White Chiavari chair with an ivory cushion for garden weddings and ceremonies near Chicago, another angle",
     "setting": "classic",
     "caption": "White Chiavari chair (side view)",
     "width": 1200,
@@ -900,7 +900,7 @@
   "white-folding": {
     "src": "/rentals/chairs/white-folding.webp",
     "category": "chairs",
-    "alt": "White resin folding chair, the standard ceremony and backyard party rental chair in Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White resin folding chair, the standard ceremony and backyard party rental chair in Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "White folding chair",
     "width": 1400,
@@ -910,7 +910,7 @@
   "white-folding--angle": {
     "src": "/rentals/chairs/white-folding--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a white resin folding chair, the standard ceremony and backyard party rental chair in Chicago",
+    "alt": "White resin folding chair, the standard ceremony and backyard party rental chair in Chicago, another angle",
     "setting": "classic",
     "caption": "White folding chair (side view)",
     "width": 1200,
@@ -922,7 +922,7 @@
   "white-resin-folding": {
     "src": "/rentals/chairs/white-resin-folding.webp",
     "category": "chairs",
-    "alt": "White resin folding chair with a padded white vinyl seat, a comfortable ceremony chair rental, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White resin folding chair with a padded white vinyl seat, a comfortable ceremony chair rental, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "White padded resin folding chair",
     "width": 1400,
@@ -932,7 +932,7 @@
   "white-resin-folding--angle": {
     "src": "/rentals/chairs/white-resin-folding--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a white resin folding chair with a padded white vinyl seat, a comfortable ceremony chair rental",
+    "alt": "White resin folding chair with a padded white vinyl seat, a comfortable ceremony chair rental, another angle",
     "setting": "classic",
     "caption": "White padded resin folding chair (side view)",
     "width": 1200,
@@ -944,7 +944,7 @@
   "windsor": {
     "src": "/rentals/chairs/windsor.webp",
     "category": "chairs",
-    "alt": "Antique white Windsor spindle chair with a bow back and saddle seat for farmhouse weddings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Antique white Windsor spindle chair with a bow back and saddle seat for farmhouse weddings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Windsor spindle chair (antique white)",
     "width": 1400,
@@ -954,7 +954,7 @@
   "windsor--angle": {
     "src": "/rentals/chairs/windsor--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of an antique white Windsor spindle chair with a bow back and saddle seat for farmhouse weddings",
+    "alt": "Antique white Windsor spindle chair with a bow back and saddle seat for farmhouse weddings, another angle",
     "setting": "classic",
     "caption": "Windsor spindle chair (antique white) (side view)",
     "width": 1200,
@@ -966,7 +966,7 @@
   "windsor--sage": {
     "src": "/rentals/chairs/windsor--sage.webp",
     "category": "chairs",
-    "alt": "3D render of a sage painted Windsor spindle chair for garden and farmhouse weddings",
+    "alt": "Sage painted Windsor spindle chair for garden and farmhouse weddings",
     "setting": "classic",
     "caption": "Windsor chair in sage",
     "width": 1200,
@@ -978,7 +978,7 @@
   "windsor--walnut": {
     "src": "/rentals/chairs/windsor--walnut.webp",
     "category": "chairs",
-    "alt": "3D render of a walnut Windsor spindle chair with a bow back for rustic dinners",
+    "alt": "Walnut Windsor spindle chair with a bow back for rustic dinners",
     "setting": "classic",
     "caption": "Windsor chair in walnut",
     "width": 1200,
@@ -990,7 +990,7 @@
   "wishbone": {
     "src": "/rentals/chairs/wishbone.webp",
     "category": "chairs",
-    "alt": "Natural oak wishbone chair with a woven cord seat, a modern Scandinavian dinner chair rental, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Natural oak wishbone chair with a woven cord seat, a modern Scandinavian dinner chair rental, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Wishbone chair (natural oak)",
     "width": 1400,
@@ -1000,7 +1000,7 @@
   "wishbone--angle": {
     "src": "/rentals/chairs/wishbone--angle.webp",
     "category": "chairs",
-    "alt": "Another angle: 3D render of a natural oak wishbone chair with a woven cord seat, a modern Scandinavian dinner chair rental",
+    "alt": "Natural oak wishbone chair with a woven cord seat, a modern Scandinavian dinner chair rental, another angle",
     "setting": "classic",
     "caption": "Wishbone chair (natural oak) (side view)",
     "width": 1200,
@@ -1012,7 +1012,7 @@
   "wishbone--black": {
     "src": "/rentals/chairs/wishbone--black.webp",
     "category": "chairs",
-    "alt": "3D render of a black wishbone chair with a natural cord seat for modern dinners",
+    "alt": "Black wishbone chair with a natural cord seat for modern dinners",
     "setting": "classic",
     "caption": "Wishbone chair in black",
     "width": 1200,
@@ -1024,7 +1024,7 @@
   "cotton-candy-machine": {
     "src": "/rentals/concessions/cotton-candy-machine.webp",
     "category": "concessions",
-    "alt": "Pink cotton candy machine cart with spun pink and blue cotton candy, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Pink cotton candy machine cart with spun pink and blue cotton candy, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Cotton candy machine",
     "width": 1400,
@@ -1034,7 +1034,7 @@
   "cotton-candy-machine--angle": {
     "src": "/rentals/concessions/cotton-candy-machine--angle.webp",
     "category": "concessions",
-    "alt": "Another angle: 3D render of a pink cotton candy machine cart with spun pink and blue cotton candy",
+    "alt": "Pink cotton candy machine cart with spun pink and blue cotton candy, another angle",
     "setting": "classic",
     "caption": "Cotton candy machine (side view)",
     "width": 1200,
@@ -1046,7 +1046,7 @@
   "hot-dog-roller": {
     "src": "/rentals/concessions/hot-dog-roller.webp",
     "category": "concessions",
-    "alt": "Stainless steel steamer-style hot dog warmer with a glass display hood, hot dogs on the steam tray and a bun drawer, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Stainless steel steamer-style hot dog warmer with a glass display hood, hot dogs on the steam tray and a bun drawer, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Hot dog warmer",
     "width": 1400,
@@ -1056,7 +1056,7 @@
   "hot-dog-roller--angle": {
     "src": "/rentals/concessions/hot-dog-roller--angle.webp",
     "category": "concessions",
-    "alt": "Another angle: 3D render of a stainless steel steamer-style hot dog warmer with a glass display hood, hot dogs on the steam tray and a bun drawer",
+    "alt": "Stainless steel steamer-style hot dog warmer with a glass display hood, hot dogs on the steam tray and a bun drawer, another angle",
     "setting": "classic",
     "caption": "Hot dog warmer (side view)",
     "width": 1200,
@@ -1068,7 +1068,7 @@
   "nacho-cheese-warmer": {
     "src": "/rentals/concessions/nacho-cheese-warmer.webp",
     "category": "concessions",
-    "alt": "Stainless steel nacho cheese warmer with a pump dispenser and a tray of tortilla chips with cheese, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Stainless steel nacho cheese warmer with a pump dispenser and a tray of tortilla chips with cheese, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Nacho cheese warmer",
     "width": 1400,
@@ -1078,7 +1078,7 @@
   "nacho-cheese-warmer--angle": {
     "src": "/rentals/concessions/nacho-cheese-warmer--angle.webp",
     "category": "concessions",
-    "alt": "Another angle: 3D render of a stainless steel nacho cheese warmer with a pump dispenser and a tray of tortilla chips with cheese",
+    "alt": "Stainless steel nacho cheese warmer with a pump dispenser and a tray of tortilla chips with cheese, another angle",
     "setting": "classic",
     "caption": "Nacho cheese warmer (side view)",
     "width": 1200,
@@ -1090,7 +1090,7 @@
   "popcorn-machine": {
     "src": "/rentals/concessions/popcorn-machine.webp",
     "category": "concessions",
-    "alt": "Red vintage popcorn machine cart filled with fresh popcorn for parties and school events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Red vintage popcorn machine cart filled with fresh popcorn for parties and school events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Popcorn machine cart",
     "width": 1400,
@@ -1100,7 +1100,7 @@
   "popcorn-machine--angle": {
     "src": "/rentals/concessions/popcorn-machine--angle.webp",
     "category": "concessions",
-    "alt": "Another angle: 3D render of a red vintage popcorn machine cart filled with fresh popcorn for parties and school events",
+    "alt": "Red vintage popcorn machine cart filled with fresh popcorn for parties and school events, another angle",
     "setting": "classic",
     "caption": "Popcorn machine cart (side view)",
     "width": 1200,
@@ -1112,7 +1112,7 @@
   "snow-cone-machine": {
     "src": "/rentals/concessions/snow-cone-machine.webp",
     "category": "concessions",
-    "alt": "Blue snow cone machine with a clear ice cabinet and three cups of shaved ice in cherry, blue raspberry and lemon, for Chicago-area summer parties, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Blue snow cone machine with a clear ice cabinet and three cups of shaved ice in cherry, blue raspberry and lemon, for Chicago-area summer parties, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Snow cone machine",
     "width": 1400,
@@ -1122,7 +1122,7 @@
   "snow-cone-machine--angle": {
     "src": "/rentals/concessions/snow-cone-machine--angle.webp",
     "category": "concessions",
-    "alt": "Another angle: 3D render of a blue snow cone machine with a clear ice cabinet and three cups of shaved ice in cherry, blue raspberry and lemon, for Chicago-area summer parties",
+    "alt": "Blue snow cone machine with a clear ice cabinet and three cups of shaved ice in cherry, blue raspberry and lemon, for Chicago-area summer parties, another angle",
     "setting": "classic",
     "caption": "Snow cone machine (side view)",
     "width": 1200,
@@ -1134,7 +1134,7 @@
   "candle-holder": {
     "src": "/rentals/decor/candle-holder.webp",
     "category": "decor",
-    "alt": "Gold three-arm candelabra with ivory taper candles for reception centerpieces, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold three-arm candelabra with ivory taper candles for reception centerpieces, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold candelabra",
     "width": 1400,
@@ -1144,7 +1144,7 @@
   "candle-holder--angle": {
     "src": "/rentals/decor/candle-holder--angle.webp",
     "category": "decor",
-    "alt": "Another angle: 3D render of a gold three-arm candelabra with ivory taper candles for reception centerpieces",
+    "alt": "Gold three-arm candelabra with ivory taper candles for reception centerpieces, another angle",
     "setting": "classic",
     "caption": "Gold candelabra (side view)",
     "width": 1200,
@@ -1156,7 +1156,7 @@
   "ceremony-arch": {
     "src": "/rentals/decor/ceremony-arch.webp",
     "category": "decor",
-    "alt": "Wooden hexagon wedding ceremony arch draped with ivory chiffon and blush and ivory roses, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Wooden hexagon wedding ceremony arch draped with ivory chiffon and blush and ivory roses, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Hexagon ceremony arch with florals",
     "width": 1400,
@@ -1166,7 +1166,7 @@
   "ceremony-arch--angle": {
     "src": "/rentals/decor/ceremony-arch--angle.webp",
     "category": "decor",
-    "alt": "Another angle: 3D render of a wooden hexagon wedding ceremony arch draped with ivory chiffon and blush and ivory roses",
+    "alt": "Wooden hexagon wedding ceremony arch draped with ivory chiffon and blush and ivory roses, another angle",
     "setting": "classic",
     "caption": "Hexagon ceremony arch with florals (side view)",
     "width": 1200,
@@ -1178,7 +1178,7 @@
   "flower-wall": {
     "src": "/rentals/decor/flower-wall.webp",
     "category": "decor",
-    "alt": "8 by 8 foot blush and ivory rose flower wall on a gold stand, a photo backdrop for weddings and showers, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "8 by 8 foot blush and ivory rose flower wall on a gold stand, a photo backdrop for weddings and showers, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "8' x 8' rose flower wall",
     "width": 1400,
@@ -1188,7 +1188,7 @@
   "flower-wall--angle": {
     "src": "/rentals/decor/flower-wall--angle.webp",
     "category": "decor",
-    "alt": "Another angle: 3D render of an 8 by 8 foot blush and ivory rose flower wall on a gold stand, a photo backdrop for weddings and showers",
+    "alt": "8 by 8 foot blush and ivory rose flower wall on a gold stand, a photo backdrop for weddings and showers, another angle",
     "setting": "classic",
     "caption": "8' x 8' rose flower wall (side view)",
     "width": 1200,
@@ -1200,7 +1200,7 @@
   "marquee-letters": {
     "src": "/rentals/decor/marquee-letters.webp",
     "category": "decor",
-    "alt": "4-foot light-up marquee letters spelling LOVE with warm bulbs for weddings and engagement parties, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "4-foot light-up marquee letters spelling LOVE with warm bulbs for weddings and engagement parties, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "4 ft LOVE marquee letters",
     "width": 1400,
@@ -1210,7 +1210,7 @@
   "marquee-letters--angle": {
     "src": "/rentals/decor/marquee-letters--angle.webp",
     "category": "decor",
-    "alt": "Another angle: 3D render of 4-foot light-up marquee letters spelling LOVE with warm bulbs for weddings and engagement parties",
+    "alt": "4-foot light-up marquee letters spelling LOVE with warm bulbs for weddings and engagement parties, another angle",
     "setting": "classic",
     "caption": "4 ft LOVE marquee letters (side view)",
     "width": 1200,
@@ -1222,7 +1222,7 @@
   "neon-sign": {
     "src": "/rentals/decor/neon-sign.webp",
     "category": "decor",
-    "alt": "Pink LED neon sign with a heart and script on a clear acrylic backer for weddings, showers and birthdays, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Pink LED neon sign with a heart and script on a clear acrylic backer for weddings, showers and birthdays, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Custom-style LED neon sign",
     "width": 1400,
@@ -1232,7 +1232,7 @@
   "neon-sign--angle": {
     "src": "/rentals/decor/neon-sign--angle.webp",
     "category": "decor",
-    "alt": "Another angle: 3D render of a pink LED neon sign with a heart and script on a clear acrylic backer for weddings, showers and birthdays",
+    "alt": "Pink LED neon sign with a heart and script on a clear acrylic backer for weddings, showers and birthdays, another angle",
     "setting": "classic",
     "caption": "Custom-style LED neon sign (side view)",
     "width": 1200,
@@ -1244,7 +1244,7 @@
   "barricade": {
     "src": "/rentals/fencing/barricade.webp",
     "category": "fencing",
-    "alt": "Steel bike-rack crowd control barricade, 8 feet long with flat bridge feet, for festivals and street events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Steel bike-rack crowd control barricade, 8 feet long with flat bridge feet, for festivals and street events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Crowd control barricade",
     "width": 1400,
@@ -1254,7 +1254,7 @@
   "barricade--angle": {
     "src": "/rentals/fencing/barricade--angle.webp",
     "category": "fencing",
-    "alt": "Another angle: 3D render of a steel bike-rack crowd control barricade, 8 feet long with flat bridge feet, for festivals and street events",
+    "alt": "Steel bike-rack crowd control barricade, 8 feet long with flat bridge feet, for festivals and street events, another angle",
     "setting": "classic",
     "caption": "Crowd control barricade (side view)",
     "width": 1200,
@@ -1266,7 +1266,7 @@
   "stanchion": {
     "src": "/rentals/fencing/stanchion.webp",
     "category": "fencing",
-    "alt": "Two gold stanchion posts with a red velvet rope for VIP lines, red carpets and entrances, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Two gold stanchion posts with a red velvet rope for VIP lines, red carpets and entrances, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Stanchion with velvet rope",
     "width": 1400,
@@ -1276,7 +1276,7 @@
   "stanchion--angle": {
     "src": "/rentals/fencing/stanchion--angle.webp",
     "category": "fencing",
-    "alt": "Another angle: 3D render of two gold stanchion posts with a red velvet rope for VIP lines, red carpets and entrances",
+    "alt": "Two gold stanchion posts with a red velvet rope for VIP lines, red carpets and entrances, another angle",
     "setting": "classic",
     "caption": "Stanchion with velvet rope (side view)",
     "width": 1200,
@@ -1288,7 +1288,7 @@
   "temporary-fence": {
     "src": "/rentals/fencing/temporary-fence.webp",
     "category": "fencing",
-    "alt": "6 by 10 foot temporary fence panel with welded wire mesh, clamps, weighted feet and sandbags, for outdoor event perimeters, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "6 by 10 foot temporary fence panel with welded wire mesh, clamps, weighted feet and sandbags, for outdoor event perimeters, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Temporary fence panel",
     "width": 1400,
@@ -1298,7 +1298,7 @@
   "temporary-fence--angle": {
     "src": "/rentals/fencing/temporary-fence--angle.webp",
     "category": "fencing",
-    "alt": "Another angle: 3D render of a 6 by 10 foot temporary fence panel with welded wire mesh, clamps, weighted feet and sandbags, for outdoor event perimeters",
+    "alt": "6 by 10 foot temporary fence panel with welded wire mesh, clamps, weighted feet and sandbags, for outdoor event perimeters, another angle",
     "setting": "classic",
     "caption": "Temporary fence panel (side view)",
     "width": 1200,
@@ -1310,7 +1310,7 @@
   "dance-floor": {
     "src": "/rentals/floors/dance-floor.webp",
     "category": "floors",
-    "alt": "16 by 16 foot black and white checkerboard dance floor with silver trim for wedding receptions, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "16 by 16 foot black and white checkerboard dance floor with silver trim for wedding receptions, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "16' x 16' black and white dance floor",
     "width": 1400,
@@ -1320,7 +1320,7 @@
   "dance-floor--angle": {
     "src": "/rentals/floors/dance-floor--angle.webp",
     "category": "floors",
-    "alt": "Another angle: 3D render of a 16 by 16 foot black and white checkerboard dance floor with silver trim for wedding receptions",
+    "alt": "16 by 16 foot black and white checkerboard dance floor with silver trim for wedding receptions, another angle",
     "setting": "classic",
     "caption": "16' x 16' black and white dance floor (side view)",
     "width": 1200,
@@ -1332,7 +1332,7 @@
   "led-dance-floor": {
     "src": "/rentals/floors/led-dance-floor.webp",
     "category": "floors",
-    "alt": "16 by 16 foot black starlit LED dance floor glowing with twinkling white lights, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "16 by 16 foot black starlit LED dance floor glowing with twinkling white lights, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "16' x 16' starlit LED dance floor",
     "width": 1400,
@@ -1342,7 +1342,7 @@
   "led-dance-floor--angle": {
     "src": "/rentals/floors/led-dance-floor--angle.webp",
     "category": "floors",
-    "alt": "Another angle: 3D render of a 16 by 16 foot black starlit LED dance floor glowing with twinkling white lights",
+    "alt": "16 by 16 foot black starlit LED dance floor glowing with twinkling white lights, another angle",
     "setting": "classic",
     "caption": "16' x 16' starlit LED dance floor (side view)",
     "width": 1200,
@@ -1354,7 +1354,7 @@
   "stage-deck": {
     "src": "/rentals/floors/stage-deck.webp",
     "category": "floors",
-    "alt": "16 by 8 foot event stage deck, 24 inches high, with black carpet, pleated skirting and steps, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "16 by 8 foot event stage deck, 24 inches high, with black carpet, pleated skirting and steps, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "16' x 8' stage with skirt and steps",
     "width": 1400,
@@ -1364,7 +1364,7 @@
   "stage-deck--angle": {
     "src": "/rentals/floors/stage-deck--angle.webp",
     "category": "floors",
-    "alt": "Another angle: 3D render of a 16 by 8 foot event stage deck, 24 inches high, with black carpet, pleated skirting and steps",
+    "alt": "16 by 8 foot event stage deck, 24 inches high, with black carpet, pleated skirting and steps, another angle",
     "setting": "classic",
     "caption": "16' x 8' stage with skirt and steps (side view)",
     "width": 1200,
@@ -1376,7 +1376,7 @@
   "bounce-house": {
     "src": "/rentals/games/bounce-house.webp",
     "category": "games",
-    "alt": "Red, blue and yellow inflatable castle bounce house for kids' birthday parties, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "Red, blue and yellow inflatable castle bounce house for kids' birthday parties, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "Castle bounce house",
     "width": 1400,
@@ -1386,7 +1386,7 @@
   "bounce-house--angle": {
     "src": "/rentals/games/bounce-house--angle.webp",
     "category": "games",
-    "alt": "Another angle: 3D render of a red, blue and yellow inflatable castle bounce house for kids' birthday parties",
+    "alt": "Red, blue and yellow inflatable castle bounce house for kids' birthday parties, another angle",
     "setting": "classic",
     "caption": "Castle bounce house (side view)",
     "width": 1200,
@@ -1398,7 +1398,7 @@
   "soft-play": {
     "src": "/rentals/games/soft-play.webp",
     "category": "games",
-    "alt": "Neutral-toned toddler soft play set with padded fence, steps, arch and balls, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Neutral-toned toddler soft play set with padded fence, steps, arch and balls, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Toddler soft play set",
     "width": 1400,
@@ -1408,7 +1408,7 @@
   "soft-play--angle": {
     "src": "/rentals/games/soft-play--angle.webp",
     "category": "games",
-    "alt": "Another angle: 3D render of a neutral-toned toddler soft play set with padded fence, steps, arch and balls",
+    "alt": "Neutral-toned toddler soft play set with padded fence, steps, arch and balls, another angle",
     "setting": "classic",
     "caption": "Toddler soft play set (side view)",
     "width": 1200,
@@ -1420,7 +1420,7 @@
   "yard-games": {
     "src": "/rentals/games/yard-games.webp",
     "category": "games",
-    "alt": "Giant wooden tumble tower blocks and a cornhole board with bean bags for outdoor parties, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "Giant wooden tumble tower blocks and a cornhole board with bean bags for outdoor parties, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "Giant tumble tower and cornhole",
     "width": 1400,
@@ -1430,7 +1430,7 @@
   "yard-games--angle": {
     "src": "/rentals/games/yard-games--angle.webp",
     "category": "games",
-    "alt": "Another angle: 3D render of giant wooden tumble tower blocks and a cornhole board with bean bags for outdoor parties",
+    "alt": "Giant wooden tumble tower blocks and a cornhole board with bean bags for outdoor parties, another angle",
     "setting": "classic",
     "caption": "Giant tumble tower and cornhole (side view)",
     "width": 1200,
@@ -1442,7 +1442,7 @@
   "patio-heater": {
     "src": "/rentals/heating/patio-heater.webp",
     "category": "heating",
-    "alt": "Stainless steel mushroom propane patio heater for fall and winter outdoor events in Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Stainless steel mushroom propane patio heater for fall and winter outdoor events in Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Propane patio heater",
     "width": 1400,
@@ -1452,7 +1452,7 @@
   "patio-heater--angle": {
     "src": "/rentals/heating/patio-heater--angle.webp",
     "category": "heating",
-    "alt": "Another angle: 3D render of a stainless steel mushroom propane patio heater for fall and winter outdoor events in Chicago",
+    "alt": "Stainless steel mushroom propane patio heater for fall and winter outdoor events in Chicago, another angle",
     "setting": "classic",
     "caption": "Propane patio heater (side view)",
     "width": 1200,
@@ -1464,7 +1464,7 @@
   "tent-heater": {
     "src": "/rentals/heating/tent-heater.webp",
     "category": "heating",
-    "alt": "Forced-air tent heater with flexible silver ducting for warming tents at cold-weather Chicago events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Forced-air tent heater with flexible silver ducting for warming tents at cold-weather Chicago events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Forced-air tent heater",
     "width": 1400,
@@ -1474,7 +1474,7 @@
   "tent-heater--angle": {
     "src": "/rentals/heating/tent-heater--angle.webp",
     "category": "heating",
-    "alt": "Another angle: 3D render of a forced-air tent heater with flexible silver ducting for warming tents at cold-weather Chicago events",
+    "alt": "Forced-air tent heater with flexible silver ducting for warming tents at cold-weather Chicago events, another angle",
     "setting": "classic",
     "caption": "Forced-air tent heater (side view)",
     "width": 1200,
@@ -1486,7 +1486,7 @@
   "chandelier": {
     "src": "/rentals/lighting/chandelier.webp",
     "category": "lighting",
-    "alt": "Two-tier gold and crystal chandelier with candle bulbs for tent and ballroom ceilings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Two-tier gold and crystal chandelier with candle bulbs for tent and ballroom ceilings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold crystal chandelier",
     "width": 1400,
@@ -1496,7 +1496,7 @@
   "chandelier--angle": {
     "src": "/rentals/lighting/chandelier--angle.webp",
     "category": "lighting",
-    "alt": "Another angle: 3D render of a two-tier gold and crystal chandelier with candle bulbs for tent and ballroom ceilings",
+    "alt": "Two-tier gold and crystal chandelier with candle bulbs for tent and ballroom ceilings, another angle",
     "setting": "classic",
     "caption": "Gold crystal chandelier (side view)",
     "width": 1200,
@@ -1508,7 +1508,7 @@
   "pipe-and-drape": {
     "src": "/rentals/lighting/pipe-and-drape.webp",
     "category": "lighting",
-    "alt": "Ivory pipe and drape backdrop, 8 feet tall and 20 feet wide, on silver uprights, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Ivory pipe and drape backdrop, 8 feet tall and 20 feet wide, on silver uprights, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Ivory pipe and drape backdrop",
     "width": 1400,
@@ -1518,7 +1518,7 @@
   "pipe-and-drape--angle": {
     "src": "/rentals/lighting/pipe-and-drape--angle.webp",
     "category": "lighting",
-    "alt": "Another angle: 3D render of an ivory pipe and drape backdrop, 8 feet tall and 20 feet wide, on silver uprights",
+    "alt": "Ivory pipe and drape backdrop, 8 feet tall and 20 feet wide, on silver uprights, another angle",
     "setting": "classic",
     "caption": "Ivory pipe and drape backdrop (side view)",
     "width": 1200,
@@ -1530,7 +1530,7 @@
   "string-lights": {
     "src": "/rentals/lighting/string-lights.webp",
     "category": "lighting",
-    "alt": "Warm white bistro string lights draped between two black poles for patios, tents and backyard weddings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Warm white bistro string lights draped between two black poles for patios, tents and backyard weddings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Bistro string lights",
     "width": 1400,
@@ -1540,7 +1540,7 @@
   "string-lights--angle": {
     "src": "/rentals/lighting/string-lights--angle.webp",
     "category": "lighting",
-    "alt": "Another angle: 3D render of warm white bistro string lights draped between two black poles for patios, tents and backyard weddings",
+    "alt": "Warm white bistro string lights draped between two black poles for patios, tents and backyard weddings, another angle",
     "setting": "classic",
     "caption": "Bistro string lights (side view)",
     "width": 1200,
@@ -1552,7 +1552,7 @@
   "uplight": {
     "src": "/rentals/lighting/uplight.webp",
     "category": "lighting",
-    "alt": "Wireless LED uplight casting a pink wash of light up a wall, used to color venue walls and drapes, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Wireless LED uplight casting a pink wash of light up a wall, used to color venue walls and drapes, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Wireless LED uplight",
     "width": 1400,
@@ -1562,7 +1562,7 @@
   "uplight--angle": {
     "src": "/rentals/lighting/uplight--angle.webp",
     "category": "lighting",
-    "alt": "Another angle: 3D render of a wireless LED uplight casting a pink wash of light up a wall, used to color venue walls and drapes",
+    "alt": "Wireless LED uplight casting a pink wash of light up a wall, used to color venue walls and drapes, another angle",
     "setting": "classic",
     "caption": "Wireless LED uplight (side view)",
     "width": 1200,
@@ -1574,7 +1574,7 @@
   "banquet-floor-length": {
     "src": "/rentals/linens/banquet-floor-length.webp",
     "category": "linens",
-    "alt": "90 by 156 inch ivory rectangular tablecloth draped floor-length over an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "90 by 156 inch ivory rectangular tablecloth draped floor-length over an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "90\" x 156\" banquet floor-length tablecloth",
     "width": 1400,
@@ -1584,7 +1584,7 @@
   "banquet-floor-length--angle": {
     "src": "/rentals/linens/banquet-floor-length--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a 90 by 156 inch ivory rectangular tablecloth draped floor-length over an 8-foot banquet table",
+    "alt": "90 by 156 inch ivory rectangular tablecloth draped floor-length over an 8-foot banquet table, another angle",
     "setting": "classic",
     "caption": "90\" x 156\" banquet floor-length tablecloth (side view)",
     "width": 1200,
@@ -1596,7 +1596,7 @@
   "banquet-floor-length--black": {
     "src": "/rentals/linens/banquet-floor-length--black.webp",
     "category": "linens",
-    "alt": "3D render of a black 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
+    "alt": "Black 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
     "setting": "classic",
     "caption": "Banquet tablecloth in black",
     "width": 1200,
@@ -1608,7 +1608,7 @@
   "banquet-floor-length--blush": {
     "src": "/rentals/linens/banquet-floor-length--blush.webp",
     "category": "linens",
-    "alt": "3D render of a blush 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
+    "alt": "Blush 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
     "setting": "classic",
     "caption": "Banquet tablecloth in blush",
     "width": 1200,
@@ -1620,7 +1620,7 @@
   "banquet-floor-length--navy": {
     "src": "/rentals/linens/banquet-floor-length--navy.webp",
     "category": "linens",
-    "alt": "3D render of a navy 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
+    "alt": "Navy 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
     "setting": "classic",
     "caption": "Banquet tablecloth in navy",
     "width": 1200,
@@ -1632,7 +1632,7 @@
   "banquet-floor-length--sage": {
     "src": "/rentals/linens/banquet-floor-length--sage.webp",
     "category": "linens",
-    "alt": "3D render of a sage 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
+    "alt": "Sage 90 by 156 inch tablecloth draped floor-length over an 8-foot banquet table",
     "setting": "classic",
     "caption": "Banquet tablecloth in sage",
     "width": 1200,
@@ -1644,7 +1644,7 @@
   "banquet-lap-length": {
     "src": "/rentals/linens/banquet-lap-length.webp",
     "category": "linens",
-    "alt": "60 by 120 inch white rectangular tablecloth at lap length on an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "60 by 120 inch white rectangular tablecloth at lap length on an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "60\" x 120\" banquet lap-length tablecloth",
     "width": 1400,
@@ -1654,7 +1654,7 @@
   "banquet-lap-length--angle": {
     "src": "/rentals/linens/banquet-lap-length--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a 60 by 120 inch white rectangular tablecloth at lap length on an 8-foot banquet table",
+    "alt": "60 by 120 inch white rectangular tablecloth at lap length on an 8-foot banquet table, another angle",
     "setting": "classic",
     "caption": "60\" x 120\" banquet lap-length tablecloth (side view)",
     "width": 1200,
@@ -1666,7 +1666,7 @@
   "chair-cover": {
     "src": "/rentals/linens/chair-cover.webp",
     "category": "linens",
-    "alt": "Banquet chair in a fitted ivory chair cover tied with a champagne satin sash and bow, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Banquet chair in a fitted ivory chair cover tied with a champagne satin sash and bow, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Ivory chair cover with champagne sash",
     "width": 1400,
@@ -1676,7 +1676,7 @@
   "chair-cover--angle": {
     "src": "/rentals/linens/chair-cover--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a banquet chair in a fitted ivory chair cover tied with a champagne satin sash and bow",
+    "alt": "Banquet chair in a fitted ivory chair cover tied with a champagne satin sash and bow, another angle",
     "setting": "classic",
     "caption": "Ivory chair cover with champagne sash (side view)",
     "width": 1200,
@@ -1688,7 +1688,7 @@
   "chair-sash": {
     "src": "/rentals/linens/chair-sash.webp",
     "category": "linens",
-    "alt": "Gold Chiavari chair dressed with a blush chiffon sash tied in a bow on the chair back, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold Chiavari chair dressed with a blush chiffon sash tied in a bow on the chair back, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Blush chiffon chair sash on a gold Chiavari",
     "width": 1400,
@@ -1698,7 +1698,7 @@
   "chair-sash--angle": {
     "src": "/rentals/linens/chair-sash--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a gold Chiavari chair dressed with a blush chiffon sash tied in a bow on the chair back",
+    "alt": "Gold Chiavari chair dressed with a blush chiffon sash tied in a bow on the chair back, another angle",
     "setting": "classic",
     "caption": "Blush chiffon chair sash on a gold Chiavari (side view)",
     "width": 1200,
@@ -1710,7 +1710,7 @@
   "chair-sash--burgundy": {
     "src": "/rentals/linens/chair-sash--burgundy.webp",
     "category": "linens",
-    "alt": "3D render of a gold Chiavari chair dressed with a burgundy chiffon sash tied in a bow",
+    "alt": "Gold Chiavari chair dressed with a burgundy chiffon sash tied in a bow",
     "setting": "classic",
     "caption": "Burgundy chiffon chair sash",
     "width": 1200,
@@ -1722,7 +1722,7 @@
   "chair-sash--champagne": {
     "src": "/rentals/linens/chair-sash--champagne.webp",
     "category": "linens",
-    "alt": "3D render of a gold Chiavari chair dressed with a champagne chiffon sash tied in a bow",
+    "alt": "Gold Chiavari chair dressed with a champagne chiffon sash tied in a bow",
     "setting": "classic",
     "caption": "Champagne chiffon chair sash",
     "width": 1200,
@@ -1734,7 +1734,7 @@
   "chair-sash--dusty-blue": {
     "src": "/rentals/linens/chair-sash--dusty-blue.webp",
     "category": "linens",
-    "alt": "3D render of a gold Chiavari chair dressed with a dusty blue chiffon sash tied in a bow",
+    "alt": "Gold Chiavari chair dressed with a dusty blue chiffon sash tied in a bow",
     "setting": "classic",
     "caption": "Dusty blue chiffon chair sash",
     "width": 1200,
@@ -1746,7 +1746,7 @@
   "chair-sash--navy": {
     "src": "/rentals/linens/chair-sash--navy.webp",
     "category": "linens",
-    "alt": "3D render of a gold Chiavari chair dressed with a navy chiffon sash tied in a bow",
+    "alt": "Gold Chiavari chair dressed with a navy chiffon sash tied in a bow",
     "setting": "classic",
     "caption": "Navy chiffon chair sash",
     "width": 1200,
@@ -1758,7 +1758,7 @@
   "chair-sash--sage": {
     "src": "/rentals/linens/chair-sash--sage.webp",
     "category": "linens",
-    "alt": "3D render of a gold Chiavari chair dressed with a sage chiffon sash tied in a bow",
+    "alt": "Gold Chiavari chair dressed with a sage chiffon sash tied in a bow",
     "setting": "classic",
     "caption": "Sage chiffon chair sash",
     "width": 1200,
@@ -1770,7 +1770,7 @@
   "cloth-napkins": {
     "src": "/rentals/linens/cloth-napkins.webp",
     "category": "linens",
-    "alt": "Stack of folded cloth dinner napkins in ivory, blush, sage, navy and burgundy beside a place setting, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Stack of folded cloth dinner napkins in ivory, blush, sage, navy and burgundy beside a place setting, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Cloth dinner napkins in five colors",
     "width": 1400,
@@ -1780,7 +1780,7 @@
   "cloth-napkins--angle": {
     "src": "/rentals/linens/cloth-napkins--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a stack of folded cloth dinner napkins in ivory, blush, sage, navy and burgundy beside a place setting",
+    "alt": "Stack of folded cloth dinner napkins in ivory, blush, sage, navy and burgundy beside a place setting, another angle",
     "setting": "classic",
     "caption": "Cloth dinner napkins in five colors (side view)",
     "width": 1200,
@@ -1792,7 +1792,7 @@
   "round-floor-length": {
     "src": "/rentals/linens/round-floor-length.webp",
     "category": "linens",
-    "alt": "120-inch ivory round tablecloth draped floor-length over a 60-inch round table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "120-inch ivory round tablecloth draped floor-length over a 60-inch round table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "120\" round floor-length tablecloth (ivory)",
     "width": 1400,
@@ -1802,7 +1802,7 @@
   "round-floor-length--angle": {
     "src": "/rentals/linens/round-floor-length--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a 120-inch ivory round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "120-inch ivory round tablecloth draped floor-length over a 60-inch round table, another angle",
     "setting": "classic",
     "caption": "120\" round floor-length tablecloth (ivory) (side view)",
     "width": 1200,
@@ -1814,7 +1814,7 @@
   "round-floor-length--black": {
     "src": "/rentals/linens/round-floor-length--black.webp",
     "category": "linens",
-    "alt": "3D render of a black 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Black 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in black",
     "width": 1200,
@@ -1826,7 +1826,7 @@
   "round-floor-length--blush": {
     "src": "/rentals/linens/round-floor-length--blush.webp",
     "category": "linens",
-    "alt": "3D render of a blush 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Blush 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in blush",
     "width": 1200,
@@ -1838,7 +1838,7 @@
   "round-floor-length--burgundy": {
     "src": "/rentals/linens/round-floor-length--burgundy.webp",
     "category": "linens",
-    "alt": "3D render of a burgundy 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Burgundy 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in burgundy",
     "width": 1200,
@@ -1850,7 +1850,7 @@
   "round-floor-length--champagne": {
     "src": "/rentals/linens/round-floor-length--champagne.webp",
     "category": "linens",
-    "alt": "3D render of a champagne 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Champagne 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in champagne",
     "width": 1200,
@@ -1862,7 +1862,7 @@
   "round-floor-length--dusty-blue": {
     "src": "/rentals/linens/round-floor-length--dusty-blue.webp",
     "category": "linens",
-    "alt": "3D render of a dusty blue 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Dusty blue 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in dusty blue",
     "width": 1200,
@@ -1874,7 +1874,7 @@
   "round-floor-length--navy": {
     "src": "/rentals/linens/round-floor-length--navy.webp",
     "category": "linens",
-    "alt": "3D render of a navy 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Navy 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in navy",
     "width": 1200,
@@ -1886,7 +1886,7 @@
   "round-floor-length--sage": {
     "src": "/rentals/linens/round-floor-length--sage.webp",
     "category": "linens",
-    "alt": "3D render of a sage 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Sage 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in sage",
     "width": 1200,
@@ -1898,7 +1898,7 @@
   "round-floor-length--white": {
     "src": "/rentals/linens/round-floor-length--white.webp",
     "category": "linens",
-    "alt": "3D render of a white 120-inch round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "White 120-inch round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "120\" round tablecloth in white",
     "width": 1200,
@@ -1910,7 +1910,7 @@
   "round-lap-length": {
     "src": "/rentals/linens/round-lap-length.webp",
     "category": "linens",
-    "alt": "90-inch white round tablecloth at lap length on a 60-inch round table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "90-inch white round tablecloth at lap length on a 60-inch round table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "90\" round lap-length tablecloth (white)",
     "width": 1400,
@@ -1920,7 +1920,7 @@
   "round-lap-length--angle": {
     "src": "/rentals/linens/round-lap-length--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a 90-inch white round tablecloth at lap length on a 60-inch round table",
+    "alt": "90-inch white round tablecloth at lap length on a 60-inch round table, another angle",
     "setting": "classic",
     "caption": "90\" round lap-length tablecloth (white) (side view)",
     "width": 1200,
@@ -1932,7 +1932,7 @@
   "sequin-overlay": {
     "src": "/rentals/linens/sequin-overlay.webp",
     "category": "linens",
-    "alt": "Gold sequin round tablecloth draped floor-length over a 60-inch round table for glam receptions, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold sequin round tablecloth draped floor-length over a 60-inch round table for glam receptions, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold sequin tablecloth",
     "width": 1400,
@@ -1942,7 +1942,7 @@
   "sequin-overlay--angle": {
     "src": "/rentals/linens/sequin-overlay--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a gold sequin round tablecloth draped floor-length over a 60-inch round table for glam receptions",
+    "alt": "Gold sequin round tablecloth draped floor-length over a 60-inch round table for glam receptions, another angle",
     "setting": "classic",
     "caption": "Gold sequin tablecloth (side view)",
     "width": 1200,
@@ -1954,7 +1954,7 @@
   "sequin-overlay--rose-gold": {
     "src": "/rentals/linens/sequin-overlay--rose-gold.webp",
     "category": "linens",
-    "alt": "3D render of a rose gold sequin round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Rose gold sequin round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "Rose gold sequin tablecloth",
     "width": 1200,
@@ -1966,7 +1966,7 @@
   "sequin-overlay--silver": {
     "src": "/rentals/linens/sequin-overlay--silver.webp",
     "category": "linens",
-    "alt": "3D render of a silver sequin round tablecloth draped floor-length over a 60-inch round table",
+    "alt": "Silver sequin round tablecloth draped floor-length over a 60-inch round table",
     "setting": "classic",
     "caption": "Silver sequin tablecloth",
     "width": 1200,
@@ -1978,7 +1978,7 @@
   "spandex-highboy": {
     "src": "/rentals/linens/spandex-highboy.webp",
     "category": "linens",
-    "alt": "White fitted spandex cover on a cocktail highboy table, cinched at the waist, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "White fitted spandex cover on a cocktail highboy table, cinched at the waist, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Spandex highboy cover (white)",
     "width": 1400,
@@ -1988,7 +1988,7 @@
   "spandex-highboy--angle": {
     "src": "/rentals/linens/spandex-highboy--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a white fitted spandex cover on a cocktail highboy table, cinched at the waist",
+    "alt": "White fitted spandex cover on a cocktail highboy table, cinched at the waist, another angle",
     "setting": "classic",
     "caption": "Spandex highboy cover (white) (side view)",
     "width": 1200,
@@ -2000,7 +2000,7 @@
   "spandex-highboy--black": {
     "src": "/rentals/linens/spandex-highboy--black.webp",
     "category": "linens",
-    "alt": "3D render of a black fitted spandex cover on a cocktail highboy table",
+    "alt": "Black fitted spandex cover on a cocktail highboy table",
     "setting": "classic",
     "caption": "Spandex highboy cover in black",
     "width": 1200,
@@ -2012,7 +2012,7 @@
   "spandex-highboy--blush": {
     "src": "/rentals/linens/spandex-highboy--blush.webp",
     "category": "linens",
-    "alt": "3D render of a blush fitted spandex cover on a cocktail highboy table",
+    "alt": "Blush fitted spandex cover on a cocktail highboy table",
     "setting": "classic",
     "caption": "Spandex highboy cover in blush",
     "width": 1200,
@@ -2024,7 +2024,7 @@
   "spandex-highboy--navy": {
     "src": "/rentals/linens/spandex-highboy--navy.webp",
     "category": "linens",
-    "alt": "3D render of a navy fitted spandex cover on a cocktail highboy table",
+    "alt": "Navy fitted spandex cover on a cocktail highboy table",
     "setting": "classic",
     "caption": "Spandex highboy cover in navy",
     "width": 1200,
@@ -2036,7 +2036,7 @@
   "table-runner": {
     "src": "/rentals/linens/table-runner.webp",
     "category": "linens",
-    "alt": "Sage green chiffon table runner draped over an ivory floor-length linen on an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Sage green chiffon table runner draped over an ivory floor-length linen on an 8-foot banquet table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Sage chiffon table runner",
     "width": 1400,
@@ -2046,7 +2046,7 @@
   "table-runner--angle": {
     "src": "/rentals/linens/table-runner--angle.webp",
     "category": "linens",
-    "alt": "Another angle: 3D render of a sage green chiffon table runner draped over an ivory floor-length linen on an 8-foot banquet table",
+    "alt": "Sage green chiffon table runner draped over an ivory floor-length linen on an 8-foot banquet table, another angle",
     "setting": "classic",
     "caption": "Sage chiffon table runner (side view)",
     "width": 1200,
@@ -2058,7 +2058,7 @@
   "table-runner--blush": {
     "src": "/rentals/linens/table-runner--blush.webp",
     "category": "linens",
-    "alt": "3D render of a blush chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
+    "alt": "Blush chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
     "setting": "classic",
     "caption": "Blush chiffon table runner",
     "width": 1200,
@@ -2070,7 +2070,7 @@
   "table-runner--burgundy": {
     "src": "/rentals/linens/table-runner--burgundy.webp",
     "category": "linens",
-    "alt": "3D render of a burgundy chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
+    "alt": "Burgundy chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
     "setting": "classic",
     "caption": "Burgundy chiffon table runner",
     "width": 1200,
@@ -2082,7 +2082,7 @@
   "table-runner--champagne": {
     "src": "/rentals/linens/table-runner--champagne.webp",
     "category": "linens",
-    "alt": "3D render of a champagne chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
+    "alt": "Champagne chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
     "setting": "classic",
     "caption": "Champagne chiffon table runner",
     "width": 1200,
@@ -2094,7 +2094,7 @@
   "table-runner--dusty-blue": {
     "src": "/rentals/linens/table-runner--dusty-blue.webp",
     "category": "linens",
-    "alt": "3D render of a dusty blue chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
+    "alt": "Dusty blue chiffon table runner over an ivory floor-length linen on an 8-foot banquet table",
     "setting": "classic",
     "caption": "Dusty blue chiffon table runner",
     "width": 1200,
@@ -2106,7 +2106,7 @@
   "coffee-table": {
     "src": "/rentals/lounge/coffee-table.webp",
     "category": "lounge",
-    "alt": "Gold frame coffee table with a glass top and marble shelf for event lounge areas, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold frame coffee table with a glass top and marble shelf for event lounge areas, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Gold and glass coffee table",
     "width": 1400,
@@ -2116,7 +2116,7 @@
   "coffee-table--angle": {
     "src": "/rentals/lounge/coffee-table--angle.webp",
     "category": "lounge",
-    "alt": "Another angle: 3D render of a gold frame coffee table with a glass top and marble shelf for event lounge areas",
+    "alt": "Gold frame coffee table with a glass top and marble shelf for event lounge areas, another angle",
     "setting": "classic",
     "caption": "Gold and glass coffee table (side view)",
     "width": 1200,
@@ -2128,7 +2128,7 @@
   "lounge-armchair": {
     "src": "/rentals/lounge/lounge-armchair.webp",
     "category": "lounge",
-    "alt": "Ivory tufted velvet lounge armchair with gold legs, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Ivory tufted velvet lounge armchair with gold legs, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Ivory velvet lounge armchair",
     "width": 1400,
@@ -2138,7 +2138,7 @@
   "lounge-armchair--angle": {
     "src": "/rentals/lounge/lounge-armchair--angle.webp",
     "category": "lounge",
-    "alt": "Another angle: 3D render of an ivory tufted velvet lounge armchair with gold legs",
+    "alt": "Ivory tufted velvet lounge armchair with gold legs, another angle",
     "setting": "classic",
     "caption": "Ivory velvet lounge armchair (side view)",
     "width": 1200,
@@ -2150,7 +2150,7 @@
   "lounge-sofa": {
     "src": "/rentals/lounge/lounge-sofa.webp",
     "category": "lounge",
-    "alt": "Ivory tufted velvet lounge sofa with gold legs for cocktail hour and VIP lounges, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Ivory tufted velvet lounge sofa with gold legs for cocktail hour and VIP lounges, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Ivory velvet lounge sofa",
     "width": 1400,
@@ -2160,7 +2160,7 @@
   "lounge-sofa--angle": {
     "src": "/rentals/lounge/lounge-sofa--angle.webp",
     "category": "lounge",
-    "alt": "Another angle: 3D render of an ivory tufted velvet lounge sofa with gold legs for cocktail hour and VIP lounges",
+    "alt": "Ivory tufted velvet lounge sofa with gold legs for cocktail hour and VIP lounges, another angle",
     "setting": "classic",
     "caption": "Ivory velvet lounge sofa (side view)",
     "width": 1200,
@@ -2172,7 +2172,7 @@
   "mirror-photo-booth": {
     "src": "/rentals/photo-booths/mirror-photo-booth.webp",
     "category": "photo-booths",
-    "alt": "Gold-framed interactive mirror photo booth with glowing animated text, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Gold-framed interactive mirror photo booth with glowing animated text, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Mirror photo booth",
     "width": 1400,
@@ -2182,7 +2182,7 @@
   "mirror-photo-booth--angle": {
     "src": "/rentals/photo-booths/mirror-photo-booth--angle.webp",
     "category": "photo-booths",
-    "alt": "Another angle: 3D render of a gold-framed interactive mirror photo booth with glowing animated text",
+    "alt": "Gold-framed interactive mirror photo booth with glowing animated text, another angle",
     "setting": "classic",
     "caption": "Mirror photo booth (side view)",
     "width": 1200,
@@ -2194,7 +2194,7 @@
   "photo-booth-360": {
     "src": "/rentals/photo-booths/photo-booth-360.webp",
     "category": "photo-booths",
-    "alt": "360 photo booth platform with a rotating camera arm, LED ring and gold stanchions, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "360 photo booth platform with a rotating camera arm, LED ring and gold stanchions, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "360 photo booth",
     "width": 1400,
@@ -2204,7 +2204,7 @@
   "photo-booth-360--angle": {
     "src": "/rentals/photo-booths/photo-booth-360--angle.webp",
     "category": "photo-booths",
-    "alt": "Another angle: 3D render of a 360 photo booth platform with a rotating camera arm, LED ring and gold stanchions",
+    "alt": "360 photo booth platform with a rotating camera arm, LED ring and gold stanchions, another angle",
     "setting": "classic",
     "caption": "360 photo booth (side view)",
     "width": 1200,
@@ -2216,7 +2216,7 @@
   "ada-restroom": {
     "src": "/rentals/restrooms-power/ada-restroom.webp",
     "category": "restrooms-power",
-    "alt": "Wheelchair-accessible ADA portable restroom with a wide blue door, ground-level entry and accessibility sign, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Wheelchair-accessible ADA portable restroom with a wide blue door, ground-level entry and accessibility sign, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "ADA accessible portable restroom",
     "width": 1400,
@@ -2226,7 +2226,7 @@
   "ada-restroom--angle": {
     "src": "/rentals/restrooms-power/ada-restroom--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a wheelchair-accessible ADA portable restroom with a wide blue door, ground-level entry and accessibility sign",
+    "alt": "Wheelchair-accessible ADA portable restroom with a wide blue door, ground-level entry and accessibility sign, another angle",
     "setting": "classic",
     "caption": "ADA accessible portable restroom (side view)",
     "width": 1200,
@@ -2238,7 +2238,7 @@
   "cable-ramp": {
     "src": "/rentals/restrooms-power/cable-ramp.webp",
     "category": "restrooms-power",
-    "alt": "Two linked yellow and black cable protector ramps covering power cables, for safe walkways at events, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Two linked yellow and black cable protector ramps covering power cables, for safe walkways at events, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Cable protector ramp",
     "width": 1400,
@@ -2248,7 +2248,7 @@
   "cable-ramp--angle": {
     "src": "/rentals/restrooms-power/cable-ramp--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of two linked yellow and black cable protector ramps covering power cables, for safe walkways at events",
+    "alt": "Two linked yellow and black cable protector ramps covering power cables, for safe walkways at events, another angle",
     "setting": "classic",
     "caption": "Cable protector ramp (side view)",
     "width": 1200,
@@ -2260,7 +2260,7 @@
   "generator-20kw": {
     "src": "/rentals/restrooms-power/generator-20kw.webp",
     "category": "restrooms-power",
-    "alt": "Towable 20 kW enclosed generator on a trailer, sized to power a full tent wedding with lighting, heaters and catering, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Towable 20 kW enclosed generator on a trailer, sized to power a full tent wedding with lighting, heaters and catering, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "20 kW towable generator",
     "width": 1400,
@@ -2270,7 +2270,7 @@
   "generator-20kw--angle": {
     "src": "/rentals/restrooms-power/generator-20kw--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a towable 20 kW enclosed generator on a trailer, sized to power a full tent wedding with lighting, heaters and catering",
+    "alt": "Towable 20 kW enclosed generator on a trailer, sized to power a full tent wedding with lighting, heaters and catering, another angle",
     "setting": "classic",
     "caption": "20 kW towable generator (side view)",
     "width": 1200,
@@ -2282,7 +2282,7 @@
   "generator-7kw": {
     "src": "/rentals/restrooms-power/generator-7kw.webp",
     "category": "restrooms-power",
-    "alt": "Portable 7,000-8,000 watt open-frame generator with a red fuel tank, wheels and fold-out handle, for tent lighting and catering power, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Portable 7,000-8,000 watt open-frame generator with a red fuel tank, wheels and fold-out handle, for tent lighting and catering power, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Portable generator, 7,000-8,000 watt",
     "width": 1400,
@@ -2292,7 +2292,7 @@
   "generator-7kw--angle": {
     "src": "/rentals/restrooms-power/generator-7kw--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a portable 7,000-8,000 watt open-frame generator with a red fuel tank, wheels and fold-out handle, for tent lighting and catering power",
+    "alt": "Portable 7,000-8,000 watt open-frame generator with a red fuel tank, wheels and fold-out handle, for tent lighting and catering power, another angle",
     "setting": "classic",
     "caption": "Portable generator, 7,000-8,000 watt (side view)",
     "width": 1200,
@@ -2304,7 +2304,7 @@
   "hand-wash-station": {
     "src": "/rentals/restrooms-power/hand-wash-station.webp",
     "category": "restrooms-power",
-    "alt": "Portable hand wash station with two basins, foot pumps and soap and towel dispensers, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Portable hand wash station with two basins, foot pumps and soap and towel dispensers, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Portable hand wash station",
     "width": 1400,
@@ -2314,7 +2314,7 @@
   "hand-wash-station--angle": {
     "src": "/rentals/restrooms-power/hand-wash-station--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a portable hand wash station with two basins, foot pumps and soap and towel dispensers",
+    "alt": "Portable hand wash station with two basins, foot pumps and soap and towel dispensers, another angle",
     "setting": "classic",
     "caption": "Portable hand wash station (side view)",
     "width": 1200,
@@ -2326,7 +2326,7 @@
   "portable-restroom": {
     "src": "/rentals/restrooms-power/portable-restroom.webp",
     "category": "restrooms-power",
-    "alt": "Standard tan portable restroom with a white translucent roof and vent pipe, for outdoor events and construction-style sites, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Standard tan portable restroom with a white translucent roof and vent pipe, for outdoor events and construction-style sites, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Standard portable restroom",
     "width": 1400,
@@ -2336,7 +2336,7 @@
   "portable-restroom--angle": {
     "src": "/rentals/restrooms-power/portable-restroom--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a standard tan portable restroom with a white translucent roof and vent pipe, for outdoor events and construction-style sites",
+    "alt": "Standard tan portable restroom with a white translucent roof and vent pipe, for outdoor events and construction-style sites, another angle",
     "setting": "classic",
     "caption": "Standard portable restroom (side view)",
     "width": 1200,
@@ -2348,7 +2348,7 @@
   "restroom-trailer": {
     "src": "/rentals/restrooms-power/restroom-trailer.webp",
     "category": "restrooms-power",
-    "alt": "White luxury restroom trailer with wood doors, separate men's and women's entries, stairs with railings and frosted windows, for weddings on a Chicago-area lawn, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White luxury restroom trailer with wood doors, separate men's and women's entries, stairs with railings and frosted windows, for weddings on a Chicago-area lawn, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "Luxury restroom trailer",
     "width": 1400,
@@ -2358,7 +2358,7 @@
   "restroom-trailer--angle": {
     "src": "/rentals/restrooms-power/restroom-trailer--angle.webp",
     "category": "restrooms-power",
-    "alt": "Another angle: 3D render of a white luxury restroom trailer with wood doors, separate men's and women's entries, stairs with railings and frosted windows, for weddings on a Chicago-area lawn",
+    "alt": "White luxury restroom trailer with wood doors, separate men's and women's entries, stairs with railings and frosted windows, for weddings on a Chicago-area lawn, another angle",
     "setting": "classic",
     "caption": "Luxury restroom trailer (side view)",
     "width": 1200,
@@ -2370,7 +2370,7 @@
   "baby-shower": {
     "src": "/rentals/scenes/baby-shower.webp",
     "category": "scenes",
-    "alt": "3D render of a baby shower setup with blush linens, clear ghost chairs, a rose flower wall, a cake table and an ivory armchair",
+    "alt": "Baby shower setup with blush linens, clear ghost chairs, a rose flower wall, a cake table and an ivory armchair",
     "setting": "classic",
     "caption": "Baby shower setup",
     "width": 1920,
@@ -2380,7 +2380,7 @@
   "backyard-birthday": {
     "src": "/rentals/scenes/backyard-birthday.webp",
     "category": "scenes",
-    "alt": "3D render of a backyard birthday party with a pop-up canopy over a kids' table, a castle bounce house and a popcorn machine",
+    "alt": "Backyard birthday party with a pop-up canopy over a kids' table, a castle bounce house and a popcorn machine",
     "setting": "classic",
     "caption": "Backyard birthday party",
     "width": 1920,
@@ -2390,7 +2390,7 @@
   "bar-setup": {
     "src": "/rentals/scenes/bar-setup.webp",
     "category": "scenes",
-    "alt": "3D render of an event bar setup: a 6-foot portable bar with gold Chiavari bar stools, a champagne wall and spandex cocktail tables",
+    "alt": "Event bar setup: a 6-foot portable bar with gold Chiavari bar stools, a champagne wall and spandex cocktail tables",
     "setting": "classic",
     "caption": "Bar and champagne wall",
     "width": 1920,
@@ -2400,7 +2400,7 @@
   "boho-lounge": {
     "src": "/rentals/scenes/boho-lounge.webp",
     "category": "scenes",
-    "alt": "3D render of a boho lounge with rattan chairs, an ivory velvet sofa, a gold coffee table and a floral hexagon arch",
+    "alt": "Boho lounge with rattan chairs, an ivory velvet sofa, a gold coffee table and a floral hexagon arch",
     "setting": "classic",
     "caption": "Boho lounge vignette",
     "width": 1920,
@@ -2410,7 +2410,7 @@
   "buffet-setup": {
     "src": "/rentals/scenes/buffet-setup.webp",
     "category": "scenes",
-    "alt": "3D render of a catered buffet line with chafing dishes on ivory linens, a beverage station with a lemonade dispenser and coffee urn, and a cake table",
+    "alt": "Catered buffet line with chafing dishes on ivory linens, a beverage station with a lemonade dispenser and coffee urn, and a cake table",
     "setting": "classic",
     "caption": "Buffet and beverage station",
     "width": 1920,
@@ -2420,7 +2420,7 @@
   "cocktail-hour": {
     "src": "/rentals/scenes/cocktail-hour.webp",
     "category": "scenes",
-    "alt": "3D render of an outdoor cocktail hour with white spandex highboy tables, an ivory velvet lounge sofa and bistro string lights at dusk",
+    "alt": "Outdoor cocktail hour with white spandex highboy tables, an ivory velvet lounge sofa and bistro string lights at dusk",
     "setting": "classic",
     "caption": "Cocktail hour under string lights",
     "width": 1920,
@@ -2430,7 +2430,7 @@
   "corporate-gala": {
     "src": "/rentals/scenes/corporate-gala.webp",
     "category": "scenes",
-    "alt": "3D render of a corporate gala with navy linens, silver Chiavari chairs, white florals and a skirted stage in a ballroom",
+    "alt": "Corporate gala with navy linens, silver Chiavari chairs, white florals and a skirted stage in a ballroom",
     "setting": "classic",
     "caption": "Corporate gala",
     "width": 1920,
@@ -2440,7 +2440,7 @@
   "dance-party": {
     "src": "/rentals/scenes/dance-party.webp",
     "category": "scenes",
-    "alt": "3D render of a reception dance floor: a starlit LED dance floor, LOVE marquee letters and purple uplighting in a ballroom",
+    "alt": "Reception dance floor: a starlit LED dance floor, LOVE marquee letters and purple uplighting in a ballroom",
     "setting": "classic",
     "caption": "Dance floor with LED and uplighting",
     "width": 1920,
@@ -2450,7 +2450,7 @@
   "farm-table-dinner": {
     "src": "/rentals/scenes/farm-table-dinner.webp",
     "category": "scenes",
-    "alt": "3D render of a rustic farm table dinner with walnut crossback chairs, a sage runner, rattan chargers and string lights",
+    "alt": "Rustic farm table dinner with walnut crossback chairs, a sage runner, rattan chargers and string lights",
     "setting": "classic",
     "caption": "Farm table dinner with crossback chairs",
     "width": 1920,
@@ -2460,7 +2460,7 @@
   "garden-ceremony": {
     "src": "/rentals/scenes/garden-ceremony.webp",
     "category": "scenes",
-    "alt": "3D render of an outdoor wedding ceremony with rows of white folding chairs, an ivory aisle runner with rose petals and a floral hexagon arch at golden hour",
+    "alt": "Outdoor wedding ceremony with rows of white folding chairs, an ivory aisle runner with rose petals and a floral hexagon arch at golden hour",
     "setting": "classic",
     "caption": "Garden wedding ceremony",
     "width": 1920,
@@ -2470,7 +2470,7 @@
   "graduation-party": {
     "src": "/rentals/scenes/graduation-party.webp",
     "category": "scenes",
-    "alt": "3D render of a graduation party under a 20 by 20 foot frame tent with banquet tables, white folding chairs, string lights and yard games",
+    "alt": "Graduation party under a 20 by 20 foot frame tent with banquet tables, white folding chairs, string lights and yard games",
     "setting": "classic",
     "caption": "Graduation party tent",
     "width": 1920,
@@ -2480,7 +2480,7 @@
   "hero-catering": {
     "src": "/rentals/scenes/hero-catering.webp",
     "category": "scenes",
-    "alt": "3D render of catering rentals: a roll-top chafing dish, a glass lemonade dispenser, a coffee urn and a gold cake stand",
+    "alt": "Catering rentals: a roll-top chafing dish, a glass lemonade dispenser, a coffee urn and a gold cake stand",
     "setting": "classic",
     "caption": "Catering and buffet equipment",
     "width": 1920,
@@ -2490,7 +2490,7 @@
   "hero-celebrations": {
     "src": "/rentals/scenes/hero-celebrations.webp",
     "category": "scenes",
-    "alt": "3D render of a gold and ivory throne chair pair in front of a blush and ivory rose flower wall for quinceaneras, sweet sixteens and showers",
+    "alt": "Gold and ivory throne chair pair in front of a blush and ivory rose flower wall for quinceaneras, sweet sixteens and showers",
     "setting": "classic",
     "caption": "Throne chairs and flower walls for celebrations",
     "width": 1920,
@@ -2500,7 +2500,7 @@
   "hero-chairs": {
     "src": "/rentals/scenes/hero-chairs.webp",
     "category": "scenes",
-    "alt": "3D render of five rental chairs side by side: gold Chiavari, walnut crossback, clear ghost, emerald velvet and white folding",
+    "alt": "Five rental chairs side by side: gold Chiavari, walnut crossback, clear ghost, emerald velvet and white folding",
     "setting": "classic",
     "caption": "Chair styles for Chicago events",
     "width": 1920,
@@ -2510,7 +2510,7 @@
   "hero-corporate": {
     "src": "/rentals/scenes/hero-corporate.webp",
     "category": "scenes",
-    "alt": "3D render of a corporate event setup with rows of black padded chairs facing a skirted stage, ivory pipe and drape and cocktail highboys",
+    "alt": "Corporate event setup with rows of black padded chairs facing a skirted stage, ivory pipe and drape and cocktail highboys",
     "setting": "classic",
     "caption": "Corporate and conference seating",
     "width": 1920,
@@ -2520,7 +2520,7 @@
   "hero-dance-decor": {
     "src": "/rentals/scenes/hero-dance-decor.webp",
     "category": "scenes",
-    "alt": "3D render of a black and white dance floor with light-up LOVE marquee letters and a floral hexagon ceremony arch",
+    "alt": "Black and white dance floor with light-up LOVE marquee letters and a floral hexagon ceremony arch",
     "setting": "classic",
     "caption": "Dance floors and decor",
     "width": 1920,
@@ -2530,7 +2530,7 @@
   "hero-dinnerware": {
     "src": "/rentals/scenes/hero-dinnerware.webp",
     "category": "scenes",
-    "alt": "3D render of a complete wedding place setting: gold beaded charger, white china dinner and salad plates, stainless flatware and crystal stemware on ivory linen",
+    "alt": "Complete wedding place setting: gold beaded charger, white china dinner and salad plates, stainless flatware and crystal stemware on ivory linen",
     "setting": "classic",
     "caption": "A full place setting, ready to rent",
     "width": 1920,
@@ -2540,7 +2540,7 @@
   "hero-glassware": {
     "src": "/rentals/scenes/hero-glassware.webp",
     "category": "scenes",
-    "alt": "3D render of six rental glasses in a row: water goblet, wine glass, champagne flute, rocks, highball and pilsner glasses",
+    "alt": "Six rental glasses in a row: water goblet, wine glass, champagne flute, rocks, highball and pilsner glasses",
     "setting": "classic",
     "caption": "Glassware for bars and dinners",
     "width": 1920,
@@ -2550,7 +2550,7 @@
   "hero-layouts": {
     "src": "/rentals/scenes/hero-layouts.webp",
     "category": "scenes",
-    "alt": "Overhead 3D render of a reception floor plan: five 60-inch round tables with gold Chiavari chairs around a 16 by 16 foot dance floor",
+    "alt": "Overhead view of a reception floor plan: five 60-inch round tables with gold Chiavari chairs around a 16 by 16 foot dance floor",
     "setting": "classic",
     "caption": "Reception floor plan from above",
     "width": 1920,
@@ -2560,7 +2560,7 @@
   "hero-linens": {
     "src": "/rentals/scenes/hero-linens.webp",
     "category": "scenes",
-    "alt": "3D render of an ivory floor-length round tablecloth, a gold sequin round tablecloth and a white spandex highboy cover",
+    "alt": "Ivory floor-length round tablecloth, a gold sequin round tablecloth and a white spandex highboy cover",
     "setting": "classic",
     "caption": "Tablecloths, sequin overlays and spandex covers",
     "width": 1920,
@@ -2570,7 +2570,7 @@
   "hero-lounge": {
     "src": "/rentals/scenes/hero-lounge.webp",
     "category": "scenes",
-    "alt": "3D render of an event lounge vignette: ivory velvet sofa, matching armchair and gold glass coffee table",
+    "alt": "Event lounge vignette: ivory velvet sofa, matching armchair and gold glass coffee table",
     "setting": "classic",
     "caption": "Lounge furniture for cocktail hour",
     "width": 1920,
@@ -2580,7 +2580,7 @@
   "hero-parties": {
     "src": "/rentals/scenes/hero-parties.webp",
     "category": "scenes",
-    "alt": "3D render of party rentals: a red popcorn machine, a pink cotton candy cart, a neon sign and giant tumble tower blocks",
+    "alt": "Party rentals: a red popcorn machine, a pink cotton candy cart, a neon sign and giant tumble tower blocks",
     "setting": "classic",
     "caption": "Party and kids' rentals",
     "width": 1920,
@@ -2590,7 +2590,7 @@
   "hero-tables": {
     "src": "/rentals/scenes/hero-tables.webp",
     "category": "scenes",
-    "alt": "3D render of a 60-inch round table, a 6-foot banquet table and a cocktail highboy, the three most rented event tables",
+    "alt": "60-inch round table, a 6-foot banquet table and a cocktail highboy, the three most rented event tables",
     "setting": "classic",
     "caption": "Round, banquet and cocktail tables",
     "width": 1920,
@@ -2600,7 +2600,7 @@
   "kids-party": {
     "src": "/rentals/scenes/kids-party.webp",
     "category": "scenes",
-    "alt": "3D render of a toddler party with a neutral soft play set, a kids' table with child-size chairs and a cotton candy cart",
+    "alt": "Toddler party with a neutral soft play set, a kids' table with child-size chairs and a cotton candy cart",
     "setting": "classic",
     "caption": "Kids' party setup",
     "width": 1920,
@@ -2610,7 +2610,7 @@
   "sweetheart-stage": {
     "src": "/rentals/scenes/sweetheart-stage.webp",
     "category": "scenes",
-    "alt": "3D render of a sweetheart stage with two gold throne chairs, a gold sequin table and a rose flower wall, flanked by guest tables, for weddings, quinceaneras and sangeets",
+    "alt": "Sweetheart stage with two gold throne chairs, a gold sequin table and a rose flower wall, flanked by guest tables, for weddings, quinceaneras and sangeets",
     "setting": "classic",
     "caption": "Sweetheart stage with throne chairs",
     "width": 1920,
@@ -2620,7 +2620,7 @@
   "tent-reception-dusk": {
     "src": "/rentals/scenes/tent-reception-dusk.webp",
     "category": "scenes",
-    "alt": "3D render of a clear-top frame tent glowing at twilight with string lights, round tables and gold Chiavari chairs on a lawn",
+    "alt": "Clear-top frame tent glowing at twilight with string lights, round tables and gold Chiavari chairs on a lawn",
     "setting": "classic",
     "caption": "Clear-top tent reception at twilight",
     "width": 1920,
@@ -2630,7 +2630,7 @@
   "wedding-reception": {
     "src": "/rentals/scenes/wedding-reception.webp",
     "category": "scenes",
-    "alt": "3D render of a candlelit Chicago ballroom wedding reception with ivory floor-length linens, gold Chiavari chairs, gold chargers and blush rose centerpieces",
+    "alt": "Candlelit Chicago ballroom wedding reception with ivory floor-length linens, gold Chiavari chairs, gold chargers and blush rose centerpieces",
     "setting": "classic",
     "caption": "Ballroom wedding reception",
     "width": 1920,
@@ -2640,7 +2640,7 @@
   "winter-tent": {
     "src": "/rentals/scenes/winter-tent.webp",
     "category": "scenes",
-    "alt": "3D render of a winter-ready frame tent with cathedral-window sidewalls, patio heaters and a forced-air tent heater for cold-weather Chicago events",
+    "alt": "Winter-ready frame tent with cathedral-window sidewalls, patio heaters and a forced-air tent heater for cold-weather Chicago events",
     "setting": "classic",
     "caption": "Heated winter tent",
     "width": 1920,
@@ -2650,7 +2650,7 @@
   "banquet-6ft": {
     "src": "/rentals/tables/banquet-6ft.webp",
     "category": "tables",
-    "alt": "6-foot rectangular banquet table with folding legs, seats 6 guests or works as a buffet table, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "6-foot rectangular banquet table with folding legs, seats 6 guests or works as a buffet table, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "6 ft banquet table (seats 6)",
     "width": 1400,
@@ -2660,7 +2660,7 @@
   "banquet-6ft--angle": {
     "src": "/rentals/tables/banquet-6ft--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 6-foot rectangular banquet table with folding legs, seats 6 guests or works as a buffet table",
+    "alt": "6-foot rectangular banquet table with folding legs, seats 6 guests or works as a buffet table, another angle",
     "setting": "classic",
     "caption": "6 ft banquet table (seats 6) (side view)",
     "width": 1200,
@@ -2672,7 +2672,7 @@
   "banquet-8ft": {
     "src": "/rentals/tables/banquet-8ft.webp",
     "category": "tables",
-    "alt": "8-foot rectangular banquet table with folding legs, seats 8 to 10 guests for family-style dinners, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "8-foot rectangular banquet table with folding legs, seats 8 to 10 guests for family-style dinners, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "8 ft banquet table (seats 8-10)",
     "width": 1400,
@@ -2682,7 +2682,7 @@
   "banquet-8ft--angle": {
     "src": "/rentals/tables/banquet-8ft--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of an 8-foot rectangular banquet table with folding legs, seats 8 to 10 guests for family-style dinners",
+    "alt": "8-foot rectangular banquet table with folding legs, seats 8 to 10 guests for family-style dinners, another angle",
     "setting": "classic",
     "caption": "8 ft banquet table (seats 8-10) (side view)",
     "width": 1200,
@@ -2694,7 +2694,7 @@
   "cocktail-highboy": {
     "src": "/rentals/tables/cocktail-highboy.webp",
     "category": "tables",
-    "alt": "30-inch round cocktail highboy table, 42 inches tall, for standing cocktail hours, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "30-inch round cocktail highboy table, 42 inches tall, for standing cocktail hours, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "30\" cocktail highboy table (42\" tall)",
     "width": 1400,
@@ -2704,7 +2704,7 @@
   "cocktail-highboy--angle": {
     "src": "/rentals/tables/cocktail-highboy--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 30-inch round cocktail highboy table, 42 inches tall, for standing cocktail hours",
+    "alt": "30-inch round cocktail highboy table, 42 inches tall, for standing cocktail hours, another angle",
     "setting": "classic",
     "caption": "30\" cocktail highboy table (42\" tall) (side view)",
     "width": 1200,
@@ -2716,7 +2716,7 @@
   "cocktail-lowboy": {
     "src": "/rentals/tables/cocktail-lowboy.webp",
     "category": "tables",
-    "alt": "30-inch round cocktail lowboy table at seated height for lounges and small gatherings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "30-inch round cocktail lowboy table at seated height for lounges and small gatherings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "30\" cocktail lowboy table (30\" tall)",
     "width": 1400,
@@ -2726,7 +2726,7 @@
   "cocktail-lowboy--angle": {
     "src": "/rentals/tables/cocktail-lowboy--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 30-inch round cocktail lowboy table at seated height for lounges and small gatherings",
+    "alt": "30-inch round cocktail lowboy table at seated height for lounges and small gatherings, another angle",
     "setting": "classic",
     "caption": "30\" cocktail lowboy table (30\" tall) (side view)",
     "width": 1200,
@@ -2738,7 +2738,7 @@
   "farm-table": {
     "src": "/rentals/tables/farm-table.webp",
     "category": "tables",
-    "alt": "8-foot rustic wood farm table with plank top for barn weddings and family-style dinners near Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "8-foot rustic wood farm table with plank top for barn weddings and family-style dinners near Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "8 ft wood farm table",
     "width": 1400,
@@ -2748,7 +2748,7 @@
   "farm-table--angle": {
     "src": "/rentals/tables/farm-table--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of an 8-foot rustic wood farm table with plank top for barn weddings and family-style dinners near Chicago",
+    "alt": "8-foot rustic wood farm table with plank top for barn weddings and family-style dinners near Chicago, another angle",
     "setting": "classic",
     "caption": "8 ft wood farm table (side view)",
     "width": 1200,
@@ -2760,7 +2760,7 @@
   "kids-table": {
     "src": "/rentals/tables/kids-table.webp",
     "category": "tables",
-    "alt": "Kids' height 6-foot white table, 22 inches tall, for children's parties and kids' tables at weddings, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "Kids' height 6-foot white table, 22 inches tall, for children's parties and kids' tables at weddings, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Kids' 6 ft table (22\" tall)",
     "width": 1400,
@@ -2770,7 +2770,7 @@
   "kids-table--angle": {
     "src": "/rentals/tables/kids-table--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a kids' height 6-foot white table, 22 inches tall, for children's parties and kids' tables at weddings",
+    "alt": "Kids' height 6-foot white table, 22 inches tall, for children's parties and kids' tables at weddings, another angle",
     "setting": "classic",
     "caption": "Kids' 6 ft table (22\" tall) (side view)",
     "width": 1200,
@@ -2782,7 +2782,7 @@
   "round-48": {
     "src": "/rentals/tables/round-48.webp",
     "category": "tables",
-    "alt": "48-inch round banquet table with a wood top and folding steel legs that seats 4 to 6 guests, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "48-inch round banquet table with a wood top and folding steel legs that seats 4 to 6 guests, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "48\" round table (seats 4-6)",
     "width": 1400,
@@ -2792,7 +2792,7 @@
   "round-48--angle": {
     "src": "/rentals/tables/round-48--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 48-inch round banquet table with a wood top and folding steel legs that seats 4 to 6 guests",
+    "alt": "48-inch round banquet table with a wood top and folding steel legs that seats 4 to 6 guests, another angle",
     "setting": "classic",
     "caption": "48\" round table (seats 4-6) (side view)",
     "width": 1200,
@@ -2804,7 +2804,7 @@
   "round-60": {
     "src": "/rentals/tables/round-60.webp",
     "category": "tables",
-    "alt": "60-inch round banquet table, the most popular wedding reception table, seating 8 to 10 guests, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "60-inch round banquet table, the most popular wedding reception table, seating 8 to 10 guests, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "60\" round table (seats 8-10)",
     "width": 1400,
@@ -2814,7 +2814,7 @@
   "round-60--angle": {
     "src": "/rentals/tables/round-60--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 60-inch round banquet table, the most popular wedding reception table, seating 8 to 10 guests",
+    "alt": "60-inch round banquet table, the most popular wedding reception table, seating 8 to 10 guests, another angle",
     "setting": "classic",
     "caption": "60\" round table (seats 8-10) (side view)",
     "width": 1200,
@@ -2826,7 +2826,7 @@
   "round-72": {
     "src": "/rentals/tables/round-72.webp",
     "category": "tables",
-    "alt": "72-inch round banquet table that seats 10 to 12 guests for weddings and galas in Chicago, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "72-inch round banquet table that seats 10 to 12 guests for weddings and galas in Chicago, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "72\" round table (seats 10-12)",
     "width": 1400,
@@ -2836,7 +2836,7 @@
   "round-72--angle": {
     "src": "/rentals/tables/round-72--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 72-inch round banquet table that seats 10 to 12 guests for weddings and galas in Chicago",
+    "alt": "72-inch round banquet table that seats 10 to 12 guests for weddings and galas in Chicago, another angle",
     "setting": "classic",
     "caption": "72\" round table (seats 10-12) (side view)",
     "width": 1200,
@@ -2848,7 +2848,7 @@
   "sweetheart-table": {
     "src": "/rentals/tables/sweetheart-table.webp",
     "category": "tables",
-    "alt": "4-foot sweetheart table for the couple, dressed in gold sequin linen with ivory and blush roses and two gold Chiavari chairs, standing on a herringbone oak floor against a cream plaster wall (photorealistic visualization)",
+    "alt": "4-foot sweetheart table for the couple, dressed in gold sequin linen with ivory and blush roses and two gold Chiavari chairs, standing on a herringbone oak floor against a cream plaster wall",
     "setting": "room",
     "caption": "Sweetheart table with gold sequin linen",
     "width": 1400,
@@ -2858,7 +2858,7 @@
   "sweetheart-table--angle": {
     "src": "/rentals/tables/sweetheart-table--angle.webp",
     "category": "tables",
-    "alt": "Another angle: 3D render of a 4-foot sweetheart table for the couple, dressed in gold sequin linen with ivory and blush roses and two gold Chiavari chairs",
+    "alt": "4-foot sweetheart table for the couple, dressed in gold sequin linen with ivory and blush roses and two gold Chiavari chairs, another angle",
     "setting": "classic",
     "caption": "Sweetheart table with gold sequin linen (side view)",
     "width": 1200,
@@ -2870,7 +2870,7 @@
   "bread-plate": {
     "src": "/rentals/tableware/bread-plate.webp",
     "category": "tableware",
-    "alt": "6-inch white china bread and butter plate, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "6-inch white china bread and butter plate, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "White china bread plate",
     "width": 1400,
@@ -2880,7 +2880,7 @@
   "bread-plate--angle": {
     "src": "/rentals/tableware/bread-plate--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a 6-inch white china bread and butter plate",
+    "alt": "6-inch white china bread and butter plate, another angle",
     "setting": "classic",
     "caption": "White china bread plate (side view)",
     "width": 1200,
@@ -2892,7 +2892,7 @@
   "champagne-flute": {
     "src": "/rentals/tableware/champagne-flute.webp",
     "category": "tableware",
-    "alt": "Clear crystal champagne flute for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal champagne flute for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Champagne flute",
     "width": 1400,
@@ -2902,7 +2902,7 @@
   "charger-plate": {
     "src": "/rentals/tableware/charger-plate.webp",
     "category": "tableware",
-    "alt": "13-inch gold beaded charger plate for wedding place settings, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "13-inch gold beaded charger plate for wedding place settings, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Gold beaded charger plate",
     "width": 1400,
@@ -2912,7 +2912,7 @@
   "charger-plate--angle": {
     "src": "/rentals/tableware/charger-plate--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a 13-inch gold beaded charger plate for wedding place settings",
+    "alt": "13-inch gold beaded charger plate for wedding place settings, another angle",
     "setting": "classic",
     "caption": "Gold beaded charger plate (side view)",
     "width": 1200,
@@ -2924,7 +2924,7 @@
   "coffee-cup-saucer": {
     "src": "/rentals/tableware/coffee-cup-saucer.webp",
     "category": "tableware",
-    "alt": "White china coffee cup and saucer for dessert and coffee service, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "White china coffee cup and saucer for dessert and coffee service, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "White coffee cup and saucer",
     "width": 1400,
@@ -2934,7 +2934,7 @@
   "coffee-cup-saucer--angle": {
     "src": "/rentals/tableware/coffee-cup-saucer--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a white china coffee cup and saucer for dessert and coffee service",
+    "alt": "White china coffee cup and saucer for dessert and coffee service, another angle",
     "setting": "classic",
     "caption": "White coffee cup and saucer (side view)",
     "width": 1200,
@@ -2946,7 +2946,7 @@
   "dinner-fork": {
     "src": "/rentals/tableware/dinner-fork.webp",
     "category": "tableware",
-    "alt": "Polished stainless steel dinner fork for event place settings, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Polished stainless steel dinner fork for event place settings, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Stainless dinner fork",
     "width": 1400,
@@ -2956,7 +2956,7 @@
   "dinner-fork--angle": {
     "src": "/rentals/tableware/dinner-fork--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a polished stainless steel dinner fork for event place settings",
+    "alt": "Polished stainless steel dinner fork for event place settings, another angle",
     "setting": "classic",
     "caption": "Stainless dinner fork (side view)",
     "width": 1200,
@@ -2968,7 +2968,7 @@
   "dinner-knife": {
     "src": "/rentals/tableware/dinner-knife.webp",
     "category": "tableware",
-    "alt": "Polished stainless steel dinner knife for event place settings, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Polished stainless steel dinner knife for event place settings, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Stainless dinner knife",
     "width": 1400,
@@ -2978,7 +2978,7 @@
   "dinner-knife--angle": {
     "src": "/rentals/tableware/dinner-knife--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a polished stainless steel dinner knife for event place settings",
+    "alt": "Polished stainless steel dinner knife for event place settings, another angle",
     "setting": "classic",
     "caption": "Stainless dinner knife (side view)",
     "width": 1200,
@@ -2990,7 +2990,7 @@
   "dinner-plate": {
     "src": "/rentals/tableware/dinner-plate.webp",
     "category": "tableware",
-    "alt": "10.5-inch white china dinner plate for weddings and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "10.5-inch white china dinner plate for weddings and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "White china dinner plate",
     "width": 1400,
@@ -3000,7 +3000,7 @@
   "dinner-plate--angle": {
     "src": "/rentals/tableware/dinner-plate--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a 10.5-inch white china dinner plate for weddings and catered events",
+    "alt": "10.5-inch white china dinner plate for weddings and catered events, another angle",
     "setting": "classic",
     "caption": "White china dinner plate (side view)",
     "width": 1200,
@@ -3012,7 +3012,7 @@
   "gold-flatware": {
     "src": "/rentals/tableware/gold-flatware.webp",
     "category": "tableware",
-    "alt": "Gold flatware set with salad fork, dinner fork, knife and teaspoon for glam wedding tables, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Gold flatware set with salad fork, dinner fork, knife and teaspoon for glam wedding tables, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Gold flatware set",
     "width": 1400,
@@ -3022,7 +3022,7 @@
   "gold-flatware--angle": {
     "src": "/rentals/tableware/gold-flatware--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a gold flatware set with salad fork, dinner fork, knife and teaspoon for glam wedding tables",
+    "alt": "Gold flatware set with salad fork, dinner fork, knife and teaspoon for glam wedding tables, another angle",
     "setting": "classic",
     "caption": "Gold flatware set (side view)",
     "width": 1200,
@@ -3034,7 +3034,7 @@
   "highball-glass": {
     "src": "/rentals/tableware/highball-glass.webp",
     "category": "tableware",
-    "alt": "Clear crystal highball glass for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal highball glass for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Highball glass",
     "width": 1400,
@@ -3044,7 +3044,7 @@
   "highball-glass--angle": {
     "src": "/rentals/tableware/highball-glass--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a clear crystal highball glass for weddings, bars and catered events",
+    "alt": "Clear crystal highball glass for weddings, bars and catered events, another angle",
     "setting": "classic",
     "caption": "Highball glass (side view)",
     "width": 1200,
@@ -3056,7 +3056,7 @@
   "pilsner-glass": {
     "src": "/rentals/tableware/pilsner-glass.webp",
     "category": "tableware",
-    "alt": "Clear crystal pilsner beer glass for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal pilsner beer glass for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Pilsner beer glass",
     "width": 1400,
@@ -3066,7 +3066,7 @@
   "rocks-glass": {
     "src": "/rentals/tableware/rocks-glass.webp",
     "category": "tableware",
-    "alt": "Clear crystal rocks glass for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal rocks glass for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Rocks glass",
     "width": 1400,
@@ -3076,7 +3076,7 @@
   "rocks-glass--angle": {
     "src": "/rentals/tableware/rocks-glass--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a clear crystal rocks glass for weddings, bars and catered events",
+    "alt": "Clear crystal rocks glass for weddings, bars and catered events, another angle",
     "setting": "classic",
     "caption": "Rocks glass (side view)",
     "width": 1200,
@@ -3088,7 +3088,7 @@
   "salad-fork": {
     "src": "/rentals/tableware/salad-fork.webp",
     "category": "tableware",
-    "alt": "Polished stainless steel salad fork for event place settings, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Polished stainless steel salad fork for event place settings, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Stainless salad fork",
     "width": 1400,
@@ -3098,7 +3098,7 @@
   "salad-fork--angle": {
     "src": "/rentals/tableware/salad-fork--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a polished stainless steel salad fork for event place settings",
+    "alt": "Polished stainless steel salad fork for event place settings, another angle",
     "setting": "classic",
     "caption": "Stainless salad fork (side view)",
     "width": 1200,
@@ -3110,7 +3110,7 @@
   "salad-plate": {
     "src": "/rentals/tableware/salad-plate.webp",
     "category": "tableware",
-    "alt": "8-inch white china salad plate, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "8-inch white china salad plate, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "White china salad plate",
     "width": 1400,
@@ -3120,7 +3120,7 @@
   "salad-plate--angle": {
     "src": "/rentals/tableware/salad-plate--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of an 8-inch white china salad plate",
+    "alt": "8-inch white china salad plate, another angle",
     "setting": "classic",
     "caption": "White china salad plate (side view)",
     "width": 1200,
@@ -3132,7 +3132,7 @@
   "soup-bowl": {
     "src": "/rentals/tableware/soup-bowl.webp",
     "category": "tableware",
-    "alt": "White china soup bowl for plated dinners, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "White china soup bowl for plated dinners, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "White china soup bowl",
     "width": 1400,
@@ -3142,7 +3142,7 @@
   "soup-bowl--angle": {
     "src": "/rentals/tableware/soup-bowl--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a white china soup bowl for plated dinners",
+    "alt": "White china soup bowl for plated dinners, another angle",
     "setting": "classic",
     "caption": "White china soup bowl (side view)",
     "width": 1200,
@@ -3154,7 +3154,7 @@
   "teaspoon": {
     "src": "/rentals/tableware/teaspoon.webp",
     "category": "tableware",
-    "alt": "Polished stainless steel teaspoon for event place settings, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Polished stainless steel teaspoon for event place settings, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Stainless teaspoon",
     "width": 1400,
@@ -3164,7 +3164,7 @@
   "teaspoon--angle": {
     "src": "/rentals/tableware/teaspoon--angle.webp",
     "category": "tableware",
-    "alt": "Another angle: 3D render of a polished stainless steel teaspoon for event place settings",
+    "alt": "Polished stainless steel teaspoon for event place settings, another angle",
     "setting": "classic",
     "caption": "Stainless teaspoon (side view)",
     "width": 1200,
@@ -3176,7 +3176,7 @@
   "water-goblet": {
     "src": "/rentals/tableware/water-goblet.webp",
     "category": "tableware",
-    "alt": "Clear crystal water goblet for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal water goblet for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Water goblet",
     "width": 1400,
@@ -3186,7 +3186,7 @@
   "wine-glass": {
     "src": "/rentals/tableware/wine-glass.webp",
     "category": "tableware",
-    "alt": "Clear crystal wine glass for weddings, bars and catered events, on a natural flax linen tablecloth (photorealistic visualization)",
+    "alt": "Clear crystal wine glass for weddings, bars and catered events, on a natural flax linen tablecloth",
     "setting": "table",
     "caption": "Wine glass",
     "width": 1400,
@@ -3196,7 +3196,7 @@
   "canopy-10x10": {
     "src": "/rentals/tents/canopy-10x10.webp",
     "category": "tents",
-    "alt": "White 10 by 10 foot pop-up canopy tent on a lawn for backyard parties, vendor booths and small gatherings, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White 10 by 10 foot pop-up canopy tent on a lawn for backyard parties, vendor booths and small gatherings, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "10' x 10' pop-up canopy",
     "width": 1400,
@@ -3206,7 +3206,7 @@
   "canopy-10x10--angle": {
     "src": "/rentals/tents/canopy-10x10--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a white 10 by 10 foot pop-up canopy tent on a lawn for backyard parties, vendor booths and small gatherings",
+    "alt": "White 10 by 10 foot pop-up canopy tent on a lawn for backyard parties, vendor booths and small gatherings, another angle",
     "setting": "classic",
     "caption": "10' x 10' pop-up canopy (side view)",
     "width": 1200,
@@ -3218,7 +3218,7 @@
   "clear-top-tent": {
     "src": "/rentals/tents/clear-top-tent.webp",
     "category": "tents",
-    "alt": "20 by 40 foot clear-top frame tent with bistro string lights and dressed round tables at twilight, on a park lawn at sunset (photorealistic visualization)",
+    "alt": "20 by 40 foot clear-top frame tent with bistro string lights and dressed round tables at twilight, on a park lawn at sunset",
     "setting": "park-dusk",
     "caption": "Clear-top tent at twilight",
     "width": 1400,
@@ -3228,7 +3228,7 @@
   "clear-top-tent--angle": {
     "src": "/rentals/tents/clear-top-tent--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a 20 by 40 foot clear-top frame tent with bistro string lights and dressed round tables at twilight",
+    "alt": "20 by 40 foot clear-top frame tent with bistro string lights and dressed round tables at twilight, another angle",
     "setting": "classic",
     "caption": "Clear-top tent at twilight (side view)",
     "width": 1200,
@@ -3240,7 +3240,7 @@
   "frame-tent-20x20": {
     "src": "/rentals/tents/frame-tent-20x20.webp",
     "category": "tents",
-    "alt": "White 20 by 20 foot frame tent on a lawn with round tables and gold Chiavari chairs, seating about 40 guests, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White 20 by 20 foot frame tent on a lawn with round tables and gold Chiavari chairs, seating about 40 guests, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "20' x 20' frame tent (seats ~40)",
     "width": 1400,
@@ -3250,7 +3250,7 @@
   "frame-tent-20x20--angle": {
     "src": "/rentals/tents/frame-tent-20x20--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a white 20 by 20 foot frame tent on a lawn with round tables and gold Chiavari chairs, seating about 40 guests",
+    "alt": "White 20 by 20 foot frame tent on a lawn with round tables and gold Chiavari chairs, seating about 40 guests, another angle",
     "setting": "classic",
     "caption": "20' x 20' frame tent (seats ~40) (side view)",
     "width": 1200,
@@ -3262,7 +3262,7 @@
   "frame-tent-20x40": {
     "src": "/rentals/tents/frame-tent-20x40.webp",
     "category": "tents",
-    "alt": "White 20 by 40 foot frame tent on a lawn set with round tables and gold Chiavari chairs, seating about 80 guests, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White 20 by 40 foot frame tent on a lawn set with round tables and gold Chiavari chairs, seating about 80 guests, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "20' x 40' frame tent (seats ~80)",
     "width": 1400,
@@ -3272,7 +3272,7 @@
   "frame-tent-20x40--angle": {
     "src": "/rentals/tents/frame-tent-20x40--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a white 20 by 40 foot frame tent on a lawn set with round tables and gold Chiavari chairs, seating about 80 guests",
+    "alt": "White 20 by 40 foot frame tent on a lawn set with round tables and gold Chiavari chairs, seating about 80 guests, another angle",
     "setting": "classic",
     "caption": "20' x 40' frame tent (seats ~80) (side view)",
     "width": 1200,
@@ -3284,7 +3284,7 @@
   "frame-tent-30x60": {
     "src": "/rentals/tents/frame-tent-30x60.webp",
     "category": "tents",
-    "alt": "White 30 by 60 foot frame tent on a lawn for weddings of about 180 guests, no center poles, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White 30 by 60 foot frame tent on a lawn for weddings of about 180 guests, no center poles, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "30' x 60' frame tent (seats ~180)",
     "width": 1400,
@@ -3294,7 +3294,7 @@
   "frame-tent-30x60--angle": {
     "src": "/rentals/tents/frame-tent-30x60--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a white 30 by 60 foot frame tent on a lawn for weddings of about 180 guests, no center poles",
+    "alt": "White 30 by 60 foot frame tent on a lawn for weddings of about 180 guests, no center poles, another angle",
     "setting": "classic",
     "caption": "30' x 60' frame tent (seats ~180) (side view)",
     "width": 1200,
@@ -3306,7 +3306,7 @@
   "pole-tent-40x60": {
     "src": "/rentals/tents/pole-tent-40x60.webp",
     "category": "tents",
-    "alt": "White 40 by 60 foot high-peak pole tent with guy ropes on a lawn, seating about 240 guests for a backyard wedding, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "White 40 by 60 foot high-peak pole tent with guy ropes on a lawn, seating about 240 guests for a backyard wedding, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "40' x 60' pole tent (seats ~240)",
     "width": 1400,
@@ -3316,7 +3316,7 @@
   "pole-tent-40x60--angle": {
     "src": "/rentals/tents/pole-tent-40x60--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a white 40 by 60 foot high-peak pole tent with guy ropes on a lawn, seating about 240 guests for a backyard wedding",
+    "alt": "White 40 by 60 foot high-peak pole tent with guy ropes on a lawn, seating about 240 guests for a backyard wedding, another angle",
     "setting": "classic",
     "caption": "40' x 60' pole tent (seats ~240) (side view)",
     "width": 1200,
@@ -3328,7 +3328,7 @@
   "sailcloth-tent": {
     "src": "/rentals/tents/sailcloth-tent.webp",
     "category": "tents",
-    "alt": "Glowing sailcloth tent with tall wooden poles and string lights at dusk, a luxury wedding tent near Chicago, on a park lawn at sunset (photorealistic visualization)",
+    "alt": "Glowing sailcloth tent with tall wooden poles and string lights at dusk, a luxury wedding tent near Chicago, on a park lawn at sunset",
     "setting": "park-dusk",
     "caption": "Sailcloth tent at dusk",
     "width": 1400,
@@ -3338,7 +3338,7 @@
   "sailcloth-tent--angle": {
     "src": "/rentals/tents/sailcloth-tent--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a glowing sailcloth tent with tall wooden poles and string lights at dusk, a luxury wedding tent near Chicago",
+    "alt": "Glowing sailcloth tent with tall wooden poles and string lights at dusk, a luxury wedding tent near Chicago, another angle",
     "setting": "classic",
     "caption": "Sailcloth tent at dusk (side view)",
     "width": 1200,
@@ -3350,7 +3350,7 @@
   "tent-sidewall": {
     "src": "/rentals/tents/tent-sidewall.webp",
     "category": "tents",
-    "alt": "20 by 20 foot frame tent with white cathedral-window sidewalls on three sides for wind and cold-weather protection, on a park lawn with trees on a sunny day (photorealistic visualization)",
+    "alt": "20 by 20 foot frame tent with white cathedral-window sidewalls on three sides for wind and cold-weather protection, on a park lawn with trees on a sunny day",
     "setting": "park",
     "caption": "Tent sidewalls with cathedral windows",
     "width": 1400,
@@ -3360,7 +3360,7 @@
   "tent-sidewall--angle": {
     "src": "/rentals/tents/tent-sidewall--angle.webp",
     "category": "tents",
-    "alt": "Another angle: 3D render of a 20 by 20 foot frame tent with white cathedral-window sidewalls on three sides for wind and cold-weather protection",
+    "alt": "20 by 20 foot frame tent with white cathedral-window sidewalls on three sides for wind and cold-weather protection, another angle",
     "setting": "classic",
     "caption": "Tent sidewalls with cathedral windows (side view)",
     "width": 1200,
