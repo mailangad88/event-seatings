@@ -11,7 +11,8 @@ import { getLiveVisibleCatalogItems } from "@/lib/catalog-live";
 import { events, getEventPreset, getLook, looks } from "@/data/quote-presets";
 import { imagesFor, rentalImage } from "@/data/rental-images";
 import { isPhotoFirst, photosForItem } from "@/data/stock-photos";
-import { toPublicItem } from "@/lib/catalog-types";
+import { toPublicItem, usd } from "@/lib/catalog-types";
+import { ORDER_MINIMUM } from "@/lib/fees";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { readyPackages } from "@/lib/packages";
@@ -35,7 +36,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Who delivers and sets up the rentals?",
-    a: `We handle everything for events across ${site.market} and the suburbs, so you deal with one team for chairs, tables, linens and the rest of your list.`,
+    a: `We coordinate delivery and setup through our vetted rental partners across ${site.market} and the suburbs, so you deal with one team for chairs, tables, linens and the rest of your list.`,
   },
   {
     q: "How fast will I hear back?",
@@ -44,6 +45,10 @@ const faqs: Faq[] = [
   {
     q: "What if I don't see an item I need?",
     a: "Add it to the notes. We source most event rentals, from tents and dance floors to specialty linens and lounge furniture.",
+  },
+  {
+    q: "Is there a minimum order?",
+    a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. That doesn't stop you from sending a smaller request: tell us what you need and we'll tell you what's possible for your order and address.`,
   },
   {
     q: "How many chairs and tables do I need?",

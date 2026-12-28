@@ -3,6 +3,8 @@ import Link from "@/components/Link";
 import { CallCta } from "@/components/CallCta";
 import { ProcessFlow } from "@/components/ProcessFlow";
 import { Figure, FaqList, Icon, JsonLd, PageHero, Section, type Faq } from "@/components/ui";
+import { usd } from "@/lib/catalog-types";
+import { ORDER_MINIMUM } from "@/lib/fees";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
@@ -23,7 +25,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
     faqs: [
       {
         q: `What is ${site.name}?`,
-        a: `${site.name} is a Chicago-area event rental company. You choose chairs, tables, linens, dinnerware, glassware, tents, lighting and decor in one place, get one itemized quote, and we handle delivery, setup and pickup.`,
+        a: `${site.name} is a Chicago-area event rental company. You choose chairs, tables, linens, dinnerware, glassware, tents, lighting and decor in one place, get one itemized quote, and we coordinate delivery, setup and pickup through our vetted Chicago-area rental partners.`,
       },
       {
         q: "Do I deal with several rental companies?",
@@ -57,7 +59,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Are there minimum orders?",
-        a: "No. There's no minimum order with us. Order exactly what you need, and delivery is priced for your order size and address.",
+        a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. We still take smaller requests: send your list and we'll tell you what's possible for your order and address.`,
       },
       {
         q: "Should I get a few quotes before deciding?",

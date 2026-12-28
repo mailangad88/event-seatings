@@ -472,10 +472,10 @@ export const buyerPages: BuyerPage[] = [
       { q: "Can I buy a few chairs and rent the rest?", a: "Yes. Some venues and churches buy enough chairs for their everyday seating and rent extras only for larger events, which keeps storage small while still covering peak attendance." },
       { q: "Does the break-even change by chair style?", a: "Yes. Basic folding chairs are cheap to buy and rent, so they break even sooner. Specialty chairs cost much more to buy, so even frequent hosts often keep renting those and only buy the plain chairs they use every time." },
     ],
-    cta: { title: "Price chairs for your date", text: "See current rental prices for every chair style in Chicago." },
+    cta: { title: "Price chairs for your date", text: "Build your list and get your exact price in a free quote." },
     related: [
       { href: "/rentals/chairs", label: "Chair rentals" },
-      { href: "/chair-rental-cost", label: "Chair rental cost guides" },
+      { href: "/quote", label: "Get a free quote" },
       { href: "/tools/rental-calculator", label: "Rental quantity calculator" },
     ],
   },

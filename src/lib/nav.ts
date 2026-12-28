@@ -119,7 +119,7 @@ export const menus: Menu[] = [
         ],
       },
     ],
-    promo: { title: "Not sure where to start?", cta: "Book a free call", href: "/book", scene: "farm-table-dinner" },
+    promo: { title: "Not sure where to start?", cta: "Get a free quote", href: "/quote", scene: "farm-table-dinner" },
   },
   {
     id: "ideas",
@@ -141,7 +141,9 @@ export const menus: Menu[] = [
         title: "Guides",
         links: [
           { href: "/blog", label: "Planning guides", blurb: "Step-by-step help by topic", icon: "book" },
-          { href: "/chair-rental-cost", label: "What rentals cost", blurb: "Chicago prices, explained", icon: "wallet" },
+          ...(priceComparisonPagesEnabled()
+            ? [{ href: "/chair-rental-cost", label: "What rentals cost", blurb: "Chicago prices, explained", icon: "wallet" as const }]
+            : []),
           { href: "/downloads", label: "Free checklists", blurb: "Printable planning kits", icon: "download" },
           { href: "/faq", label: "FAQ", blurb: "Booking, delivery and payment", icon: "help" },
         ],
@@ -174,7 +176,7 @@ export const menus: Menu[] = [
         ],
       },
     ],
-    promo: { title: "Questions? Talk to us", cta: "Book a free call", href: "/book", scene: "cocktail-hour" },
+    promo: { title: "Questions? Talk to us", cta: "Contact us", href: "/book", scene: "cocktail-hour" },
   },
 ];
 
