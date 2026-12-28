@@ -7,11 +7,11 @@ import { defaultVisualRisk, type VisualRisk } from "./visual-risk";
 export type LiveCatalogItem = CatalogItem & {
   hidden?: boolean;
   /** 'vendor_actual' once admin has attached a real partner photo; defaults to 'representative'. */
-  imageType: "representative" | "vendor_actual";
-  visualRisk: VisualRisk;
+  imageType?: "representative" | "vendor_actual";
+  visualRisk?: VisualRisk;
   /** Real partner photos admin can attach to a customer's quote. Never show the URL/file name itself
    * to a customer — only render the image — so a partner's identity isn't exposed. */
-  vendorPhotoUrls: string[];
+  vendorPhotoUrls?: string[];
 };
 
 function categoryIdFor(name: string) {
