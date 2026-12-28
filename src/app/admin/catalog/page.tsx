@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/Link";
 import { AdminHeader, Empty, Table, Tile } from "@/components/admin/AdminUi";
+import { categories as allCategories } from "@/data/catalog-products";
 import { vendors } from "@/data/vendors";
 import { getLiveCatalogItems, type LiveCatalogItem } from "@/lib/catalog-live";
 import { getOverride } from "@/lib/catalog-overrides";
@@ -37,6 +38,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
       (!category || i.category === category),
   );
   const hiddenCount = items.filter((i) => i.hidden).length;
+  const hiddenCategories = allCategories.filter((c) => c.active === false);
 
   const href = (p: Record<string, string>) => {
     const u = new URLSearchParams({ tab, ...(q && { q }), ...(category && { category }), ...p });
@@ -66,6 +68,15 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
         <Tile tone="amber" label="Hidden from the website" value={hiddenCount.toLocaleString()} />
         <Tile tone="gold" label="Current markup" value={`${Math.round(MARKUP * 100)}%`} note="Applies to every item" />
       </div>
+
+      {hiddenCategories.length > 0 && (
+        <p className="card mt-4 border-wine/30 p-4 text-sm text-muted">
+          <strong className="font-medium text-ink">{hiddenCategories.length} categories are off for launch:</strong>{" "}
+          {hiddenCategories.map((c) => c.name).join(", ")}. Nothing in them is deleted &mdash; flip <code>active</code> back
+          to <code>true</code> for a category in <code>src/data/catalog-products.ts</code> and redeploy to turn it back
+          on.
+        </p>
+      )}
 
       <nav aria-label="Catalog tab" className="mt-8 flex flex-wrap gap-2">
         <Link href={href({ tab: "products", edit: "" })} className={tab === "products" ? "chip-active" : "chip"}>Products</Link>
@@ -124,6 +135,34 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
               <label><span className="label">Photo URL</span><input name="image" defaultValue={editing.image} className="field w-full" /></label>
               <label className="flex items-center gap-2 text-sm font-medium">
                 <input type="checkbox" name="show_on_site" defaultChecked={!editing.hidden} /> Show on the website
+              </label>
+              <label>
+                <span className="label">Photo type</span>
+                <select name="image_type" defaultValue={editing.imageType ?? "representative"} className="field w-full">
+                  <option value="representative">Representative (shows the &quot;Representative image&quot; note)</option>
+                  <option value="vendor_actual">Real partner photo (no disclaimer shown)</option>
+                </select>
+              </label>
+              <label>
+                <span className="label">Visual risk</span>
+                <select name="visual_risk" defaultValue={editing.visualRisk ?? ""} className="field w-full">
+                  <option value="">Use the category default</option>
+                  <option value="low">Low &mdash; standard piece, little variation</option>
+                  <option value="medium">Medium &mdash; some variation by vendor</option>
+                  <option value="high">High &mdash; one-of-a-kind decor, shows &quot;Style inspiration&quot;</option>
+                </select>
+              </label>
+              <label>
+                <span className="label">Real partner photos (one URL per line)</span>
+                <textarea
+                  name="vendor_photo_urls"
+                  defaultValue={(editing.vendorPhotoUrls ?? []).join("\n")}
+                  placeholder="Paste photo links the partner sent you"
+                  className="field min-h-20 w-full"
+                />
+                <span className="mt-1 block text-xs text-muted">
+                  Never shown to the customer as text or a link &mdash; only the image itself can be attached to a quote.
+                </span>
               </label>
               <div className="flex flex-wrap gap-2">
                 <button type="submit" className="btn-primary btn-sm">Save</button>

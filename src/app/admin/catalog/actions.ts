@@ -32,6 +32,19 @@ const slugify = (s: string) =>
 // Products tab: name, category, description, photo URL, and whether it shows on the website. Never
 // touches price — that's the Prices tab's `saveVendorPrice`, kept separate so a product edit can
 // never accidentally change what a customer is charged.
+const imageType = (v: FormDataEntryValue | null) => (v === "vendor_actual" ? "vendor_actual" : v === "representative" ? "representative" : undefined);
+const visualRisk = (v: FormDataEntryValue | null) => (v === "low" || v === "medium" || v === "high" ? v : undefined);
+// One URL per line, pasted from wherever the partner sent their photos. We never show this raw list
+// (or any part of a URL) to a customer — only the image itself renders in a quote.
+const urlList = (v: FormDataEntryValue | null) =>
+  typeof v === "string"
+    ? v
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 20)
+    : undefined;
+
 export async function saveProduct(formData: FormData) {
   await requireAdmin();
   const id = text(formData.get("id"), 80);
@@ -42,6 +55,9 @@ export async function saveProduct(formData: FormData) {
     description: text(formData.get("description"), 2000) || undefined,
     image: text(formData.get("image"), 500) || undefined,
     showOnSite: formData.get("show_on_site") === "on",
+    imageType: imageType(formData.get("image_type")),
+    visualRisk: visualRisk(formData.get("visual_risk")),
+    vendorPhotoUrls: urlList(formData.get("vendor_photo_urls")),
   });
   revalidateCatalog();
 }
