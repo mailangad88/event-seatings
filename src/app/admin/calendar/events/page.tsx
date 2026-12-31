@@ -3,6 +3,7 @@ import Link from "@/components/Link";
 import { Icon } from "@/components/ui/Icon";
 import { AdminHeader, Empty } from "@/components/admin/AdminUi";
 import { chicagoDay, eventLine, prettyDay } from "@/lib/admin-view";
+import { calendarTone as tone, eventsByDay, isDay, monthDates } from "@/lib/calendar-events";
 import { listLeads, type Lead } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -12,18 +13,11 @@ type View = "year" | "month" | "week" | "day";
 const views: View[] = ["year", "month", "week", "day"];
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const pad = (n: number) => String(n).padStart(2, "0");
-const isDay = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const monthOf = (day: string) => day.slice(0, 7);
 const yearOf = (day: string) => day.slice(0, 4);
 const startOfWeek = (day: string) => addDays(day, -new Date(`${day}T12:00:00Z`).getUTCDay());
 
-function monthDates(month: string) {
-  const [y, m] = month.split("-").map(Number);
-  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  return { first, dates: Array.from({ length: days }, (_, i) => `${month}-${pad(i + 1)}`) };
-}
 const prevMonth = (month: string) => {
   const [y, m] = month.split("-").map(Number);
   return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
@@ -34,12 +28,6 @@ const nextMonth = (month: string) => {
 };
 const monthTitle = (month: string) => new Date(`${month}-15T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const monthShort = (month: string) => new Date(`${month}-15T12:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-
-// Booked = purple (our primary accent, upcoming). Completed = sage green with a checkmark, done.
-const tone = (status?: string) =>
-  status === "completed"
-    ? { dot: "bg-green", ring: "ring-green/40", badge: "badge-green", label: "Completed", icon: "check" as const }
-    : { dot: "bg-wine", ring: "ring-wine/40", badge: "badge-wine", label: "Booked", icon: undefined };
 
 function Legend() {
   return (
@@ -105,10 +93,8 @@ export default async function EventsCalendarPage(props: PageProps<"/admin/calend
   const date = isDay(sp.date) ? sp.date : today;
 
   const leads = (await listLeads()).filter((l) => l.kind !== "partner" && !l.archived_at);
-  const events = leads.filter((l) => (l.status === "booked" || l.status === "completed") && isDay(l.event_date));
   const noDate = leads.filter((l) => l.status === "booked" && !isDay(l.event_date));
-  const byDay = new Map<string, Lead[]>();
-  for (const l of events) byDay.set(l.event_date!, [...(byDay.get(l.event_date!) ?? []), l]);
+  const byDay = eventsByDay(leads);
 
   const href = (v: View, d: string) => `/admin/calendar/events?view=${v}&date=${d}`;
 
