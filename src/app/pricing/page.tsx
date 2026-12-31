@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { CallCta } from "@/components/CallCta";
 import { Callout, FaqList, Figure, Icon, JsonLd, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
 import { DEPOSIT_LABEL, PAYMENT_SCHEDULE, usd } from "@/lib/catalog-types";
-import { DAMAGE_WAIVER, ORDER_MINIMUM } from "@/lib/fees";
+import { DAMAGE_WAIVER } from "@/lib/fees";
 import { readyPackages } from "@/lib/packages";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
@@ -81,7 +81,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a minimum order?",
-    a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. We still take smaller requests: send your list and we'll tell you what's possible for your order and address.`,
+    a: `There's no minimum order. Send your list and we'll tell you what's possible for your order and address.`,
   },
   {
     q: "Do I need to call around and compare prices?",

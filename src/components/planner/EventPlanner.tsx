@@ -6,8 +6,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { attributionFields } from "@/lib/attribution";
 import { trackLead } from "@/lib/analytics";
 import { bookingUrl } from "@/lib/booking";
-import { sortCategories, usd } from "@/lib/catalog-types";
-import { ORDER_MINIMUM } from "@/lib/fees";
+import { sortCategories } from "@/lib/catalog-types";
 import {
   assessment,
   essentialGroups,
@@ -881,7 +880,7 @@ export function EventPlanner({
                 </ul>
                 <p className="mt-3 text-xs text-muted">
                   Your list ({rows.length} items) goes to our team as a quote request. No payment, no commitment; we&apos;ll send your price within one business day.
-                  Our delivery partners set a {usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery, but send your list either way and we&apos;ll tell you what&apos;s possible.
+                  There&apos;s no order minimum, so send your list either way and we&apos;ll tell you what&apos;s possible.
                 </p>
                 {firstBookingOfferEnabled() && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gold">

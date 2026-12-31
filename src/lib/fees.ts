@@ -21,10 +21,6 @@ export const SETUP_SHARE = 0.15;
 export const SETUP_MIN = 75;
 export const DELIVERY_MINIMUM_ORDER = 150;
 
-// Smallest order size we can usually arrange delivery for (Angad, Dec 28 2026). This is a note shown
-// in the quote flow and FAQ, not a hard stop: it doesn't block anyone from sending a smaller request,
-// so change this one number if the minimum ever moves.
-export const ORDER_MINIMUM = 750;
 export const CHAIR_SETUP_PER_CHAIR = 1.8;
 export const CHAIR_TEARDOWN_PER_CHAIR = 0.9;
 

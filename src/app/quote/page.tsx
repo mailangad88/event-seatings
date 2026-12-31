@@ -11,8 +11,7 @@ import { getLiveVisibleCatalogItems } from "@/lib/catalog-live";
 import { events, getEventPreset, getLook, looks } from "@/data/quote-presets";
 import { imagesFor, rentalImage } from "@/data/rental-images";
 import { isPhotoFirst, photosForItem } from "@/data/stock-photos";
-import { toPublicItem, usd } from "@/lib/catalog-types";
-import { ORDER_MINIMUM } from "@/lib/fees";
+import { toPublicItem } from "@/lib/catalog-types";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { readyPackages } from "@/lib/packages";
@@ -48,7 +47,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a minimum order?",
-    a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. That doesn't stop you from sending a smaller request: tell us what you need and we'll tell you what's possible for your order and address.`,
+    a: `There's no minimum order. Tell us what you need and we'll tell you what's possible for your order and address.`,
   },
   {
     q: "How many chairs and tables do I need?",
