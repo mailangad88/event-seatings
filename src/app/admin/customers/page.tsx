@@ -60,9 +60,15 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
       />
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <Tile tone="blue" label="Active customers" value={active.length.toLocaleString()} />
+        <Tile tone="blue" label="Active customers" value={active.length.toLocaleString()} href={showArchived ? href({ archived: "" }) : undefined} />
         <Tile tone="gold" label="Events coming up" value={upcoming} />
-        <Tile tone="amber" label="Archived" value={archived.length} />
+        <Tile
+          tone="amber"
+          label="Archived"
+          value={archived.length}
+          note={showArchived ? "Showing the archived list" : "Click to see the archived list"}
+          href={href({ archived: showArchived ? "" : "1" })}
+        />
       </div>
 
       {error && <p className="mt-6 rounded-lg bg-amber-soft px-4 py-3 text-sm">{error}</p>}
