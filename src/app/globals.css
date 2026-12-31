@@ -70,6 +70,7 @@
   --muted: #6a3480;
   --line: #e4d2ec;
   --gold: #6a3480;
+  --gold-bright: #4a1f66; /* emphasis text on this pale band — the root value is a light orchid meant for an actually-dark band, unreadable here */
   --gold-soft: #f3e8f7;
   --wine: #834ea0;
   --wine-soft: #f3e8f7;

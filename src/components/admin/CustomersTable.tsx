@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "@/components/Link";
+import { AutoSubmitSelect } from "./AutoSubmitSelect";
 
 export type StatusOption = { id: string; label: string };
 
@@ -24,21 +25,16 @@ type Actions = {
 };
 
 function StatusSelect({ id, status, statuses, action }: { id: string; status: string; statuses: readonly StatusOption[]; action: Actions["setStatus"] }) {
-  const formRef = useRef<HTMLFormElement>(null);
   return (
-    <form ref={formRef} action={action}>
-      <input type="hidden" name="id" value={id} />
-      <select
-        name="status"
-        defaultValue={status}
-        className="field min-h-8 py-1 text-sm"
-        onChange={() => formRef.current?.requestSubmit()}
-      >
-        {statuses.map((s) => (
-          <option key={s.id} value={s.id}>{s.label}</option>
-        ))}
-      </select>
-    </form>
+    <AutoSubmitSelect
+      name="status"
+      hidden={{ id }}
+      defaultValue={status}
+      options={statuses.map((s) => ({ value: s.id, label: s.label }))}
+      action={action}
+      className="field min-h-8 py-1 text-sm"
+      ariaLabel="Status"
+    />
   );
 }
 

@@ -60,10 +60,10 @@ export async function saveEventDetails(formData: FormData) {
     await sendEmail({
       to,
       subject: `${lead.name || "A customer"} filled in their event details`,
-      text: [`${lead.name || lead.email} answered ${Object.keys(given).length} questions:`, "", summary, "", `Open the lead: ${site.url}/admin/leads/${id}/script`].join("\n"),
+      text: [`${lead.name || lead.email} answered ${Object.keys(given).length} questions:`, "", summary, "", `Open the lead: ${site.url}/admin/leads/${id}`].join("\n"),
       idempotencyKey: `event-details/${id}/${Object.keys(given).sort().join(",")}`.slice(0, 200),
     }).catch((err) => log.warn("event_details_email_failed", { err, leadId: id }));
   }
-  for (const p of [`/admin/leads/${id}`, `/admin/leads/${id}/script`, "/admin/leads", "/admin"]) revalidatePath(p);
+  for (const p of [`/admin/leads/${id}`, "/admin/leads", "/admin"]) revalidatePath(p);
   redirect(`/event-details/${token}?done=1`);
 }
