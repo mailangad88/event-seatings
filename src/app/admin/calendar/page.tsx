@@ -126,6 +126,7 @@ export default async function CalendarPage(props: PageProps<"/admin/calendar">) 
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Link href="/admin/calendar/events" className="btn-ghost btn-sm">Booked & completed calendar</Link>
           <Link href={`/admin/calendar?month=${prev}`} className="btn-ghost btn-sm">← {short(prev)}</Link>
           <Link href={`/admin/calendar?month=${next}`} className="btn-ghost btn-sm">{short(next)} →</Link>
           <details className="relative">

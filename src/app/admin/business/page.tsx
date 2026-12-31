@@ -25,8 +25,20 @@ export default async function BusinessPage(props: PageProps<"/admin/business">) 
   const withOrders = snap.leads.filter((l) => l.vendor_orders && Object.keys(l.vendor_orders).length > 0);
   const withReferral = snap.leads.filter((l) => l.referral_code);
   const signedPartners = snap.partners.filter((p) => p.status === "signed").length;
+  const booked = snap.leads.filter((l) => l.status === "booked");
+  const completed = snap.leads.filter((l) => l.status === "completed");
 
   const tabs: Tab[] = [
+    {
+      id: "calendar",
+      label: "Calendar",
+      href: "/admin/calendar/events",
+      intro: "Booked and completed customers on a year, month, week or day calendar, color-coded so you can see what's upcoming and what's done.",
+      tiles: [
+        { label: "Booked", value: booked.length },
+        { label: "Completed", value: completed.length },
+      ],
+    },
     {
       id: "vendors",
       label: "Vendors",
