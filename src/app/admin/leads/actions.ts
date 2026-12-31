@@ -27,6 +27,7 @@ async function requireAdmin() {
 
 const text = (v: FormDataEntryValue | null, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const noteTypes: LeadActivity["type"][] = ["note", "call", "email", "text", "vendor"];
+const cents = (n: number) => Math.round(n * 100) / 100;
 
 // Saves the CRM panel on a lead page: stage, vendor, follow-up date, lost reason and an optional note.
 // Every change is written to the lead's timeline so there's a full history of who did what, when.
@@ -255,6 +256,37 @@ export async function updateCustomerDetails(formData: FormData) {
     revalidatePath(`/admin/leads/${id}`);
     revalidatePath("/admin/customers");
   }
+  redirect(`/admin/leads/${id}`);
+}
+
+// Quantity edits from the Order details card on the Customer tab. Only touches qty (never price or
+// vendor), and only on items that already came from a built quote — a lead with no quote yet has no
+// per-item quantities to edit here, just the request list. Locked the same way the Quote tab is once
+// the deposit is paid, so a paid customer's quote never changes under them.
+export async function updateOrderQuantities(formData: FormData) {
+  await requireAdmin();
+  const id = text(formData.get("id"), 64);
+  const lead = await getLead(id);
+  if (!lead || lead.fee_status === "paid" || !lead.items?.length) redirect(`/admin/leads/${id}`);
+
+  const changes: string[] = [];
+  const lines = lead.items
+    .map((l, i) => {
+      const raw = Math.floor(Number(text(formData.get(`qty_${i}`), 20)));
+      const qty = Number.isFinite(raw) && raw > 0 ? Math.min(10_000, raw) : l.qty;
+      if (qty !== l.qty) changes.push(`${l.name}: qty ${l.qty} → ${qty}`);
+      return { ...l, qty, line_total: cents(l.unit_price * qty) };
+    });
+
+  if (!changes.length) redirect(`/admin/leads/${id}`);
+
+  const quote_subtotal = cents(lines.reduce((s, l) => s + l.line_total, 0));
+  const quote_cost = cents(lines.reduce((s, l) => s + l.vendor_price * l.qty, 0));
+  await updateLead(id, { items: lines, quote_subtotal, quote_cost }, [
+    { type: "note", text: `Order quantities updated: ${changes.join(", ")}. Review the Quote tab before sending or resending the quote.` },
+  ]);
+  revalidatePath(`/admin/leads/${id}`);
+  revalidatePath(`/admin/leads/${id}/quote`);
   redirect(`/admin/leads/${id}`);
 }
 

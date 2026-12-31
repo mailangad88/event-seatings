@@ -25,6 +25,7 @@ import {
   saveNotes,
   unarchiveCustomer,
   updateCustomerDetails,
+  updateOrderQuantities,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +52,7 @@ export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
   if (!lead) notFound();
 
   const lines = lead.items ?? [];
+  const orderLocked = lead.fee_status === "paid";
   const callNotes = lead.intake?.answers ? intakeText(lead.intake.answers) : "";
 
   return (
@@ -112,30 +114,53 @@ export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
               <Link href={`/admin/leads/${lead.id}/quote`} className="text-sm text-accent">Prices and editing →</Link>
             </div>
             {lines.length > 0 ? (
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {lines.map((l) => {
-                  const item = getCatalogItem(l.id);
-                  return (
-                    <li key={l.id + (l.variant ?? "")} className="flex items-center gap-3 rounded-xl border border-line p-3">
-                      {item ? (
-                        <Link href={itemHref(item)} target="_blank" className="block h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                          <RentalVisual item={item} className="h-14 w-14" sizes="56px" />
-                        </Link>
-                      ) : (
-                        <span className="block h-14 w-14 shrink-0 rounded-lg bg-surface-2" />
-                      )}
-                      <div className="min-w-0 text-sm">
+              <form action={updateOrderQuantities}>
+                <input type="hidden" name="id" value={lead.id} />
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {lines.map((l, i) => {
+                    const item = getCatalogItem(l.id);
+                    return (
+                      <li key={l.id + (l.variant ?? "")} className="flex items-center gap-3 rounded-xl border border-line p-3">
                         {item ? (
-                          <Link href={itemHref(item)} target="_blank" className="text-accent">{l.name}</Link>
+                          <Link href={itemHref(item)} target="_blank" className="block h-14 w-14 shrink-0 overflow-hidden rounded-lg">
+                            <RentalVisual item={item} className="h-14 w-14" sizes="56px" />
+                          </Link>
                         ) : (
-                          <span>{l.name}</span>
+                          <span className="block h-14 w-14 shrink-0 rounded-lg bg-surface-2" />
                         )}
-                        <div className="text-muted">{l.qty.toLocaleString()} × {l.unit}</div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <div className="min-w-0 text-sm">
+                          {item ? (
+                            <Link href={itemHref(item)} target="_blank" className="text-accent">{l.name}</Link>
+                          ) : (
+                            <span>{l.name}</span>
+                          )}
+                          <div className="mt-1 flex items-center gap-2 text-muted">
+                            {orderLocked ? (
+                              l.qty.toLocaleString()
+                            ) : (
+                              <input
+                                type="number"
+                                name={`qty_${i}`}
+                                defaultValue={l.qty}
+                                min={1}
+                                max={10000}
+                                className="field w-20 py-1"
+                                aria-label={`Quantity for ${l.name}`}
+                              />
+                            )}
+                            <span>× {l.unit}</span>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {orderLocked ? (
+                  <p className="mt-3 text-xs text-muted">Items are locked once the deposit is paid. Edit them on the Quote tab if something still needs to change.</p>
+                ) : (
+                  <button type="submit" className="btn-primary btn-sm mt-3">Save quantities</button>
+                )}
+              </form>
             ) : lead.chairs?.length ? (
               <p className="mt-3 text-sm">Chairs: {lead.chairs.map((s) => getChair(s)?.name ?? s).join(", ")}</p>
             ) : (
