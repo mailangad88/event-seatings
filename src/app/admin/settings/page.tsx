@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Panel } from "@/components/admin/AdminUi";
-import { MARKUP, PAYMENT_SCHEDULE } from "@/lib/catalog-types";
+import { PAYMENT_SCHEDULE } from "@/lib/catalog-types";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +14,8 @@ const groups: { title: string; rows: { name: string; what: string; ok: boolean; 
   {
     title: "Saving and alerts",
     rows: [
-      { name: "Lead backup", what: "Private Vercel Blob store. Keeps every lead even with no database, and catches any the database misses.", ok: on("BLOB_READ_WRITE_TOKEN") || on("BLOB_STORE_ID"), keys: "BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN (Vercel > Storage > Blob, Private)" },
-      { name: "Database", what: "Keeps leads, vendors and blocked dates between deploys.", ok: on("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"), keys: "SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY" },
+      { name: "Lead and catalog storage", what: "Private Vercel Blob store. Where every customer request and catalog edit lives today.", ok: on("BLOB_READ_WRITE_TOKEN") || on("BLOB_STORE_ID"), keys: "BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN (Vercel > Storage > Blob, Private)" },
+      { name: "Database (Neon)", what: "The multi-vendor pricing, vendor and payment database. Not connected yet — this is what the DB build needs before it can run.", ok: on("DATABASE_URL") || on("POSTGRES_URL"), keys: "DATABASE_URL (Vercel > Storage > Create Database > Neon)" },
       { name: "Daily lead check", what: "Sends any lead alert that didn't go out and moves backup leads into the database.", ok: on("CRON_SECRET"), keys: "CRON_SECRET" },
       { name: "Email sending", what: "Confirmations to customers and new-lead alerts to you.", ok: on("RESEND_API_KEY", "NOTIFY_FROM"), keys: "RESEND_API_KEY, NOTIFY_FROM" },
       { name: "Your alert inbox", what: "Where new requests and paid fees are sent.", ok: on("NOTIFY_EMAIL"), keys: "NOTIFY_EMAIL" },
@@ -121,7 +121,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between gap-3"><dt className="text-muted">Name</dt><dd>{site.name}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted">Website</dt><dd className="[overflow-wrap:anywhere]">{site.url}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted">Our margin</dt><dd className="text-right">{Math.round(MARKUP * 100)}% on every item, no separate fee. Deposit {Math.round(PAYMENT_SCHEDULE.firstShare * 100)}% to book, then stages</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted">Deposit</dt><dd className="text-right">{Math.round(PAYMENT_SCHEDULE.firstShare * 100)}% to book, then staged payments</dd></div>
           </dl>
           <p className="mt-3 text-xs text-muted">Name, address and service area live in src/lib/site.ts. Ask Claude to change them.</p>
         </Panel>
