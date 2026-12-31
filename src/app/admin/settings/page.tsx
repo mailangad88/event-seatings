@@ -102,6 +102,11 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {groups.map((g) => (
           <Panel key={g.title} title={g.title}>
+            {g.title === "Saving and alerts" && (
+              <p className="mb-2 text-xs text-muted">
+                Automatic follow-ups, event emails and reminders show &quot;Off&quot; on purpose — paused since November, not broken. Ask to turn them back on when you&apos;re ready.
+              </p>
+            )}
             <ul className="divide-y divide-line">
               {g.rows.map((r) => (
                 <li key={r.name} className="flex items-start justify-between gap-4 py-3">
