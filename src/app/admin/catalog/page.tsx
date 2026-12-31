@@ -69,7 +69,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Tile tone="wine" label="Items" value={items.length.toLocaleString()} />
         <Tile tone="amber" label="Hidden from the website" value={hiddenCount.toLocaleString()} />
-        <Tile tone="gold" label="Current markup" value={`${Math.round(MARKUP * 100)}%`} note="Applies to every item" />
+        <Tile tone="gold" label="Catalog list price" value={`+${Math.round(MARKUP * 100)}%`} note="Just a starting point for the public catalog — set the real price per vendor on each quote" />
       </div>
 
       <details className="card mt-4 p-4 text-sm text-muted" open={hiddenCategories.length > 0}>
