@@ -65,18 +65,6 @@ export async function setStatus(formData: FormData) {
   revalidate();
 }
 
-// The free-text "Notes" field on the customer list — not logged to the timeline (it's one field admin
-// keeps current, not a running log of separate entries like the lead detail page's notes).
-export async function saveNotes(formData: FormData) {
-  await requireAdmin();
-  const id = text(formData.get("id"), 64);
-  const admin_notes = text(formData.get("admin_notes"), 4000);
-  const lead = await getLead(id);
-  if (!lead || admin_notes === (lead.admin_notes ?? "")) return;
-  await updateLead(id, { admin_notes });
-  revalidate();
-}
-
 export async function archiveOne(formData: FormData) {
   await requireAdmin();
   await archiveLead(text(formData.get("id"), 64));

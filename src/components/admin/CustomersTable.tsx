@@ -8,20 +8,14 @@ export type StatusOption = { id: string; label: string };
 export type CustomerRow = {
   id: string;
   name: string;
-  email: string;
-  phone?: string;
-  eventLine: string;
-  amount: string;
+  eventDate: string;
   status: string;
-  notes: string;
   archived: boolean;
   hasMoney: boolean;
-  scriptHref: string;
 };
 
 type Actions = {
   setStatus: (fd: FormData) => void | Promise<void>;
-  saveNotes: (fd: FormData) => void | Promise<void>;
   archiveOne: (fd: FormData) => void | Promise<void>;
   unarchiveOne: (fd: FormData) => void | Promise<void>;
   deleteOne: (fd: FormData) => void | Promise<void>;
@@ -44,31 +38,6 @@ function StatusSelect({ id, status, statuses, action }: { id: string; status: st
           <option key={s.id} value={s.id}>{s.label}</option>
         ))}
       </select>
-    </form>
-  );
-}
-
-function NotesField({ id, notes, action }: { id: string; notes: string; action: Actions["saveNotes"] }) {
-  const [value, setValue] = useState(notes);
-  const [saved, setSaved] = useState(true);
-  return (
-    <form
-      action={action}
-      onSubmit={() => setSaved(true)}
-      className="flex items-start gap-2"
-    >
-      <input type="hidden" name="id" value={id} />
-      <input
-        name="admin_notes"
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-          setSaved(false);
-        }}
-        placeholder="Add a note…"
-        className="field min-h-8 py-1 text-sm"
-      />
-      {!saved && <button type="submit" className="btn-ghost btn-sm shrink-0">Save</button>}
     </form>
   );
 }
@@ -141,11 +110,8 @@ export function CustomersTable({ rows, statuses, actions }: { rows: CustomerRow[
             <tr className="border-b border-line">
               <th className="w-8 py-2" />
               <th className="py-2 pr-4 font-medium">Name</th>
-              <th className="py-2 pr-4 font-medium">Event</th>
-              <th className="py-2 pr-4 text-right font-medium">Quote</th>
+              <th className="py-2 pr-4 font-medium">Event date</th>
               <th className="py-2 pr-4 font-medium">Status</th>
-              <th className="py-2 pr-4 font-medium">Notes</th>
-              <th className="py-2 pr-4 font-medium">Contact</th>
               <th className="py-2 font-medium" />
             </tr>
           </thead>
@@ -159,17 +125,8 @@ export function CustomersTable({ rows, statuses, actions }: { rows: CustomerRow[
                   <Link href={`/admin/leads/${r.id}`} className="font-medium text-accent">{r.name}</Link>
                   {r.archived && <div className="text-xs text-muted">Archived</div>}
                 </td>
-                <td className="whitespace-nowrap">{r.eventLine}</td>
-                <td className="text-right tabular-nums whitespace-nowrap">{r.amount}</td>
+                <td className="whitespace-nowrap">{r.eventDate || "–"}</td>
                 <td><StatusSelect id={r.id} status={r.status} statuses={statuses} action={actions.setStatus} /></td>
-                <td className="min-w-[180px]"><NotesField id={r.id} notes={r.notes} action={actions.saveNotes} /></td>
-                <td className="whitespace-nowrap">
-                  <div className="flex flex-wrap gap-1.5">
-                    {r.phone && <a href={`tel:${r.phone}`} className="btn-ghost btn-sm">Call</a>}
-                    {r.phone && <a href={`sms:${r.phone}`} className="btn-ghost btn-sm">Text</a>}
-                    <Link href={r.scriptHref} className="btn-ghost btn-sm">Email</Link>
-                  </div>
-                </td>
                 <td className="text-right whitespace-nowrap">
                   <div className="flex justify-end gap-1.5">
                     {r.archived ? (
@@ -190,7 +147,7 @@ export function CustomersTable({ rows, statuses, actions }: { rows: CustomerRow[
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={8} className="py-8 text-center text-muted">No one matches.</td>
+                <td colSpan={5} className="py-8 text-center text-muted">No one matches.</td>
               </tr>
             )}
           </tbody>

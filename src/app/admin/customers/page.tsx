@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Tile } from "@/components/admin/AdminUi";
 import { CustomersTable, type CustomerRow } from "@/components/admin/CustomersTable";
-import { chicagoDay, money0, prettyDay } from "@/lib/admin-view";
+import { chicagoDay, prettyDay } from "@/lib/admin-view";
 import { hasMoneyOnRecord, leadStatuses, listLeads, type Lead } from "@/lib/store";
-import { archiveOne, bulkArchive, bulkDelete, deleteOne, saveNotes, setStatus, unarchiveOne } from "./actions";
+import { archiveOne, bulkArchive, bulkDelete, deleteOne, setStatus, unarchiveOne } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Customers", robots: { index: false } };
@@ -12,15 +12,10 @@ export const metadata: Metadata = { title: "Customers", robots: { index: false }
 const row = (l: Lead): CustomerRow => ({
   id: l.id,
   name: l.name || l.email || l.phone || "Unknown",
-  email: l.email,
-  phone: l.phone,
-  eventLine: [l.event_date && prettyDay(l.event_date), l.city].filter(Boolean).join(" · ") || "–",
-  amount: l.quote_subtotal ? money0(l.quote_subtotal) : "–",
+  eventDate: l.event_date ? prettyDay(l.event_date) : "",
   status: l.status ?? "new",
-  notes: l.admin_notes ?? "",
   archived: Boolean(l.archived_at),
   hasMoney: hasMoneyOnRecord(l),
-  scriptHref: `/admin/leads/${l.id}/script#ask`,
 });
 
 export default async function CustomersPage(props: PageProps<"/admin/customers">) {
@@ -43,7 +38,6 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
   );
 
   const upcoming = active.filter((l) => l.event_date && l.event_date >= today).length;
-  const openValue = active.filter((l) => !["completed", "lost"].includes(l.status ?? "new")).reduce((s, l) => s + (l.quote_subtotal ?? 0), 0);
 
   const href = (p: Record<string, string>) => {
     const u = new URLSearchParams({ ...(q && { q }), ...(statusFilter && { status: statusFilter }), ...(showArchived && { archived: "1" }), ...p });
@@ -56,7 +50,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
       <AdminHeader
         group="Customers"
         title="Customers"
-        intro="Every customer in one list: a status you can set yourself, a note you can keep current, and a quick way to call, text or email."
+        intro="Every customer in one list, with a status you can set yourself."
         actions={
           <>
             <Link href="/admin/customers/new" className="btn-primary btn-sm">Add customer</Link>
@@ -65,10 +59,9 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
         }
       />
 
-      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
         <Tile tone="blue" label="Active customers" value={active.length.toLocaleString()} />
         <Tile tone="gold" label="Events coming up" value={upcoming} />
-        <Tile tone="green" label="Open quote value" value={money0(openValue)} note="Not yet completed or lost" />
         <Tile tone="amber" label="Archived" value={archived.length} />
       </div>
 
@@ -97,7 +90,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
         <CustomersTable
           rows={shown.slice(0, 300).map(row)}
           statuses={leadStatuses}
-          actions={{ setStatus, saveNotes, archiveOne, unarchiveOne, deleteOne, bulkArchive, bulkDelete }}
+          actions={{ setStatus, archiveOne, unarchiveOne, deleteOne, bulkArchive, bulkDelete }}
         />
         {shown.length > 300 && <p className="mt-3 text-xs text-muted">Showing the 300 most recent. Search to narrow it down.</p>}
       </section>
