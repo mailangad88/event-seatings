@@ -440,7 +440,7 @@ export function QuoteForm({
         </p>
       )}
       <p className="hint text-xs leading-5">
-        We&apos;ll check availability and send your itemized price for your date and venue. There&apos;s no order minimum, so send your list either way and we&apos;ll tell you what&apos;s possible.
+        We&apos;ll check availability and send your itemized price for your date and venue. Send your list and we&apos;ll tell you if anything&apos;s too small for a delivery.
       </p>
     </>
   );

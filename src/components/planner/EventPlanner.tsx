@@ -880,7 +880,7 @@ export function EventPlanner({
                 </ul>
                 <p className="mt-3 text-xs text-muted">
                   Your list ({rows.length} items) goes to our team as a quote request. No payment, no commitment; we&apos;ll send your price within one business day.
-                  There&apos;s no order minimum, so send your list either way and we&apos;ll tell you what&apos;s possible.
+                  Send your list and we&apos;ll tell you if anything&apos;s too small for a delivery.
                 </p>
                 {firstBookingOfferEnabled() && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gold">

@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "Is there a minimum order?",
-    a: `There's no minimum order. Tell us what you need and we'll tell you what's possible for your order and address.`,
+    a: `Send us your list and we'll tell you if anything's too small for a delivery to your address.`,
   },
   {
     q: "What if I damage or lose something?",

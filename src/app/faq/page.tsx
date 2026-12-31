@@ -57,7 +57,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Are there minimum orders?",
-        a: `No. Send your list and we'll tell you what's possible for your order and address.`,
+        a: `Send your list and we'll tell you if anything's too small for a delivery to your address.`,
       },
       {
         q: "Should I get a few quotes before deciding?",

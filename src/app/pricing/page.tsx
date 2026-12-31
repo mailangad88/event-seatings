@@ -81,7 +81,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a minimum order?",
-    a: `There's no minimum order. Send your list and we'll tell you what's possible for your order and address.`,
+    a: `Send your list and we'll tell you if anything's too small for a delivery to your address.`,
   },
   {
     q: "Do I need to call around and compare prices?",
