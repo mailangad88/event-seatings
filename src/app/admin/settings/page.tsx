@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Panel } from "@/components/admin/AdminUi";
-import { MARKUP, PAYMENT_SCHEDULE } from "@/lib/catalog-types";
+import { PAYMENT_SCHEDULE } from "@/lib/catalog-types";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -121,7 +121,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between gap-3"><dt className="text-muted">Name</dt><dd>{site.name}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted">Website</dt><dd className="[overflow-wrap:anywhere]">{site.url}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted">Our margin</dt><dd className="text-right">{Math.round(MARKUP * 100)}% on every item, no separate fee. Deposit {Math.round(PAYMENT_SCHEDULE.firstShare * 100)}% to book, then stages</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted">Our margin</dt><dd className="text-right">Set per quote on <Link href="/admin/customers" className="text-accent">each customer&apos;s quote</Link> — depends on the vendor&apos;s terms, no fixed rate. Deposit {Math.round(PAYMENT_SCHEDULE.firstShare * 100)}% to book, then stages</dd></div>
           </dl>
           <p className="mt-3 text-xs text-muted">Name, address and service area live in src/lib/site.ts. Ask Claude to change them.</p>
         </Panel>
