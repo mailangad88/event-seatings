@@ -393,11 +393,16 @@ export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
                   )}
                 </div>
               </div>
-            ) : (
+            ) : lead.quote_priced_at ? (
               <form action={createProposal} className="mt-4">
                 <input type="hidden" name="id" value={lead.id} />
                 <button className="btn-primary w-full">Create proposal link</button>
               </form>
+            ) : (
+              <p className="mt-4 text-sm text-muted">
+                <Link href={`/admin/leads/${lead.id}/quote`} className="text-accent">Set each item&apos;s price in Edit quote</Link> before
+                creating a proposal link — what we charge depends on the vendor, so there&apos;s no default markup to start from.
+              </p>
             )}
           </section>
 

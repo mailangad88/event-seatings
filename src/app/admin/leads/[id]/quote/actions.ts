@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getVendor } from "@/data/vendors";
 import { checkAdmin } from "@/lib/admin-auth";
-import { customerPrice, paymentPlanFor, usd, type QuoteLine } from "@/lib/catalog-types";
+import { paymentPlanFor, usd, type QuoteLine } from "@/lib/catalog-types";
 import { feeLinesFor, sumFeeLines, type FeeLine } from "@/lib/fees";
 import { proposalEmail } from "@/lib/intake";
 import { QUOTE_BCC, renderEmailHtml, sendEmail, sendQuoteUpdateEmail, type SentEmail } from "@/lib/notify";
@@ -74,13 +74,16 @@ export async function saveQuote(formData: FormData) {
       }
       const qty = Math.min(10_000, Math.floor(num(formData.get(`qty_${i}`)) ?? l.qty));
       const vendor_price = cents(num(formData.get(`vendor_price_${i}`)) ?? l.vendor_price);
+      // What we charge is set by hand, not a fixed markup — it depends on which vendor's terms end up
+      // applying to this order (Angad, 2026-12-31). Defaults to the line's existing price if left blank.
+      const unit_price = cents(num(formData.get(`price_${i}`)) ?? l.unit_price);
       if (qty <= 0) {
         changes.push(`removed ${l.name}`);
         return;
       }
       if (qty !== l.qty) changes.push(`${l.name}: qty ${l.qty} → ${qty}`);
       if (vendor_price !== l.vendor_price) changes.push(`${l.name}: vendor price ${usd(l.vendor_price)} → ${usd(vendor_price)}`);
-      const unit_price = customerPrice({ vendorPrice: vendor_price });
+      if (unit_price !== l.unit_price) changes.push(`${l.name}: customer price ${usd(l.unit_price)} → ${usd(unit_price)}`);
       // The URL itself comes from this item's own catalog override (admin picked it from a dropdown
       // that never shows the URL as text), so it's safe to trust as-is here.
       const photo_url = text(formData.get(`photo_${i}`), 500) || undefined;
@@ -91,9 +94,10 @@ export async function saveQuote(formData: FormData) {
     const name = text(formData.get("new_name"), 120);
     const newQty = Math.floor(num(formData.get("new_qty")) ?? 0);
     const newPrice = num(formData.get("new_vendor_price"));
+    const newCustomerPrice = num(formData.get("new_price"));
     const newVendor = text(formData.get("new_vendor_id"), 64) || lead.assigned_vendor || old[0]?.vendor_id || "";
-    if (name && newQty > 0 && newPrice !== undefined && getVendor(newVendor)) {
-      const unit_price = customerPrice({ vendorPrice: cents(newPrice) });
+    if (name && newQty > 0 && newPrice !== undefined && newCustomerPrice !== undefined && getVendor(newVendor)) {
+      const unit_price = cents(newCustomerPrice);
       lines.push({
         id: `custom-${Date.now().toString(36)}`,
         name,
@@ -141,6 +145,9 @@ export async function saveQuote(formData: FormData) {
   const quote_subtotal = cents(lines.reduce((s, l) => s + l.line_total, 0));
   const quote_cost = cents(lines.reduce((s, l) => s + l.vendor_price * l.qty, 0));
   const patch: LeadPatch = { items: lines, quote_subtotal, quote_cost, fee_lines: feeLines, discount_amount, quote_notes };
+  // Marks that admin has actually set real per-item prices (not just the arrival estimate), so
+  // sendQuote/previewQuote below can require this before a quote goes out.
+  if (!locked) patch.quote_priced_at = new Date().toISOString();
   // The deposit already charged is history once paid; only recompute what's due at checkout before that.
   if (!locked && lead.proposal_token) patch.fee_amount = amountDue({ ...lead, ...patch });
   await updateLead(id, patch, [
@@ -164,6 +171,11 @@ export async function sendQuote(formData: FormData) {
   const id = text(formData.get("id"), 64);
   const lead = await getLead(id);
   if (!lead || !lead.email) redirect(`/admin/leads/${id}/quote?email=failed`);
+  if (!lead.quote_priced_at) {
+    await updateLead(id, {}, [{ type: "note", text: "Couldn't send the quote: save the quote with real prices for each item first — there's no default markup to fall back to." }]);
+    revalidatePath(`/admin/leads/${id}/quote`);
+    redirect(`/admin/leads/${id}/quote?email=failed`);
+  }
 
   let sent: SentEmail | undefined;
   if (!lead.proposal_token) {
@@ -210,6 +222,11 @@ export async function previewQuote(formData: FormData) {
 
   let proposal_token = lead.proposal_token;
   if (!proposal_token) {
+    if (!lead.quote_priced_at) {
+      await updateLead(id, {}, [{ type: "note", text: "Couldn't create a preview link: save the quote with real prices for each item first — there's no default markup to fall back to." }]);
+      revalidatePath(`/admin/leads/${id}/quote`);
+      redirect(`/admin/leads/${id}/quote?preview=failed`);
+    }
     if (amountDue(lead) < 0.5) {
       await updateLead(id, {}, [{ type: "note", text: "Couldn't create a preview link: this lead has no priced items, so there is no fee to charge." }]);
       revalidatePath(`/admin/leads/${id}/quote`);
