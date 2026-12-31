@@ -1,8 +1,10 @@
 # Deferred admin modules (actionable backlog)
 
 The database (`migrations/0001_initial_schema.sql`) creates all 16 tables now, in one pass, while Neon is empty and costs nothing.
-Admin UI for this week builds only 3 core screens: Customers & Orders, Vendors & Offers, Quoting & Availability.
+Admin UI for this week builds only 3 core screens: Customers & Orders, Vendors & Offers, Quoting & Availability. The Vendors screen includes a per-vendor "Orders" sub-tab (that vendor's upcoming and closed orders) — no extra tables needed, part of core scope.
 Everything below is backed by tables that already exist, so any one of these can be picked up on its own, in any order, without touching the others.
+
+**Not yet decided, not on this list:** where Reports, Reviews, and Referrals (today under admin's Business page) land in the new nav. Not blocked by the database — just waiting on Angad's call.
 
 Status: all `queued`. Tell Claude which one to build next by its tag (e.g. "build B3 now").
 
@@ -14,12 +16,12 @@ Upload, store privately, and version `signed_terms`, `insurance_coi`, and `other
 ## [B2] Order Payments & Vendor Payout Ledger
 Stage customer installments (20/30/50), log processor fees, generate vendor invoices with deposit/balance/cancellation cutoffs, log partial payouts/refunds.
 - Tables: `order_payments`, `vendor_invoices`, `vendor_invoice_payments`
-- Scope: payment schedule UI on the Order view, vendor invoice creation + partial-payment logging, ACH/card + processor fee fields.
+- Scope: payment schedule UI on the Order view, vendor invoice creation + partial-payment logging, ACH/card + processor fee fields. Also covers the Home alert "vendor payments due" and "unconfirmed vendor items" once built — those ride along with this module rather than being separate.
 
 ## [B3] Delivery Confirmations & Setup Photos
 Log timestamped delivery/setup photos and condition checks per vendor.
 - Tables: `delivery_confirmations`
-- Scope: photo upload (2-3 per delivery), `condition_ok` toggle, timestamp, notes.
+- Scope: photo upload (2-3 per delivery), `condition_ok` toggle, timestamp, notes. Also covers the Home alert "setup photos not received" once built.
 
 ## [B4] Vendor Performance Notes & Reliability Rollup
 Manual 1-5 internal ratings and notes for response time, punctuality, cleanliness; live average readout.
