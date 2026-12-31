@@ -98,6 +98,11 @@ export async function createProposal(formData: FormData) {
   const id = text(formData.get("id"), 64);
   const lead = await getLead(id);
   if (!lead || lead.proposal_token) return;
+  if (!lead.quote_priced_at) {
+    await updateLead(id, {}, [{ type: "note", text: "Proposal not created: set real prices on the quote first — there's no default markup to fall back to." }]);
+    revalidatePath(`/admin/leads/${id}`);
+    return;
+  }
   // Stripe needs at least $0.50; leads without priced items (waitlist, call, chat) have no fee to charge.
   if (amountDue(lead) < 0.5) {
     await updateLead(id, {}, [{ type: "note", text: "Proposal not created: this lead has no priced items, so there is no fee to charge." }]);

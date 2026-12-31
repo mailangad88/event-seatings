@@ -70,6 +70,11 @@ export type Lead = {
   items?: QuoteLine[];
   quote_subtotal?: number; // what the customer saw, at our prices (supplier rate + MARKUP)
   quote_cost?: number; // what the vendors charge us
+  // When admin last saved real per-item pricing on /admin/leads/<id>/quote (not just the auto-estimated
+  // items a new lead arrives with). Unset = nobody has priced this yet, so sendQuote/previewQuote refuse
+  // to send — commission varies by which vendor we end up using, so there's no safe default price to fall
+  // back to (Angad, 2026-12-31).
+  quote_priced_at?: string;
   // Delivery/setup/teardown/waiver/tax, edited in /admin/leads/<id>/quote. Unset = not yet touched by
   // an admin, so the proposal and payment link fall back to the computed estimate (lib/fees.ts).
   fee_lines?: FeeLine[];
@@ -553,6 +558,7 @@ export type LeadPatch = Partial<
     | "items"
     | "quote_subtotal"
     | "quote_cost"
+    | "quote_priced_at"
     | "fee_lines"
     | "discount_amount"
     | "quote_notes"
