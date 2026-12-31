@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Tile } from "@/components/admin/AdminUi";
 import { CustomersTable, type CustomerRow } from "@/components/admin/CustomersTable";
-import { chicagoDay, prettyDay } from "@/lib/admin-view";
-import { hasMoneyOnRecord, leadStatuses, listLeads, type Lead } from "@/lib/store";
+import { chicagoDay, customerStatuses, normalizeCustomerStatus, prettyDay } from "@/lib/admin-view";
+import { hasMoneyOnRecord, listLeads, type Lead } from "@/lib/store";
 import { archiveOne, bulkArchive, bulkDelete, deleteOne, setStatus, unarchiveOne } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ const row = (l: Lead): CustomerRow => ({
   id: l.id,
   name: l.name || l.email || l.phone || "Unknown",
   eventDate: l.event_date ? prettyDay(l.event_date) : "",
-  status: l.status ?? "new",
+  status: normalizeCustomerStatus(l.status),
   archived: Boolean(l.archived_at),
   hasMoney: hasMoneyOnRecord(l),
 });
@@ -34,7 +34,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
   const shown = base.filter(
     (l) =>
       (!q || [l.name, l.email, l.phone, l.city].some((v) => v?.toLowerCase().includes(q))) &&
-      (!statusFilter || (l.status ?? "new") === statusFilter),
+      (!statusFilter || normalizeCustomerStatus(l.status) === statusFilter),
   );
 
   const upcoming = active.filter((l) => l.event_date && l.event_date >= today).length;
@@ -76,7 +76,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <nav aria-label="Filter by status" className="flex flex-wrap gap-2">
           <Link href={href({ status: "" })} className={!statusFilter ? "chip-active" : "chip"}>All</Link>
-          {leadStatuses.map((s) => (
+          {customerStatuses.map((s) => (
             <Link key={s.id} href={href({ status: s.id })} className={statusFilter === s.id ? "chip-active" : "chip"}>{s.label}</Link>
           ))}
           <Link href={href({ archived: showArchived ? "" : "1" })} className={showArchived ? "chip-active" : "chip"}>
@@ -95,7 +95,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
       <section className="card mt-4 p-6">
         <CustomersTable
           rows={shown.slice(0, 300).map(row)}
-          statuses={leadStatuses}
+          statuses={customerStatuses}
           actions={{ setStatus, archiveOne, unarchiveOne, deleteOne, bulkArchive, bulkDelete }}
         />
         {shown.length > 300 && <p className="mt-3 text-xs text-muted">Showing the 300 most recent. Search to narrow it down.</p>}

@@ -132,6 +132,7 @@ export const leadStatuses = [
   { id: "contacted", label: "Contacted" },
   { id: "consult_booked", label: "Consult booked" },
   { id: "quote_sent", label: "Proposal sent" },
+  { id: "follow_up", label: "Follow up" },
   { id: "vendor_confirmed", label: "Vendor confirmed" },
   { id: "booked", label: "Booked" },
   { id: "completed", label: "Completed" },
@@ -150,6 +151,11 @@ export type LeadActivity = {
   // saw it, not just read the plain text. Unset on entries logged before this existed, and on emails
   // RESEND_API_KEY wasn't configured for (no HTML was ever rendered).
   html?: string;
+  // Set only on an entry admin typed in by hand (the "Log activity" box on /admin/leads/<id>), with a
+  // ulid-ish id so it can be edited or removed from the timeline later. Every automatic entry (status
+  // changes, sent emails, quote edits, payments) leaves both unset and stays as a permanent record.
+  manual?: boolean;
+  id?: string;
 };
 
 // Marketing attribution saved with every lead: last touch (the visit that converted), first touch
@@ -567,7 +573,7 @@ export type LeadPatch = Partial<
     | "intake"
     | "terms_accepted_at"
     | "terms_version"
-    // Edited from the call script when the customer corrects or adds them on the phone.
+    // Edited by hand on /admin/leads/<id> when a detail needs correcting.
     | "name"
     | "phone"
     | "email"
@@ -578,6 +584,7 @@ export type LeadPatch = Partial<
     | "venue"
     | "admin_notes"
     | "archived_at"
+    | "created_at"
   >
 >;
 

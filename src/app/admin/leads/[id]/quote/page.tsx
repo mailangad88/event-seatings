@@ -3,14 +3,16 @@ import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { vendors } from "@/data/vendors";
 import { AdminHeader } from "@/components/admin/AdminUi";
-import { LeadFlow } from "@/components/admin/LeadFlow";
+import { CustomerTabs } from "@/components/admin/CustomerTabs";
 import { eventLine, money2, prettyDay } from "@/lib/admin-view";
 import { paymentPlanFor } from "@/lib/catalog-types";
 import { getOverride } from "@/lib/catalog-overrides";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
 import { discountFor } from "@/lib/offers";
 import { amountDue, chargeLabel } from "@/lib/payments";
+import { site } from "@/lib/site";
 import { getLead } from "@/lib/store";
+import { createProposal } from "../../actions";
 import { previewQuote, saveQuote, sendQuote } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +53,7 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           }
         />
       </div>
-      <LeadFlow lead={lead} current="quote" />
+      <CustomerTabs leadId={lead.id} current="quote" />
 
       {locked && (
         <p className="card mt-6 border-rose/40 p-4 text-sm">
@@ -221,17 +223,23 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
         </div>
       </form>
 
-      <div className="mt-4">
-        {sp.email === "sent" && <p className="mb-2 text-sm text-gold">Quote emailed to the customer.</p>}
+      <section className="card mt-6 p-6">
+        <h2 className="display-3">Quote sent</h2>
+        {sp.email === "sent" && <p className="mt-2 text-sm text-gold">Quote emailed to the customer.</p>}
         {sp.email === "failed" && (
-          <p className="mb-2 text-sm text-rose">
+          <p className="mt-2 text-sm text-rose">
             Couldn&apos;t send that email. Check RESEND_API_KEY in Vercel and that beyondchiavari.com is verified in Resend, or that this lead has an email address and priced items — see the note on the timeline.
           </p>
         )}
         {sp.preview === "failed" && (
-          <p className="mb-2 text-sm text-rose">Couldn&apos;t open a preview: this lead has no priced items, so there is no quote to show.</p>
+          <p className="mt-2 text-sm text-rose">Couldn&apos;t open a preview: this lead has no priced items, so there is no quote to show.</p>
         )}
-        <div className="flex flex-wrap gap-3">
+        {lead.proposal_token ? (
+          <p className="mt-2 break-all rounded-lg bg-gold-soft/40 p-3 font-mono text-xs">{`${site.url}/proposal/${lead.proposal_token}`}</p>
+        ) : (
+          <p className="mt-2 text-sm text-muted">No proposal link yet — Preview or Send creates one.</p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-3">
           <form action={previewQuote}>
             <input type="hidden" name="id" value={lead.id} />
             <button type="submit" className="btn-ghost">Preview quote</button>
@@ -244,8 +252,20 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           ) : (
             <p className="text-sm text-muted self-center">Add an email address for this lead before you can send the quote.</p>
           )}
+          {!lead.proposal_token && lead.quote_priced_at && (
+            <form action={createProposal}>
+              <input type="hidden" name="id" value={lead.id} />
+              <button type="submit" className="btn-ghost">Create proposal link</button>
+            </form>
+          )}
         </div>
-      </div>
+        {!lead.proposal_token && !lead.quote_priced_at && (
+          <p className="mt-3 text-sm text-muted">Set each item&apos;s customer price above and save before creating a proposal link — there&apos;s no default markup to start from.</p>
+        )}
+        <p className="mt-3 text-xs text-muted">
+          Fee: <strong>{lead.fee_status === "paid" ? "Paid" : lead.fee_status === "refunded" ? "Refunded" : "Not paid"}</strong> · mark it paid or refunded on the Invoice tab.
+        </p>
+      </section>
     </div>
   );
 }
