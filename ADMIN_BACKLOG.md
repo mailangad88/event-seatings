@@ -1,6 +1,6 @@
 # Deferred admin modules (actionable backlog)
 
-The database (`migrations/0001_initial_schema.sql`) creates all 16 tables now, in one pass, while Neon is empty and costs nothing.
+The database (`migrations/0001_initial_schema.sql`) creates all 24 tables and 1 view now, in one pass, while Neon is empty and costs nothing.
 Admin UI for this week builds only 3 core screens: Customers & Orders, Vendors & Offers, Quoting & Availability. The Vendors screen includes a per-vendor "Orders" sub-tab (that vendor's upcoming and closed orders) — no extra tables needed, part of core scope.
 Everything below is backed by tables that already exist, so any one of these can be picked up on its own, in any order, without touching the others.
 

@@ -58,6 +58,11 @@ export function toPublicItem(i: CatalogItem): PublicItem {
 // outside a quote we send them.
 export const MARKUP = 0.4;
 
+// Angad, Dec 27-28 2026: no customer may see a price by themselves anywhere. False keeps every price off
+// the public pages, even once vendors give us prices. tests/live-pricing.test.ts fails if this is turned
+// on, so turning it on has to be a decision and never an accident.
+export const SHOW_LIVE_PRICING = false;
+
 const cents = (n: number) => Math.round(n * 100) / 100;
 
 // `eventDate` minus `n` days, as a YYYY-MM-DD string. UTC noon arithmetic sidesteps DST.
