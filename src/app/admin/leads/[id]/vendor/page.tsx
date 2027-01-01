@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Vendor", robots: { index: false } };
 const day = (d?: string) =>
   d ? new Date(`${d.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" }) : "—";
 
-// Groups a quote by the vendor each line is priced from, with backup vendors that carry the same items.
+// Groups a quote by the vendor that carries each line, with backup vendors that carry the same items.
 function byVendor(lines: QuoteLine[]) {
   const groups = new Map<string, QuoteLine[]>();
   for (const l of lines) groups.set(l.vendor_id, [...(groups.get(l.vendor_id) ?? []), l]);
@@ -26,7 +26,6 @@ function byVendor(lines: QuoteLine[]) {
     const backupIds = new Set<string>();
     for (const l of ls) {
       const item = getCatalogItem(l.id);
-      for (const o of item?.altOffers ?? []) backupIds.add(o.vendorId);
       for (const b of item?.backupVendorIds ?? []) backupIds.add(b);
     }
     backupIds.delete(id);
@@ -112,14 +111,14 @@ export default async function VendorTabPage(props: PageProps<"/admin/leads/[id]/
                   <h3 className="font-heading font-semibold text-xl">
                     {g.lines.length > 0 ? `${g.lines.length} item${g.lines.length === 1 ? "" : "s"}` : "Assigned vendor"}
                   </h3>
-                  {g.lines.length > 0 && <span className="text-sm text-muted tabular-nums">our cost {usd(g.cost)} · customer {usd(g.value)}</span>}
+                  {g.lines.length > 0 && <span className="text-sm text-muted tabular-nums">{g.value || g.cost ? `our cost ${usd(g.cost)} · customer ${usd(g.value)}` : "No prices yet"}</span>}
                 </div>
                 {g.lines.length > 0 && (
                   <ul className="mt-2 text-sm">
                     {g.lines.map((l) => (
                       <li key={l.id + (l.variant ?? "")} className="flex justify-between gap-3 border-b border-line py-1 last:border-0">
                         <span>{l.qty.toLocaleString()} × {l.name}</span>
-                        <span className="text-muted tabular-nums">{usd(l.vendor_price)} ea</span>
+                        <span className="text-muted tabular-nums">{l.vendor_price ? `${usd(l.vendor_price)} ea` : "No price yet"}</span>
                       </li>
                     ))}
                   </ul>

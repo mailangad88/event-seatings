@@ -64,6 +64,6 @@ export async function saveEventDetails(formData: FormData) {
       idempotencyKey: `event-details/${id}/${Object.keys(given).sort().join(",")}`.slice(0, 200),
     }).catch((err) => log.warn("event_details_email_failed", { err, leadId: id }));
   }
-  for (const p of [`/admin/leads/${id}`, "/admin/leads", "/admin"]) revalidatePath(p);
+  for (const p of [`/admin/leads/${id}`, "/admin/customers", "/admin"]) revalidatePath(p);
   redirect(`/event-details/${token}?done=1`);
 }

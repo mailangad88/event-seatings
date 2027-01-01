@@ -35,7 +35,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       nav={adminNav}
       counts={counts}
       person={{ name: process.env.ADMIN_NAME ?? "Angad Singh", role: "Owner" }}
-      search={{ action: "/admin/leads", placeholder: "Search leads by name, email or phone" }}
+      search={{ action: "/admin/customers", placeholder: "Search customers by name, email or phone" }}
       bell={snap ? { href: "/admin/alerts", count: snap.counts.needYou, urgent: snap.counts.urgent > 0 } : undefined}
     >
       {missing.length > 0 && (

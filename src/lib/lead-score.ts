@@ -31,6 +31,12 @@ export function scoreLead(lead: Lead, now = new Date()): LeadScore {
     if (lead.guest_count >= 100) points += 2;
     else if (lead.guest_count >= 40) points += 1;
     reasons.push(`${lead.guest_count} guests`);
+  } else if (lead.items?.length) {
+    // No guest count: the biggest quantity on their list (usually chairs) says how large the event is.
+    const most = Math.max(...lead.items.map((l) => l.qty));
+    if (most >= 100) points += 2;
+    else if (most >= 40) points += 1;
+    reasons.push(`up to ${most} of one item`);
   }
   if (lead.quote_subtotal) {
     if (lead.quote_subtotal >= 1500) points += 2;

@@ -89,7 +89,7 @@ export async function saveLead(formData: FormData) {
 
   if (Object.keys(patch).length || log.length) await updateLead(id, patch, log);
   revalidatePath(`/admin/leads/${id}`);
-  revalidatePath("/admin/leads");
+  revalidatePath("/admin/customers");
 }
 
 // One-click "Mark contacted" from the pipeline list.
@@ -101,7 +101,7 @@ export async function markContacted(formData: FormData) {
   if ((lead.status ?? "new") === "new") {
     await updateLead(id, { status: "contacted" }, [{ type: "status", text: "Stage: New lead → Contacted" }]);
   }
-  revalidatePath("/admin/leads");
+  revalidatePath("/admin/customers");
   revalidatePath("/admin");
 }
 

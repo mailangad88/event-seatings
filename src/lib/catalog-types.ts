@@ -1,6 +1,6 @@
 // Shapes and pricing rules for the rental catalog that powers the quote builder.
-// The data itself lives in src/data/catalog.ts. Store raw vendor prices there; the customer
-// price is always computed here, so the markup is changed in exactly one place.
+// The products live in src/data/catalog.ts. Vendor prices are only ever ones a vendor gave us, typed in
+// /admin/catalog.
 
 import { daysUntil } from "./my-events-key";
 
@@ -20,7 +20,7 @@ export type CatalogItem = {
   name: string;
   category: string; // e.g. "Chairs", "Tables", "Linens", "Dinnerware"…
   unit: string; // "each", "set of 10", "per event"…
-  vendorPrice: number; // USD per unit, what the vendor charges us, before markup
+  vendorPrice: number; // USD per unit, what the vendor charges us, before markup. 0 = they have not given us a price yet
   vendorId: string;
   description?: string;
   image?: string;
@@ -28,18 +28,14 @@ export type CatalogItem = {
   minQty?: number;
   perGuest?: number; // suggested quantity per guest (1 for chairs, 0.125 for 8-seat rounds…)
   chairSlug?: string; // links to src/data/chairs.ts for chair pages and art
-  sourceUrl?: string;
-  priceCheckedAt?: string; // YYYY-MM-DD
-  priceSource?: "published" | "estimated"; // estimated = no public vendor price, market estimate
-  altOffers?: { vendorId: string; vendorPrice: number; sourceUrl?: string }[]; // other vendors with the same item
   specs?: string;
 };
 
-// What the browser is allowed to see: no vendor, cost or source fields.
+// What the browser is allowed to see: no vendor fields and no prices.
 export type PublicItem = Pick<
   CatalogItem,
   "id" | "name" | "category" | "unit" | "description" | "image" | "imageAlt" | "minQty" | "perGuest" | "chairSlug" | "specs"
-> & { price: number; estimated: boolean };
+>;
 
 export function toPublicItem(i: CatalogItem): PublicItem {
   return {
@@ -54,26 +50,13 @@ export function toPublicItem(i: CatalogItem): PublicItem {
     perGuest: i.perGuest,
     chairSlug: i.chairSlug,
     specs: i.specs,
-    price: customerPrice(i),
-    estimated: i.priceSource !== "published",
   };
 }
 
-// Customer prices are our own prices: the supplier's rate plus MARKUP, set by Angad on Nov 4 2026
-// (raised from 10% to 15%, then to 40% on Nov 9 2026). There is no separate booking or coordination
-// fee. Customers see one price per item and never the supplier's name or rate. (Vendor-facing pages
-// and admin still use vendorPrice.) Since Nov 9, this price only appears in a quote, labeled an
-// estimate — see PublicItem/toPublicItem callers and the public /rentals and /chairs pages.
+// The starting customer price for an item that has a vendor price, set by Angad on Nov 9 2026. Only a
+// starting point: the real customer price is typed per line on each quote. Customers never see a price
+// outside a quote we send them.
 export const MARKUP = 0.4;
-
-// Angad, Dec 27-28 2026: no customer may see a price by themselves anywhere, including per-item
-// prices, running quote totals and the catalog/package pages — admin prices every request and sends
-// it back as a quote. This flag is the single switch for that: false hides every per-item price and
-// running total in the catalog, packages and quote builder (see RentalCard/PriceBars in
-// src/components/rentals/parts.tsx and the first-booking-offer gate in src/lib/offers.ts). The
-// underlying price fields and calculations (toPublicItem, customerPrice, priceQuote) are untouched
-// so flipping this back to true brings live pricing straight back, with no data model changes.
-export const SHOW_LIVE_PRICING = false;
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 
@@ -200,10 +183,10 @@ export type QuoteLine = {
   category: string;
   unit: string;
   qty: number;
-  unit_price: number; // what the customer pays per unit (vendor price; MARKUP is 0)
+  unit_price: number; // what the customer pays per unit, 0 until we price it
   line_total: number;
   vendor_id: string;
-  vendor_price: number; // our cost per unit, back office only
+  vendor_price: number; // our cost per unit, back office only, 0 until the vendor gives us a price
   variant?: string; // colour or finish the customer picked, e.g. "navy"
   // A real photo from the fulfilling partner, picked by admin for this quote (src/lib/catalog-overrides.ts
   // vendorPhotoUrls). Render it as an <img>, never show the URL/file name as text, so the partner's
@@ -211,9 +194,12 @@ export type QuoteLine = {
   photo_url?: string;
 };
 
+/** True once every line on a list has a customer price. */
+export const allPriced = (lines: Pick<QuoteLine, "unit_price">[] | undefined) => !!lines?.length && lines.every((l) => l.unit_price > 0);
+
 export type PricedQuote = { lines: QuoteLine[]; subtotal: number; cost: number; margin: number };
 
-// Prices a list of {id, qty} picks against the catalog. Unknown items and bad quantities are dropped,
+// Turns a list of {id, qty} picks into quote lines. A line is $0 until the vendor gives us a price. Unknown items and bad quantities are dropped,
 // so the server never trusts prices or totals sent by the browser.
 export function priceQuote(picks: { id: string; qty: number }[], items: CatalogItem[]): PricedQuote {
   const byId = new Map(items.map((i) => [i.id, i]));

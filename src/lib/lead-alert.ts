@@ -122,12 +122,15 @@ export function buildLeadAlert(
     v.items += 1;
     byVendor.set(l.vendor_id, v);
   }
-  const totalCost = [...byVendor.values()].reduce((s, v) => s + v.cost, 0) || 1;
+  // Share of the cost once every line has a vendor price, otherwise share of the items.
+  const costed = lines.every((l) => l.vendor_price > 0);
+  const weight = (v: { cost: number; items: number }) => (costed ? v.cost : v.items);
+  const total = [...byVendor.values()].reduce((s, v) => s + weight(v), 0) || 1;
   const vendors: VendorRoute[] = [...byVendor]
     .map(([id, v]): VendorRoute => {
       const vendor = getVendor(id);
       const p = opts.partners?.get(id);
-      return { id, name: vendor?.name ?? id, phone: p?.contact_phone ?? vendor?.phone, share: Math.round((v.cost / totalCost) * 100), items: v.items, status: p ? partnerStatusLabel(p.status) : undefined };
+      return { id, name: vendor?.name ?? id, phone: p?.contact_phone ?? vendor?.phone, share: Math.round((weight(v) / total) * 100), items: v.items, status: p ? partnerStatusLabel(p.status) : undefined };
     })
     .sort((a, b) => b.share - a.share);
   if (lead.assigned_vendor && !vendors.some((v) => v.id === lead.assigned_vendor)) {
@@ -287,8 +290,8 @@ export function leadAlertText(a: LeadAlert): string {
     ...rows("What they sent", a.sent),
     ...rows("Consent", a.consent),
     ...rows("Qualifying", a.qualifying),
-    ...(a.quote ? ["", "QUOTE", ...a.quote.lines.map((l) => `  ${l.qty} x ${l.name} @ ${usd(l.unit_price)} = ${usd(l.line_total)}`), `  Total ${usd(a.quote.subtotal)} (vendor cost ${usd(a.quote.cost)})`] : []),
-    ...(a.vendors.length ? ["", "WHO TO CALL", ...a.vendors.map((v) => `  ${v.name}${v.phone ? ` ${v.phone}` : ""}: ${v.items} item${v.items === 1 ? "" : "s"}, ${v.share}% of cost${v.status ? ` (${v.status})` : ""}`)] : []),
+    ...(a.quote ? ["", "THEIR LIST", ...a.quote.lines.map((l) => `  ${l.qty} x ${l.name}${l.unit_price ? ` @ ${usd(l.unit_price)} = ${usd(l.line_total)}` : ""}`), a.quote.subtotal ? `  Total ${usd(a.quote.subtotal)} (vendor cost ${usd(a.quote.cost)})` : "  No prices yet. Ask the rental company, then add them on the quote."] : []),
+    ...(a.vendors.length ? ["", "WHO TO CALL", ...a.vendors.map((v) => `  ${v.name}${v.phone ? ` ${v.phone}` : ""}: ${v.items} item${v.items === 1 ? "" : "s"}, ${v.share}% of the order${v.status ? ` (${v.status})` : ""}`)] : []),
     ...rows("Where they came from", a.source),
     ...(a.journey
       ? [

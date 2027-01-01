@@ -84,7 +84,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Sea
         actions={
           <>
             <Link href="/admin/customers" className="btn-ghost btn-sm">Customers</Link>
-            <Link href="/admin/leads" className="btn-ghost btn-sm">Customer list</Link>
+            <Link href="/admin/customers" className="btn-ghost btn-sm">Customer list</Link>
           </>
         }
       />
@@ -161,7 +161,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Sea
                   ))}
                 </ul>
               )}
-              <Link href={`/admin/leads?status=${g.id}`} className="mt-3 inline-block text-sm text-accent">See all in the customer list →</Link>
+              <Link href={`/admin/customers?status=${g.id}`} className="mt-3 inline-block text-sm text-accent">See all in the customer list →</Link>
             </details>
           ))}
         </div>

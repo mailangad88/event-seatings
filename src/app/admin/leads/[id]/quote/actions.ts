@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getVendor } from "@/data/vendors";
 import { checkAdmin } from "@/lib/admin-auth";
-import { paymentPlanFor, usd, type QuoteLine } from "@/lib/catalog-types";
+import { allPriced, paymentPlanFor, usd, type QuoteLine } from "@/lib/catalog-types";
 import { feeLinesFor, sumFeeLines, type FeeLine } from "@/lib/fees";
 import { proposalEmail } from "@/lib/intake";
 import { QUOTE_BCC, renderEmailHtml, sendEmail, sendQuoteUpdateEmail, type SentEmail } from "@/lib/notify";
@@ -28,6 +28,7 @@ const num = (v: FormDataEntryValue | null) => {
   const n = Number(text(v, 20));
   return Number.isFinite(n) && n >= 0 ? n : undefined;
 };
+const blank = (v: FormDataEntryValue | null) => text(v, 20) === "";
 const cents = (n: number) => Math.round(n * 100) / 100;
 
 // The full quote as it stood right after a save, not just what changed — so the timeline shows the whole
@@ -64,6 +65,7 @@ export async function saveQuote(formData: FormData) {
   const old = lead.items ?? [];
   let lines: QuoteLine[] = old;
   const changes: string[] = [];
+  let missingPrice = false;
 
   if (!locked) {
     lines = [];
@@ -75,12 +77,13 @@ export async function saveQuote(formData: FormData) {
       const qty = Math.min(10_000, Math.floor(num(formData.get(`qty_${i}`)) ?? l.qty));
       const vendor_price = cents(num(formData.get(`vendor_price_${i}`)) ?? l.vendor_price);
       // What we charge is set by hand, not a fixed markup — it depends on which vendor's terms end up
-      // applying to this order (Angad, 2026-12-31). Defaults to the line's existing price if left blank.
+      // applying to this order (Angad, 2026-12-31). Blank means not priced yet.
       const unit_price = cents(num(formData.get(`price_${i}`)) ?? l.unit_price);
       if (qty <= 0) {
         changes.push(`removed ${l.name}`);
         return;
       }
+      if (blank(formData.get(`price_${i}`))) missingPrice = true;
       if (qty !== l.qty) changes.push(`${l.name}: qty ${l.qty} → ${qty}`);
       if (vendor_price !== l.vendor_price) changes.push(`${l.name}: vendor price ${usd(l.vendor_price)} → ${usd(vendor_price)}`);
       if (unit_price !== l.unit_price) changes.push(`${l.name}: customer price ${usd(l.unit_price)} → ${usd(unit_price)}`);
@@ -98,6 +101,7 @@ export async function saveQuote(formData: FormData) {
     const newVendor = text(formData.get("new_vendor_id"), 64) || lead.assigned_vendor || old[0]?.vendor_id || "";
     if (name && newQty > 0 && newPrice !== undefined && newCustomerPrice !== undefined && getVendor(newVendor)) {
       const unit_price = cents(newCustomerPrice);
+      if (blank(formData.get("new_price"))) missingPrice = true;
       lines.push({
         id: `custom-${Date.now().toString(36)}`,
         name,
@@ -113,11 +117,18 @@ export async function saveQuote(formData: FormData) {
     }
   }
 
+  const quote_subtotal = cents(lines.reduce((s, l) => s + l.line_total, 0));
+  const quote_cost = cents(lines.reduce((s, l) => s + l.vendor_price * l.qty, 0));
+  const priced = lines.length > 0 && !missingPrice;
+  // The page hides the fee and discount fields until the items are priced (same test there). They get
+  // worked out here from the new prices, on the first save where every item has one.
+  const feesWaiting = !lead.fee_lines && !lead.quote_priced_at && !allPriced(old);
+
   // Delivery, setup, teardown, damage waiver, tax: whatever the quote page showed (the admin's own
   // edits, or the computed estimate the first time), re-read by the same row order the page rendered.
   const oldFees = feeLinesFor(lead, lead.quote_subtotal ?? 0);
   const feeCount = Math.min(50, Math.max(0, Math.floor(num(formData.get("fee_count")) ?? oldFees.length)));
-  const feeLines: FeeLine[] = [];
+  const feeLines: FeeLine[] = feesWaiting && priced ? feeLinesFor({}, quote_subtotal) : [];
   for (let i = 0; i < feeCount; i++) {
     if (formData.get(`fee_remove_${i}`) === "on") continue;
     const label = text(formData.get(`fee_label_${i}`), 80) || oldFees[i]?.label;
@@ -127,12 +138,14 @@ export async function saveQuote(formData: FormData) {
   }
   const newFeeLabel = text(formData.get("new_fee_label"), 80);
   const newFeeAmount = num(formData.get("new_fee_amount"));
-  if (newFeeLabel && newFeeAmount !== undefined) feeLines.push({ label: newFeeLabel, amount: cents(newFeeAmount) });
+  if (!feesWaiting && newFeeLabel && newFeeAmount !== undefined) feeLines.push({ label: newFeeLabel, amount: cents(newFeeAmount) });
 
   const sameFees = JSON.stringify(oldFees.map((f) => [f.label, f.amount])) === JSON.stringify(feeLines.map((f) => [f.label, f.amount]));
   if (!sameFees) changes.push(`fees: ${usd(sumFeeLines(oldFees))} → ${usd(sumFeeLines(feeLines))}`);
 
-  const discount_amount = cents(num(formData.get("discount_amount")) ?? 0);
+  const discount_amount = feesWaiting
+    ? discountFor(lead, paymentPlanFor(quote_subtotal, lead.event_date)[0]?.amount ?? 0, quote_subtotal)
+    : cents(num(formData.get("discount_amount")) ?? 0);
   const oldDepositBeforeDiscount = paymentPlanFor(lead.quote_subtotal ?? 0, lead.event_date)[0]?.amount ?? 0;
   const oldDiscount = discountFor(lead, oldDepositBeforeDiscount, lead.quote_subtotal ?? 0);
   if (discount_amount !== oldDiscount) changes.push(`discount ${usd(oldDiscount)} → ${usd(discount_amount)}`);
@@ -140,14 +153,14 @@ export async function saveQuote(formData: FormData) {
   const quote_notes = text(formData.get("quote_notes"), 2000);
   if (quote_notes !== (lead.quote_notes ?? "")) changes.push(quote_notes ? `notes updated` : "notes cleared");
 
+  if (!changes.length && !locked && priced && !lead.quote_priced_at) changes.push("prices confirmed");
   if (!changes.length) return;
 
-  const quote_subtotal = cents(lines.reduce((s, l) => s + l.line_total, 0));
-  const quote_cost = cents(lines.reduce((s, l) => s + l.vendor_price * l.qty, 0));
-  const patch: LeadPatch = { items: lines, quote_subtotal, quote_cost, fee_lines: feeLines, discount_amount, quote_notes };
+  const patch: LeadPatch = { items: lines, quote_subtotal, quote_cost, quote_notes };
+  if (!feesWaiting || priced) Object.assign(patch, { fee_lines: feeLines, discount_amount });
   // Marks that admin has actually set real per-item prices (not just the arrival estimate), so
   // sendQuote/previewQuote below can require this before a quote goes out.
-  if (!locked) patch.quote_priced_at = new Date().toISOString();
+  if (!locked) patch.quote_priced_at = priced ? new Date().toISOString() : undefined;
   // The deposit already charged is history once paid; only recompute what's due at checkout before that.
   if (!locked && lead.proposal_token) patch.fee_amount = amountDue({ ...lead, ...patch });
   await updateLead(id, patch, [
@@ -172,7 +185,7 @@ export async function sendQuote(formData: FormData) {
   const lead = await getLead(id);
   if (!lead || !lead.email) redirect(`/admin/leads/${id}/quote?email=failed`);
   if (!lead.quote_priced_at) {
-    await updateLead(id, {}, [{ type: "note", text: "Couldn't send the quote: save the quote with real prices for each item first — there's no default markup to fall back to." }]);
+    await updateLead(id, {}, [{ type: "note", text: "Couldn't send the quote: add a customer price for every item and save first." }]);
     revalidatePath(`/admin/leads/${id}/quote`);
     redirect(`/admin/leads/${id}/quote?email=failed`);
   }
@@ -223,7 +236,7 @@ export async function previewQuote(formData: FormData) {
   let proposal_token = lead.proposal_token;
   if (!proposal_token) {
     if (!lead.quote_priced_at) {
-      await updateLead(id, {}, [{ type: "note", text: "Couldn't create a preview link: save the quote with real prices for each item first — there's no default markup to fall back to." }]);
+      await updateLead(id, {}, [{ type: "note", text: "Couldn't create a preview link: add a customer price for every item and save first." }]);
       revalidatePath(`/admin/leads/${id}/quote`);
       redirect(`/admin/leads/${id}/quote?preview=failed`);
     }

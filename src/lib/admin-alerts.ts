@@ -102,9 +102,9 @@ export function buildAlerts({ leads, partners, reviews = [], today, now = Date.n
       out.push({ id: `close-${l.id}`, level: "decision", area: "customers", title: `${who(l)}'s event is ${prettyDay(ev)} and not booked`, detail: "Call to lock it in, or mark it lost.", href: leadHref(l), at: `${addDays(ev, -10)}T14:00:00Z` });
     }
 
-    // A priced quote with no proposal yet.
-    if ((l.quote_subtotal ?? 0) > 0 && !l.proposal_token && ["contacted", "consult_booked"].includes(s)) {
-      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.`, href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at });
+    // A list or quote with no proposal yet.
+    if ((l.items?.length || l.quote_subtotal) && !l.proposal_token && ["contacted", "consult_booked"].includes(s)) {
+      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: l.quote_subtotal ? `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.` : "Their list has no prices yet. Add them on the quote, then send it.", href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at });
     }
 
     // Proposals that sit unpaid.

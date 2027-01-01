@@ -40,8 +40,15 @@ const nextConfig: NextConfig = {
       { source: "/vendor-listings", destination: "/partners#apply", permanent: true },
       { source: "/partners/onboard", destination: "/partners", permanent: true },
       { source: "/partners/status/:token", destination: "/partners", permanent: true },
-      { source: "/admin/applications", destination: "/admin/leads?kind=partner", permanent: true },
-      { source: "/admin/applications/:path*", destination: "/admin/leads?kind=partner", permanent: true },
+      { source: "/admin/applications", destination: "/admin/vendors", permanent: true },
+      { source: "/admin/applications/:path*", destination: "/admin/vendors", permanent: true },
+      // Retired Jan 1 2027: the same people as Customers. Each customer's own page stays at /admin/leads/<id>.
+      { source: "/admin/leads", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: built from prices on rental companies' websites, which we no longer use.
+      { source: "/rental-cost", destination: "/quote", permanent: true },
+      { source: "/rental-cost/:category", destination: "/quote", permanent: true },
+      { source: "/data/chicago-rental-prices", destination: "/quote", permanent: true },
+      { source: "/data/chicago-rental-prices.csv", destination: "/quote", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

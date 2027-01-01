@@ -4,8 +4,7 @@ import { categories } from "@/data/catalog";
 import { eventPath, eventTypes, locationPath, locations } from "@/data/geo";
 import { getPosts, topicSlug, topics } from "@/lib/blog";
 import { families } from "@/lib/guide-content";
-import { areaRentalsPath, costCategories, costPath, localAreas } from "@/data/local-rentals";
-import { getCategory } from "@/data/catalog-products";
+import { areaRentalsPath, localAreas } from "@/data/local-rentals";
 import { site } from "@/lib/site";
 import { getPartyType, ideaPath, ideas, partyTypes, typePath } from "@/data/party-ideas";
 import { priceComparisonPagesEnabled } from "@/lib/price-pages";
@@ -87,15 +86,6 @@ export async function buildLlmsFullLines(): Promise<string[]> {
     `- [All areas](${site.url}/party-rentals)`,
     ...localAreas.map((l) => `- [Party rentals in ${l.name}](${site.url}${areaRentalsPath(l.slug)}): tents, tables, linens, dance floors, lighting and dinnerware`),
     "",
-    ...(priceComparisonPagesEnabled()
-      ? [
-          "## Rental cost guides (Chicago price ranges computed from the catalog)",
-          `- [All cost guides](${site.url}/rental-cost)`,
-          `- [Chicago event rental price index](${site.url}/data/chicago-rental-prices): what common event rentals cost across the Chicago market, with a free CSV`,
-          ...costCategories.map((c) => `- [${getCategory(c.id)?.name ?? c.id} rental cost](${site.url}${costPath(c.id)}): ${c.question}`),
-          "",
-        ]
-      : []),
     `- [Press and media](${site.url}/press): facts, story ideas and contact for writers`,
     "",
     "## Tools",

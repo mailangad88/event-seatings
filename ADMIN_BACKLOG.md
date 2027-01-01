@@ -8,7 +8,7 @@ Everything below is backed by tables that already exist, so any one of these can
 
 **Needs reconciling when B2/B5 are built, not now:** `src/lib/fees.ts` currently hardcodes sitewide setup/teardown/delivery fees (e.g. `CHAIR_SETUP_PER_CHAIR`, `CHAIR_TEARDOWN_PER_CHAIR`, `DELIVERY_MINIMUM_ORDER`) and a flat sales tax rate. Once `vendors.setup_fee_amount`/`teardown_fee_amount`/`delivery_fee_default` and `tax_rates` are live and driving real quotes, these sitewide constants need to be retired rather than kept alongside the per-vendor/per-jurisdiction values — otherwise there are two sources of truth for the same fee.
 
-**Vendor prices start empty (Angad, Dec 31):** only prices a vendor gives us go into `vendor_offers`. Do not import the prices in `src/data/catalog.ts`, `src/data/catalog-inventory.json` or `docs/vendor-data/`; they came from rental companies' websites.
+**Vendor prices start empty (Angad, Dec 31):** only prices a vendor gives us go into `vendor_offers`. The prices that came from rental companies' websites have been removed from the code. Don't bring them back from git history.
 
 Status: all `queued`. Tell Claude which one to build next by its tag (e.g. "build B3 now").
 

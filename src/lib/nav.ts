@@ -196,7 +196,6 @@ export const footerMore: { href: string; label: string }[] = [
   { href: "/answers", label: "Quick answers" },
   { href: "/solutions", label: "Rental problems solved" },
   { href: "/glossary", label: "Glossary" },
-  ...(priceComparisonPagesEnabled() ? [{ href: "/data/chicago-rental-prices", label: "Chicago rental prices" }] : []),
   { href: "/compare", label: "Compare options" },
   { href: "/seating-layouts", label: "Seating layouts" },
   { href: "/room-size-guides", label: "Room sizes" },

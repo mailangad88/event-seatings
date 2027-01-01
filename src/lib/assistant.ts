@@ -13,7 +13,6 @@ import {
   settings,
   spaceNeeded,
   styleName,
-  styles,
   tentFor,
   type BudgetId,
   type ExtraId,
@@ -69,20 +68,18 @@ export type AssistantInput = {
 };
 
 // Customer-safe line (no vendor names or costs).
-export type PlanLine = { id: string; name: string; qty: number; unit: string; unit_price: number; line_total: number; group: string; why: string };
-export type AddOnIdea = { extra: ExtraId; name: string; text: string; lines: PlanLine[]; total: number };
+export type PlanLine = { id: string; name: string; qty: number; unit: string; group: string; why: string };
+export type AddOnIdea = { extra: ExtraId; name: string; text: string; lines: PlanLine[] };
 export type GuideLink = { url: string; title: string; heading?: string; snippet: string };
 // From the party-ideas content (src/data/party-ideas): layouts for this kind of space, activities, and theme looks.
 export type SetupIdeaOut = { title: string; where: string; text: string; rentals: string[] };
 export type ActivityOut = { name: string; text: string; rentals: string[] };
-export type ThemeIdea = { slug: string; name: string; tagline: string; href: string; palette: { name: string; hex: string }[]; setup: string; activities: string[]; props: string[]; lines: PlanLine[]; total: number };
+export type ThemeIdea = { slug: string; name: string; tagline: string; href: string; palette: { name: string; hex: string }[]; setup: string; activities: string[]; props: string[]; lines: PlanLine[] };
 
 export type AssistantPlan = {
   summary: string;
   style: { id: StyleId; name: string };
   lines: PlanLine[];
-  total: number;
-  perGuest: number;
   setup: string[];
   notes: { tone: "good" | "watch"; text: string }[];
   addOns: AddOnIdea[];
@@ -96,9 +93,7 @@ export type AssistantPlan = {
   mode: "free" | "gemini";
 };
 
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-
-function priced(input: PlanInput) {
+function listFor(input: PlanInput) {
   const rec = recommend(input);
   const q = priceQuote(rec, catalogItems);
   const why = new Map<string, { group: string; why: string }>();
@@ -108,22 +103,16 @@ function priced(input: PlanInput) {
     name: l.name,
     qty: l.qty,
     unit: l.unit,
-    unit_price: l.unit_price,
-    line_total: l.line_total,
     group: why.get(l.id)?.group ?? "Other",
     why: why.get(l.id)?.why ?? "",
   }));
-  return { lines, total: q.subtotal };
+  return lines;
 }
 
-/** Picks the fullest package that fits the budget (Signature when the budget is unknown). */
-function chooseStyle(base: Omit<PlanInput, "style">, budget: BudgetId) {
-  const cap = budgets.find((b) => b.id === budget)?.max;
-  const options = styles.map((s) => ({ id: s.id, ...priced({ ...base, style: s.id }) }));
-  if (budget === "unsure") return options.find((o) => o.id === "classic")!;
-  if (!cap) return options[options.length - 1];
-  const fits = options.filter((o) => o.total <= cap);
-  return fits.length ? fits[fits.length - 1] : options[0];
+/** Picks a package from the budget they chose (Signature when the budget is unknown). */
+function chooseStyle(budget: BudgetId): StyleId {
+  if (budget === "under-1500") return "simple";
+  return budget === "8000-15000" || budget === "15000-plus" ? "lavish" : "classic";
 }
 
 export function cleanInput(body: Record<string, unknown>): AssistantInput | null {
@@ -141,9 +130,9 @@ export async function buildPlan(input: AssistantInput, useAi = false): Promise<A
   const ev = getPlannerEvent(input.event) ?? plannerEvents[0];
   const setting = settings.find((s) => s.id === input.setting)!;
   const base = { event: ev.id, guests: input.guests, setting: input.setting, extras: ev.extras, date: input.date };
-  const chosen = chooseStyle(base, input.budget);
+  const chosen = { id: chooseStyle(input.budget) };
   const planInput: PlanInput = { ...base, style: chosen.id };
-  const { lines, total } = chosen;
+  const lines = listFor(planInput);
 
   // Setup: floor space, tables, dance floor and tent, from the planner's own rules.
   const space = spaceNeeded(planInput);
@@ -165,27 +154,27 @@ export async function buildPlan(input: AssistantInput, useAi = false): Promise<A
   if (input.setting === "backyard") setup.push("Keep food and the bar near the house for power and water, and seating on the flattest part of the lawn.");
   setup.push("Draw it to scale in the free seating layout builder to check walkways before you book.");
 
-  // Add-on ideas: each extra this event doesn't have yet, priced as the difference it makes to the list.
+  // Add-on ideas: each extra this event doesn't have yet, listed as what it adds.
   const have = new Set(lines.map((l) => `${l.id}:${l.qty}`));
   const addOns: AddOnIdea[] = extraOptions
     .filter((x) => !planInput.extras.includes(x.id))
     .map((x) => {
-      const withX = priced({ ...planInput, extras: [...planInput.extras, x.id] });
+      const withX = listFor({ ...planInput, extras: [...planInput.extras, x.id] });
       const before = new Map(lines.map((l) => [l.id, l.qty]));
-      const added = withX.lines
+      const added = withX
         .filter((l) => !have.has(`${l.id}:${l.qty}`))
         .map((l) => {
           const extraQty = l.qty - (before.get(l.id) ?? 0);
-          return { ...l, qty: extraQty, line_total: Math.round(extraQty * l.unit_price * 100) / 100 };
+          return { ...l, qty: extraQty };
         })
         .filter((l) => l.qty > 0);
-      return { extra: x.id, name: x.name, text: x.text, lines: added, total: Math.round(added.reduce((s, l) => s + l.line_total, 0)) };
+      return { extra: x.id, name: x.name, text: x.text, lines: added };
     })
     .filter((a) => a.lines.length > 0);
 
-  const notes = assessment(planInput, total, input.budget);
+  const notes = assessment(planInput);
 
-  // Party ideas for this occasion: setups that suit the space, activities, and theme looks priced as add-ons.
+  // Party ideas for this occasion: setups that suit the space, activities, and theme looks.
   const where = { venue: "Indoors", backyard: "Backyard", tent: "Tent or lawn", park: "Park" }[input.setting];
   const types = partyTypes.filter((t) => t.planner === ev.id);
   const itemName = (id: string) => catalogItems.find((i) => i.id === id)?.name;
@@ -221,8 +210,7 @@ export async function buildPlan(input: AssistantInput, useAi = false): Promise<A
         setup: input.setting === "venue" ? idea.setup.indoors : idea.setup.backyard,
         activities: idea.activities.map((a) => a.name),
         props: idea.props.slice(0, 4),
-        lines: q.lines.map((l) => ({ id: l.id, name: l.name, qty: l.qty, unit: l.unit, unit_price: l.unit_price, line_total: l.line_total, group: idea.name, why: why.get(l.id) ?? "" })),
-        total: Math.round(q.subtotal),
+        lines: q.lines.map((l) => ({ id: l.id, name: l.name, qty: l.qty, unit: l.unit, group: idea.name, why: why.get(l.id) ?? "" })),
       };
     });
   const ideasHref = types[0] ? typePath(types[0].slug) : undefined;
@@ -234,11 +222,10 @@ export async function buildPlan(input: AssistantInput, useAi = false): Promise<A
   const guides = hits.map((h) => ({ url: h.url, title: h.title, heading: h.heading, snippet: snippet(h.text, 200) }));
   const answer = input.question ? await answerQuestion(input.question) : undefined;
 
-  const perGuest = input.guests ? total / input.guests : 0;
-  const summary = `For a ${ev.name.toLowerCase()} with ${input.guests} guests (${setting.name.toLowerCase()}), we'd start with the ${styleName(chosen.id)} package: ${lines.length} rental items for about ${usd(total)}, roughly ${usd(perGuest)} per guest, before delivery and tax.`;
+  const summary = `For a ${ev.name.toLowerCase()} with ${input.guests} guests (${setting.name.toLowerCase()}), we'd start with the ${styleName(chosen.id)} package: ${lines.length} rental items. Send the list and we reply with a free quote.`;
   const quoteHref = `/quote?items=${lines.map((l) => l.id).join(",")}&guests=${input.guests}&from=assistant`;
 
-  const plan: AssistantPlan = { summary, style: { id: chosen.id, name: styleName(chosen.id) }, lines, total, perGuest, setup, notes, addOns, setupIdeas, activities, themes, ideasHref, guides, answer, quoteHref, mode: useAi ? "gemini" : "free" };
+  const plan: AssistantPlan = { summary, style: { id: chosen.id, name: styleName(chosen.id) }, lines, setup, notes, addOns, setupIdeas, activities, themes, ideasHref, guides, answer, quoteHref, mode: useAi ? "gemini" : "free" };
   if (plan.mode === "gemini") {
     const better = await geminiSummary(plan, input).catch((err) => (log.warn("assistant_gemini_failed", { kind: "plan", err }), null));
     if (better) plan.summary = better;
@@ -265,8 +252,8 @@ export async function answerQuestion(question: string, useAi = false): Promise<{
 
 async function geminiSummary(plan: AssistantPlan, input: AssistantInput) {
   return gemini(
-    `You help hosts plan events with rentals from Chicago-area vendors. Write a warm, plain 3 to 4 sentence summary of this plan, speaking directly to the host. Start with the plan itself: no greeting, no company name, and never say you are summarizing. Mention the package name, the estimated total and the per-guest cost, and one or two standout items or theme ideas. Use ONLY these facts. Do not add prices, items, statistics, deadlines, availability, urgency or promises that aren't here. The total is an estimate before delivery and tax.\n\n` +
-      JSON.stringify({ input, package: plan.style.name, total: Math.round(plan.total), perGuest: Math.round(plan.perGuest), items: plan.lines.map((l) => `${l.qty} ${l.name}`), setup: plan.setup, notes: plan.notes.map((n) => n.text), addOns: plan.addOns.map((a) => `${a.name}: about $${a.total}`), themes: plan.themes.map((t) => `${t.name}: ${t.tagline}`), activities: plan.activities.map((a) => a.name) }),
+    `You help hosts plan events with rentals from Chicago-area vendors. Write a warm, plain 3 to 4 sentence summary of this plan, speaking directly to the host. Start with the plan itself: no greeting, no company name, and never say you are summarizing. Mention the package name and one or two standout items or theme ideas. Use ONLY these facts. Do not add prices, items, statistics, deadlines, availability, urgency or promises that aren't here. Never mention a price.\n\n` +
+      JSON.stringify({ input, package: plan.style.name, items: plan.lines.map((l) => `${l.qty} ${l.name}`), setup: plan.setup, notes: plan.notes.map((n) => n.text), addOns: plan.addOns.map((a) => a.name), themes: plan.themes.map((t) => `${t.name}: ${t.tagline}`), activities: plan.activities.map((a) => a.name) }),
   );
 }
 

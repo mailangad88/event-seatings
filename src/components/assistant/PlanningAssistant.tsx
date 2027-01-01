@@ -9,7 +9,6 @@ import type { AssistantPlan, GuideLink } from "@/lib/assistant";
 // Planning assistant UI: four quick answers, then a priced plan with setup ideas, add-ons and guide links,
 // plus follow-up questions answered from our guides. Hands off to /quote with everything pre-filled.
 
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 type Turn = { q: string; a?: { text: string; sources: GuideLink[] }; error?: string };
 
@@ -67,10 +66,6 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
       ]
     : [];
   const quoteHref = plan ? plan.quoteHref.replace(/items=([^&]*)/, (_, ids) => `items=${[...new Set([...ids.split(","), ...addOnIds])].join(",")}`) : "/quote";
-  const addOnTotal = plan
-    ? plan.addOns.filter((a) => picked.has(a.extra)).reduce((s, a) => s + a.total, 0) +
-      plan.themes.filter((t) => picked.has(`theme:${t.slug}`)).reduce((s, t) => s + t.total, 0)
-    : 0;
   const toggle = (key: string) =>
     setPicked((p) => {
       const next = new Set(p);
@@ -148,7 +143,7 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
             {plan.mode === "gemini" && <p className="mt-2 text-xs text-muted">Summary written by AI from the numbers below. Prices are from our catalog.</p>}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={quoteHref} className="btn-primary" onClick={() => track("assistant_handoff", { addons: addOnIds.length })}>
-                Build this quote{addOnTotal ? ` (+${usd(addOnTotal)} add-ons)` : ""}
+                Build this quote
               </Link>
               <Link href="/tools/floor-plan" className="btn-ghost">Draw the layout</Link>
               {date && <Link href={`/tools/event-date?date=${date}`} className="btn-ghost">Weather for {date}</Link>}
@@ -168,17 +163,12 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
                           {l.qty} × {l.name}
                           {l.why && <span className="block text-xs text-muted">{l.why}</span>}
                         </span>
-                        <span className="shrink-0">{usd(l.line_total)}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
-              <p className="mt-5 flex justify-between border-t border-line pt-4 font-medium">
-                <span>Estimated rentals</span>
-                <span>{usd(plan.total)}</span>
-              </p>
-              <p className="mt-2 text-xs text-muted">Based on our catalog prices; delivery, setup, damage waiver and tax are added on the quote. Your written quote confirms the final price.</p>
+              <p className="mt-5 border-t border-line pt-4 text-sm text-muted">Send this list and we reply with a free quote, with delivery, setup, damage waiver and tax listed.</p>
             </section>
 
             <div className="grid content-start gap-6">
@@ -234,7 +224,6 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
                         {t.props.length > 0 && <p className="mt-1 text-xs text-muted">Props to source: {t.props.join(", ")}</p>}
                         <p className="mt-3 flex-1 text-xs text-muted">{t.lines.length ? `Adds ${t.lines.map((l) => `${l.qty} ${l.name}`).join(", ")}` : "Uses rentals already on your list"}</p>
                         <span className="mt-3 flex items-center justify-between text-sm">
-                          <span className="font-medium">{t.total ? `about +${usd(t.total)}` : "no extra rentals"}</span>
                           <Link href={t.href} className="text-accent">See the look →</Link>
                         </span>
                       </div>
@@ -298,7 +287,6 @@ export function PlanningAssistant({ aiWording }: { aiWording: boolean }) {
                         </span>
                         <span className="mt-1 text-sm text-muted">{a.text}</span>
                         <span className="mt-3 flex-1 text-xs text-muted">{a.lines.map((l) => `${l.qty} ${l.name}`).join(", ")}</span>
-                        <span className="mt-3 text-sm font-medium">about +{usd(a.total)}</span>
                       </label>
                     </li>
                   );

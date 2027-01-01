@@ -126,7 +126,7 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
             </Card>
 
             {a.quote && (
-              <Card title={`Quote · ${usd(a.quote.subtotal, 0)}`}>
+              <Card title={a.quote.subtotal ? `Quote · ${usd(a.quote.subtotal, 0)}` : "Their list"}>
                 <table width="100%" cellPadding={0} cellSpacing={0} role="presentation">
                   <tbody>
                     {a.quote.lines.map((l, i) => (
@@ -134,14 +134,15 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
                         <td style={{ fontSize: 13, padding: "4px 0", borderTop: i ? `1px solid ${brand.line}` : undefined }}>
                           {l.qty.toLocaleString()} × {l.name}
                         </td>
-                        <td style={{ fontSize: 13, padding: "4px 0", textAlign: "right", color: brand.muted, borderTop: i ? `1px solid ${brand.line}` : undefined }}>{usd(l.line_total, 0)}</td>
+                        <td style={{ fontSize: 13, padding: "4px 0", textAlign: "right", color: brand.muted, borderTop: i ? `1px solid ${brand.line}` : undefined }}>{l.line_total ? usd(l.line_total, 0) : ""}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 <Text style={{ fontSize: 13, color: brand.muted, margin: "8px 0 0" }}>
-                  Vendor cost {usd(a.quote.cost, 0)} · margin {usd(a.quote.subtotal - a.quote.cost, 0)}
-                  {a.quote.perGuest ? ` · ${usd(a.quote.perGuest, 0)} per guest` : ""}
+                  {a.quote.subtotal
+                    ? `Vendor cost ${usd(a.quote.cost, 0)}${a.quote.perGuest ? ` · ${usd(a.quote.perGuest, 0)} per guest` : ""}`
+                    : "No prices yet. Ask the rental company, then add them on the quote."}
                 </Text>
               </Card>
             )}
@@ -151,7 +152,7 @@ export function LeadAlertEmail({ alert: a, siteUrl = site.url }: { alert: LeadAl
                 <Rows
                   rows={a.vendors.map((v) => ({
                     label: v.name.split(" (")[0],
-                    value: `${v.items ? `${v.items} item${v.items === 1 ? "" : "s"}, ${v.share}% of the cost` : "Assigned"}${v.phone ? ` · ${v.phone}` : ""}${v.status ? ` · ${v.status}` : ""}`,
+                    value: `${v.items ? `${v.items} item${v.items === 1 ? "" : "s"}, ${v.share}% of the order` : "Assigned"}${v.phone ? ` · ${v.phone}` : ""}${v.status ? ` · ${v.status}` : ""}`,
                   }))}
                 />
               </Card>

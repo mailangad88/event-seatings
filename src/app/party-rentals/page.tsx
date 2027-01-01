@@ -7,7 +7,6 @@ import { type Location } from "@/data/geo";
 import { activeLocalCategories, areaRentalsPath, localAreas as locations, localCategoryPath } from "@/data/local-rentals";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 
 export const metadata: Metadata = seo({
   title: "Party Rentals Near You: Chicago and Suburbs by Town",
@@ -98,10 +97,7 @@ export default function PartyRentalsHub() {
         <div className="mx-auto max-w-3xl">
           <FaqList faqs={faqs} />
           <p className="mt-8 text-sm text-muted">
-            {priceComparisonPagesEnabled() && (
-              <>Looking for costs? See the <Link href="/rental-cost" className="link-line">rental cost guides</Link>, or browse{" "}</>
-            )}
-            <Link href="/rentals" className="link-line">every rental category</Link>.
+            Or browse <Link href="/rentals" className="link-line">every rental category</Link>.
           </p>
         </div>
       </Section>

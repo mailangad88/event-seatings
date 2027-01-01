@@ -521,7 +521,7 @@ export function timeline(input: PlanInput, today = new Date()): PlanStep[] {
 }
 
 // Short, honest observations about this plan: what's working, what to watch.
-export function assessment(input: PlanInput, total: number, budget?: BudgetId, today = new Date()) {
+export function assessment(input: PlanInput, today = new Date()) {
   const ev = getPlannerEvent(input.event) ?? plannerEvents[0];
   const notes: { tone: "good" | "watch"; text: string }[] = [];
   const space = spaceNeeded(input);
@@ -552,9 +552,6 @@ export function assessment(input: PlanInput, total: number, budget?: BudgetId, t
   }
   if (input.setting === "park") notes.push({ tone: "watch", text: "Parks usually need a permit for tents, amplified sound and alcohol, and ban stakes in some areas. We can use weighted canopies." });
   if (input.setting === "backyard" && g > 120) notes.push({ tone: "watch", text: `${g} guests is a big backyard party: check parking, neighbours and restroom access, which is why restrooms are on your list.` });
-  const cap = budgets.find((b) => b.id === budget)?.max;
-  if (cap && total > cap) notes.push({ tone: "watch", text: `This list is over your ${budgets.find((b) => b.id === budget)?.name} budget. Try a simpler style or trim extras below, or ask us for the best value options.` });
-  else if (cap) notes.push({ tone: "good", text: `This list fits your ${budgets.find((b) => b.id === budget)?.name} budget before delivery and tax.` });
   return notes;
 }
 

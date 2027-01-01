@@ -3,12 +3,11 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { AreaMap } from "@/components/geo/AreaMap";
-import { Breadcrumbs, FaqList, Figure, IconCards, JsonLd, LinkCards, PriceDisclaimer, QuoteCta, Section } from "@/components/ui";
+import { Breadcrumbs, FaqList, Figure, IconCards, JsonLd, PriceDisclaimer, QuoteCta, Section } from "@/components/ui";
 import { LaunchOffer } from "@/components/LaunchOffer";
-import { iconFor } from "@/lib/icon-for";
 import { categories, visibleCatalogItems } from "@/data/catalog";
 import { getEventType, getLocation, locationPath, eventPath } from "@/data/geo";
-import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, localCategories, localCategoryPath, settingKind, costPath } from "@/data/local-rentals";
+import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, localCategories, localCategoryPath, settingKind } from "@/data/local-rentals";
 import { render } from "@/lib/scenes";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -197,13 +196,6 @@ export default async function AreaRentalsPage(props: Props) {
           </ul>
         </Section>
       )}
-
-      <Section tone="sand" eyebrow="Costs" title="What rentals cost">
-        <LinkCards
-          compact
-          items={localCategories.map((c) => ({ href: costPath(c.id), label: `How much ${c.label.toLowerCase()} cost`, icon: iconFor(c.label, "wallet") }))}
-        />
-      </Section>
 
       <Section eyebrow="FAQ" title={`Party rentals in ${loc.name}: questions`}>
         <div className="mx-auto max-w-3xl">
