@@ -403,7 +403,7 @@ export default async function AdminPage(props: PageProps<"/admin/reports">) {
         {d.unassignedOpen > 0 && (
           <p className="mt-3 text-sm">
             <strong>{d.unassignedOpen}</strong> open quote{d.unassignedOpen === 1 ? " has" : "s have"} no rental partner yet.{" "}
-            <Link href="/admin/leads" className="text-accent">Assign in the pipeline</Link>
+            <Link href="/admin/pipeline" className="text-accent">Assign in the pipeline</Link>
           </p>
         )}
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
