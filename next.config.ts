@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
       // off sitewide since Dec 28; week mostly duplicated Home's "This week" card.
       { source: "/admin/messages", destination: "/admin/customers", permanent: true },
       { source: "/admin/week", destination: "/admin", permanent: true },
+      // Retired Jan 1 2027: unreachable, and only replayed activity already logged/sent elsewhere.
+      { source: "/admin/communications", destination: "/admin/customers", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

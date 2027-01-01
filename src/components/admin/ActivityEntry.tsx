@@ -2,8 +2,7 @@ import type { LeadActivity } from "@/lib/store";
 
 // Renders one line of a lead's timeline (lib/store.ts LeadActivity). The first line always shows; a call,
 // quote edit or email with more behind it (the rest of the text, or the exact HTML that was sent) opens
-// in place with <details> — no client JS needed. Shared by /admin/leads/<id> and /admin/communications so
-// "exactly what was said" looks and works the same in both places (Angad, 2026-11-10).
+// in place with <details> — no client JS needed.
 export function ActivityEntryBody({ entry }: { entry: LeadActivity }) {
   const lines = entry.text.split("\n");
   const first = lines[0];
