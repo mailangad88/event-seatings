@@ -117,8 +117,7 @@ export default function PartnerTermsPage() {
         <p className="mt-8 max-w-3xl leading-7 text-muted">
           See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
           <Link href="/quote" className="link-line">quote builder</Link>, <Link href="/pricing" className="link-line">what customers pay us</Link>, and{" "}
-          <Link href="/partners/faq" className="link-line">the partner FAQ</Link>. Already listed without asking?{" "}
-          <Link href="/vendor-listings" className="link-line">Change or remove your listing</Link>.
+          <Link href="/partners/faq" className="link-line">the partner FAQ</Link>.
         </p>
       </Section>
 

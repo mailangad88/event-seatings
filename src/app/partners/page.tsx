@@ -116,7 +116,7 @@ const faqs: Faq[] = [
 
 export default function PartnersPage() {
   const sample = getPackage("wedding-150");
-  const sampleRentals = sample?.rentals ?? 3800;
+  const sampleRentals = 3800;
   return (
     <>
       <PageHero
@@ -161,8 +161,7 @@ export default function PartnersPage() {
           See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
           <Link href="/quote" className="link-line">quote builder</Link>, <Link href="/how-it-works" className="link-line">how booking works</Link>,
           the <Link href="/booking-promise" className="link-line">Booking Promise</Link> and the{" "}
-          <Link href="/chair-rentals" className="link-line">areas we serve</Link>. Already listed without asking?{" "}
-          <Link href="/vendor-listings" className="link-line">Manage or remove your listing</Link>.
+          <Link href="/chair-rentals" className="link-line">areas we serve</Link>.
         </p>
       </Section>
 
@@ -246,16 +245,8 @@ export default function PartnersPage() {
           subject="Rental partner"
           button="Email us to join"
           items={["Company name and website", "What you rent", "Areas you deliver to", "Price list, or a link to it", "Contact person and phone number"]}
-          note={<>Free to join, with no monthly fee. If you don&apos;t have a price list ready, you can fill in <a href="/dl/vendor-onboarding/price-list-template.csv" download className="link">our template</a>.</>}
+          note={<>To have an item or price taken off our site, write to the same address and we&apos;ll do it within {T.removalDays} business days. Free to join, with no monthly fee. If you don&apos;t have a price list ready, you can fill in <a href="/dl/vendor-onboarding/price-list-template.csv" download className="link">our template</a>.</>}
         />
-      </Section>
-
-      <Section eyebrow="Already listed?" title="Your rates, your call">
-        <Callout title="We use published rates, and you can opt out any time">
-          Our price estimates use rates rental companies publish on their own websites. We never show your company name, and most
-          companies listed haven&apos;t signed anything with us. To correct or remove your items,{" "}
-          <a href="/vendor-listings#request" className="text-accent">email us</a>. Removals take up to {T.removalDays} business days.
-        </Callout>
       </Section>
 
       <Section eyebrow="Questions" title="Partner FAQ">

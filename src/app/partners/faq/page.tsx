@@ -58,7 +58,6 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       { q: "Is my company name shown to customers?", a: "No. Customers book with us and see our name. Your crew may be the one at the door, so please keep it friendly and on time." },
       { q: "Can I change my prices later?", a: "Yes. Email new prices any time and we update your listing, usually within two business days. Prices we've already quoted to a host are held for 14 days." },
       { q: "Can you use our product photos?", a: "Only if you say yes in writing. We credit you on the photo. If you say no, we show our own pictures of each item." },
-      { q: "Some of our items are already on your site. Why?", a: "Our price estimates use rates rental companies publish on their own websites. Email us to correct or remove them, or to join and manage them with us." },
       { q: "Is there exclusivity?", a: "No. Keep every other sales channel you have. To leave, give 30 days' notice and we take your listing down." },
     ],
   },
@@ -118,8 +117,7 @@ export default function PartnerFaqPage() {
       <Section eyebrow="Still have a question?" title="Talk to us">
         <p className="max-w-2xl leading-7 text-muted">
           Email <a href={`mailto:${site.email}`} className="link">{site.email}</a> or read the{" "}
-          <Link href="/partners#terms" className="link">Founding Partner terms</Link>. Already listed and want something changed? See{" "}
-          <Link href="/vendor-listings#request" className="link">what to email us</Link>.
+          <Link href="/partners#terms" className="link">Founding Partner terms</Link>. Want an item or price taken off our site? Write to the same address.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/partners#apply" className="btn-primary">See what to send</Link>

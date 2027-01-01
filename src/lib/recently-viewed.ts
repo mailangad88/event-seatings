@@ -1,7 +1,7 @@
 // Items a visitor has looked at, kept in this browser only (never sent to us). Shown as a "Recently
 // viewed" strip so someone comparing a few chairs or table sizes can jump back without re-searching.
 
-export type ViewedItem = { id: string; name: string; price: number; unit: string; href: string; image?: string };
+export type ViewedItem = { id: string; name: string; unit: string; href: string; image?: string };
 
 const KEY = "bc-recently-viewed-v1";
 const EVENT = "bc:recently-viewed";

@@ -43,8 +43,9 @@ A living record of every public route on the Beyond Chiavari site (formerly "Eve
 
 ## Changes in this release (2027-01-01): rental companies email us
 
-- The sign-up form on /partners, the listing request form on /vendor-listings and the full form at /partners/onboard are gone. Both pages now say what to email to hello@beyondchiavari.com. Old form and status links redirect to /partners.
+- The sign-up form on /partners, the listing request page at /vendor-listings and the full form at /partners/onboard are gone. /partners says what to email to hello@beyondchiavari.com, including to have an item taken off the site. Old links redirect there.
 - /admin/applications is gone and redirects to the saved partner sign-ups in the Leads list. No saved data was deleted.
+- Item, package and tool pages no longer carry prices in their page code. They were never shown on screen, but could be read in the page source.
 
 ## Changes in this release (2026-11-06): 12 far south Cook/Will County suburb pages
 

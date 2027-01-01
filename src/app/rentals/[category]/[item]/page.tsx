@@ -10,7 +10,7 @@ import { RecordRecentlyViewed } from "@/components/RecordRecentlyViewed";
 import { SaveIdea } from "@/components/myevents/SaveIdea";
 import { RentalVisual, rentalAlt, rentalImagePath } from "@/components/rentals/RentalVisual";
 import { Breadcrumb, Faqs, JsonLd, RentalCard, faqJsonLd, itemHref } from "@/components/rentals/parts";
-import { canonicalItem, catalogItems, customerPrice, getCatalogItem, visibleCatalogItems, type CatalogItem } from "@/data/catalog";
+import { canonicalItem, catalogItems, getCatalogItem, visibleCatalogItems, type CatalogItem } from "@/data/catalog";
 import { getCategory } from "@/data/catalog-products";
 import { categoryPhotos, isPhotoFirst, photosForItem, stockAlt, stockImageJsonLd, stockSrc } from "@/data/stock-photos";
 import { imagesFor, originalImage, rentalImage, rentalImageJsonLd, soloImage, styledImage } from "@/data/rental-images";
@@ -147,7 +147,6 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
   // the same as any other catalog edit to this page.
   const imageType = "representative" as const;
   const visualRisk = defaultVisualRisk(i.categoryId);
-  const price = customerPrice(i);
   const rows = i.perGuest ? quantityRows(i) : [];
   const faqs = itemFaqs(i);
   // Related: the next items in the same category (wrapping round), so every item links to different
@@ -231,7 +230,7 @@ export default async function ItemPage(props: PageProps<"/rentals/[category]/[it
     <>
       <div className="container-x py-14">
         <JsonLd data={jsonLd} />
-        <RecordRecentlyViewed item={{ id: i.id, name: i.name, price, unit: unitLabel(i), href: itemHref(i), image: img }} />
+        <RecordRecentlyViewed item={{ id: i.id, name: i.name, unit: unitLabel(i), href: itemHref(i), image: img }} />
         <Breadcrumb trail={[{ name: "Rentals", href: "/rentals" }, { name: c.name, href: `/rentals/${c.id}` }, { name: i.name }]} />
 
         <div className="mt-10 grid gap-12 md:grid-cols-[1.1fr_1fr] md:gap-20">
