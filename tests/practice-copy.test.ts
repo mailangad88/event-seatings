@@ -22,7 +22,7 @@ import { practiceBlocked, runPracticeCopy } from "@/lib/practice-copy";
 
 const real = "postgresql://u:p@ep-real-one-123-pooler.c-18.us-east-1.aws.neon.tech/neondb";
 const realDirect = "postgresql://u:p@ep-real-one-123.c-18.us-east-1.aws.neon.tech/neondb";
-const practice = "postgresql://u:p@ep-practice-9.c-18.us-east-1.aws.neon.tech/neondb";
+const practice = "postgresql://u:p@ep-wild-sound-bmhq5hzw.c-18.us-east-1.aws.neon.tech/neondb";
 
 describe("practice copy to Neon", () => {
   beforeEach(() => {
@@ -38,6 +38,14 @@ describe("practice copy to Neon", () => {
     expect(practiceBlocked(realDirect, [real])).toContain("real database");
     expect(practiceBlocked(real, [realDirect])).toContain("real database");
     expect(practiceBlocked(practice, [real, realDirect])).toBeUndefined();
+  });
+  it("refuses any other Neon database, including another address for the real one", () => {
+    for (const host of ["ep-other-business-1", "ep-real-one-123-rrf", "ep-real-one-123-rrf-pooler"]) {
+      expect(practiceBlocked(`postgresql://u:p@${host}.c-18.us-east-1.aws.neon.tech/neondb`, [real, realDirect])).toContain("different database");
+    }
+  });
+  it("accepts the practice branch's pooled address", () => {
+    expect(practiceBlocked(practice.replace("bmhq5hzw.", "bmhq5hzw-pooler."), [real, realDirect])).toBeUndefined();
   });
   it("refuses when an address is missing or isn't Neon", () => {
     expect(practiceBlocked(undefined, [real])).toBeTruthy();

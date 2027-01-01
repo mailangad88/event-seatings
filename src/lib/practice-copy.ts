@@ -19,6 +19,9 @@ export type PracticeResult = {
   problems?: CopyProblem[];
 };
 
+/** The practice-real-customers branch in Neon. The copy may write here and nowhere else. */
+const PRACTICE_ENDPOINT = "ep-wild-sound-bmhq5hzw";
+
 /** Neon's id for the computer behind a connection address. Pooled and direct addresses share it. */
 function endpoint(url: string | undefined): string | undefined {
   try {
@@ -38,6 +41,7 @@ export function practiceBlocked(practice: string | undefined, real: (string | un
   // If we can't tell what the real database is, we can't be sure this isn't it.
   if (!live.length || live.some((e) => !e)) return "The real database address can't be read, so the copy can't be sure it's using the practice branch.";
   if (live.includes(target)) return "NEON_PRACTICE_URL points at the real database. Use the practice branch's address instead.";
+  if (target !== PRACTICE_ENDPOINT) return "NEON_PRACTICE_URL points at a different database. Use the address of the practice-real-customers branch.";
   return undefined;
 }
 
