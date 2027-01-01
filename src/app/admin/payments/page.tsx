@@ -4,7 +4,7 @@ import { vendors } from "@/data/vendors";
 import { AdminHeader, Empty, FeePill, Panel, Table, Tile } from "@/components/admin/AdminUi";
 import { CopyButton } from "@/components/admin/CopyButton";
 import { Icon } from "@/components/ui/Icon";
-import { ago, chicagoDay, money0, money2, prettyDay } from "@/lib/admin-view";
+import { ago, awaitingDeposit, chicagoDay, depositLabel, money0, money2, prettyDay } from "@/lib/admin-view";
 import { PAYMENT_SCHEDULE } from "@/lib/catalog-types";
 import { kindLabel, ledgerKinds, ledgerMethods, ledgerTotals, listLedger, mergeLedger, methodLabel, periods, type LedgerRow, type LedgerTotals } from "@/lib/ledger";
 import { chargeLabel, chargeMode, stripeEnabled } from "@/lib/payments";
@@ -70,7 +70,7 @@ export default async function PaymentsPage(props: PageProps<"/admin/payments">) 
   const shownTotal = ledgerTotals(shown);
 
   const proposals = leads.filter((l) => l.proposal_token && l.kind !== "partner");
-  const waiting = proposals.filter((l) => (l.fee_status ?? "unpaid") === "unpaid").sort((a, b) => (b.proposal_created_at ?? "").localeCompare(a.proposal_created_at ?? ""));
+  const waiting = proposals.filter(awaitingDeposit).sort((a, b) => (b.proposal_created_at ?? "").localeCompare(a.proposal_created_at ?? ""));
   const waitingTotal = waiting.reduce((s, l) => s + (l.fee_amount ?? 0), 0);
   const refundLead = one("refund") ? leadById.get(one("refund")) : undefined;
   const removeRow = one("remove") ? recorded.find((r) => r.id === one("remove")) : undefined;
@@ -265,7 +265,7 @@ export default async function PaymentsPage(props: PageProps<"/admin/payments">) 
                   <select id="rec-lead" name="lead_id" defaultValue="" className="field">
                     <option value="">None</option>
                     {proposals.map((l) => (
-                      <option key={l.id} value={l.id}>{l.name || l.email} · {money0(l.fee_amount)} · {l.fee_status === "paid" ? "paid" : l.fee_status === "refunded" ? "refunded" : "not paid"}</option>
+                      <option key={l.id} value={l.id}>{l.name || l.email} · {money0(l.fee_amount)} · {depositLabel(l).toLowerCase()}</option>
                     ))}
                   </select>
                 </div>

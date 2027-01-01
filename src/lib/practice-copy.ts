@@ -1,7 +1,6 @@
 import "server-only";
 import { isDeepStrictEqual } from "node:util";
 import { neon } from "@neondatabase/serverless";
-import { vendors } from "@/data/vendors";
 import { getLiveCatalogItems } from "./catalog-live";
 import { listOverrides } from "./catalog-overrides";
 import { buildCopy, CHECK_SQL, expectedCheck, toSql, type CopyProblem } from "./db-copy";
@@ -9,7 +8,7 @@ import { backupCountLeads } from "./lead-backup";
 import { resolveItemId } from "./legacy-item-ids";
 import { listLeads } from "./store";
 
-// Copies the real customers, products and vendors into a Neon PRACTICE branch, so the counts can be checked
+// Copies the real customers and products (no vendors) into a Neon PRACTICE branch, so the counts can be checked
 // before anything goes into the real database. It only reads from Blob. Remove this once the switch to Neon is done.
 
 export type PracticeResult = {
@@ -55,7 +54,7 @@ export async function runPracticeCopy(): Promise<PracticeResult> {
   if (blocked) return { ok: false, message: blocked };
 
   const [leads, files, items, edits] = await Promise.all([listLeads(), backupCountLeads(), getLiveCatalogItems(), listOverrides()]);
-  const source = { leads, items, vendors, resolveItemId };
+  const source = { leads, items, vendors: [], resolveItemId };
   const { rows, problems } = buildCopy(source);
 
   const sql = neon(process.env.NEON_PRACTICE_URL!);

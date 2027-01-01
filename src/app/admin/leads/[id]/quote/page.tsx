@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { vendors } from "@/data/vendors";
 import { AdminHeader } from "@/components/admin/AdminUi";
 import { CustomerTabs } from "@/components/admin/CustomerTabs";
-import { eventLine, money2, prettyDay } from "@/lib/admin-view";
+import { depositLabel, eventLine, money2, prettyDay } from "@/lib/admin-view";
 import { allPriced, paymentPlanFor } from "@/lib/catalog-types";
 import { getOverride } from "@/lib/catalog-overrides";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
@@ -271,7 +271,7 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           <p className="mt-3 text-sm text-muted">Add a customer price for every item above and save. Then you can preview or send the quote.</p>
         )}
         <p className="mt-3 text-xs text-muted">
-          Fee: <strong>{lead.fee_status === "paid" ? "Paid" : lead.fee_status === "refunded" ? "Refunded" : "Not paid"}</strong> · mark it paid or refunded on the Invoice tab.
+          Fee: <strong>{depositLabel(lead)}</strong> · mark it paid or refunded on the Invoice tab.
         </p>
       </section>
     </div>

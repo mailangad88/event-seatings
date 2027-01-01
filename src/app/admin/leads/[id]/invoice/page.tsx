@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { AdminHeader } from "@/components/admin/AdminUi";
 import { CustomerTabs } from "@/components/admin/CustomerTabs";
-import { money2 } from "@/lib/admin-view";
+import { depositLabel, money2 } from "@/lib/admin-view";
 import { amountDue, chargeLabel, stripeEnabled } from "@/lib/payments";
 import { getLead } from "@/lib/store";
 import { setFeeStatus } from "../../actions";
@@ -37,7 +37,7 @@ export default async function InvoicePage(props: PageProps<"/admin/leads/[id]/in
           <div className="grid grid-cols-[9rem_1fr] gap-3 py-1.5">
             <dt className="text-muted">Status</dt>
             <dd>
-              <strong>{lead.fee_status === "paid" ? "Paid" : lead.fee_status === "refunded" ? "Refunded" : "Not paid"}</strong>
+              <strong>{depositLabel(lead)}</strong>
               {lead.fee_paid_at && ` · ${new Date(lead.fee_paid_at).toLocaleDateString("en-US", { timeZone: "America/Chicago" })}`}
             </dd>
           </div>

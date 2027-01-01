@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Empty, FeePill, StagePill, Table, Tile } from "@/components/admin/AdminUi";
-import { ago, eventLine, isClosed, money0, money2, prettyDay } from "@/lib/admin-view";
+import { ago, awaitingDeposit, eventLine, isClosed, money0, money2, prettyDay } from "@/lib/admin-view";
 import { amountDue, chargeLabel, stripeEnabled } from "@/lib/payments";
 import { listLeads, type Lead } from "@/lib/store";
 import { createProposal, setFeeStatus } from "../leads/actions";
@@ -23,7 +23,7 @@ export default async function ProposalsPage(props: PageProps<"/admin/proposals">
 
   const withProposal = leads.filter((l) => l.proposal_token);
   const groups: Record<(typeof tabs)[number]["id"], Lead[]> = {
-    waiting: withProposal.filter((l) => (l.fee_status ?? "unpaid") === "unpaid"),
+    waiting: withProposal.filter(awaitingDeposit),
     paid: withProposal.filter((l) => l.fee_status === "paid").sort((a, b) => (b.fee_paid_at ?? "").localeCompare(a.fee_paid_at ?? "")),
     refunded: withProposal.filter((l) => l.fee_status === "refunded"),
     // Lists and quotes that are still open and have no proposal link yet.
