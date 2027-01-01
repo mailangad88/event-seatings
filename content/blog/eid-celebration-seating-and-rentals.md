@@ -76,7 +76,7 @@ Some families pray together during the gathering. If that matters, set aside a q
 
 ## Chairs for a full house
 
-Choose chairs that stack and move easily so you can adapt the room. [Garden folding chairs](/chairs/garden-folding) ($5 to $7 estimated) are a budget-friendly choice for large crowds. [Gold Infinity chairs](/chairs/infinity) ($9 to $13) suit banquet halls, and [cross-back chairs](/chairs/cross-back) ($8 to $11) work well for a warm, family-style dinner. Pad the seats for long sitting or add cushions for elders.
+Choose chairs that stack and move easily so you can adapt the room. [Garden folding chairs](/chairs/garden-folding) are a budget-friendly choice for large crowds. [Gold Infinity chairs](/chairs/infinity) suit banquet halls, and [cross-back chairs](/chairs/cross-back) work well for a warm, family-style dinner. Pad the seats for long sitting or add cushions for elders.
 
 <div class="stat-grid">
 <div><strong>10</strong><span>Guests per 72 in round</span></div>

@@ -66,7 +66,7 @@ Vietnamese-American weddings in the Chicago area often blend traditions from Vie
 
 </div>
 
-For elders, choose chairs with arms and a firm seat. The [Louis Medallion chair](/chairs/louis-medallion) (estimated $20 to $30) and [velvet dining chair](/chairs/velvet-dining) ($18 to $25) are comfortable and look formal. For guests, [Bentwood Bistro chairs](/chairs/bentwood) ($9 to $12) are light and easy to move. See [comfortable chairs for older guests](/blog/comfortable-chairs-for-older-guests).
+For elders, choose chairs with arms and a firm seat. The [Louis Medallion chair](/chairs/louis-medallion) and [velvet dining chair](/chairs/velvet-dining) are comfortable and look formal. For guests, [Bentwood Bistro chairs](/chairs/bentwood) are light and easy to move. See [comfortable chairs for older guests](/blog/comfortable-chairs-for-older-guests).
 
 ## Room size and flow
 

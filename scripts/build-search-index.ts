@@ -15,6 +15,7 @@ import { localAreas, areaRentalsPath, localCategories, localCategoryPath } from 
 import { ideas, partyTypes, ideaPath, typePath } from "../src/data/party-ideas";
 import { looks } from "../src/data/looks";
 import { families } from "../src/lib/guide-content";
+import { priceComparisonPagesEnabled } from "../src/lib/price-pages";
 import { downloads } from "../src/data/downloads";
 import { answerTopics } from "../src/data/answers";
 import { buyerPages } from "../src/data/buyer-pages";
@@ -108,6 +109,7 @@ async function build(): Promise<SearchEntry[]> {
 
   // Planning guides (seating layouts, room size, comparisons, cost, fit, table seating, seasons).
   for (const f of families) {
+    if (f.key === "cost" && !priceComparisonPagesEnabled()) continue; // switched off: these pages are all prices
     add(f.base, f.hubTitle, f.hubDescription, "guide");
     for (const slug of f.slugs()) {
       const props = f.build(slug);

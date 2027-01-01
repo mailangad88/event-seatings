@@ -77,7 +77,7 @@ A November outdoor event is possible but needs real commitment: a heated tent wi
 
 ## What to rent for November
 
-- **Chairs**: padded and velvet chairs feel warm. A [velvet dining chair](/chairs/velvet-dining) in navy or emerald fits the season; estimated at $18 to $25.
+- **Chairs**: padded and velvet chairs feel warm. A [velvet dining chair](/chairs/velvet-dining) in navy or emerald fits the season.
 - **Linens**: deep colors and heavier fabrics. See [linen colors by season](/blog/linen-colors-by-season).
 - **Lighting**: sunset is before 5 pm, so lighting starts early.
 - **Coat racks**: November means coats. See [coat racks for winter events](/blog/coat-racks-for-winter-events-chicago).

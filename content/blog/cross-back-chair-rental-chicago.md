@@ -1,6 +1,6 @@
 ---
 title: "Cross-Back Chair Rental in Chicago: Finishes, Fit and Cost"
-description: What to know before renting cross-back chairs in Chicago: finishes, how many fit at a farm table, cushions, outdoor use and the estimated price per chair.
+description: What to know before renting cross-back chairs in Chicago: finishes, how many fit at a farm table, cushions, outdoor use and what affects the price.
 date: 2026-11-02
 tags: Chairs, Rustic, Weddings
 keyword: cross-back chair rental Chicago
@@ -11,7 +11,7 @@ chair: cross-back
 
 **Quick answer**
 
-Cross-back chairs rent for an estimated $8 to $11 per chair at Beyond Chiavari, in walnut, natural oak or matte black. They are solid wood, stack for transport, and suit farm tables, barns, vineyards and tented lawns. Seat about 10 people at an 8-foot farm table (4 per side, 1 at each end), and add cushions only if the dinner runs longer than two hours.
+Cross-back chairs come in walnut, natural oak or matte black at Beyond Chiavari. They are solid wood, stack for transport, and suit farm tables, barns, vineyards and tented lawns. Seat about 10 people at an 8-foot farm table (4 per side, 1 at each end), and add cushions only if the dinner runs longer than two hours.
 
 </div>
 
@@ -102,7 +102,6 @@ Skip heavy sashes. They hide the X, which is the point of the chair. For more id
 The cross-back is rustic where the Chiavari is formal. If your venue is a ballroom with chandeliers, you will probably want something else; if it is a barn or a restaurant garden, the cross-back is a better fit and often costs less. We compare them in detail in [cross-back vs Chiavari](/blog/cross-back-vs-chiavari).
 
 <div class="stat-grid">
-<div><strong>$8 to $11</strong><span>Estimated price per chair</span></div>
 <div><strong>3</strong><span>Finishes: walnut, oak, black</span></div>
 <div><strong>24 in</strong><span>Table edge per guest</span></div>
 <div><strong>Stackable</strong><span>Easy to move and store</span></div>
@@ -118,7 +117,7 @@ Count your guests, add the head table and any ceremony seats, and add one or two
 
 ### How much does it cost to rent cross-back chairs in Chicago?
 
-Our estimate is $8 to $11 per chair, depending on finish, quantity and delivery. Final pricing comes with your quote, because delivery location and setup needs vary by venue.
+It depends on the finish, how many you need, and your delivery and setup, which vary by venue. Send us your list and we'll price it in a free quote.
 
 ### Are cross-back chairs comfortable?
 

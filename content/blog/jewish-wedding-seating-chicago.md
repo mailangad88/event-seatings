@@ -64,7 +64,7 @@ For chuppah structures and decor, see our [chuppah and mandap decor guide](/blog
 
 </div>
 
-Add 5 to 10 extra chairs for latecomers and to replace any that are damaged. Our [ceremony vs reception chairs guide](/blog/ceremony-vs-reception-chairs) shows when to use different chairs for each. [Garden folding chairs](/chairs/garden-folding) ($5 to $7 estimated per chair) are a popular ceremony pick, and [ghost chairs](/chairs/ghost) ($10 to $14) are a clean, modern choice.
+Add 5 to 10 extra chairs for latecomers and to replace any that are damaged. Our [ceremony vs reception chairs guide](/blog/ceremony-vs-reception-chairs) shows when to use different chairs for each. [Garden folding chairs](/chairs/garden-folding) are a popular ceremony pick, and [ghost chairs](/chairs/ghost) are a clean, modern choice.
 
 ## Reception layout and the hora
 

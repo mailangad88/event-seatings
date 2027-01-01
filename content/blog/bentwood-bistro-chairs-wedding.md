@@ -11,7 +11,7 @@ chair: bentwood
 
 **Quick answer**
 
-Bentwood bistro chairs work best for intimate, European-style or vintage weddings, rehearsal dinners and restaurant buyouts. Ours rent for an estimated $9 to $12 in espresso, natural or black. They are indoor chairs, they do not stack, and they carry the room's look more than a plain banquet chair. Choose them for 30 to 120 guests and indoor floors.
+Bentwood bistro chairs work best for intimate, European-style or vintage weddings, rehearsal dinners and restaurant buyouts. Ours come in espresso, natural or black. They are indoor chairs, they do not stack, and they carry the room's look more than a plain banquet chair. Choose them for 30 to 120 guests and indoor floors.
 
 </div>
 
@@ -89,7 +89,6 @@ Indoor Chicago venues, including loft spaces and historic buildings, often have 
 Bentwoods are light enough to move around by hand, but they do not stack. When you ask for a quote, say whether stairs or an elevator are involved, because it changes setup time.
 
 <div class="stat-grid">
-<div><strong>$9 to $12</strong><span>Estimated price per chair</span></div>
 <div><strong>3</strong><span>Finishes</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
 <div><strong>No</strong><span>Stacking</span></div>
@@ -109,7 +108,7 @@ Yes, for intimate or vintage weddings held indoors. They are light and affordabl
 
 ### How much do bentwood chairs cost to rent in Chicago?
 
-Our estimate is $9 to $12 per chair. The final price depends on quantity, finish, delivery and setup.
+It depends on how many you need, the finish, and your delivery and setup. Send us your list and we'll price it in a free quote.
 
 ### Are bentwood chairs comfortable?
 

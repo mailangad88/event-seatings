@@ -52,8 +52,8 @@ Never assume. If the package says "chairs included," ask what they are and how m
 <figcaption>The ceremony lawn faces the clubhouse; deliveries use the service door and avoid the cart path.</figcaption>
 </figure>
 
-- **Ceremony chairs**: the [cross-back](/chairs/cross-back) and [ghost chairs](/chairs/ghost) both photograph well against fairway green. Estimates are $8 to $11 and $10 to $14. See [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
-- **Specialty seating**: [Louis medallion](/chairs/louis-medallion) ($20 to $30) for a head table or [velvet](/chairs/velvet-dining) lounge pieces. See [lounge furniture for cocktail hour](/blog/lounge-furniture-for-cocktail-hour).
+- **Ceremony chairs**: the [cross-back](/chairs/cross-back) and [ghost chairs](/chairs/ghost) both photograph well against fairway green. See [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
+- **Specialty seating**: [Louis medallion](/chairs/louis-medallion) for a head table or [velvet](/chairs/velvet-dining) lounge pieces. See [lounge furniture for cocktail hour](/blog/lounge-furniture-for-cocktail-hour).
 - **Dance floor**: ballrooms often lack one. See [dance floor size by guest count](/blog/dance-floor-size-by-guest-count).
 - **Tent**: for an outdoor reception or rain plan. Ask about grounds rules first; clubs protect greens. See [what size tent do I need](/blog/what-size-tent-do-i-need).
 - **Lighting**: uplights in a ballroom. See [how many uplights](/blog/how-many-uplights-for-a-wedding).

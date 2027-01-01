@@ -70,7 +70,7 @@ Allow 48 inches behind each chair so a server can pass. If your room is tight, s
 
 ## Pick chairs that go with a long dinner
 
-A dinner sits for two to three hours, so comfort beats everything. [Cross-back chairs](/chairs/cross-back) (estimated $8 to $11) have a sturdy back and a padded option. [Velvet dining chairs](/chairs/velvet-dining) ($18 to $25) feel like a restaurant. [Bentwood chairs](/chairs/bentwood) are light and easy to move. Mix two styles for a stylish look: use velvet at the two ends and cross-back along the sides.
+A dinner sits for two to three hours, so comfort beats everything. [Cross-back chairs](/chairs/cross-back) have a sturdy back and a padded option. [Velvet dining chairs](/chairs/velvet-dining) feel like a restaurant. [Bentwood chairs](/chairs/bentwood) are light and easy to move. Mix two styles for a stylish look: use velvet at the two ends and cross-back along the sides.
 
 ## Set each place
 

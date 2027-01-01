@@ -59,7 +59,7 @@ Food is the anchor. Set up the buffet so guests can approach from both sides if 
 Keep drinks away from the food line. A separate beverage table in a different corner pulls people across the yard and shortens the food queue. Ice and water go with the drinks. For counts, see [how many beverage dispensers you need](/blog/how-many-beverage-dispensers-do-i-need).
 
 ### Seating
-Put seating where people end up after plates are full, usually close to the food but out of the main path. A mix works best: round tables of 8 for families, a few small cocktail-height tables for people who won't stay, and lawn chairs along the edge for grandparents who want shade. [Garden folding chairs](/chairs/garden-folding) are estimated at $5 to $7 each.
+Put seating where people end up after plates are full, usually close to the food but out of the main path. A mix works best: round tables of 8 for families, a few small cocktail-height tables for people who won't stay, and lawn chairs along the edge for grandparents who want shade. [Garden folding chairs](/chairs/garden-folding) are a good lawn choice.
 
 ## Spacing numbers
 

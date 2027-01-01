@@ -89,7 +89,7 @@ The garden is at its best from late spring to early fall. Peak wedding dates boo
 
 ## An Elmhurst example
 
-A 60-guest garden ceremony needs 60 chairs in rows of 6 or 8 with an aisle. [Garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate) are the budget pick; [cross-back chairs](/chairs/cross-back) (about $8-11) suit a rustic look.
+A 60-guest garden ceremony needs 60 chairs in rows of 6 or 8 with an aisle. [Garden folding chairs](/chairs/garden-folding) are the budget pick; [cross-back chairs](/chairs/cross-back) suit a rustic look.
 
 ## Rentals beyond chairs
 

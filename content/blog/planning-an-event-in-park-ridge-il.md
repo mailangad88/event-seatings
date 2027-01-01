@@ -11,7 +11,7 @@ chair: wishbone
 
 **Quick answer**
 
-Park Ridge homes are often modest in size, so count square feet before you count chairs. Allow about 10 to 12 square feet per seated guest, so a 20 x 30 foot room (600 sq ft) holds roughly 50 seated at rounds or 30 comfortably with a buffet. Split a larger party between indoors, a porch and the yard. Chair estimates run $5 to $30 each.
+Park Ridge homes are often modest in size, so count square feet before you count chairs. Allow about 10 to 12 square feet per seated guest, so a 20 x 30 foot room (600 sq ft) holds roughly 50 seated at rounds or 30 comfortably with a buffet. Split a larger party between indoors, a porch and the yard.
 
 </div>
 
@@ -64,9 +64,9 @@ Narrow, light chairs make small rooms feel bigger. Skip big arm chairs unless yo
 <img src="/chairs/render/bentwood.jpg" alt="Bentwood chair in dark wood with a compact frame" loading="lazy" />
 </div>
 
-- The [wishbone chair](/chairs/wishbone) has a slim frame. About $14 to $18.
-- The [bentwood chair](/chairs/bentwood) is compact and stackable. About $9 to $12.
-- The [teak garden folding chair](/chairs/garden-folding) folds flat for storage. About $5 to $7.
+- The [wishbone chair](/chairs/wishbone) has a slim frame.
+- The [bentwood chair](/chairs/bentwood) is compact and stackable.
+- The [teak garden folding chair](/chairs/garden-folding) folds flat for storage.
 
 Think about the delivery route as well as the room. Narrow doors, stairs and tight turns slow a crew, and the chairs should fit through the narrowest door.
 
@@ -109,9 +109,6 @@ Many Park Ridge parties happen in cold months. Plan a coat solution, such as a r
 <div><strong>10 to 12 sq ft</strong><span>Per seated guest</span></div>
 <div><strong>40 to 50 sq ft</strong><span>For a buffet</span></div>
 <div><strong>36 in</strong><span>Walkway behind chairs</span></div>
-<div><strong>$14 to $18</strong><span>Wishbone estimate</span></div>
-<div><strong>$9 to $12</strong><span>Bentwood estimate</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
 </div>
 
 ## Making a small space feel generous

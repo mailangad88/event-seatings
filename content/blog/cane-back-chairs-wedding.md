@@ -1,6 +1,6 @@
 ---
 title: "Cane-Back Chairs for Weddings: Vintage Charm, Realistic Limits"
-description: Everything to know about cane-back chair rentals for a Chicago wedding: the look, indoor-only use, linens, tables, mixing with other chairs and estimated price.
+description: Everything to know about cane-back chair rentals for a Chicago wedding: the look, indoor-only use, linens, tables, mixing with other chairs and what affects the price.
 date: 2026-11-02
 tags: Chairs, Weddings, Boho
 keyword: cane back chairs wedding
@@ -11,7 +11,7 @@ chair: cane-back
 
 **Quick answer**
 
-Cane-back chairs have a woven cane panel in a wood frame, and they suit estate, vintage and garden-style weddings held indoors or on a covered patio. Ours rent for an estimated $12 to $16 in natural or black, with an optional cushion. They do not stack, so budget for delivery and floor space, and use them at the head table or full reception if the look is the point.
+Cane-back chairs have a woven cane panel in a wood frame, and they suit estate, vintage and garden-style weddings held indoors or on a covered patio. Ours come in natural or black, with an optional cushion. They do not stack, so budget for delivery and floor space, and use them at the head table or full reception if the look is the point.
 
 </div>
 
@@ -84,10 +84,9 @@ The cane panel has some flex, so it is more forgiving than a rigid back. The sea
 
 ## Counting and cost
 
-At an estimated $12 to $16 per chair, the cane-back is mid-priced. Because it does not stack, delivery and setup can weigh more in the quote. A common strategy is to rent cane-backs for the head table and family tables, and a stackable chair such as the [cross-back](/chairs/cross-back) for the rest. [Mixing chair styles at one reception](/blog/mixing-chair-styles-at-reception) shows how to keep that cohesive.
+Because the cane-back does not stack, delivery and setup can weigh more in the quote. A common strategy is to rent cane-backs for the head table and family tables, and a stackable chair such as the [cross-back](/chairs/cross-back) for the rest. [Mixing chair styles at one reception](/blog/mixing-chair-styles-at-reception) shows how to keep that cohesive.
 
 <div class="stat-grid">
-<div><strong>$12 to $16</strong><span>Estimated price per chair</span></div>
 <div><strong>2</strong><span>Finishes: natural, black</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
 <div><strong>No</strong><span>Stacking</span></div>
@@ -103,7 +102,7 @@ Yes, for indoor or covered weddings with a vintage, garden or estate feel. They 
 
 ### How much does it cost to rent cane-back chairs in Chicago?
 
-Our estimate is $12 to $16 per chair. Quantity, delivery and setup affect the final quote.
+It depends on how many you need, the finish, and your delivery and setup. Send us your list and we'll price it in a free quote.
 
 ### Can cane-back chairs be used outdoors?
 

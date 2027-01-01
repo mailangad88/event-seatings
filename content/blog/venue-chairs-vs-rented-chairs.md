@@ -76,7 +76,7 @@ Venue chairs fall into a few categories: plain folding chairs (metal, plastic or
 - The venue's count is short for your guest list.
 - You want a style that photographs well, like a [cross-back](/chairs/cross-back), [ghost](/chairs/ghost) or [velvet dining chair](/chairs/velvet-dining).
 
-Chair estimates run about $5 to $7 for garden folding, $8 to $11 for cross-back and $10 to $14 for ghost chairs. Multiply by your guest count to see the effect; see our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide.
+Of our chairs, garden folding usually costs the least, then cross-back, then ghost. Multiply the price in your quote by your guest count to see the effect; see our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide.
 
 ## A hybrid works
 

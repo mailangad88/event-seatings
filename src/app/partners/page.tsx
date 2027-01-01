@@ -5,13 +5,13 @@ import { EmailUs } from "@/components/EmailUs";
 import { Callout, FaqList, Figure, Icon, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
 import { scenes } from "@/lib/scenes";
 import { getPackage } from "@/lib/packages";
-import { PARTNER_TERMS, partnerFeeLine, partnerFeeOn, partnerFreeCount, partnerFreeOrders, partnerRatePct } from "@/lib/partner-terms";
+import { PARTNER_TERMS } from "@/lib/partner-terms";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Become a Rental Partner: Chicago Event Rental Leads",
-  description: `Chicago-area rental companies: get event bookings with items and quantities already listed from ${site.name}. First ${partnerFreeCount} booked orders free, then ${partnerRatePct} only on orders we send that book. No monthly fee, no exclusivity.`,
+  description: `Chicago-area rental companies: get event bookings with items and quantities already listed from ${site.name}. We agree terms with each company before the first order. No monthly fee, no exclusivity.`,
   alternates: { canonical: "/partners" },
   // For rental companies only: kept out of search and AI answers so customers don't land here (see src/lib/vendor-pages.ts).
   robots: vendorPageRobots,
@@ -35,8 +35,8 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
   },
   {
     icon: "shield",
-    title: "Your full price, paid by us",
-    text: "We place the order and pay your price-sheet rates on your usual deposit and balance terms. You never chase a customer for payment.",
+    title: "Paid by us",
+    text: "We place the order and pay you the rates we agreed. You never chase a customer for payment.",
   },
   {
     icon: "chat",
@@ -61,11 +61,8 @@ const T = PARTNER_TERMS;
 
 const terms = [
   ["Joining", "Free. No setup fee, no monthly fee."],
-  ["Founding Partner orders", `Nothing on ${partnerFreeOrders} after you sign.`],
-  ["After that", `${partnerRatePct} of the rental subtotal (not delivery, setup labor, damage waiver or tax), only on orders we send that book and only after the event happens.`],
-  ["Rate lock", `Your rate stays at ${partnerRatePct} for ${T.rateLockMonths} months from signing.`],
-  ["Paid", `Monthly statement by event month, due ${T.netDays} days after we send it. ACH, Zelle or check.`],
-  ["Your pricing", `You set your price sheet and we pay those rates. Quotes from it stay valid ${T.quoteValidDays} days.`],
+  ["Our terms with you", "We agree terms with each rental company, in writing, before the first order."],
+  ["Your pricing", `You give us your price sheet and we agree the rates we pay you. Prices we've quoted from it stay valid ${T.quoteValidDays} days.`],
   ["Our customers", `Customers on our orders stay ours for ${T.attributionMonths} months, including their next events.`],
   ["Exclusivity", `None. Leave any time with ${T.noticeDays} days' notice.`],
   ["What we ask", `Availability replies within ${T.replyHours} business hours, weekly status on open orders, and an insurance certificate for our file.`],
@@ -76,11 +73,11 @@ const compare: [string, string, string][] = [
   ["Wedding directory listing", "About $200 to $450 a month in mid-size cities, more in Chicago, often on a 12-month contract", "Every month, booked or not"],
   ["Pay-per-lead apps", "About $20 to $100 for each customer contact", "For every contact, booked or not"],
   ["Search ads", "About $2 to $6 a click for rental searches", "For every click, booked or not"],
-  [site.name, `Nothing on your first ${partnerFreeCount} bookings, then ${partnerRatePct} of the rentals`, "Only when an order books and the event happens"],
+  [site.name, "We agree terms with you before the first order", "No monthly fee and no charge for enquiries"],
 ];
 
 const asks: { icon: IconName; title: string; text: string }[] = [
-  { icon: "quote", title: "Your price sheet", text: "Or confirm the prices on your website are current. Plus minimums, delivery zones, deposit and damage waiver." },
+  { icon: "quote", title: "Your price sheet", text: "Plus minimums, delivery zones, deposit and damage waiver." },
   { icon: "phone", title: "Who takes orders", text: "A name, cell and email for availability checks, and a backup person." },
   { icon: "calendar", title: "Quick replies", text: `Yes, no or a suggested swap within ${T.replyHours} business hours. Same day for events less than 14 days out.` },
   { icon: "shield", title: "An insurance certificate", text: "General liability, kept on file before your first booking." },
@@ -94,11 +91,11 @@ const faqs: Faq[] = [
   },
   {
     q: "Do customers see our prices or our name?",
-    a: "No. Customers book with us and see our prices. We pay you your full price-sheet rate for every order, and your name stays between us.",
+    a: "No. Customers book with us and see our prices. We pay you the rate we agreed, and your name stays between us.",
   },
   {
-    q: "How is the commission tracked?",
-    a: "Every enquiry has a quote ID (BC-YYYY-####). You update its status weekly, and we send a monthly statement listing completed events. A customer on our orders stays ours for 24 months.",
+    q: "How are orders tracked?",
+    a: "Every enquiry has a quote ID (BC-YYYY-####), and you update its status weekly. A customer on our orders stays ours for 24 months.",
   },
   {
     q: "What if we can't take an enquiry?",
@@ -106,7 +103,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is there a contract?",
-    a: "A one-page Founding Partner agreement covering the commission, attribution, insurance and response times. No exclusivity and 30 days' notice to leave.",
+    a: "A one-page Founding Partner agreement covering the terms we agree with you, whose customer is whose, insurance and response times. No exclusivity and 30 days' notice to leave.",
   },
   {
     q: "Which areas and categories do you need?",
@@ -116,14 +113,13 @@ const faqs: Faq[] = [
 
 export default function PartnersPage() {
   const sample = getPackage("wedding-150");
-  const sampleRentals = 3800;
   return (
     <>
       <PageHero
         breadcrumbs={[{ name: "Rental partners", href: "/partners" }]}
         eyebrow="For rental companies"
         title="Get booked Chicago events sent to you."
-        intro={`${site.name} sends Chicago-area rental companies event orders with the items and quantities already listed. We pay your full price-sheet rates on your usual terms. It's ${partnerFeeLine}. No monthly fees and no exclusivity.`}
+        intro={`${site.name} sends Chicago-area rental companies event orders with the items and quantities already listed. We agree terms with each company before the first order, and we pay you for every order. No monthly fees and no exclusivity.`}
         actions={
           <>
             <a href="#apply" className="btn-primary">Email us to join</a>
@@ -147,8 +143,7 @@ export default function PartnersPage() {
         </ul>
         <Callout kind="tip" title="Compare it with what you pay now" className="mt-8">
           A featured directory listing costs every month whether it books or not, and search ads charge for every
-          click. With us, a booked $5,000 wedding order costs you ${partnerFeeOn(5000).toLocaleString()} after your first {partnerFreeCount} bookings, and nothing on
-          those.
+          click. With us there is no monthly fee and no charge for enquiries. We agree terms with you before the first order.
         </Callout>
       </Section>
 
@@ -174,19 +169,17 @@ export default function PartnersPage() {
               <li>Wedding reception at a banquet hall, ground floor, loading dock</li>
               <li>{sample?.highlights.slice(0, 3).join(", ") ?? "Chairs, tables and linens"}</li>
               <li>Delivery Friday after 2 pm, pickup Sunday morning</li>
-              <li>Your price sheet total: ${sampleRentals.toLocaleString()} in rentals</li>
             </ul>
             <p className="mt-5 leading-7">You reply <strong>yes</strong>, <strong>no</strong> or <strong>yes with changes</strong>. A no costs nothing.</p>
           </div>
           <div className="card p-7">
             <h3 className="display-3">Who pays what on that order</h3>
             <dl className="mt-5 divide-y divide-line">
-              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">We pay you, on your usual terms</dt><dd className="font-medium">${sampleRentals.toLocaleString()} + your delivery and setup charges</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">You pay us if it&apos;s one of your first {partnerFreeCount}</dt><dd className="font-medium">$0</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">You pay us after that ({partnerRatePct})</dt><dd className="font-medium">${partnerFeeOn(sampleRentals).toLocaleString()}</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">If the event is cancelled and refunded</dt><dd className="font-medium">$0</dd></div>
+              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">The customer pays</dt><dd className="font-medium">Us, at our own prices</dd></div>
+              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">We pay you</dt><dd className="font-medium">The rates we agreed, plus your delivery and setup charges</dd></div>
+              <div className="flex justify-between gap-4 py-3"><dt className="text-muted">If you turn an order down</dt><dd className="font-medium">No charge</dd></div>
             </dl>
-            <p className="mt-4 text-sm text-muted">We set our own prices to our customers. You&apos;re always paid your full price-sheet rate.</p>
+            <p className="mt-4 text-sm text-muted">You see what we&apos;ll pay you before you say yes.</p>
           </div>
         </div>
       </Section>
@@ -211,7 +204,7 @@ export default function PartnersPage() {
         <p className="mt-4 text-sm text-muted">Directory, app and ad costs are ranges other rental and event companies report paying. Your own costs may differ.</p>
       </Section>
 
-      <Section id="terms" eyebrow="Founding Partner terms" title="Simple, and free until it works">
+      <Section id="terms" eyebrow="Founding Partner terms" title="Terms we agree with you">
         <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {terms.map(([k, v]) => (
             <div key={k} className="grid gap-1 px-5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6 sm:px-6">

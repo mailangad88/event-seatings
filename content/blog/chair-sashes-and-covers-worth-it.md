@@ -61,7 +61,7 @@ Prices vary by supplier and date, so ask each rental company to quote per seat, 
 
 | Item | Basic chair + cover + sash | Styled rental chair |
 |---|---|---|
-| Chair | Folding chair | Estimate on our site: $8 to 11 cross-back, $5 to 7 garden folding |
+| Chair | Folding chair | Cross-back or garden folding |
 | Cover | Required | None |
 | Sash | Optional but typical | None |
 | Setup labor | Fitting and tying | Placement only |
@@ -69,7 +69,7 @@ Prices vary by supplier and date, so ask each rental company to quote per seat, 
 
 </div>
 
-Our own estimate ranges are on each chair page, for example the [cross-back chair](/chairs/cross-back) and the [garden folding chair](/chairs/garden-folding). The cover line item will come from whoever supplies it, so get it in writing.
+We price our own chairs, such as the [cross-back chair](/chairs/cross-back) and the [garden folding chair](/chairs/garden-folding), in a free quote. The cover line item will come from whoever supplies it, so get it in writing.
 
 ## If you do use covers
 
@@ -99,7 +99,6 @@ Covers and sashes should work with [linens that match your chairs](/blog/matchin
 <div class="stat-grid">
 <div><strong>4</strong><span>Line items for a covered folding chair</span></div>
 <div><strong>1 to 2</strong><span>Line items for a styled chair</span></div>
-<div><strong>$5 to 7</strong><span>Garden folding chair estimate on our site</span></div>
 </div>
 
 ## A decision guide

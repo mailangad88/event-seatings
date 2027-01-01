@@ -5,8 +5,9 @@
 // does it. A page fails if it shows a dollar amount that isn't listed below, or passes price or vendor fields
 // to code that runs in the browser.
 //
-// Left out: blog articles (older ones mention dollar amounts), and the private pages: a customer's quote,
-// event details and account, a vendor's confirmation link, admin, and the blog editor.
+// Blog articles are checked from their text at the end of this file. Left out: posts written in the blog editor,
+// and the private pages: a customer's quote,
+// event details and account, a vendor's confirmation link, and admin.
 import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToReadableStream } from "react-dom/server.edge";
@@ -60,11 +61,9 @@ const allowed: { page?: string; text: RegExp }[] = [
   { text: /at least \$100\b/g }, // smallest deposit
   { page: "/pricing", text: /Say your quote comes to \$4,000.*?<\/div>/g }, // made-up payment example, Angad asked to keep it
   { text: /the \$45 application fee/g }, // Chicago Park District permit
-  { text: /one Chicago house we checked requires \$3,500 within 50 miles/g }, // a rental company's order minimum
-  { page: "/partners", text: /\$\d[\d,.]*/g }, // for rental companies: what we charge them
+  { page: "/partners", text: /About \$[\d,]+ to \$[\d,]+ (?:a month|for each customer contact|a click)/g }, // what ads and directories cost a rental company
   { page: "/tools/budget-splitter", text: /\$\d[\d,.]*/g }, // splits the visitor's own budget
   { page: "/embed/budget-splitter", text: /\$\d[\d,.]*/g },
-  { page: "/solutions/rental-minimum-order-too-high", text: /\$3,500 within 50 miles/g },
 ];
 
 const PRIVATE = /^\/(admin|studio|account|proposal|event-details|vendor\/confirm|blog\/\[slug\])(\/|$)/;
@@ -155,8 +154,59 @@ describe("no prices on public pages", () => {
     expect(pricesIn(await (await GET()).text(), `/${name}`)).toEqual([]);
   });
 
+  it("the site search file", () => {
+    expect(pricesIn(readFileSync(new URL("../public/search-index.json", import.meta.url), "utf8"), "/search")).toEqual([]);
+  });
+
   it("uses the made-up price", async () => {
     const { visibleCatalogItems } = await import("@/data/catalog");
     expect(visibleCatalogItems.every((i) => i.vendorPrice === VENDOR_PRICE)).toBe(true);
+  });
+});
+
+// Articles whose dollar amounts are fees, fines, venues, food, music, photos or whole-event budgets.
+const NO_RENTAL_PRICES = [
+  "backyard-party-vs-venue-cost",
+  "beach-events-chicago-park-district",
+  "bucktown-party-planning-chicago",
+  "catering-cost-per-person-chicago",
+  "chicago-event-delivery-parking-loading-zones",
+  "chicago-park-district-event-permit",
+  "chicago-special-event-permit-guide",
+  "corporate-event-budget-per-person",
+  "dj-vs-band-cost-and-choice",
+  "event-guest-welcome-bags-and-hotel-logistics",
+  "event-photographer-cost-and-hiring",
+  "event-venue-rental-cost-chicago",
+  "forest-preserves-cook-county-picnic-permit",
+  "gold-coast-party-planning-chicago",
+  "how-much-does-a-quinceanera-cost-chicago",
+  "how-to-measure-event-roi",
+  "illinois-alcohol-rules-private-events",
+  "party-planning-andersonville-chicago",
+  "party-planning-lakeview-chicago",
+  "party-planning-lincoln-park-chicago",
+  "party-planning-west-loop-chicago",
+  "planning-an-event-in-aurora-il",
+  "river-north-party-planning-chicago",
+  "south-loop-party-planning-chicago",
+  "tent-permit-chicago-suburbs",
+  "the-loop-corporate-event-rentals-chicago",
+  "white-elephant-party-chair-rental",
+];
+
+describe("no rental prices in blog articles", () => {
+  const articles = Object.entries(import.meta.glob<string>("../content/blog/*.md", { query: "?raw", import: "default", eager: true })).map(
+    ([file, text]) => ({ slug: file.slice("../content/blog/".length, -3), lines: text.split("\n").filter((l) => /\$\s?\d/.test(l)) }),
+  );
+
+  it("only articles on the list mention dollar amounts", () => {
+    expect(articles.length).toBeGreaterThan(700);
+    expect(articles.filter((a) => a.lines.length && !NO_RENTAL_PRICES.includes(a.slug)).map((a) => `${a.slug}: ${a.lines[0]}`)).toEqual([]);
+  });
+
+  it("no article puts a price next to one of our items", () => {
+    const priced = /\]\(\/(?:chairs|rentals)\/[^)]*\)[^.;|]{0,40}\$\d|\brents? for\b[^.]*\$\d|\bour estimates?\b[^.]*\$\d/i;
+    expect(articles.flatMap((a) => a.lines.filter((l) => priced.test(l)).map((l) => `${a.slug}: ${l}`))).toEqual([]);
   });
 });

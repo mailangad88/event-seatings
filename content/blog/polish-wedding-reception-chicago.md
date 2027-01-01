@@ -70,7 +70,7 @@ These are rules of thumb. A ballroom with pillars or a banquet hall with a fixed
 
 ## Pick chairs for a long night
 
-If guests will sit through multiple courses and dance in between, the chair matters more than at a short cocktail-style party. Padded, stackable options are the safest choice for banquet halls: the [Gold Infinity chair](/chairs/infinity) ($9 to $13 estimated per chair) is a popular stackable banquet option, and the [Louis Medallion chair](/chairs/louis-medallion) ($20 to $30) suits the head table and grandparents' seats. For a modern look, [ghost chairs](/chairs/ghost) ($10 to $14) let florals and linens show through.
+If guests will sit through multiple courses and dance in between, the chair matters more than at a short cocktail-style party. Padded, stackable options are the safest choice for banquet halls: the [Gold Infinity chair](/chairs/infinity) is a popular stackable banquet option, and the [Louis Medallion chair](/chairs/louis-medallion) suits the head table and grandparents' seats. For a modern look, [ghost chairs](/chairs/ghost) let florals and linens show through.
 
 <div class="stat-grid">
 <div><strong>8 to 10</strong><span>Guests per round</span></div>

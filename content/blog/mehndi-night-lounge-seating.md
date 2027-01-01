@@ -71,7 +71,7 @@ These are rules of thumb. A true mehndi lets people drift between henna, dancing
 - **Sofas and settees.** Velvet pieces in jewel colors suit the mood. See [velvet sofas and settees for events](/blog/velvet-sofas-and-settees-for-events).
 - **Floor cushions and low tables.** Great for a relaxed look, but not everyone can sit on the floor. Mix them with sofas and chairs.
 - **Chairs for henna artists.** Sturdy, comfortable chairs with a stable base. The bride may sit for hours, so choose comfort over style.
-- **A throne or swing for the bride.** A [royal throne pair](/chairs/royal-throne) (estimated $75 to $150 per pair) or a [velvet dining chair](/chairs/velvet-dining) ($18 to $25) suits the focal seat. Add a small riser if the stage is flat.
+- **A throne or swing for the bride.** A [royal throne pair](/chairs/royal-throne) or a [velvet dining chair](/chairs/velvet-dining) suits the focal seat. Add a small riser if the stage is flat.
 
 ## Henna station setup
 

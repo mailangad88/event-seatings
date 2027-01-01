@@ -5,7 +5,6 @@ import { FaqList, Figure, JsonLd, PageHero, QuoteCta, Section, StepFlow, type Fa
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
-import { partnerFreeCount, partnerFreeOrders, partnerRatePct } from "@/lib/partner-terms";
 
 export const metadata: Metadata = seo({
   title: "Rental Partner FAQ: Joining, Orders, Fees and Payments",
@@ -43,10 +42,9 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
     id: "money",
     title: "Prices, fees and payments",
     faqs: [
-      { q: "What does it cost?", a: `Nothing to join and no monthly fee. Founding Partners pay nothing on their first ${partnerFreeCount} booked orders. After that, ${partnerRatePct} of the rental subtotal (not delivery, damage waiver or tax), only on orders we send that book. The full terms fit on one page.` },
-      { q: "Do you change my prices?", a: "No. You're paid your full price-sheet rate for every order. Customers book with us at our own prices, so your rates aren't shown to them." },
-      { q: "Who pays whom?", a: "Customers pay us. We pay you: your usual deposit when we place the order and the balance before the event. After your first two booked orders, you pay us the referral fee on a monthly statement." },
-      { q: "How do I pay your commission?", a: "We send one statement a month listing the completed events we sent you. It's due 15 days after the end of that month, by bank transfer, check or card on file." },
+      { q: "What does it cost?", a: "Nothing to join and no monthly fee. We agree terms with each rental company and put them in writing before the first order." },
+      { q: "Do you change my prices?", a: "No. We agree the rates we pay you, based on your price sheet. Customers book with us at our own prices, so your rates aren't shown to them." },
+      { q: "Who pays whom?", a: "Customers pay us. We pay you: your usual deposit when we place the order and the balance before the event." },
       { q: "Do you need my bank details?", a: "Please don't email them. Once you sign, we set up how we pay you by phone, through a secure payment provider." },
       { q: "How long are customers we introduce counted as yours?", a: "24 months. If a host we introduced books with you again directly in that time, it's counted as an order we sent. It's in the partner agreement." },
     ],
@@ -81,7 +79,7 @@ export default function PartnerFaqPage() {
         title="Questions from rental companies"
         intro={
           <p data-answer>
-            Joining {site.name} is free. Email us your details, we reply within one business day, and your listing goes live after you&apos;ve checked it. You pay nothing on {partnerFreeOrders}, then {partnerRatePct} only on orders we send that book. We pay you for every order. Here are the answers to the questions rental companies ask us most.
+            Joining {site.name} is free. Email us your details, we reply within one business day, and your listing goes live after you&apos;ve checked it. We agree terms with you before the first order, and we pay you for every order. Here are the answers to the questions rental companies ask us most.
           </p>
         }
         actions={

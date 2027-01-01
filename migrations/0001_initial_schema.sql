@@ -301,8 +301,9 @@ create table if not exists order_items (
   check (product_id is not null or custom_item_name is not null),
   -- A locked item must say who supplies it and both prices.
   check (not is_locked or (vendor_id is not null and locked_vendor_cost is not null and locked_customer_price is not null)),
-  -- An item's offer must be from the item's own vendor, and for the item's own product when it has one.
-  check (offer_id is null or vendor_id is not null),
+  -- An item's offer must be from the item's own vendor and for its own product. An item added by hand has no
+  -- product, so it can't have an offer.
+  check (offer_id is null or (vendor_id is not null and product_id is not null)),
   foreign key (offer_id, vendor_id) references vendor_offers (offer_id, vendor_id) on delete restrict,
   foreign key (offer_id, product_id) references vendor_offers (offer_id, product_id) on delete restrict
 );

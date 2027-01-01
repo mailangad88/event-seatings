@@ -51,13 +51,13 @@ Think about the whole sit: getting down, staying and getting up.
 
 <div class="table-wrap">
 
-| Chair | Cushion | Why it works | Estimate |
-|---|---|---|---|
-| [Velvet dining](/chairs/velvet-dining) | Included | Upholstered back and seat | $18 to $25 |
-| [Louis medallion](/chairs/louis-medallion) | Included | Padded, supportive oval back | $20 to $30 |
-| [Gold infinity](/chairs/infinity) | Included (pad) | Pad plus slim, stable frame | $9 to $13 |
-| [Cross-back](/chairs/cross-back) | Optional | Sturdy wood, add cushion | $8 to $11 |
-| [Windsor](/chairs/windsor) | Optional | Sculpted seat, add cushion | $9 to $12 |
+| Chair | Cushion | Why it works |
+| --- | --- | --- |
+| [Velvet dining](/chairs/velvet-dining) | Included | Upholstered back and seat |
+| [Louis medallion](/chairs/louis-medallion) | Included | Padded, supportive oval back |
+| [Gold infinity](/chairs/infinity) | Included (pad) | Pad plus slim, stable frame |
+| [Cross-back](/chairs/cross-back) | Optional | Sturdy wood, add cushion |
+| [Windsor](/chairs/windsor) | Optional | Sculpted seat, add cushion |
 
 </div>
 

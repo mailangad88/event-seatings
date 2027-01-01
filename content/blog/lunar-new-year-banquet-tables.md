@@ -59,7 +59,7 @@ If a lion dance, a performance or speeches are planned, leave an open floor near
 
 ## Color, linens and chairs
 
-Red and gold are common for the holiday, but you do not have to use both. Choose the color scheme with your family. A 72-inch round with a floor-length cloth needs a 132-inch round cloth (see the [tablecloth size chart](/blog/tablecloth-size-chart)). Chairs should be comfortable for a long dinner. [Gold Infinity chairs](/chairs/infinity) (estimated $9 to $13) suit banquet halls and glow under warm lights, and [ghost chairs](/chairs/ghost) ($10 to $14) keep red tables the focus. Many halls provide basic chairs, so rent upgrades only where you want them.
+Red and gold are common for the holiday, but you do not have to use both. Choose the color scheme with your family. A 72-inch round with a floor-length cloth needs a 132-inch round cloth (see the [tablecloth size chart](/blog/tablecloth-size-chart)). Chairs should be comfortable for a long dinner. [Gold Infinity chairs](/chairs/infinity) suit banquet halls and glow under warm lights, and [ghost chairs](/chairs/ghost) keep red tables the focus. Many halls provide basic chairs, so rent upgrades only where you want them.
 
 ## What to put on the table
 

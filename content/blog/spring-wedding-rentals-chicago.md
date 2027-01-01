@@ -58,7 +58,7 @@ Spring ground is often soft. Thin chair legs sink, tents are harder to stake and
 
 ### Chairs for spring
 
-[Ghost chairs](/chairs/ghost) look airy against green lawns, [cane-back chairs](/chairs/cane-back) feel organic, and the [rattan garden chair](/chairs/rattan-garden) suits a garden ceremony. Estimates are $10 to $14, $12 to $16 and $12 to $16. See [ghost chairs wedding styling](/blog/ghost-chairs-wedding-styling).
+[Ghost chairs](/chairs/ghost) look airy against green lawns, [cane-back chairs](/chairs/cane-back) feel organic, and the [rattan garden chair](/chairs/rattan-garden) suits a garden ceremony. See [ghost chairs wedding styling](/blog/ghost-chairs-wedding-styling).
 
 <div class="chair-pair"><img src="/chairs/render/ghost.jpg" alt="Clear ghost chair rendered on a neutral background" loading="lazy" /><img src="/chairs/render/cane-back.jpg" alt="Cane-back chair rendered on a neutral background" loading="lazy" /></div>
 
@@ -126,7 +126,7 @@ Usually. May is the wettest month at 4.49 inches of rain on average, and April e
 
 ### What chairs suit a spring wedding?
 
-Light chairs like ghost, cane-back and rattan, or natural wood cross-back. All have estimates on our chairs page.
+Light chairs like ghost, cane-back and rattan, or natural wood cross-back. All are on our chairs page.
 
 ### What time is sunset in spring in Chicago?
 

@@ -87,7 +87,7 @@ Late summer brings the Corn Boil. Fall is the best season for farm weddings and 
 
 ## A Sugar Grove example
 
-For a 100-guest harvest party in a barn, plan 13 rounds of 8 and a few long tables. [Windsor chairs](/chairs/windsor) (about $9-12 each, an estimate) and [cross-back chairs](/chairs/cross-back) (about $8-11) fit a farmhouse look. See [Windsor chairs for a farmhouse wedding](/blog/windsor-chairs-farmhouse-wedding).
+For a 100-guest harvest party in a barn, plan 13 rounds of 8 and a few long tables. [Windsor chairs](/chairs/windsor) and [cross-back chairs](/chairs/cross-back) fit a farmhouse look. See [Windsor chairs for a farmhouse wedding](/blog/windsor-chairs-farmhouse-wedding).
 
 ## Planning for the dark
 

@@ -11,7 +11,7 @@ chair: royal-throne
 
 **Quick answer**
 
-King and queen chairs are two oversized statement chairs for the couple, usually at the sweetheart table or ceremony. You can use a royal throne pair (an estimated $75 to $150 per pair), two Louis medallion chairs ($20 to $30 each) or two velvet dining chairs ($18 to $25 each). The right choice depends on your room size, your palette and how tall the chairs need to stand against the backdrop.
+King and queen chairs are two oversized statement chairs for the couple, usually at the sweetheart table or ceremony. You can use a royal throne pair, two Louis medallion chairs or two velvet dining chairs. The right choice depends on your room size, your palette and how tall the chairs need to stand against the backdrop.
 
 </div>
 
@@ -21,11 +21,11 @@ King and queen chairs are two oversized statement chairs for the couple, usually
 
 <div class="table-wrap">
 
-| Option | Estimated price | Height and feel | Best for |
-|---|---|---|---|
-| [Royal throne pair](/chairs/royal-throne) | $75 to $150 per pair | Tallest, ornate | Stage, mandap or sweetheart platform |
-| [Louis medallion](/chairs/louis-medallion), two chairs | $20 to $30 each | Medium, formal | Ballrooms and sweetheart tables |
-| [Velvet dining](/chairs/velvet-dining), two chairs | $18 to $25 each | Medium, plush | Modern or moody receptions |
+| Option | Height and feel | Best for |
+| --- | --- | --- |
+| [Royal throne pair](/chairs/royal-throne) | Tallest, ornate | Stage, mandap or sweetheart platform |
+| [Louis medallion](/chairs/louis-medallion), two chairs | Medium, formal | Ballrooms and sweetheart tables |
+| [Velvet dining](/chairs/velvet-dining), two chairs | Medium, plush | Modern or moody receptions |
 
 </div>
 
@@ -87,9 +87,6 @@ You only need two. The difference between the cheapest option and the most expen
 
 <div class="stat-grid">
 <div><strong>2</strong><span>Chairs needed</span></div>
-<div><strong>$75 to $150</strong><span>Throne pair estimate</span></div>
-<div><strong>$20 to $30</strong><span>Louis chair estimate</span></div>
-<div><strong>$18 to $25</strong><span>Velvet chair estimate</span></div>
 <div><strong>6 ft</strong><span>Clear space in front</span></div>
 <div><strong>Indoor</strong><span>All three options</span></div>
 </div>
@@ -102,7 +99,7 @@ They are two matching oversized chairs for the couple, often with carved or upho
 
 ### How much does it cost to rent king and queen chairs in Chicago?
 
-Our estimates are $75 to $150 per pair for a throne, $20 to $30 each for Louis chairs and $18 to $25 each for velvet chairs. The final quote includes delivery and setup.
+A throne pair costs the most, then Louis chairs, then velvet chairs. We'll give you exact prices in a free quote, with delivery and setup listed.
 
 ### Can king and queen chairs go outside?
 

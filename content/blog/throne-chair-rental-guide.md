@@ -11,7 +11,7 @@ chair: royal-throne
 
 **Quick answer**
 
-A throne chair rental is an ornate high-back chair or loveseat for the guest of honor or couple. Ours is the Royal Sweetheart Throne, in gold and ivory, silver and white, or maroon and gold, at an estimated $75 to $150 per pair. It suits birthdays, baby showers, quinceañeras and weddings, works best indoors on a stage or backdrop, and needs about 6 by 4 feet of clear floor.
+A throne chair rental is an ornate high-back chair or loveseat for the guest of honor or couple. Ours is the Royal Sweetheart Throne, in gold and ivory, silver and white, or maroon and gold. It suits birthdays, baby showers, quinceañeras and weddings, works best indoors on a stage or backdrop, and needs about 6 by 4 feet of clear floor.
 
 </div>
 
@@ -78,10 +78,9 @@ A throne is wide, so measure it. A pair takes about 6 feet of width including ar
 
 ## Cost and ordering
 
-Our estimate is $75 to $150 per pair. The range reflects finish and delivery. Because it is a statement piece, you only need one pair for most events. Order early for peak dates; our [when to book event chair rentals](/blog/topic/budget-and-booking) guide explains timing.
+The price depends on the finish and delivery. Because it is a statement piece, you only need one pair for most events. Order early for peak dates; our [when to book event chair rentals](/blog/topic/budget-and-booking) guide explains timing.
 
 <div class="stat-grid">
-<div><strong>$75 to $150</strong><span>Estimated price per pair</span></div>
 <div><strong>3</strong><span>Finishes</span></div>
 <div><strong>Included</strong><span>Cushion</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
@@ -101,7 +100,7 @@ Our estimate is $75 to $150 per pair. The range reflects finish and delivery. Be
 
 ### How much does a throne chair rental cost in Chicago?
 
-Our estimate is $75 to $150 per pair. The final price depends on finish, delivery and setup.
+It depends on the finish, delivery and setup. Thrones are priced per pair. Send us your date and we'll price it in a free quote.
 
 ### What size is a rental throne chair?
 

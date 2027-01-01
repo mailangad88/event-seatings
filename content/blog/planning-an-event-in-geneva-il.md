@@ -93,7 +93,7 @@ Late spring and early fall are the best windows. Swedish Days in late June fills
 
 ## A Geneva setup example
 
-A 90-guest garden party needs about 12 rounds of 8 (96 seats) and 90 chairs. If guests will be on grass, [garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate) are light and easy to place. For a more finished look, [ghost chairs](/chairs/ghost) (about $10-14) look lighter than they are in a garden.
+A 90-guest garden party needs about 12 rounds of 8 (96 seats) and 90 chairs. If guests will be on grass, [garden folding chairs](/chairs/garden-folding) are light and easy to place. For a more finished look, [ghost chairs](/chairs/ghost) look lighter than they are in a garden.
 
 ## A rental list for a Geneva event
 

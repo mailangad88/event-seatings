@@ -90,7 +90,7 @@ Spring is busy with graduations and open houses, so rentals go early. Summer pic
 
 ## Wheaton setup example
 
-A graduation party for 80 in a park picnic area could use 10 rounds of 8 (80 seats) and a few banquet tables for food. [Garden folding chairs](/chairs/garden-folding) (about $5-7 each, an estimate) keep the cost down, and [cross-back chairs](/chairs/cross-back) (about $8-11) feel more polished. The [open-house graduation layout](/blog/open-house-graduation-party-layout) shows a layout you can adapt.
+A graduation party for 80 in a park picnic area could use 10 rounds of 8 (80 seats) and a few banquet tables for food. [Garden folding chairs](/chairs/garden-folding) keep the cost down, and [cross-back chairs](/chairs/cross-back) feel more polished. The [open-house graduation layout](/blog/open-house-graduation-party-layout) shows a layout you can adapt.
 
 ## Counting everything for a Wheaton event
 

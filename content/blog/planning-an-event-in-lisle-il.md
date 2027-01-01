@@ -90,7 +90,7 @@ The Arboretum area gets busy in fall color season, which can slow roads. Summer 
 
 ## A Lisle example
 
-For a 120-person company picnic in a shelter area, plan 15 rounds of 8 or a mix of rounds and long tables. [Garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate) fit a casual picnic, and [cross-back chairs](/chairs/cross-back) (about $8-11) feel more polished.
+For a 120-person company picnic in a shelter area, plan 15 rounds of 8 or a mix of rounds and long tables. [Garden folding chairs](/chairs/garden-folding) fit a casual picnic, and [cross-back chairs](/chairs/cross-back) feel more polished.
 
 ## What to confirm with the district
 

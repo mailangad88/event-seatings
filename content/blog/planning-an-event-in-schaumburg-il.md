@@ -1,6 +1,6 @@
 ---
 title: "Planning an Event in Schaumburg, IL: Rentals for Parties and Galas"
-description: Rentals for Schaumburg corporate parties, banquets and backyard events: seating counts, hotel ballrooms, park permits, timelines and chair estimates.
+description: Rentals for Schaumburg corporate parties, banquets and backyard events: seating counts, hotel ballrooms, park permits, timelines and chair ideas.
 date: 2026-11-02
 tags: Suburb Guides, Schaumburg, Corporate Events
 keyword: event rentals Schaumburg IL
@@ -11,7 +11,7 @@ chair: shell
 
 **Quick answer**
 
-Schaumburg events lean corporate and banquet style, so plan around ballroom or hall capacity first, then fill gaps with rentals: upgraded chairs for head tables and lounges, extra cocktail tables and linens. Budget one chair per guest plus 5%, and about 10 to 12 square feet per seated guest at rounds. Chair estimates range from $5 to $30 each.
+Schaumburg events lean corporate and banquet style, so plan around ballroom or hall capacity first, then fill gaps with rentals: upgraded chairs for head tables and lounges, extra cocktail tables and linens. Budget one chair per guest plus 5%, and about 10 to 12 square feet per seated guest at rounds.
 
 </div>
 
@@ -45,9 +45,9 @@ Ask your hotel or banquet hall for a written list of what is included. Typical i
 
 Where upgrades show up:
 
-- **Head table or awards table.** A row of [Louis medallion chairs](/chairs/louis-medallion), from about $20 to $30 each, makes a stage feel formal.
-- **VIP lounge or sponsor area.** A set of [velvet dining chairs](/chairs/velvet-dining), from about $18 to $25, adds color.
-- **Every guest chair.** Replacing a banquet chair with a [mid-century shell chair](/chairs/shell) at about $9 to $12 gives a modern, comfortable look across the room.
+- **Head table or awards table.** A row of [Louis medallion chairs](/chairs/louis-medallion) makes a stage feel formal.
+- **VIP lounge or sponsor area.** A set of [velvet dining chairs](/chairs/velvet-dining) adds color.
+- **Every guest chair.** Replacing a banquet chair with a [mid-century shell chair](/chairs/shell) gives a modern, comfortable look across the room.
 
 ## How many chairs and tables, by head count
 
@@ -80,9 +80,6 @@ Chicago's cold months last long, so winter events need coat space, and summer ev
 <div><strong>10 to 12 sq ft</strong><span>Per seated guest at rounds</span></div>
 <div><strong>72 in</strong><span>Round table that seats 10</span></div>
 <div><strong>5%</strong><span>Spare chairs</span></div>
-<div><strong>$9 to $12</strong><span>Shell chair estimate</span></div>
-<div><strong>$18 to $25</strong><span>Velvet dining estimate</span></div>
-<div><strong>$20 to $30</strong><span>Louis medallion estimate</span></div>
 </div>
 
 ## Questions to ask the hotel or hall

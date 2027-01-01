@@ -24,11 +24,11 @@ A garden wedding already has decor: the plants, the paths and the light. The ren
 <img src="/chairs/render/cane-back.jpg" alt="Cane-back wedding chair with a natural woven back panel" loading="lazy" />
 </div>
 
-- **[Rattan garden chair](/chairs/rattan-garden)** (estimated $12 to $16): woven texture and a relaxed look; honey or white wash finishes suit green settings. See [rattan chairs for garden parties](/blog/rattan-chairs-garden-party).
-- **[Cane-back chair](/chairs/cane-back)** ($12 to $16): a woven back panel with a more formal outline.
-- **[Teak garden folding chair](/chairs/garden-folding)** ($5 to $7): the easy ceremony chair, simple and light.
-- **[Cross-back chair](/chairs/cross-back)** ($8 to $11): warm wood that echoes tree trunks.
-- **[Ghost chair](/chairs/ghost)** ($10 to $14): clear, so it disappears among flowers.
+- **[Rattan garden chair](/chairs/rattan-garden)**: woven texture and a relaxed look; honey or white wash finishes suit green settings. See [rattan chairs for garden parties](/blog/rattan-chairs-garden-party).
+- **[Cane-back chair](/chairs/cane-back)**: a woven back panel with a more formal outline.
+- **[Teak garden folding chair](/chairs/garden-folding)**: the easy ceremony chair, simple and light.
+- **[Cross-back chair](/chairs/cross-back)**: warm wood that echoes tree trunks.
+- **[Ghost chair](/chairs/ghost)**: clear, so it disappears among flowers.
 
 Choose finishes that contrast with the greens rather than blend into them. White-wash and natural tones read well; very dark chairs can look heavy among plants.
 
@@ -97,7 +97,6 @@ Gardens go dark before the venue lights come on. Plan string lights, path lights
 </ol>
 
 <div class="stat-grid">
-<div><strong>$5 to $16</strong><span>Estimated chair range here</span></div>
 <div><strong>8 sq ft</strong><span>Per ceremony guest</span></div>
 <div><strong>1</strong><span>Weather plan, written</span></div>
 </div>

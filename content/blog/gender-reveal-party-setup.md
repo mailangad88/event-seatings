@@ -49,7 +49,7 @@ Not everyone needs a chair for the entire party. Plan roughly 60 to 70 percent s
 - **Back rows (standing):** leave open space behind the chairs.
 - **Tables:** a few rounds of 6 to 8 for guests who want to eat sitting down.
 
-For lawn or sand, [garden folding chairs](/chairs/garden-folding) at $5 to $7 are easy to move. [Rattan garden chairs](/chairs/rattan-garden) add a soft look to photos. Chair counts for the whole day can follow [how many chairs you need](/blog/how-many-chairs-do-i-need).
+For lawn or sand, [garden folding chairs](/chairs/garden-folding) are easy to move. [Rattan garden chairs](/chairs/rattan-garden) add a soft look to photos. Chair counts for the whole day can follow [how many chairs you need](/blog/how-many-chairs-do-i-need).
 
 ## Choose a reveal that fits your yard and village
 

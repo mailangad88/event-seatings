@@ -86,7 +86,7 @@ Residential streets are often about 25 to 30 feet wide curb to curb, but yours w
 
 </div>
 
-Use stackable, light chairs; [garden folding chairs](/chairs/garden-folding), estimated at $5 to $7, are easy to carry down a block. For tents, anchor with weights, not stakes, because you are on asphalt. See [what size tent you need](/blog/what-size-tent-do-i-need), and read [tent on a driveway or parking lot](/blog/tent-on-driveway-or-parking-lot) if available in your area. For a potluck, long tables with no linens work, or use paper rolls to keep cleanup easy.
+Use stackable, light chairs; [garden folding chairs](/chairs/garden-folding) are easy to carry down a block. For tents, anchor with weights, not stakes, because you are on asphalt. See [what size tent you need](/blog/what-size-tent-do-i-need), and read [tent on a driveway or parking lot](/blog/tent-on-driveway-or-parking-lot) if available in your area. For a potluck, long tables with no linens work, or use paper rolls to keep cleanup easy.
 
 <div class="stat-grid">
 <div><strong>3 business days</strong><span>CDOT minimum lead time</span></div>

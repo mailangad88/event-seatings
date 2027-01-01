@@ -11,7 +11,7 @@ chair: ghost
 
 **Quick answer**
 
-Highland Park hosts weddings, bar and bat mitzvahs, graduation parties and summer gatherings, often in a mix of homes, clubs and lakeside spaces. Order one chair per guest plus 5%, seat 8 at a 60-inch round and 10 at a 72-inch round, and confirm venue rules before ordering. Chair estimates run from $5 to $30 each. For long picnic-style tables, an 8-foot banquet seats 8 to 10.
+Highland Park hosts weddings, bar and bat mitzvahs, graduation parties and summer gatherings, often in a mix of homes, clubs and lakeside spaces. Order one chair per guest plus 5%, seat 8 at a 60-inch round and 10 at a 72-inch round, and confirm venue rules before ordering. For long picnic-style tables, an 8-foot banquet seats 8 to 10.
 
 </div>
 
@@ -50,7 +50,7 @@ Highland Park hosts many life-cycle events. Each has a seating pattern worth pla
 
 - **Bar and bat mitzvah receptions.** Expect a mix of adults and teens, a dance floor, a candle-lighting or speech moment and a head table or family table near the floor. Rounds of 10 are common. Plan a kids' table area, and count a DJ table and gift table.
 - **Weddings.** Add a ceremony set of chairs, a sweetheart or head table and a cocktail area. See our [sweetheart table ideas](/blog/sweetheart-table-chair-ideas).
-- **Graduation and milestone parties.** Casual seating, lots of cocktail tables and a buffet. A [garden folding chair](/chairs/garden-folding) at about $5 to $7 keeps costs in check.
+- **Graduation and milestone parties.** Casual seating, lots of cocktail tables and a buffet. A [garden folding chair](/chairs/garden-folding) keeps costs in check.
 - **Memorials and community gatherings.** Comfortable chairs with arms or cushions for older guests, and a ramp-friendly path.
 
 For any celebration, ask the family or the venue about customs that affect furniture, such as a chuppah, a head table for family or a space for a ceremony. Have that conversation before you finalize the floor plan.
@@ -77,7 +77,7 @@ For open-house events, you do not need a chair for every guest at the same time.
 <img src="/chairs/render/garden-folding.jpg" alt="Teak garden folding chair for large casual gatherings and ceremonies" loading="lazy" />
 </div>
 
-The [ghost chair](/chairs/ghost) (about $10 to $14) suits a modern venue with bold decor. The [cross-back](/chairs/cross-back) (about $8 to $11) suits warm, natural setups. The garden folding chair (about $5 to $7) is the practical choice for large crowds. If you want a head table that stands out, the [velvet dining chair](/chairs/velvet-dining) (about $18 to $25) is a fun color accent.
+The [ghost chair](/chairs/ghost) suits a modern venue with bold decor. The [cross-back](/chairs/cross-back) suits warm, natural setups. The garden folding chair is the practical choice for large crowds. If you want a head table that stands out, the [velvet dining chair](/chairs/velvet-dining) is a fun color accent.
 
 ## Weather, ravines and ground
 

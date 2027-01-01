@@ -88,7 +88,7 @@ May is the most popular month and the busiest. June brings long evenings, with s
 
 ## Lombard setup example
 
-A 70-guest spring graduation party in a shelter could use nine rounds of 8 (72 seats) and one long table for food. [Cross-back chairs](/chairs/cross-back) (about $8-11 each, an estimate) suit a garden-adjacent feel, and [ghost chairs](/chairs/ghost) (about $10-14) feel light on grass. See [how many chairs do I need](/blog/how-many-chairs-do-i-need).
+A 70-guest spring graduation party in a shelter could use nine rounds of 8 (72 seats) and one long table for food. [Cross-back chairs](/chairs/cross-back) suit a garden-adjacent feel, and [ghost chairs](/chairs/ghost) feel light on grass. See [how many chairs do I need](/blog/how-many-chairs-do-i-need).
 
 ## Linens and color for a spring event
 

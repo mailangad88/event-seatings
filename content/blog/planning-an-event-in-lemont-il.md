@@ -11,7 +11,7 @@ chair: cross-back
 
 **Quick answer**
 
-Lemont events often sit on gravel, stone or uneven historic ground, so choose chairs and tables for the surface before the look. Wide-footed wood chairs with foot pads or plywood mats handle gravel best; thin metal legs sink. For a 100-guest event, order about 105 chairs and 10 rounds of 10. Cross-back chairs cost about $8 to $11 each.
+Lemont events often sit on gravel, stone or uneven historic ground, so choose chairs and tables for the surface before the look. Wide-footed wood chairs with foot pads or plywood mats handle gravel best; thin metal legs sink. For a 100-guest event, order about 105 chairs and 10 rounds of 10.
 
 </div>
 
@@ -57,10 +57,10 @@ Ask us about foot pads for lawn setups. For the details on tables on soft ground
 <img src="/chairs/render/garden-folding.jpg" alt="Teak garden folding chair for ceremonies on firm ground" loading="lazy" />
 </div>
 
-- The [cross-back chair](/chairs/cross-back) has a broad stance and matches stone and wood. About $8 to $11.
-- The [Windsor chair](/chairs/windsor) is traditional and sturdy. About $9 to $12.
-- The [teak garden folding chair](/chairs/garden-folding) is light and simple. About $5 to $7.
-- The [ghost chair](/chairs/ghost) looks clean against stone but needs level, firm ground. About $10 to $14.
+- The [cross-back chair](/chairs/cross-back) has a broad stance and matches stone and wood.
+- The [Windsor chair](/chairs/windsor) is traditional and sturdy.
+- The [teak garden folding chair](/chairs/garden-folding) is light and simple.
+- The [ghost chair](/chairs/ghost) looks clean against stone but needs level, firm ground.
 
 Pair the look with rustic tables. Read our [farm table guide](/blog/farm-tables-for-weddings) and [barn wedding seating ideas](/blog/barn-wedding-seating-ideas).
 
@@ -100,9 +100,6 @@ Lemont has a village government and a park district. For public land, such as ca
 <div><strong>105</strong><span>Chairs for 100 guests</span></div>
 <div><strong>10</strong><span>Rounds of 10 (72 in)</span></div>
 <div><strong>5 ft</strong><span>Ceremony aisle</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
-<div><strong>$9 to $12</strong><span>Windsor estimate</span></div>
-<div><strong>$10 to $14</strong><span>Ghost estimate</span></div>
 </div>
 
 ## Weather around the bluffs

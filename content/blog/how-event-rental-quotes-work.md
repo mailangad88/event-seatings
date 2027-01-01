@@ -41,7 +41,7 @@ You asked for 120 chairs and got back a page of lines, codes and fees. That is n
 <figcaption>Layers 2 to 4 are where two quotes for the same chairs drift apart.</figcaption>
 </figure>
 
-**1. Items x quantity.** Each product has a per-piece rate for the event. Chairs run from about $5 to $7 for a garden folding chair up to $20 to $30 for a Louis chair, and our [chair rental cost guide](/blog/wedding-chair-rental-cost) shows the full range. Linens, plates and glasses are priced per piece too, which is why quantities matter so much.
+**1. Items x quantity.** Each product has a per-piece rate for the event. A garden folding chair costs the least of our chairs and a Louis chair is near the top, and our [chair rental cost guide](/blog/wedding-chair-rental-cost) explains what moves the price. Linens, plates and glasses are priced per piece too, which is why quantities matter so much.
 
 **2. Delivery and pickup.** Usually priced by distance, floor level and access. A Chicago high-rise with a freight elevator is a different job than a driveway in St. Charles.
 
@@ -93,7 +93,7 @@ If a quote leaves out any of these, the number at the bottom is a guess, not a p
 
 ## Common mistakes when reading a quote
 
-- **Comparing rates, not totals.** A $7 chair with delivery, setup and breakdown included can beat a $6 chair with everything extra.
+- **Comparing rates, not totals.** A chair that costs a little more with delivery, setup and breakdown included can beat a cheaper one with everything extra.
 - **Assuming setup is included.** A pile of chairs at the curb is not a set room.
 - **Ignoring time windows.** A delivery that can happen any time between 8 a.m. and 4 p.m. may not fit a Chicago venue with a tight loading slot.
 - **Skipping the fine print.** Waivers, minimums and change deadlines live there.

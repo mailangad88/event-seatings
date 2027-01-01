@@ -88,7 +88,7 @@ Lake Ellyn is busy in summer. In spring, the ground near the lake can be soft; i
 
 ## Glen Ellyn example
 
-A 40-guest shower in a backyard needs five rounds of 8 and 40 chairs. [Ghost chairs](/chairs/ghost) (about $10-14, an estimate) feel light on a small lawn because they take up less visual space, while [garden folding chairs](/chairs/garden-folding) (about $5-7) keep the cost down.
+A 40-guest shower in a backyard needs five rounds of 8 and 40 chairs. [Ghost chairs](/chairs/ghost) feel light on a small lawn because they take up less visual space, while [garden folding chairs](/chairs/garden-folding) keep the cost down.
 
 ## Making a small space feel complete
 

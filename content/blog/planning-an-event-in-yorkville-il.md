@@ -88,7 +88,7 @@ Riverfront events cluster in summer. Fall is calm. Spring floods can affect rive
 
 ## A Yorkville example
 
-For an 80-guest riverfront picnic, plan ten rounds of 8 and a few banquet tables. [Garden folding chairs](/chairs/garden-folding) (about $5-7 each, an estimate) are easy on grass, and [rattan garden chairs](/chairs/rattan-garden) (about $12-16) suit a relaxed look. See [outdoor lounge rentals in Chicago](/blog/outdoor-lounge-rentals-chicago).
+For an 80-guest riverfront picnic, plan ten rounds of 8 and a few banquet tables. [Garden folding chairs](/chairs/garden-folding) are easy on grass, and [rattan garden chairs](/chairs/rattan-garden) suit a relaxed look. See [outdoor lounge rentals in Chicago](/blog/outdoor-lounge-rentals-chicago).
 
 ## Questions for the city
 

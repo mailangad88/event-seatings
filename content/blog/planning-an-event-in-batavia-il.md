@@ -97,7 +97,7 @@ Summer weekends are crowded. The Windmill City Festival and other events add tra
 
 For a 60-guest Riverwalk-adjacent reception, picture eight rounds of 8 (64 seats). Put the dessert table and the bar on the side that blocks the wind, and keep a wide path from the drop point to the tables.
 
-[Cross-back chairs](/chairs/cross-back) (an estimate of $8-11 each) suit a natural riverfront look. For the full seating math, see [how many chairs do I need](/blog/how-many-chairs-do-i-need).
+[Cross-back chairs](/chairs/cross-back) suit a natural riverfront look. For the full seating math, see [how many chairs do I need](/blog/how-many-chairs-do-i-need).
 
 ## Planning a rental list for a Batavia event
 

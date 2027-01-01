@@ -69,7 +69,7 @@ The mixer ratio is a rule of thumb: most people prefer to stand and chat for par
 
 ## Chairs that work for all ages
 
-Mix comfort and style. [Velvet dining chairs](/chairs/velvet-dining) ($18 to $25 estimated) in jewel tones suit the festival colors. [Rattan garden chairs](/chairs/rattan-garden) ($12 to $16) add warmth in a living-room style setup. For a stackable option that sits many people, [garden folding chairs](/chairs/garden-folding) ($5 to $7) are a budget-friendly choice for a community hall. Leave aisles of at least 36 inches between rows so elders can pass.
+Mix comfort and style. [Velvet dining chairs](/chairs/velvet-dining) in jewel tones suit the festival colors. [Rattan garden chairs](/chairs/rattan-garden) add warmth in a living-room style setup. For a stackable option that sits many people, [garden folding chairs](/chairs/garden-folding) are a budget-friendly choice for a community hall. Leave aisles of at least 36 inches between rows so elders can pass.
 
 ## Diyas, candles and fire safety
 

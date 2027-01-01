@@ -11,7 +11,7 @@ chair: bentwood
 
 **Quick answer**
 
-Oak Park events work best when the rental list fits the house: slim 48-inch round tables or 6-foot banquets on porches and side yards, stackable chairs that carry easily through narrow doors, and a clear plan for street parking. Order one chair per guest plus 5% spares. Chair estimates run $5 to $30 each, and we deliver from St. Charles.
+Oak Park events work best when the rental list fits the house: slim 48-inch round tables or 6-foot banquets on porches and side yards, stackable chairs that carry easily through narrow doors, and a clear plan for street parking. Order one chair per guest plus 5% spares. We deliver from St. Charles.
 
 </div>
 
@@ -48,9 +48,9 @@ A 60-inch round table needs a circle about 13 feet across once chairs are pulled
 
 Oak Park homes pair well with slim, warm-toned chairs that do not fight the woodwork.
 
-- The [bentwood bistro chair](/chairs/bentwood) is light, curved and easy to carry up porch steps, from about $9 to $12.
-- The [Windsor spindle chair](/chairs/windsor) has a traditional shape for older rooms, from about $9 to $12.
-- The [teak garden folding chair](/chairs/garden-folding) is the best value for a large open house, from about $5 to $7.
+- The [bentwood bistro chair](/chairs/bentwood) is light, curved and easy to carry up porch steps.
+- The [Windsor spindle chair](/chairs/windsor) has a traditional shape for older rooms.
+- The [teak garden folding chair](/chairs/garden-folding) is the best value for a large open house.
 
 If you are comparing styles, our list of [Chiavari chair alternatives](/blog/chiavari-chair-alternatives) shows more choices.
 
@@ -118,7 +118,7 @@ Beyond Chiavari delivers across Chicago and the suburbs from St. Charles, with f
 
 ### How much do chair rentals cost for an Oak Park party?
 
-Our estimates run from about $5 to $7 per garden folding chair up to $20 to $30 for a Louis medallion chair, per chair per event. Other items vary by quantity, so request a quote for the full list.
+It depends on the style, your date and how much you need. Garden folding chairs cost the least of our chairs and Louis medallion chairs are near the top. Send us your full list for a free quote.
 
 ### How early should I book for a graduation or wedding season weekend?
 

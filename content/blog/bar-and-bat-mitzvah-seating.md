@@ -79,7 +79,7 @@ Programs vary, but many parties include a few special elements that need table s
 
 ## Chairs for the honoree and the room
 
-For the honoree, a statement chair adds fun to photos. A [velvet dining chair](/chairs/velvet-dining) ($18 to $25 estimated) in the party color or a [throne pair](/chairs/royal-throne) ($75 to $150 per pair) works. For guests, [ghost chairs](/chairs/ghost) ($10 to $14) keep the room open and modern, and [Gold Infinity chairs](/chairs/infinity) ($9 to $13) give a classic ballroom look. Mix them with the venue's standard chairs and use the better chairs where photos are taken.
+For the honoree, a statement chair adds fun to photos. A [velvet dining chair](/chairs/velvet-dining) in the party color or a [throne pair](/chairs/royal-throne) works. For guests, [ghost chairs](/chairs/ghost) keep the room open and modern, and [Gold Infinity chairs](/chairs/infinity) give a classic ballroom look. Mix them with the venue's standard chairs and use the better chairs where photos are taken.
 
 <div class="stat-grid">
 <div><strong>8 to 10</strong><span>Guests per round</span></div>

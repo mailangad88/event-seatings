@@ -53,7 +53,7 @@ A Persian wedding ceremony, the aghd, often takes place in front of a sofreh agh
 
 ## Chairs and benches for the couple
 
-The couple usually sits facing the spread. Common choices are a love seat or bench, two matching chairs or a pair of thrones. A [royal throne pair](/chairs/royal-throne) (estimated $75 to $150 per pair) in gold suits a formal ceremony, [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) are elegant at a smaller scale and [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) in a deep color are comfortable. Check the seat heights against the spread, because the couple should be able to see the items and reach them.
+The couple usually sits facing the spread. Common choices are a love seat or bench, two matching chairs or a pair of thrones. A [royal throne pair](/chairs/royal-throne) in gold suits a formal ceremony, [Louis Medallion chairs](/chairs/louis-medallion) are elegant at a smaller scale and [velvet dining chairs](/chairs/velvet-dining) in a deep color are comfortable. Check the seat heights against the spread, because the couple should be able to see the items and reach them.
 
 ## Guest seating counts
 

@@ -66,7 +66,7 @@ Tent sizes are rules of thumb that assume seated guests with tables. Confirm wit
 
 ## Chairs that stand up to a long party
 
-A backyard party takes chairs across grass, patios and gravel. Look for stable, comfortable chairs. [Garden folding chairs](/chairs/garden-folding) ($5 to $7 estimated) are budget friendly for large crowds, [cross-back chairs](/chairs/cross-back) ($8 to $11) work on firm ground and bring a casual wood look and [rattan garden chairs](/chairs/rattan-garden) ($12 to $16) suit a lounge corner. For grass, see [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
+A backyard party takes chairs across grass, patios and gravel. Look for stable, comfortable chairs. [Garden folding chairs](/chairs/garden-folding) are budget friendly for large crowds, [cross-back chairs](/chairs/cross-back) work on firm ground and bring a casual wood look and [rattan garden chairs](/chairs/rattan-garden) suit a lounge corner. For grass, see [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
 
 ## Cooking and safety
 

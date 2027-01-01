@@ -63,7 +63,7 @@ Kids often eat first and then run off, so the 70 percent figure is a reasonable 
 
 ## Comfort for the oldest guests
 
-Seat older relatives in a shaded spot that is close to the restrooms and the food. A chair with arms and a firm seat makes standing up much easier, and a cushion helps for a long afternoon. [Cross-back chairs](/chairs/cross-back), estimated at $8 to $11, are sturdier than light folding chairs. [Garden folding chairs](/chairs/garden-folding), $5 to $7, work for the younger crowd and for overflow. Avoid placing chairs on uneven grass. If the ground is soft, read about [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
+Seat older relatives in a shaded spot that is close to the restrooms and the food. A chair with arms and a firm seat makes standing up much easier, and a cushion helps for a long afternoon. [Cross-back chairs](/chairs/cross-back) are sturdier than light folding chairs. [Garden folding chairs](/chairs/garden-folding) work for the younger crowd and for overflow. Avoid placing chairs on uneven grass. If the ground is soft, read about [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
 
 ## Organize the food
 

@@ -11,7 +11,7 @@ chair: garden-folding
 
 **Quick answer**
 
-Homer Glen lots are often large, so the main planning problems are distance and ground, not space. Before you order, measure the carry from the driveway to the party spot, check for soft ground and buried utilities, and ask your tent installer to call JULIE. A 100-guest party needs about 105 chairs, 10 rounds of 10 and a tent of roughly 40 x 50 feet. Garden folding chairs cost about $5 to $7 each.
+Homer Glen lots are often large, so the main planning problems are distance and ground, not space. Before you order, measure the carry from the driveway to the party spot, check for soft ground and buried utilities, and ask your tent installer to call JULIE. A 100-guest party needs about 105 chairs, 10 rounds of 10 and a tent of roughly 40 x 50 feet.
 
 </div>
 
@@ -70,9 +70,9 @@ On big lawns, ceremony and party spaces may be far apart. Choose chairs that are
 <img src="/chairs/render/rattan-garden.jpg" alt="Rattan garden chair with a woven frame for a lounge on the lawn" loading="lazy" />
 </div>
 
-- The [teak garden folding chair](/chairs/garden-folding) at about $5 to $7 is the practical choice.
-- The [cross-back chair](/chairs/cross-back) at about $8 to $11 gives a rustic look at the tables.
-- The [rattan garden chair](/chairs/rattan-garden) at about $12 to $16 suits a lounge.
+- The [teak garden folding chair](/chairs/garden-folding) is the practical choice.
+- The [cross-back chair](/chairs/cross-back) gives a rustic look at the tables.
+- The [rattan garden chair](/chairs/rattan-garden) suits a lounge.
 
 Compare more styles in our [Chiavari alternatives guide](/blog/chiavari-chair-alternatives).
 
@@ -92,8 +92,6 @@ A DJ, caterer and lights can each need dedicated power, and an outlet near the h
 <div><strong>105</strong><span>Chairs for 100 guests</span></div>
 <div><strong>40 x 50 ft</strong><span>Tent for 100 seated</span></div>
 <div><strong>10</strong><span>Rounds of 10 (72 in)</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
 <div><strong>JULIE</strong><span>Call before stakes</span></div>
 </div>
 

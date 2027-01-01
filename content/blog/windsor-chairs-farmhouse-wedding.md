@@ -11,7 +11,7 @@ chair: windsor
 
 **Quick answer**
 
-Windsor spindle chairs bring a heritage, farmhouse look and are one of the few non-stacking wood chairs that work outdoors in our catalog. Ours rent for an estimated $9 to $12 in antique white, walnut or sage, with an optional cushion. Use them at barn, orchard and countryside weddings, and put them on firm ground or flooring rather than soft turf.
+Windsor spindle chairs bring a heritage, farmhouse look and are one of the few non-stacking wood chairs that work outdoors in our catalog. Ours come in antique white, walnut or sage, with an optional cushion. Use them at barn, orchard and countryside weddings, and put them on firm ground or flooring rather than soft turf.
 
 </div>
 
@@ -93,7 +93,6 @@ Skip chair sashes. A small greenery sprig tied to a spindle is plenty. See [chai
 Both are wood and both are rustic. The cross-back has a more modern, linear look and stacks, so it is cheaper to deliver in volume. The Windsor has a softer, more traditional shape and works better for a heritage or orchard feel. Compare them in [cross-back chair rental in Chicago](/blog/cross-back-chair-rental-chicago). Many couples use Windsors at the head table and family tables and cross-backs elsewhere.
 
 <div class="stat-grid">
-<div><strong>$9 to $12</strong><span>Estimated price per chair</span></div>
 <div><strong>3</strong><span>Finishes: antique white, walnut, sage</span></div>
 <div><strong>Yes</strong><span>Outdoor-friendly</span></div>
 <div><strong>No</strong><span>Stacking</span></div>
@@ -120,7 +119,7 @@ Yes. They are one of the best fits for barns, orchards and countryside venues, a
 
 ### How much do Windsor chairs cost to rent in Chicago?
 
-Our estimate is $9 to $12 per chair. Delivery to rural and suburban venues is quoted by address.
+It depends on how many you need and your venue, since delivery to rural and suburban venues is quoted by address. Send us your list and we'll price it in a free quote.
 
 ### Can Windsor chairs go on grass?
 

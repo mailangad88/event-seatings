@@ -1,6 +1,6 @@
 ---
 title: "Ghost Chair Rental in Chicago: Delivery, Care and What to Expect"
-description: The practical side of renting ghost chairs in Chicago: scratches, sun, grass, cleaning, quantities, delivery timing and the estimated price per chair.
+description: The practical side of renting ghost chairs in Chicago: scratches, sun, grass, cleaning, quantities, delivery timing and what affects the price.
 date: 2026-11-02
 tags: Chairs, Modern, Weddings
 keyword: ghost chair rental Chicago
@@ -11,7 +11,7 @@ chair: ghost
 
 **Quick answer**
 
-Ghost chairs rent for an estimated $10 to $14 each at Beyond Chiavari, in clear or smoke. They are acrylic, so the rental logistics matter more than with wood: schedule setup late enough that they are not baking in direct sun, keep them off soft grass and gravel, and expect a wipe-down before guests arrive. Order one or two extra for scuffs and fingerprints.
+Ghost chairs come in clear or smoke at Beyond Chiavari. They are acrylic, so the rental logistics matter more than with wood: schedule setup late enough that they are not baking in direct sun, keep them off soft grass and gravel, and expect a wipe-down before guests arrive. Order one or two extra for scuffs and fingerprints.
 
 </div>
 
@@ -99,7 +99,6 @@ Do not use abrasive cleaners or paper towels on acrylic. A soft cloth and a damp
 If you want clean lines without the glassy look, a [shell chair](/chairs/shell) in white or a [gold infinity chair](/chairs/infinity) are the usual alternatives. If you want a clear chair for the ceremony and something warmer for dinner, [ceremony versus reception chairs](/blog/ceremony-vs-reception-chairs) explains how to split the order.
 
 <div class="stat-grid">
-<div><strong>$10 to $14</strong><span>Estimated price per chair</span></div>
 <div><strong>2</strong><span>Finishes: clear and smoke</span></div>
 <div><strong>1 to 2</strong><span>Spares per 50 chairs</span></div>
 <div><strong>Stackable</strong><span>Yes</span></div>
@@ -115,7 +114,7 @@ Delivery windows depend on your venue's rules, not just on us. Downtown Chicago 
 
 ### How much does ghost chair rental cost in Chicago?
 
-Our estimate is $10 to $14 per chair. The final price depends on quantity, delivery location, stairs or elevators and the setup you need.
+It depends on how many you need, the delivery location, stairs or elevators, and the setup you need. Send us your list and we'll price it in a free quote.
 
 ### Do ghost chairs scratch easily?
 

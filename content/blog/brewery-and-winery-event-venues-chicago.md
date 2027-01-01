@@ -79,7 +79,7 @@ The numbers above use common square-foot rules of thumb on a hypothetical 1,200 
 
 ## What to rent for a brewery or winery
 
-- **Tables and chairs**: rent the right amount of seating instead of relying on stools. Metal and concrete spaces suit softer seating; see [velvet dining chairs](/chairs/velvet-dining) for warmth, or the [bentwood bistro chair](/chairs/bentwood) for taproom style. Estimates are $18 to $25 and $9 to $12.
+- **Tables and chairs**: rent the right amount of seating instead of relying on stools. Metal and concrete spaces suit softer seating; see [velvet dining chairs](/chairs/velvet-dining) for warmth, or the [bentwood bistro chair](/chairs/bentwood) for taproom style.
 - **Linens**: cloths soften steel and concrete. See [tablecloth size chart](/blog/tablecloth-size-chart).
 - **Glassware**: breweries often supply pint glasses; a wedding toast needs flutes. See [wedding glassware types](/blog/wedding-glassware-types-explained).
 - **Dinnerware**: if food is catered. See [china rental guide](/blog/china-rental-guide-what-pieces-exist).

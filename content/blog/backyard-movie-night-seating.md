@@ -61,8 +61,8 @@ Use the screen's width, not its diagonal, as the unit for outdoor viewing. Seats
 ## Seating in tiers
 
 - **Row 1: blankets and floor cushions** for kids and anyone happy to lie back.
-- **Row 2: low chairs.** Garden folding chairs, estimated at $5 to $7, sit lower than most.
-- **Row 3: standard chairs.** [Cross-back chairs](/chairs/cross-back), $8 to $11, or [rattan garden chairs](/chairs/rattan-garden) for a cozy look.
+- **Row 2: low chairs.** Garden folding chairs sit lower than most.
+- **Row 3: standard chairs.** [Cross-back chairs](/chairs/cross-back) or [rattan garden chairs](/chairs/rattan-garden) for a cozy look.
 - **Row 4: stools or standing room** at the back.
 
 Leave an aisle of at least 36 inches down one side so people can get to the snack table in the dark without stepping on a blanket. For lounge pieces and daybeds on lawns, see [outdoor lounge rentals in Chicago](/blog/outdoor-lounge-rentals-chicago).

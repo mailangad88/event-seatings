@@ -61,13 +61,13 @@ Chiavari chairs are everywhere, which is both their strength and their weakness.
 
 <div class="table-wrap">
 
-| If you want | Consider | Estimate |
-|---|---|---|
-| The same formal, slim look | [Gold infinity](/chairs/infinity) | $9 to $13 |
-| A head table that stands out | [Louis medallion](/chairs/louis-medallion) | $20 to $30 |
-| A chair that disappears | [Ghost](/chairs/ghost) | $10 to $14 |
-| A warm, natural look | [Cross-back](/chairs/cross-back) | $8 to $11 |
-| Long-dinner comfort | [Velvet dining](/chairs/velvet-dining) | $18 to $25 |
+| If you want | Consider |
+| --- | --- |
+| The same formal, slim look | [Gold infinity](/chairs/infinity) |
+| A head table that stands out | [Louis medallion](/chairs/louis-medallion) |
+| A chair that disappears | [Ghost](/chairs/ghost) |
+| A warm, natural look | [Cross-back](/chairs/cross-back) |
+| Long-dinner comfort | [Velvet dining](/chairs/velvet-dining) |
 
 </div>
 

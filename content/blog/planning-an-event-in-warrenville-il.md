@@ -90,7 +90,7 @@ Summer picnics are the main use. Spring can be muddy near the river and woods. F
 
 ## A Warrenville example
 
-A 90-guest family reunion in a shelter could use 12 rounds of 8 (96 seats) plus long tables for food. [Garden folding chairs](/chairs/garden-folding) (about $5-7 each, an estimate) are light for a long carry, and [cross-back chairs](/chairs/cross-back) (about $8-11) feel more finished.
+A 90-guest family reunion in a shelter could use 12 rounds of 8 (96 seats) plus long tables for food. [Garden folding chairs](/chairs/garden-folding) are light for a long carry, and [cross-back chairs](/chairs/cross-back) feel more finished.
 
 ## Carrying chairs a long way
 

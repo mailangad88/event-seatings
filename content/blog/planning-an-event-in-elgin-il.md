@@ -88,7 +88,7 @@ Spring and summer weekends fill the pavilion, so book early. Fall is the most re
 
 ## An Elgin example
 
-For a 150-guest wedding reception in a pavilion-style hall, plan 19 rounds of 8. [Louis chairs](/chairs/louis-medallion) (about $20-30, an estimate) fit a Victorian setting, and [cross-back chairs](/chairs/cross-back) (about $8-11) are a softer choice. See [how many tables for 150 guests](/blog/how-many-tables-for-50-100-150-200-guests).
+For a 150-guest wedding reception in a pavilion-style hall, plan 19 rounds of 8. [Louis chairs](/chairs/louis-medallion) fit a Victorian setting, and [cross-back chairs](/chairs/cross-back) are a softer choice. See [how many tables for 150 guests](/blog/how-many-tables-for-50-100-150-200-guests).
 
 ## Historic spaces need extra care
 

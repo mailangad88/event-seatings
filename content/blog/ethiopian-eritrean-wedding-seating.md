@@ -66,11 +66,11 @@ Ask your hall for its maximum capacity at rounds, since large communal weddings 
 
 ## The couple's stage and thrones
 
-Many couples sit on a stage with two ornate chairs and decorative drapery. A [royal throne pair](/chairs/royal-throne) (estimated $75 to $150 per pair) fits that look. For a more intimate head table, [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) or [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) work. See [stage and riser sizes](/blog/stage-and-riser-sizes-for-events) and [gala stage decor ideas](/blog/gala-stage-decor-ideas).
+Many couples sit on a stage with two ornate chairs and decorative drapery. A [royal throne pair](/chairs/royal-throne) fits that look. For a more intimate head table, [Louis Medallion chairs](/chairs/louis-medallion) or [velvet dining chairs](/chairs/velvet-dining) work. See [stage and riser sizes](/blog/stage-and-riser-sizes-for-events) and [gala stage decor ideas](/blog/gala-stage-decor-ideas).
 
 ## Guest chairs for long events
 
-Weddings in these communities can run many hours, so chair comfort matters. [Gold Infinity chairs](/chairs/infinity) ($9 to $13) are stackable and suit banquet halls. [Ghost chairs](/chairs/ghost) ($10 to $14) keep a clean look. Provide chairs with arms for elders, and keep the aisles at least 36 inches wide. For tips on seating older guests, read [comfortable chairs for older guests](/blog/comfortable-chairs-for-older-guests).
+Weddings in these communities can run many hours, so chair comfort matters. [Gold Infinity chairs](/chairs/infinity) are stackable and suit banquet halls. [Ghost chairs](/chairs/ghost) keep a clean look. Provide chairs with arms for elders, and keep the aisles at least 36 inches wide. For tips on seating older guests, read [comfortable chairs for older guests](/blog/comfortable-chairs-for-older-guests).
 
 <ol class="flow">
 <li><strong>Confirm the ceremony</strong> location and any religious requirements.</li>

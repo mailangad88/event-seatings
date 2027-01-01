@@ -56,7 +56,7 @@ The Park District also publishes Beach Event Guidelines for larger events. Among
 
 Sand is soft, shifts under weight and makes wheeled carts hard to push. Chair legs sink. Ask the Park District about approved ways to place flooring or runners on sand, and plan extra time for crews to carry items from a paved area. Wind is the other big factor: lakefront breezes lift lightweight chairs, signs and fabric. Choose heavier chairs, weights for linens and low decor.
 
-- **Chairs**: wide-footed styles help on sand. Ceremony-only events only need chairs, not tables. See [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel). The [garden folding chair](/chairs/garden-folding) (about $5 to $7) or [cross-back](/chairs/cross-back) (about $8 to $11) are options.
+- **Chairs**: wide-footed styles help on sand. Ceremony-only events only need chairs, not tables. See [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel). The [garden folding chair](/chairs/garden-folding) or [cross-back](/chairs/cross-back) are options.
 - **Equipment**: the Park District's page says chairs and trellises can be contracted through its Preferred Professionals. Ask whether outside rentals are allowed at your beach, and who can bring them.
 - **Aisle**: a runner on sand needs anchoring. See [aisle runner length and material](/blog/aisle-runner-length-and-material-guide).
 - **Sound**: speakers must face the lake.

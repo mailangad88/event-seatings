@@ -11,7 +11,7 @@ updated: 2026-11-03
 
 **Quick answer**
 
-The best boho wedding chairs are rattan and wicker, cross-back wood, cane-back and mismatched vintage styles, paired with natural linens, pampas and low lounge pieces. In Chicago, most of these rent for about $10 to $16 each, with rattan peacock chairs used as a statement at the head table.
+The best boho wedding chairs are rattan and wicker, cross-back wood, cane-back and mismatched vintage styles, paired with natural linens, pampas and low lounge pieces. For Chicago weddings, rattan peacock chairs work well as a statement at the head table.
 
 </div>
 

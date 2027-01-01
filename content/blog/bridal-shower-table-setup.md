@@ -66,7 +66,7 @@ See the [casual place-setting diagram](/blog/casual-place-setting-diagram) for e
 
 ## Pick chairs that photograph well
 
-The chairs are in every picture because guests sit at the table for hours. [Ghost chairs](/chairs/ghost), about $10 to $14 each, disappear behind a flower-heavy table. [Rattan garden chairs](/chairs/rattan-garden) suit a greenhouse or garden mood. [Cross-back chairs](/chairs/cross-back) at $8 to $11 go with a rustic brunch. Give the bride-to-be something different, like a [velvet dining chair](/chairs/velvet-dining), so the eye finds her.
+The chairs are in every picture because guests sit at the table for hours. [Ghost chairs](/chairs/ghost) disappear behind a flower-heavy table. [Rattan garden chairs](/chairs/rattan-garden) suit a greenhouse or garden mood. [Cross-back chairs](/chairs/cross-back) go with a rustic brunch. Give the bride-to-be something different, like a [velvet dining chair](/chairs/velvet-dining), so the eye finds her.
 
 ## Counts and extras
 

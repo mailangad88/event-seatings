@@ -74,7 +74,7 @@ Many Sikh weddings serve vegetarian food at the gurdwara langar and sometimes at
 
 ## Chairs and the couple's seat
 
-Reception chairs should be comfortable for a long evening. [Gold Infinity chairs](/chairs/infinity) (estimated $9 to $13) stack well at large events. For the couple, a [royal throne pair](/chairs/royal-throne) ($75 to $150 per pair) on a stage suits a ceremonial look, and [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) work for family seating. For elders, add chairs with arms near the front.
+Reception chairs should be comfortable for a long evening. [Gold Infinity chairs](/chairs/infinity) stack well at large events. For the couple, a [royal throne pair](/chairs/royal-throne) on a stage suits a ceremonial look, and [Louis Medallion chairs](/chairs/louis-medallion) work for family seating. For elders, add chairs with arms near the front.
 
 <ol class="flow">
 <li><strong>Confirm gurdwara rules</strong> for the ceremony and langar.</li>

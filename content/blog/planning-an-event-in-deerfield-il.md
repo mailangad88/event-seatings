@@ -1,6 +1,6 @@
 ---
 title: "Planning an Event in Deerfield, IL: Rentals for Showers and Parties"
-description: Plan a Deerfield bridal shower, baby shower or family party with room-by-room seat counts, brunch table setups, chair estimates and a planning checklist.
+description: Plan a Deerfield bridal shower, baby shower or family party with room-by-room seat counts, brunch table setups, chair ideas and a planning checklist.
 date: 2026-11-02
 tags: Suburb Guides, Deerfield, Showers
 keyword: event rentals Deerfield IL
@@ -11,7 +11,7 @@ chair: cane-back
 
 **Quick answer**
 
-Showers and brunch parties in Deerfield work best with 4 to 6 small tables of 6 to 8, plus a gift table, a food table and a dessert table. A 40-guest shower needs about 42 chairs, 5 rounds of 8 at 60 inches and 3 extra tables. Cane-back and bentwood chairs give a polished look at about $9 to $16 each; confirm room or park rules first.
+Showers and brunch parties in Deerfield work best with 4 to 6 small tables of 6 to 8, plus a gift table, a food table and a dessert table. A 40-guest shower needs about 42 chairs, 5 rounds of 8 at 60 inches and 3 extra tables. Cane-back and bentwood chairs give a polished look; confirm room or park rules first.
 
 </div>
 
@@ -46,17 +46,17 @@ If your room is smaller, use 48-inch rounds that seat 6, or banquet tables that 
 
 Showers favor soft, pretty details. A woven or curved chair reads as feminine without being fussy.
 
-- The [cane-back chair](/chairs/cane-back) has a woven panel and soft shape. About $12 to $16.
-- The [bentwood bistro chair](/chairs/bentwood) feels like a cafe. About $9 to $12.
-- The [velvet dining chair](/chairs/velvet-dining) in blush or champagne suits a luxe brunch. About $18 to $25.
-- The [ghost chair](/chairs/ghost) keeps focus on florals. About $10 to $14.
+- The [cane-back chair](/chairs/cane-back) has a woven panel and soft shape.
+- The [bentwood bistro chair](/chairs/bentwood) feels like a cafe.
+- The [velvet dining chair](/chairs/velvet-dining) in blush or champagne suits a luxe brunch.
+- The [ghost chair](/chairs/ghost) keeps focus on florals.
 
 <div class="chair-pair">
 <img src="/chairs/render/cane-back.jpg" alt="Cane-back chair with a woven back panel, a soft shape for showers and brunches" loading="lazy" />
 <img src="/chairs/render/velvet-dining.jpg" alt="Velvet dining chair in a soft color for a luxe brunch table" loading="lazy" />
 </div>
 
-For a 40-guest shower, 42 cane-back chairs cost roughly $504 to $672 in chair estimates. A mix helps: a velvet or ghost chair for the guest of honor, and the same chair elsewhere. See the list of [Chiavari chair alternatives](/blog/chiavari-chair-alternatives).
+For a 40-guest shower, order about 42 chairs. A mix can keep the cost down: a velvet or ghost chair for the guest of honor, and the same chair elsewhere. See the list of [Chiavari chair alternatives](/blog/chiavari-chair-alternatives).
 
 ## Tables beyond the guest tables
 
@@ -99,8 +99,6 @@ Gifts pile up fast. Dedicate a table near the entrance with a floor-length cloth
 <div><strong>42</strong><span>Chairs for 40 guests</span></div>
 <div><strong>5</strong><span>Rounds of 8 (60 in)</span></div>
 <div><strong>12 to 15 sq ft</strong><span>Per guest at a shower</span></div>
-<div><strong>$12 to $16</strong><span>Cane-back estimate</span></div>
-<div><strong>$18 to $25</strong><span>Velvet estimate</span></div>
 <div><strong>3 to 5</strong><span>Extra tables</span></div>
 </div>
 

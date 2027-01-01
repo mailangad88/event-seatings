@@ -84,7 +84,7 @@ Use [our how many tables guide](/blog/how-many-tables-for-50-100-150-200-guests)
 
 ## Chairs that suit the day
 
-For ceremony and reception alike, look for chairs that are sturdy and comfortable for long evenings. [Cross-back chairs](/chairs/cross-back) ($8 to $11) bring warm wood to a rustic or hacienda-style setting. [Gold Infinity chairs](/chairs/infinity) ($9 to $13) suit banquet halls, and [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) in a rich color add warmth at the head table. A [throne-style chair pair](/chairs/royal-throne) for the couple is a popular add-on for some weddings.
+For ceremony and reception alike, look for chairs that are sturdy and comfortable for long evenings. [Cross-back chairs](/chairs/cross-back) bring warm wood to a rustic or hacienda-style setting. [Gold Infinity chairs](/chairs/infinity) suit banquet halls, and [velvet dining chairs](/chairs/velvet-dining) in a rich color add warmth at the head table. A [throne-style chair pair](/chairs/royal-throne) for the couple is a popular add-on for some weddings.
 
 <ol class="flow">
 <li><strong>List your roles:</strong> parents, padrinos, madrinas, godparents, grandparents.</li>

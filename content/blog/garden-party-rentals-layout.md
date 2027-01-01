@@ -23,9 +23,9 @@ A garden party borrows the best of an outdoor wedding and a backyard barbecue: s
 The most common garden party mistake is a chair with narrow legs. They sink into soft lawn and tip. Look for wider feet, a lighter frame or a chair with a flat base.
 
 - [Rattan garden chairs](/chairs/rattan-garden) have a wide stance and a soft look.
-- [Garden folding chairs](/chairs/garden-folding), estimated at $5 to $7, are practical and easy to move.
-- [Cross-back chairs](/chairs/cross-back), $8 to $11, are sturdier but can sink on very soft ground.
-- [Ghost chairs](/chairs/ghost), $10 to $14, suit modern gardens and look airy against plants, but the thin legs need firm ground.
+- [Garden folding chairs](/chairs/garden-folding) are practical and easy to move.
+- [Cross-back chairs](/chairs/cross-back) are sturdier but can sink on very soft ground.
+- [Ghost chairs](/chairs/ghost) suit modern gardens and look airy against plants, but the thin legs need firm ground.
 
 On soft ground, use plywood or ground mats beneath chairs. For details, read [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
 

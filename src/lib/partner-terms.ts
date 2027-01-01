@@ -1,6 +1,7 @@
-// Rental partner (vendor) terms in one place. The partner pages, the one-page terms at /partners/terms,
-// and the admin commission statements all read these, so changing a number here
-// changes every one of them. Pricing options and the reasoning: /mnt/project-files/plans/pricing-research-2026-11-04.md.
+// Rental partner (vendor) terms in one place, read by the partner pages and the admin commission statements.
+// Money terms are agreed with each company (Angad, Jan 1 2027), so the partner pages never show rate, freeOrders,
+// rateLockMonths or perOrderFallback. The admin statements still use rate and freeOrders until each vendor's own
+// terms are stored in the database. Pricing options and the reasoning: /mnt/project-files/plans/pricing-research-2026-11-04.md.
 export const PARTNER_TERMS = {
   /** Referral fee on the rental subtotal of orders we send that book. */
   rate: 0.08,
@@ -23,17 +24,3 @@ export const PARTNER_TERMS = {
   /** Fallback for a company that won't do a percentage: a flat amount per order it accepts. */
   perOrderFallback: 35,
 } as const;
-
-export const partnerRatePct = `${Math.round(PARTNER_TERMS.rate * 1000) / 10}%`;
-
-const numberWords = ["no", "one", "two", "three", "four", "five"];
-/** "two" */
-export const partnerFreeCount = numberWords[PARTNER_TERMS.freeOrders] ?? String(PARTNER_TERMS.freeOrders);
-/** "your first two booked orders" */
-export const partnerFreeOrders = `your first ${partnerFreeCount} booked orders`;
-
-/** "free on your first two booked orders, then 8% of the rental subtotal, only on orders we send that book" */
-export const partnerFeeLine = `free on ${partnerFreeOrders}, then ${partnerRatePct} of the rental subtotal, only on orders we send that book`;
-
-/** What a partner pays on a booked order of this rental subtotal, after the free period. */
-export const partnerFeeOn = (rentals: number) => Math.round(rentals * PARTNER_TERMS.rate);

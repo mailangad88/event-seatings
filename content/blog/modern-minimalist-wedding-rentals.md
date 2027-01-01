@@ -40,7 +40,7 @@ Limit the room to three variables: one chair, one linen color and one metal. Eve
 
 ## Chairs
 
-Pick a chair with a clear silhouette and no ornament. [Wishbone chairs](/chairs/wishbone) (estimated $14 to $18) bring a curved Danish look; [mid-century shell chairs](/chairs/shell) ($9 to $12) suit terracotta, sage or black; clear [ghost chairs](/chairs/ghost) ($10 to $14) vanish into the room. Black or natural oak wishbones work with white linens and concrete floors. Avoid mixing three styles; if you want contrast, use one accent chair at the head table. See [wishbone chairs for a modern wedding](/blog/wishbone-chairs-modern-wedding).
+Pick a chair with a clear silhouette and no ornament. [Wishbone chairs](/chairs/wishbone) bring a curved Danish look; [mid-century shell chairs](/chairs/shell) suit terracotta, sage or black; clear [ghost chairs](/chairs/ghost) vanish into the room. Black or natural oak wishbones work with white linens and concrete floors. Avoid mixing three styles; if you want contrast, use one accent chair at the head table. See [wishbone chairs for a modern wedding](/blog/wishbone-chairs-modern-wedding).
 
 ## Tables
 

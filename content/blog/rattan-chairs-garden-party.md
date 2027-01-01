@@ -11,7 +11,7 @@ chair: rattan-garden
 
 **Quick answer**
 
-Rattan chairs suit garden parties because they are light, textured and relaxed, and ours is outdoor-friendly in honey or white wash for an estimated $12 to $16 each. Use them under a tent or on a dry patio, add cushions for anything over an hour, and keep them off wet turf. They do not stack, so plan floor space and delivery for each chair separately.
+Rattan chairs suit garden parties because they are light, textured and relaxed, and ours is outdoor-friendly in honey or white wash. Use them under a tent or on a dry patio, add cushions for anything over an hour, and keep them off wet turf. They do not stack, so plan floor space and delivery for each chair separately.
 
 </div>
 
@@ -98,10 +98,9 @@ People often confuse rattan and cane. Rattan is the woven frame or seat. Cane is
 
 ## Cost and quantity
 
-At an estimated $12 to $16 per chair, rattan is a mid-priced option. Because the chairs do not stack, delivery and labor can be a larger part of the quote than with a stackable chair. Ask for a quote that includes delivery, stairs and setup.
+Rattan is a mid-priced option. Because the chairs do not stack, delivery and labor can be a larger part of the quote than with a stackable chair. Ask for a quote that includes delivery, stairs and setup.
 
 <div class="stat-grid">
-<div><strong>$12 to $16</strong><span>Estimated price per chair</span></div>
 <div><strong>2</strong><span>Finishes: honey, white wash</span></div>
 <div><strong>24 in</strong><span>Table edge per guest</span></div>
 <div><strong>36 in</strong><span>Walkway behind chairs</span></div>
@@ -117,7 +116,7 @@ Yes. Ours is outdoor-friendly, but it should sit on a firm, dry surface and be p
 
 ### How much do rattan chairs cost to rent in Chicago?
 
-Our estimate is $12 to $16 per chair. Final pricing depends on quantity, delivery address and setup needs.
+It depends on how many you need, your delivery address and your setup. Send us your list and we'll price it in a free quote.
 
 ### Are rattan chairs comfortable?
 

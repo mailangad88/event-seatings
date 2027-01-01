@@ -11,7 +11,7 @@ chair: infinity
 
 **Quick answer**
 
-Skokie events tend to be big, family-centered gatherings, so start with the room's capacity, then plan 10 square feet per seated guest at rounds, plus space for a dance floor. A 150-guest party needs about 158 chairs and 15 rounds of 10 at 72 inches. Gold infinity chairs run about $9 to $13 each, ghost chairs $10 to $14 and garden folding chairs $5 to $7.
+Skokie events tend to be big, family-centered gatherings, so start with the room's capacity, then plan 10 square feet per seated guest at rounds, plus space for a dance floor. A 150-guest party needs about 158 chairs and 15 rounds of 10 at 72 inches. Gold infinity, ghost and garden folding chairs all suit a big room.
 
 </div>
 
@@ -60,17 +60,17 @@ If your celebration has traditions that affect layout, such as a ceremony space,
 
 <div class="table-wrap">
 
-| Chair | Estimate | Best for |
-|---|---|---|
-| [Teak garden folding](/chairs/garden-folding) | $5 to $7 | Large ceremonies, budgets |
-| [Windsor spindle](/chairs/windsor) | $9 to $12 | Traditional halls |
-| [Gold infinity](/chairs/infinity) | $9 to $13 | Glam banquets, mitzvahs |
-| [Ghost](/chairs/ghost) | $10 to $14 | Any color scheme |
-| [Velvet dining](/chairs/velvet-dining) | $18 to $25 | Family and head tables |
+| Chair | Best for |
+| --- | --- |
+| [Teak garden folding](/chairs/garden-folding) | Large ceremonies, budgets |
+| [Windsor spindle](/chairs/windsor) | Traditional halls |
+| [Gold infinity](/chairs/infinity) | Glam banquets, mitzvahs |
+| [Ghost](/chairs/ghost) | Any color scheme |
+| [Velvet dining](/chairs/velvet-dining) | Family and head tables |
 
 </div>
 
-For 150 guests, the difference between a $5 chair and a $13 chair is about $1,200 in chair estimates alone (150 x $8). Many families use one standard chair in the room and upgrade the family table.
+For 150 guests, even a small difference in the price per chair adds up, because you pay it 150 times. Many families use one standard chair in the room and upgrade the family table.
 
 <div class="chair-pair">
 <img src="/chairs/render/infinity.jpg" alt="Gold infinity chair with an open looped back, popular for banquet receptions" loading="lazy" />

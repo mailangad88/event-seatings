@@ -11,7 +11,7 @@ chair: rattan-garden
 
 **Quick answer**
 
-For a Libertyville picnic or reunion in a shelter, find out what the shelter already provides, then rent only what is missing. A typical 60-guest picnic needs about 40 to 45 chairs, 3 to 4 extra tables for food and drinks, and shade. Confirm reservation rules with the Lake County Forest Preserves or the village. Garden folding chairs cost about $5 to $7 each.
+For a Libertyville picnic or reunion in a shelter, find out what the shelter already provides, then rent only what is missing. A typical 60-guest picnic needs about 40 to 45 chairs, 3 to 4 extra tables for food and drinks, and shade. Confirm reservation rules with the Lake County Forest Preserves or the village.
 
 </div>
 
@@ -70,7 +70,7 @@ Six fixed 8-foot picnic tables seat about 36 to 48. Add a lounge on the lawn wit
 
 </div>
 
-The [garden folding chair](/chairs/garden-folding) at about $5 to $7 suits picnics. For a relaxed look, the [rattan garden chair](/chairs/rattan-garden) at about $12 to $16 makes a small lounge feel special. See the [banquet table size guide](/blog/banquet-table-sizes-6-ft-vs-8-ft) for food tables.
+The [garden folding chair](/chairs/garden-folding) suits picnics. For a relaxed look, the [rattan garden chair](/chairs/rattan-garden) makes a small lounge feel special. See the [banquet table size guide](/blog/banquet-table-sizes-6-ft-vs-8-ft) for food tables.
 
 <div class="chair-pair">
 <img src="/chairs/render/rattan-garden.jpg" alt="Rattan garden chair with a honey woven frame for a relaxed lawn lounge" loading="lazy" />
@@ -97,8 +97,6 @@ Lake County weather can swing quickly. Summer afternoons can be hot and humid, w
 <div><strong>6</strong><span>Fixed tables seat about 36 to 48</span></div>
 <div><strong>2</strong><span>8 ft food tables for 60 guests</span></div>
 <div><strong>12</strong><span>Lounge chairs on the lawn</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
-<div><strong>$12 to $16</strong><span>Rattan estimate</span></div>
 <div><strong>8 to 10</strong><span>Dishes per 8 ft table</span></div>
 </div>
 

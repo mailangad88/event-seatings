@@ -57,14 +57,9 @@ This is where most hosts find the best value. Each of these looks intentional in
 - **[Bentwood bistro](/chairs/bentwood):** a Parisian café feel for lofts and restaurants
 - **[Ghost](/chairs/ghost):** clear acrylic that disappears in modern spaces and lets the tablescape lead
 
-## What 150 chairs can cost
+## Which styles cost more
 
-Here's the simple math, using our estimated per-chair ranges for the 2027 season. It's before delivery, setup and any extras, which every quote should itemize.
-
-<figure>
-<img src="/answers/chair-cost-150-guests.svg" alt="Bar chart: estimated cost of 150 rental chairs by style, from about $750 for teak garden folding to about $4,500 for Louis medallion" width="1200" height="640" loading="lazy" />
-<figcaption>Per-chair estimate × 150 guests. Final quotes list every fee.</figcaption>
-</figure>
+From lowest to highest, our chairs usually run: teak garden folding, cross-back, bentwood bistro, ghost, velvet dining, then Louis medallion. The exact price depends on your date, how many you need and where they're going, so we price every chair in your quote, with delivery, setup and any extras listed.
 
 ## How to decide
 

@@ -11,7 +11,7 @@ chair: louis-medallion
 
 **Quick answer**
 
-Formal Lake Forest events call for classic chairs like the Louis medallion ($20 to $30), the Windsor ($9 to $12) or the ghost chair ($10 to $14), with 24 inches of table width per guest and 60 or 72-inch rounds. Order one chair per guest plus 5% spares. If you want a beach pavilion, contact Lake Forest Parks and Recreation early for rental rules.
+Formal Lake Forest events call for classic chairs like the Louis medallion, the Windsor or the ghost chair, with 24 inches of table width per guest and 60 or 72-inch rounds. Order one chair per guest plus 5% spares. If you want a beach pavilion, contact Lake Forest Parks and Recreation early for rental rules.
 
 </div>
 
@@ -51,10 +51,10 @@ At 24 inches per guest, a 60-inch round table (about 188 inches around) seats 8,
 <img src="/chairs/render/ghost.jpg" alt="Clear acrylic ghost chair that lets formal linens and florals show" loading="lazy" />
 </div>
 
-- **[Louis medallion chair](/chairs/louis-medallion).** The ornate oval back suits a head table or a grand ballroom. It runs about $20 to $30 per chair, so many hosts use it for a small group.
-- **[Windsor spindle chair](/chairs/windsor).** A traditional choice for estates and clubs at about $9 to $12.
-- **[Ghost chair](/chairs/ghost).** Clear and neutral, it lets patterned linens and centerpieces carry the room, at about $10 to $14.
-- **[Gold infinity chair](/chairs/infinity).** A bright accent for glam receptions at about $9 to $13.
+- **[Louis medallion chair](/chairs/louis-medallion).** The ornate oval back suits a head table or a grand ballroom. It is one of our higher-priced chairs, so many hosts use it for a small group.
+- **[Windsor spindle chair](/chairs/windsor).** A traditional choice for estates and clubs.
+- **[Ghost chair](/chairs/ghost).** Clear and neutral, it lets patterned linens and centerpieces carry the room.
+- **[Gold infinity chair](/chairs/infinity).** A bright accent for glam receptions.
 
 Our guide to [Chiavari chair alternatives](/blog/chiavari-chair-alternatives) compares more choices.
 

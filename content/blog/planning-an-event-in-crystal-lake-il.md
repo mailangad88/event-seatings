@@ -11,7 +11,7 @@ chair: cross-back
 
 **Quick answer**
 
-For a Crystal Lake wedding or dinner, long farm tables seat guests family style: an 8-foot table seats 8 to 10, so 24 guests need three tables. Choose sturdy wooden chairs for grass and gravel, and plan for lake wind and a weather backup. Cross-back chairs run about $8 to $11 each, and a full 100-guest reception needs about 105 chairs.
+For a Crystal Lake wedding or dinner, long farm tables seat guests family style: an 8-foot table seats 8 to 10, so 24 guests need three tables. Choose sturdy wooden chairs for grass and gravel, and plan for lake wind and a weather backup. A full 100-guest reception needs about 105 chairs.
 
 </div>
 
@@ -49,9 +49,9 @@ An 8-foot table gives each guest about 24 inches when 4 sit per side. If you wan
 
 Country venues bring uneven ground. A chair that rocks on a lawn is a hazard.
 
-- The [cross-back chair](/chairs/cross-back) has a broad stance and warm wood. About $8 to $11.
-- The [Windsor chair](/chairs/windsor) is a classic farmhouse shape. About $9 to $12.
-- The [teak garden folding chair](/chairs/garden-folding) is practical for a ceremony on grass. About $5 to $7.
+- The [cross-back chair](/chairs/cross-back) has a broad stance and warm wood.
+- The [Windsor chair](/chairs/windsor) is a classic farmhouse shape.
+- The [teak garden folding chair](/chairs/garden-folding) is practical for a ceremony on grass.
 
 <div class="chair-pair">
 <img src="/chairs/render/cross-back.jpg" alt="Cross-back vineyard chair in warm wood, suited to long farm tables" loading="lazy" />
@@ -99,9 +99,6 @@ Country evenings get dark when the sun drops, and few farm fields have street li
 <div><strong>24 in</strong><span>Table edge per guest</span></div>
 <div><strong>8 to 10</strong><span>Guests per 8 ft table</span></div>
 <div><strong>3</strong><span>Tables for 24 guests</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
-<div><strong>$9 to $12</strong><span>Windsor estimate</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
 </div>
 
 ## Delivery to country sites

@@ -84,7 +84,7 @@ Mature trees provide shade in summer and mess in fall. Leaves, acorns and roots 
 
 ## A Western Springs example
 
-A 45-guest graduation party could use six rounds of 8 (48 seats). [Ghost chairs](/chairs/ghost) (about $10-14, an estimate) feel light in a small yard, while [garden folding chairs](/chairs/garden-folding) (about $5-7) keep costs down.
+A 45-guest graduation party could use six rounds of 8 (48 seats). [Ghost chairs](/chairs/ghost) feel light in a small yard, while [garden folding chairs](/chairs/garden-folding) keep costs down.
 
 ## Ask the neighbors early
 

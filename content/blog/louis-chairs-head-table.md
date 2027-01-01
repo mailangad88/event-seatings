@@ -11,7 +11,7 @@ chair: louis-medallion
 
 **Quick answer**
 
-Louis medallion chairs are upholstered, oval-back chairs that give a head table a formal, French look. Ours rent for an estimated $20 to $30 each in white and gold or grey and silver, with the cushion included. Order one chair per person at the table, allow 30 inches of table length per seat, and use them at the head or sweetheart table rather than the whole room.
+Louis medallion chairs are upholstered, oval-back chairs that give a head table a formal, French look. Ours come in white and gold or grey and silver, with the cushion included. Order one chair per person at the table, allow 30 inches of table length per seat, and use them at the head or sweetheart table rather than the whole room.
 
 </div>
 
@@ -91,7 +91,6 @@ A common plan is Louis at the head table, a [gold infinity chair](/chairs/infini
 The Louis chair is wider than a typical banquet chair. In a room with fixed head table risers or a small stage, measure the width of the stage before you order. A standard stage may not leave enough space behind seated guests. Ask your venue for the stage width, the riser height and whether the head table must sit on the floor.
 
 <div class="stat-grid">
-<div><strong>$20 to $30</strong><span>Estimated price per chair</span></div>
 <div><strong>2</strong><span>Finishes: white and gold, grey and silver</span></div>
 <div><strong>Included</strong><span>Cushion</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
@@ -107,7 +106,7 @@ One per person who sits at the table. Count the couple, the wedding party and an
 
 ### How much does it cost to rent Louis chairs in Chicago?
 
-Our estimate is $20 to $30 per chair, with the cushion included. Delivery and setup are quoted separately.
+It depends on how many you need, the finish, and your delivery and setup. The cushion is included. Send us your list and we'll price it in a free quote.
 
 ### Are Louis chairs comfortable?
 

@@ -53,7 +53,7 @@ Ten 60-inch round tables seat about 80 guests. A 40 by 60 foot room has 2,400 sq
 
 ## Where rentals help
 
-- **Chairs**: standard stackable chairs are fine for a short event; for a meal or ceremony, a nicer chair raises the room. The [garden folding chair](/chairs/garden-folding) ($5 to $7 estimated) is a practical upgrade; the [shell chair](/chairs/shell) ($9 to $12) suits a modern banquet.
+- **Chairs**: standard stackable chairs are fine for a short event; for a meal or ceremony, a nicer chair raises the room. The [garden folding chair](/chairs/garden-folding) is a practical upgrade; the [shell chair](/chairs/shell) suits a modern banquet.
 - **Linens**: cloths hide worn tables. See [tablecloth size chart](/blog/tablecloth-size-chart) and [linen ordering checklist](/blog/linen-ordering-checklist).
 - **Dinnerware and serveware**: if the kitchen lacks enough. See [china for 100 guests](/blog/china-for-100-guest-wedding).
 - **Lighting and decor**: fluorescent rooms need warm light. See [banquet hall room transformation ideas](/blog/banquet-hall-room-transformation-ideas).

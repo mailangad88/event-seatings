@@ -69,10 +69,10 @@ Count your own furniture first. A sofa seats 3, a loveseat 2, an armchair 1, kit
 
 A housewarming should look like the home, not like a banquet hall. Choose a style that matches your decor and doesn't scream "rental".
 
-- [Cross-back chairs](/chairs/cross-back) at an estimated $8 to $11 suit a modern farmhouse.
-- [Ghost chairs](/chairs/ghost) at about $10 to $14 disappear into a modern interior.
+- [Cross-back chairs](/chairs/cross-back) suit a modern farmhouse.
+- [Ghost chairs](/chairs/ghost) disappear into a modern interior.
 - [Bentwood chairs](/chairs/bentwood) look good around a bistro table.
-- [Garden folding chairs](/chairs/garden-folding) at $5 to $7 are practical on a patio or lawn.
+- [Garden folding chairs](/chairs/garden-folding) are practical on a patio or lawn.
 
 ## Food that suits a tour
 

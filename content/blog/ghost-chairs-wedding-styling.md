@@ -11,7 +11,7 @@ updated: 2026-11-03
 
 **Quick answer**
 
-Ghost chairs are clear acrylic chairs that let florals, linens and venue details show through. They suit modern ballrooms, lofts and garden tents, fit about 8 to 10 per 60-inch round and rent for about $10 to $16 each in the Chicago area, plus delivery and setup.
+Ghost chairs are clear acrylic chairs that let florals, linens and venue details show through. They suit modern Chicago ballrooms, lofts and garden tents, and fit about 8 to 10 per 60-inch round.
 
 </div>
 

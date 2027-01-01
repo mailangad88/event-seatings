@@ -80,7 +80,7 @@ The numbers are for planning only. The occupancy limit set by the venue or city 
 
 ## Seating and tables
 
-Concrete and brick are hard on the ears, so softer seating and linens help. The [bentwood bistro chair](/chairs/bentwood), the [wishbone chair](/chairs/wishbone) and the [cane-back chair](/chairs/cane-back) all fit a loft look at estimated $9 to $12, $14 to $18 and $12 to $16. Long farm tables suit the room; see [farm tables for weddings](/blog/farm-tables-for-weddings) and [long tables vs round tables](/blog/long-tables-vs-round-tables-wedding).
+Concrete and brick are hard on the ears, so softer seating and linens help. The [bentwood bistro chair](/chairs/bentwood), the [wishbone chair](/chairs/wishbone) and the [cane-back chair](/chairs/cane-back) all fit a loft look. Long farm tables suit the room; see [farm tables for weddings](/blog/farm-tables-for-weddings) and [long tables vs round tables](/blog/long-tables-vs-round-tables-wedding).
 
 <div class="chair-pair"><img src="/chairs/render/wishbone.jpg" alt="Wishbone chair in natural oak rendered on a neutral background" loading="lazy" /><img src="/chairs/render/cane-back.jpg" alt="Cane-back chair rendered on a neutral background" loading="lazy" /></div>
 

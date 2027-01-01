@@ -42,7 +42,7 @@ Instead of one chair for the whole room, couples are using two styles: a cross-b
 
 ## 3. Smaller guest lists, better pieces
 
-Many couples are choosing smaller guest lists and spending the savings per guest. At 60 or 80 guests, a [velvet dining chair](/chairs/velvet-dining) at an estimated $18 to $25 costs a small total difference over a basic chair and shows in every photo. See [micro wedding rentals](/blog/micro-wedding-rentals).
+Many couples are choosing smaller guest lists and spending the savings per guest. At 60 or 80 guests, a [velvet dining chair](/chairs/velvet-dining) costs only a little more in total than a basic chair and shows in every photo. See [micro wedding rentals](/blog/micro-wedding-rentals).
 
 ## 4. Lounge areas that stay all night
 

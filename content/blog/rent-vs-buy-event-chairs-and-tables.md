@@ -39,7 +39,7 @@ It is a fair question. A stack of folding chairs is not expensive, and a set of 
 
 **Break-even events = purchase cost ÷ rental rate per event**, plus the yearly cost of owning.
 
-For example, if you were weighing a garden folding chair, our estimate for renting is $5 to $7 per event. Take the price you were quoted to buy, divide by that rental rate, and you have the number of events it takes to break even before storage and upkeep. Because we cannot know what you would pay to buy, plug in your own number.
+For example, say you are weighing a garden folding chair. Take the price you were quoted to buy, divide it by the rental price in your quote, and you have the number of events it takes to break even before storage and upkeep. Because we cannot know what you would pay to buy, plug in your own number.
 
 ## What buyers forget
 
@@ -115,7 +115,7 @@ Divide the purchase price by the rental rate per event to get a break-even count
 
 ### How much does it cost to rent chairs?
 
-Our estimates range from about $5 to $7 for a garden folding chair to $20 to $30 for a Louis chair, with prices depending on style, quantity and services. A quote gives you exact numbers.
+It depends on the style, quantity and services. Garden folding chairs cost the least of our chairs and Louis chairs are near the top. A quote gives you exact numbers.
 
 ### Should I buy folding chairs for a backyard party?
 

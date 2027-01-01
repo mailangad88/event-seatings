@@ -43,7 +43,7 @@ See the full [formal dinner place setting diagram](/blog/place-setting-diagram-f
 
 ## Chairs
 
-Formal weddings are often photographed from a distance, so the chair silhouette matters. [Gold infinity chairs](/chairs/infinity), [Louis medallion chairs](/chairs/louis-medallion) and [velvet dining chairs](/chairs/velvet-dining) all suit black-tie. Clear [ghost chairs](/chairs/ghost) keep floor-length linens visible. Gold finishes pair with ivory, black or champagne, silver pairs with white and blue-gray. Chair estimates per chair: gold infinity $9 to $13, velvet $18 to $25 and Louis $20 to $30. A [royal throne](/chairs/royal-throne) for the couple is an option.
+Formal weddings are often photographed from a distance, so the chair silhouette matters. [Gold infinity chairs](/chairs/infinity), [Louis medallion chairs](/chairs/louis-medallion) and [velvet dining chairs](/chairs/velvet-dining) all suit black-tie. Clear [ghost chairs](/chairs/ghost) keep floor-length linens visible. Gold finishes pair with ivory, black or champagne, silver pairs with white and blue-gray. A [royal throne](/chairs/royal-throne) for the couple is an option.
 
 ## Tables and linens
 
