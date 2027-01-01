@@ -14,7 +14,7 @@ export default function PracticeCopyPage() {
       <AdminHeader
         group="Settings"
         title="Practice copy to Neon"
-        intro="Copies your customers, products and vendors to the practice branch, then compares the numbers. The real database and your saved customers aren't changed."
+        intro="Copies your customers and products to the practice branch, then compares the numbers. The real database and your saved customers aren't changed."
       />
       <div className="mt-8 max-w-3xl">
         <Panel title="Run the practice copy">{blocked ? <p className="text-sm text-muted">{blocked}</p> : <PracticeCopy />}</Panel>

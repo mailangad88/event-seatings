@@ -4,7 +4,7 @@ import { Empty, FeePill, StagePill } from "@/components/admin/AdminUi";
 import { OfficeTabs, pickTab } from "@/components/office/OfficeTabs";
 import { Icon } from "@/components/ui/Icon";
 import { adminSnapshot } from "@/lib/admin-snapshot";
-import { addDays, ago, chicagoDay, eventLine, isClosed, money0, prettyDay, stage, waitClass, waitMinutes } from "@/lib/admin-view";
+import { addDays, ago, awaitingDeposit, chicagoDay, eventLine, isClosed, money0, prettyDay, stage, waitClass, waitMinutes } from "@/lib/admin-view";
 import { eventsByDay, monthDates } from "@/lib/calendar-events";
 import type { Lead } from "@/lib/store";
 import { markContacted } from "./leads/actions";
@@ -100,7 +100,7 @@ export default async function TodayPage(props: PageProps<"/admin">) {
   const fresh = people.filter((l) => stage(l) === "new").sort((a, b) => scoreRank(a) - scoreRank(b) || a.created_at.localeCompare(b.created_at));
   const due = people.filter((l) => !isClosed(l) && l.follow_up_at && l.follow_up_at <= today).sort((a, b) => a.follow_up_at!.localeCompare(b.follow_up_at!));
   const thisWeek = people.filter((l) => l.event_date && l.event_date >= today && l.event_date <= weekEnd && stage(l) !== "lost").sort((a, b) => a.event_date!.localeCompare(b.event_date!));
-  const unpaid = people.filter((l) => l.proposal_token && (l.fee_status ?? "unpaid") === "unpaid");
+  const unpaid = people.filter(awaitingDeposit);
 
   const tabs = [
     { id: "new", label: "New people", count: fresh.length, tone: "rose" as const },

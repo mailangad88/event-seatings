@@ -45,6 +45,11 @@ export const customerStatusLabel = (s?: string) => customerStatuses.find((x) => 
 export const confirmedStatuses = ["vendor_confirmed", "booked", "completed"] as const;
 export const isConfirmed = (l: Lead) => (confirmedStatuses as readonly string[]).includes(l.status ?? "new");
 export const isClosed = (l: Lead) => ["completed", "lost"].includes(l.status ?? "new");
+/** Has a quote link, hasn't paid, and could still pay. A lost request owes nothing. */
+export const awaitingDeposit = (l: Lead) => Boolean(l.proposal_token) && (l.fee_status ?? "unpaid") === "unpaid" && l.status !== "lost";
+/** Deposit status in words, for one request. */
+export const depositLabel = (l: Lead) =>
+  l.fee_status === "paid" ? "Paid" : l.fee_status === "refunded" ? "Refunded" : l.status === "lost" ? "Nothing owed (request lost)" : "Not paid";
 export const stage = (l: Lead) => l.status ?? "new";
 
 // One line about the event, for lists: "Wedding · 120 guests · Naperville".

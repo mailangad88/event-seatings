@@ -6,7 +6,7 @@ import { buildDashboard, dayKey, formDetail, formName, getRange, kindLabels, ran
 import { getVoteCounts, leadStatuses, listLeads, listPageViews, statusLabel, type Lead } from "@/lib/store";
 import { Bars as ColumnBars, Ring } from "@/components/office/Charts";
 import { OfficeTabs, pickTab } from "@/components/office/OfficeTabs";
-import { chicagoDay } from "@/lib/admin-view";
+import { awaitingDeposit, chicagoDay } from "@/lib/admin-view";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Business reports", robots: { index: false } };
@@ -531,7 +531,7 @@ function MoneyReport({ leads, all }: { leads: Lead[]; all: Lead[] }) {
   const rentals = paid.reduce((s, l) => s + (l.quote_subtotal ?? 0), 0);
   const margin = paid.reduce((s, l) => s + (l.quote_cost ? Math.max(0, (l.quote_subtotal ?? 0) - l.quote_cost) : 0), 0);
   const refunded = leads.filter((l) => l.fee_status === "refunded");
-  const waiting = leads.filter((l) => l.proposal_token && (l.fee_status ?? "unpaid") === "unpaid");
+  const waiting = leads.filter(awaitingDeposit);
   const thisMonth = chicagoDay().slice(0, 7);
   const months = Array.from({ length: 12 }, (_, i) => {
     const d = new Date(`${thisMonth}-15T12:00:00Z`);
@@ -543,6 +543,7 @@ function MoneyReport({ leads, all }: { leads: Lead[]; all: Lead[] }) {
     value: Math.round(all.filter((l) => l.fee_status === "paid" && l.fee_paid_at && chicagoDay(l.fee_paid_at).startsWith(m)).reduce((s, l) => s + (l.fee_amount ?? 0), 0)),
   }));
   const proposals = leads.filter((l) => l.proposal_token);
+  const lost = proposals.filter((l) => !l.fee_status || l.fee_status === "unpaid").length - waiting.length;
   return (
     <div className="mt-6 space-y-6">
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -567,6 +568,7 @@ function MoneyReport({ leads, all }: { leads: Lead[]; all: Lead[] }) {
                 { label: "Paid", value: paid.length, tone: "green" },
                 { label: "Waiting", value: waiting.length, tone: "amber" },
                 { label: "Refunded", value: refunded.length, tone: "rose" },
+                { label: "Lost", value: lost, tone: "blue" },
               ]}
             />
           </div>

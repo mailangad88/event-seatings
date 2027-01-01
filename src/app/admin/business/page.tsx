@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { AdminHeader, Tile } from "@/components/admin/AdminUi";
 import { adminSnapshot } from "@/lib/admin-snapshot";
+import { awaitingDeposit } from "@/lib/admin-view";
 import { partnerStatuses } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export default async function BusinessPage(props: PageProps<"/admin/business">) 
   const snap = await adminSnapshot();
 
   const paidLeads = snap.leads.filter((l) => l.fee_status === "paid");
-  const unpaidWithProposal = snap.leads.filter((l) => l.proposal_token && l.fee_status !== "paid");
+  const unpaidWithProposal = snap.leads.filter(awaitingDeposit);
   const withOrders = snap.leads.filter((l) => l.vendor_orders && Object.keys(l.vendor_orders).length > 0);
   const withReferral = snap.leads.filter((l) => l.referral_code);
   const signedPartners = snap.partners.filter((p) => p.status === "signed").length;
