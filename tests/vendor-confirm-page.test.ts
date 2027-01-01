@@ -37,7 +37,8 @@ describe("vendor confirmation link", () => {
   it("shows a vendor only its own items and cost, never the other vendor or what the customer pays", async () => {
     const a = (await ensurePartLink(lead, "arlington-rental"))!.token!;
     const b = (await ensurePartLink(lead, "halls-rental"))!.token!;
-    const html = await show(a);
+    // The page's own random token can contain any digits, so leave it out of the search.
+    const html = (await show(a)).replaceAll(a, "");
     expect(html).toContain("Item mine");
     expect(html).toContain("$30.00");
     for (const secret of ["Item theirs", "Hall", "halls-rental", "415", "445", "77.77", "777", "1,555", b]) expect(html).not.toContain(secret);
