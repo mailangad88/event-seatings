@@ -26,6 +26,5 @@ export async function skipEmail(formData: FormData) {
   ]);
   revalidatePath("/admin/scheduled");
   revalidatePath("/admin");
-  revalidatePath("/admin/week");
   revalidatePath(`/admin/leads/${id}`);
 }

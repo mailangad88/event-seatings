@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
       // Retired Jan 1 2027: read-only margin view, unreachable from the nav, stale since the flat-markup model was dropped.
       { source: "/admin/pricing", destination: "/admin/catalog", permanent: true },
       { source: "/admin/pricing/:path*", destination: "/admin/catalog", permanent: true },
+      // Retired Jan 1 2027: both unreachable from the nav. Messages served the renter-accounts feature,
+      // off sitewide since Dec 28; week mostly duplicated Home's "This week" card.
+      { source: "/admin/messages", destination: "/admin/customers", permanent: true },
+      { source: "/admin/week", destination: "/admin", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

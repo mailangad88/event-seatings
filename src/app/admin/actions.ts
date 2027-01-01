@@ -26,6 +26,5 @@ export async function completeTask(formData: FormData) {
     { type: "note", text: `Done: ${title || key}` },
   ]);
   revalidatePath("/admin");
-  revalidatePath("/admin/week");
   revalidatePath(`/admin/leads/${id}`);
 }

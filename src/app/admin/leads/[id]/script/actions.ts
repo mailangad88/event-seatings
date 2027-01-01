@@ -19,7 +19,7 @@ async function requireAdmin() {
 const text = (v: FormDataEntryValue | null, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 function revalidateLead(id: string) {
-  for (const p of ["/admin/pipeline", "/admin/leads", "/admin/customers", "/admin", "/admin/week", `/admin/leads/${id}`, `/admin/leads/${id}/script`]) revalidatePath(p);
+  for (const p of ["/admin/pipeline", "/admin/leads", "/admin/customers", "/admin", `/admin/leads/${id}`, `/admin/leads/${id}/script`]) revalidatePath(p);
 }
 
 // True when Supabase refused the write because supabase/schema.sql hasn't been re-run (no leads.intake yet).

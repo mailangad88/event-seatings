@@ -112,7 +112,8 @@ export async function sendMessage(form: FormData) {
         "",
         text,
         "",
-        `Reply: ${site.url}/admin/messages?lead=${lead.id}`,
+        // admin/messages was removed (unreachable, renter accounts off sitewide since Dec 28) — rebuild a reply view if accounts come back.
+        `Reply: ${site.url}/admin/leads/${lead.id}`,
       ].join("\n"),
     });
   }
