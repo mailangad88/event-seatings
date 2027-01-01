@@ -125,7 +125,7 @@ function problems(): Problem[] {
           name: "The collection in 3D",
           href: "/chairs",
           text: "Turn every chair around in 3D, compare finishes and vote for your favorites.",
-          outputs: ["3D view", "Finishes", "Price range"],
+          outputs: ["3D view", "Finishes"],
           image: "/chairs/render/velvet-dining.jpg",
           imageAlt: "Velvet dining chair, the image for the 3D chair collection",
         },
