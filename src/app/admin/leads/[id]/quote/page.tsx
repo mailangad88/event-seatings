@@ -3,14 +3,16 @@ import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { vendors } from "@/data/vendors";
 import { AdminHeader } from "@/components/admin/AdminUi";
-import { LeadFlow } from "@/components/admin/LeadFlow";
+import { CustomerTabs } from "@/components/admin/CustomerTabs";
 import { eventLine, money2, prettyDay } from "@/lib/admin-view";
-import { MARKUP, paymentPlanFor } from "@/lib/catalog-types";
+import { paymentPlanFor } from "@/lib/catalog-types";
 import { getOverride } from "@/lib/catalog-overrides";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
 import { discountFor } from "@/lib/offers";
 import { amountDue, chargeLabel } from "@/lib/payments";
+import { site } from "@/lib/site";
 import { getLead } from "@/lib/store";
+import { createProposal } from "../../actions";
 import { previewQuote, saveQuote, sendQuote } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -43,14 +45,15 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           title="Edit quote"
           intro={
             <>
-              {[eventLine(lead), lead.event_date && prettyDay(lead.event_date)].filter(Boolean).join(" · ")}. Change quantities or put in the
-              rental company&apos;s real price after you talk to them. Customer prices are the supplier&apos;s price plus {Math.round(MARKUP * 100)}%, with no separate fee.
+              {[eventLine(lead), lead.event_date && prettyDay(lead.event_date)].filter(Boolean).join(" · ")}. Change quantities, put in the rental
+              company&apos;s real price after you talk to them, and set what the customer pays for each item yourself — it depends on that
+              vendor&apos;s terms, so there&apos;s no fixed markup. A quote can&apos;t be sent until every line has a customer price.
               {lead.proposal_token && ` The proposal link updates as soon as you save${locked ? "" : `, and the ${chargeLabel().toLowerCase()} recalculates`}.`}
             </>
           }
         />
       </div>
-      <LeadFlow lead={lead} current="quote" />
+      <CustomerTabs leadId={lead.id} current="quote" />
 
       {locked && (
         <p className="card mt-6 border-rose/40 p-4 text-sm">
@@ -68,7 +71,7 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
                 <th className="py-2 pr-4 font-medium">Item</th>
                 <th className="py-2 pr-4 font-medium">Qty</th>
                 <th className="py-2 pr-4 font-medium">Vendor price each</th>
-                <th className="py-2 pr-4 text-right font-medium">Customer each</th>
+                <th className="py-2 pr-4 font-medium">Customer price each</th>
                 <th className="py-2 pr-4 text-right font-medium">Line total</th>
                 <th className="py-2 font-medium">Remove</th>
               </tr>
@@ -99,7 +102,10 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
                     <label className="sr-only" htmlFor={`vendor_price_${i}`}>Vendor price for {l.name}</label>
                     <input id={`vendor_price_${i}`} name={`vendor_price_${i}`} type="number" min={0} step="0.01" defaultValue={l.vendor_price} disabled={locked} className="field w-28 py-1.5" />
                   </td>
-                  <td className="py-2.5 pr-4 text-right tabular-nums">{money2(l.unit_price)}</td>
+                  <td className="py-2.5 pr-4">
+                    <label className="sr-only" htmlFor={`price_${i}`}>Customer price for {l.name}</label>
+                    <input id={`price_${i}`} name={`price_${i}`} type="number" min={0} step="0.01" defaultValue={l.unit_price} disabled={locked} className="field w-28 py-1.5" />
+                  </td>
                   <td className="py-2.5 pr-4 text-right tabular-nums">{money2(l.line_total)}</td>
                   <td className="py-2.5">
                     <label className="flex items-center gap-2"><input type="checkbox" name={`remove_${i}`} disabled={locked} /> <span className="sr-only">Remove {l.name}</span></label>
@@ -179,7 +185,7 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           <fieldset className="mt-6 border-t border-line pt-5">
             <legend className="font-heading font-semibold text-xl">Add an item</legend>
             <p className="text-xs text-muted">For a catalog item quantity, or anything the rental company adds that isn&apos;t in the catalog.</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
               <div className="lg:col-span-2">
                 <label className="label" htmlFor="new_name">Item</label>
                 <input id="new_name" name="new_name" className="field" placeholder="Delivery and pickup" />
@@ -193,10 +199,14 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
                 <input id="new_vendor_price" name="new_vendor_price" type="number" min={0} step="0.01" className="field" />
               </div>
               <div>
+                <label className="label" htmlFor="new_price">Customer price each</label>
+                <input id="new_price" name="new_price" type="number" min={0} step="0.01" className="field" />
+              </div>
+              <div>
                 <label className="label" htmlFor="new_unit">Unit</label>
                 <input id="new_unit" name="new_unit" className="field" placeholder="each" />
               </div>
-              <div className="sm:col-span-2 lg:col-span-5">
+              <div className="sm:col-span-2 lg:col-span-6">
                 <label className="label" htmlFor="new_vendor_id">Rental company</label>
                 <select id="new_vendor_id" name="new_vendor_id" defaultValue={lead.assigned_vendor ?? lines[0]?.vendor_id ?? ""} className="field">
                   <option value="">Choose one</option>
@@ -213,17 +223,23 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
         </div>
       </form>
 
-      <div className="mt-4">
-        {sp.email === "sent" && <p className="mb-2 text-sm text-gold">Quote emailed to the customer.</p>}
+      <section className="card mt-6 p-6">
+        <h2 className="display-3">Quote sent</h2>
+        {sp.email === "sent" && <p className="mt-2 text-sm text-gold">Quote emailed to the customer.</p>}
         {sp.email === "failed" && (
-          <p className="mb-2 text-sm text-rose">
+          <p className="mt-2 text-sm text-rose">
             Couldn&apos;t send that email. Check RESEND_API_KEY in Vercel and that beyondchiavari.com is verified in Resend, or that this lead has an email address and priced items — see the note on the timeline.
           </p>
         )}
         {sp.preview === "failed" && (
-          <p className="mb-2 text-sm text-rose">Couldn&apos;t open a preview: this lead has no priced items, so there is no quote to show.</p>
+          <p className="mt-2 text-sm text-rose">Couldn&apos;t open a preview: this lead has no priced items, so there is no quote to show.</p>
         )}
-        <div className="flex flex-wrap gap-3">
+        {lead.proposal_token ? (
+          <p className="mt-2 break-all rounded-lg bg-gold-soft/40 p-3 font-mono text-xs">{`${site.url}/proposal/${lead.proposal_token}`}</p>
+        ) : (
+          <p className="mt-2 text-sm text-muted">No proposal link yet — Preview or Send creates one.</p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-3">
           <form action={previewQuote}>
             <input type="hidden" name="id" value={lead.id} />
             <button type="submit" className="btn-ghost">Preview quote</button>
@@ -236,8 +252,20 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           ) : (
             <p className="text-sm text-muted self-center">Add an email address for this lead before you can send the quote.</p>
           )}
+          {!lead.proposal_token && lead.quote_priced_at && (
+            <form action={createProposal}>
+              <input type="hidden" name="id" value={lead.id} />
+              <button type="submit" className="btn-ghost">Create proposal link</button>
+            </form>
+          )}
         </div>
-      </div>
+        {!lead.proposal_token && !lead.quote_priced_at && (
+          <p className="mt-3 text-sm text-muted">Set each item&apos;s customer price above and save before creating a proposal link — there&apos;s no default markup to start from.</p>
+        )}
+        <p className="mt-3 text-xs text-muted">
+          Fee: <strong>{lead.fee_status === "paid" ? "Paid" : lead.fee_status === "refunded" ? "Refunded" : "Not paid"}</strong> · mark it paid or refunded on the Invoice tab.
+        </p>
+      </section>
     </div>
   );
 }

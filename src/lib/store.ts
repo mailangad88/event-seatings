@@ -70,6 +70,11 @@ export type Lead = {
   items?: QuoteLine[];
   quote_subtotal?: number; // what the customer saw, at our prices (supplier rate + MARKUP)
   quote_cost?: number; // what the vendors charge us
+  // When admin last saved real per-item pricing on /admin/leads/<id>/quote (not just the auto-estimated
+  // items a new lead arrives with). Unset = nobody has priced this yet, so sendQuote/previewQuote refuse
+  // to send — commission varies by which vendor we end up using, so there's no safe default price to fall
+  // back to (Angad, 2026-12-31).
+  quote_priced_at?: string;
   // Delivery/setup/teardown/waiver/tax, edited in /admin/leads/<id>/quote. Unset = not yet touched by
   // an admin, so the proposal and payment link fall back to the computed estimate (lib/fees.ts).
   fee_lines?: FeeLine[];
@@ -128,6 +133,7 @@ export const leadStatuses = [
   { id: "contacted", label: "Contacted" },
   { id: "consult_booked", label: "Consult booked" },
   { id: "quote_sent", label: "Proposal sent" },
+  { id: "follow_up", label: "Follow up" },
   { id: "vendor_confirmed", label: "Vendor confirmed" },
   { id: "booked", label: "Booked" },
   { id: "completed", label: "Completed" },
@@ -146,6 +152,11 @@ export type LeadActivity = {
   // saw it, not just read the plain text. Unset on entries logged before this existed, and on emails
   // RESEND_API_KEY wasn't configured for (no HTML was ever rendered).
   html?: string;
+  // Set only on an entry admin typed in by hand (the "Log activity" box on /admin/leads/<id>), with a
+  // ulid-ish id so it can be edited or removed from the timeline later. Every automatic entry (status
+  // changes, sent emails, quote edits, payments) leaves both unset and stays as a permanent record.
+  manual?: boolean;
+  id?: string;
 };
 
 // Marketing attribution saved with every lead: last touch (the visit that converted), first touch
@@ -554,6 +565,7 @@ export type LeadPatch = Partial<
     | "items"
     | "quote_subtotal"
     | "quote_cost"
+    | "quote_priced_at"
     | "fee_lines"
     | "discount_amount"
     | "quote_notes"
@@ -562,7 +574,7 @@ export type LeadPatch = Partial<
     | "intake"
     | "terms_accepted_at"
     | "terms_version"
-    // Edited from the call script when the customer corrects or adds them on the phone.
+    // Edited by hand on /admin/leads/<id> when a detail needs correcting.
     | "name"
     | "phone"
     | "email"
@@ -573,6 +585,7 @@ export type LeadPatch = Partial<
     | "venue"
     | "admin_notes"
     | "archived_at"
+    | "created_at"
   >
 >;
 

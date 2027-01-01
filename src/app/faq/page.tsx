@@ -3,8 +3,6 @@ import Link from "@/components/Link";
 import { CallCta } from "@/components/CallCta";
 import { ProcessFlow } from "@/components/ProcessFlow";
 import { Figure, FaqList, Icon, JsonLd, PageHero, Section, type Faq } from "@/components/ui";
-import { usd } from "@/lib/catalog-types";
-import { ORDER_MINIMUM } from "@/lib/fees";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
@@ -59,7 +57,7 @@ const groups: { id: string; title: string; faqs: Faq[] }[] = [
       },
       {
         q: "Are there minimum orders?",
-        a: `Our delivery partners set a ${usd(ORDER_MINIMUM, 0)} minimum for coordinated delivery and setup. We still take smaller requests: send your list and we'll tell you what's possible for your order and address.`,
+        a: `Send your list and we'll tell you if anything's too small for a delivery to your address.`,
       },
       {
         q: "Should I get a few quotes before deciding?",

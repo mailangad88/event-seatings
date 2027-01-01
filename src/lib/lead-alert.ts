@@ -1,6 +1,6 @@
 import { getVendor } from "@/data/vendors";
 import { styleName } from "./event-plan";
-import { MARKUP, usd, type QuoteLine } from "./catalog-types";
+import { usd, type QuoteLine } from "./catalog-types";
 import { interestsFor, interestSummary, type Interest } from "./interests";
 import { sourceLabel, type JourneyClick } from "./journey";
 import { scoreLead, suggestedReply } from "./lead-score";
@@ -227,7 +227,9 @@ export function buildLeadAlert(
       { label: "Lead score", value: `${score.grade} (${score.reasons.join(", ") || "not enough to go on"})` },
       ...opt("Package picked", tier),
       ...opt("Quote total", subtotal ? `${usd(subtotal, 0)}${perGuest ? ` (${usd(perGuest, 0)} per guest)` : ""}` : undefined),
-      ...opt("Our margin", subtotal ? `about ${usd((subtotal * MARKUP) / (1 + MARKUP), 0)} (${Math.round(MARKUP * 100)}% on items)` : undefined),
+      // Margin isn't known yet — it depends on which vendor we sign and what we charge on the quote,
+      // not a fixed markup (Angad, 2026-12-31). Show the real vendor cost instead of an assumed margin.
+      ...opt("Vendor cost", lead.quote_cost ? `${usd(lead.quote_cost, 0)} — price this on the quote before sending` : undefined),
       ...opt("How soon", days !== undefined ? (days < 0 ? "Date has passed" : days <= 30 ? "This month" : days <= 120 ? "Within 4 months" : days <= 365 ? "This year" : "More than a year out") : "No date yet"),
       ...opt("Interested in", interestSummary(interests)),
     ],
@@ -300,6 +302,5 @@ export function leadAlertText(a: LeadAlert): string {
     ...(a.earlier.length ? ["", "EARLIER ENQUIRIES", ...a.earlier.map((e) => `  ${e.when}: ${e.what}`)] : []),
     "",
     `Open the full record: ${a.adminUrl}`,
-    `Call script and "ask what's missing" email: ${a.adminUrl}/script`,
   ].join("\n");
 }

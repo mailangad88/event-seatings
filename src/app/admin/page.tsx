@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { levelBadge, levelLabel, type AdminAlert, type AlertLevel } from "@/lib/admin-alerts";
 import { adminSnapshot } from "@/lib/admin-snapshot";
 import { addDays, ago, chicagoDay, eventLine, isClosed, isConfirmed, isoDaysAgo, money0, prettyDay, stage, TZ, waitClass, waitMinutes } from "@/lib/admin-view";
+import { eventsByDay, monthDates } from "@/lib/calendar-events";
 import { allTasks } from "@/lib/event-tasks";
 import { buildStops } from "@/lib/deliveries";
 import { emailsToday } from "@/lib/email-schedule";
@@ -61,6 +62,63 @@ function DecisionRow({ a }: { a: AdminAlert }) {
       <span className="hidden shrink-0 text-xs text-muted sm:inline">{ago(a.at)}</span>
       <Link href={a.href} className={`${a.level === "urgent" ? "btn-primary" : "btn-ghost"} btn-sm shrink-0`}>Open</Link>
     </li>
+  );
+}
+
+const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
+
+// This month at a glance: Booked (purple) and Completed (sage green, checked) customers by event date,
+// with a link through to the full year/month/week/day calendar at /admin/calendar/events.
+function HomeCalendar({ leads, today }: { leads: Lead[]; today: string }) {
+  const month = today.slice(0, 7);
+  const byDay = eventsByDay(leads);
+  const { first, dates } = monthDates(month);
+  const monthTitle = new Date(`${month}-15T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  const monthItems = dates.flatMap((d) => byDay.get(d) ?? []);
+  const booked = monthItems.filter((l) => l.status === "booked").length;
+  const completed = monthItems.filter((l) => l.status === "completed").length;
+
+  return (
+    <section className="office-card min-w-0 p-5" aria-labelledby="home-calendar">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="home-calendar" className="text-lg font-semibold">{monthTitle}</h2>
+        <Link href="/admin/calendar/events" className="text-sm text-accent">Full calendar →</Link>
+      </div>
+      <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted">
+        <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-full bg-wine" /> {booked} booked</span>
+        <span className="flex items-center gap-1.5">
+          <span className="grid size-2.5 place-items-center rounded-full bg-green text-white"><Icon name="check" size={7} strokeWidth={3} /></span>
+          {completed} completed
+        </span>
+      </p>
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] text-muted">
+        {weekdays.map((w, i) => <span key={i}>{w}</span>)}
+      </div>
+      <div className="mt-1 grid grid-cols-7 gap-1">
+        {Array.from({ length: first }, (_, i) => <div key={`b${i}`} />)}
+        {dates.map((d, i) => {
+          const items = byDay.get(d) ?? [];
+          const hasBooked = items.some((l) => l.status === "booked");
+          const hasCompleted = items.some((l) => l.status === "completed");
+          return (
+            <Link
+              key={d}
+              href={`/admin/calendar/events?view=day&date=${d}`}
+              aria-label={`${prettyDay(d)}: ${items.length} event${items.length === 1 ? "" : "s"}`}
+              className={`relative grid aspect-square place-items-center rounded-lg text-xs hover:bg-surface-2 ${d === today ? "bg-wine-soft font-semibold text-accent" : ""}`}
+            >
+              <span>{i + 1}</span>
+              {(hasBooked || hasCompleted) && (
+                <span className="absolute bottom-1 flex gap-0.5">
+                  {hasBooked && <span className="size-1.5 rounded-full bg-wine" />}
+                  {hasCompleted && <span className="size-1.5 rounded-full bg-green" />}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -171,6 +229,29 @@ export default async function TodayPage(props: PageProps<"/admin">) {
           </ul>
         )}
       </section>
+
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2"><HomeCalendar leads={people} today={today} /></div>
+        <section className="office-card min-w-0 p-5" aria-labelledby="this-week">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="this-week" className="text-lg font-semibold">This week</h2>
+            <Link href="/admin?tab=events" className="text-sm text-accent">All →</Link>
+          </div>
+          {thisWeek.length === 0 ? (
+            <div className="mt-4"><Empty>No events in the next 7 days.</Empty></div>
+          ) : (
+            <ul className="mt-2 divide-y divide-line">
+              {thisWeek.slice(0, 5).map((l) => (
+                <li key={l.id} className="py-2.5">
+                  <p className="text-xs font-semibold tracking-wider text-blue uppercase">{prettyDay(l.event_date)}</p>
+                  <Link href={`/admin/leads/${l.id}`} className="font-medium hover:text-accent">{l.name || l.email}</Link>
+                  <p className="text-xs text-muted">{eventLine(l)}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <section className="office-card min-w-0 p-5 xl:col-span-2" aria-labelledby="decide">

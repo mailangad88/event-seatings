@@ -23,6 +23,24 @@ export const waitClass = (min: number) => (min >= 60 ? "font-semibold text-rose"
 export const money0 = (n = 0) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 export const money2 = (n = 0) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
+// The 8 stages shown on the customer page and the customer list's status picker (Angad, Dec 31). Fewer
+// than the full leadStatuses list in lib/store.ts — a few old stages fold into the closest one here so
+// nothing on an existing customer is lost; picking a new one from this list saves its real underlying id.
+export const customerStatuses = [
+  { id: "new", label: "New request" },
+  { id: "contacted", label: "Contacted" },
+  { id: "consult_booked", label: "Checking vendors" },
+  { id: "quote_sent", label: "Quote sent" },
+  { id: "follow_up", label: "Follow up" },
+  { id: "booked", label: "Booked" },
+  { id: "completed", label: "Completed" },
+  { id: "lost", label: "Lost" },
+] as const;
+const legacyStatus: Record<string, string> = { vendor_confirmed: "booked", future_season: "contacted" };
+// The id to preselect in the status picker for a stage that isn't one of the 8 above.
+export const normalizeCustomerStatus = (s?: string) => (customerStatuses.some((x) => x.id === s) ? s! : legacyStatus[s ?? ""] ?? "new");
+export const customerStatusLabel = (s?: string) => customerStatuses.find((x) => x.id === normalizeCustomerStatus(s))?.label ?? "New request";
+
 // Stages that mean the event is happening (a rental partner has it, or it already took place).
 export const confirmedStatuses = ["vendor_confirmed", "booked", "completed"] as const;
 export const isConfirmed = (l: Lead) => (confirmedStatuses as readonly string[]).includes(l.status ?? "new");
