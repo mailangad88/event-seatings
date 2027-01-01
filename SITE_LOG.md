@@ -41,6 +41,11 @@ A living record of every public route on the Beyond Chiavari site (formerly "Eve
 
 ---
 
+## Changes in this release (2027-01-01): rental companies email us
+
+- The sign-up form on /partners, the listing request form on /vendor-listings and the full form at /partners/onboard are gone. Both pages now say what to email to hello@beyondchiavari.com. Old form and status links redirect to /partners.
+- /admin/applications is gone and redirects to the saved partner sign-ups in the Leads list. No saved data was deleted.
+
 ## Changes in this release (2026-11-06): 12 far south Cook/Will County suburb pages
 
 - Next cluster after the near-west Cook County batches: audited the far south Cook County suburbs and northern Will County for real towns still missing a page. Added Markham, Robbins, Posen, Dixmoor, Riverdale, Calumet Park, Burnham, Thornton, Glenwood, South Chicago Heights, Ford Heights and Beecher (Will County, near the Indiana border) in `src/data/geo/areas/far-south-cook.ts`.
@@ -384,12 +389,10 @@ No page may be text-only: every page needs a chair image, a flowchart or another
 | `/terms` | Customer Terms and Conditions (16 sections, booking StepFlow, cancellation table, contents list, 5 FAQs with schema). Numbers in `src/lib/terms.ts`. Needs attorney review. | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | n/a |
 | `/how-it-works` | Four steps from quote to pickup, who you pay, Booking Promise summary, FAQ | 2026-11-02 | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
 | `/booking-promise` | Payments, deposits, damage waiver, insurance/COI, six-point Booking Promise, payment StepFlow + schedule table, 8 FAQs | 2026-11-02 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners` | Vendor sign-up: why join, sample order with who-pays-what, cost comparison table, Founding Partner terms (read from `src/lib/partner-terms.ts`), five things we need, form, 6 FAQs | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `/partners` | Vendor sign-up: why join, sample order with who-pays-what, cost comparison table, Founding Partner terms (read from `src/lib/partner-terms.ts`), five things we need, email us section, 6 FAQs | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/partners/terms` | One-page rental partner terms (money, prices and customers, orders, listings and leaving), order flow diagram, 4 FAQs. Numbers from `partner-terms.ts` | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners/onboard` | 6-step vendor sign-up: company, rentals and area, schedule (days, events per day, full dates), CSV price list upload with preview, payments and billing (no bank details), photos and terms. Saves to `vendor_applications`, draft kept in the browser | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/partners/faq` | 23 rental-company questions in 4 groups (signing up, orders, money, listing), FAQPage schema, step flow | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/how-we-work` | Hosts and rental companies: who does what diagram, both step flows, who pays whom, timing, what each side can count on, HowTo + FAQPage schema | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners/status/<token>` | Vendor's own application status page (noindex) | 2026-11-03 | n/a | n/a | n/a | ⚠️ | n/a | ✅ |
 | 404 (`not-found.tsx`) | Not-found page | 2026-11-01 | n/a | n/a | n/a | ✅ | ❌ | ⚠️ |
 
 ## Rental catalog (`/rentals`, added 2026-11-02)

@@ -50,7 +50,12 @@ export default async function VendorsPage(props: PageProps<"/admin/vendors">) {
         group="Rental partners"
         title="Vendors"
         intro="Every Chicago-area rental company in the catalog, who to call, and where each deal stands. Sorted by the quote value our leads have sent their way. Open a vendor for their orders, items and notes."
-        actions={<Link href="/admin/orders" className="btn-ghost btn-sm">Orders by vendor</Link>}
+        actions={
+          <>
+            <Link href="/admin/leads?kind=partner" className="btn-ghost btn-sm">Past website sign-ups</Link>
+            <Link href="/admin/orders" className="btn-ghost btn-sm">Orders by vendor</Link>
+          </>
+        }
       />
 
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">

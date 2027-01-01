@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       { source: "/admin/week", destination: "/admin", permanent: true },
       // Retired Jan 1 2027: unreachable, and only replayed activity already logged/sent elsewhere.
       { source: "/admin/communications", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: rental companies email us to join. Sign-ups saved by the old forms are partner leads.
+      { source: "/partners/onboard", destination: "/partners", permanent: true },
+      { source: "/partners/status/:token", destination: "/partners", permanent: true },
+      { source: "/admin/applications", destination: "/admin/leads?kind=partner", permanent: true },
+      { source: "/admin/applications/:path*", destination: "/admin/leads?kind=partner", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

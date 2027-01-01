@@ -22,10 +22,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const snap = await adminSnapshot().catch(() => undefined);
   const counts: NavCounts = {};
   if (snap) {
-    // New leads and calls to make both need attention on the Customers list; applications and reviews
-    // waiting on a decision both live under the Business hub now, so their counts combine there too.
+    // New leads and calls to make both need attention on the Customers list; reviews
+    // waiting on a decision live under the Business hub.
     counts["/admin/customers"] = { n: snap.newLeads + snap.calls, tone: "amber" };
-    counts["/admin/business"] = { n: snap.pendingApplications + snap.pendingReviews, tone: "amber" };
+    counts["/admin/business"] = { n: snap.pendingReviews, tone: "amber" };
   }
   const missing = configChecks().filter((c) => !c.ok);
   return (

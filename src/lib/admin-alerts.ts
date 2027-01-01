@@ -5,7 +5,6 @@ import type { Lead, VendorPartner } from "./store";
 import { vendorParts } from "./orders";
 import { buildStops } from "./deliveries";
 import { eventsPerDay } from "./capacity";
-import type { VendorApplication } from "./vendor-applications";
 import { addDays, eventLine, isConfirmed, money0, prettyDay, stage } from "./admin-view";
 
 // Everything the back office should tell the owner, worked out from the data on every page load:
@@ -45,13 +44,12 @@ const isBooked = (l: Lead) => l.fee_status === "paid" || isConfirmed(l);
 export type AlertInput = {
   leads: Lead[];
   partners: VendorPartner[];
-  applications?: VendorApplication[];
   reviews?: Review[];
   today: string; // Chicago day
   now?: number;
 };
 
-export function buildAlerts({ leads, partners, applications = [], reviews = [], today, now = Date.now() }: AlertInput): AdminAlert[] {
+export function buildAlerts({ leads, partners, reviews = [], today, now = Date.now() }: AlertInput): AdminAlert[] {
   const out: AdminAlert[] = [];
   const nowIso = new Date(now).toISOString();
   const people = leads.filter((l) => l.kind !== "partner");
@@ -153,11 +151,6 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
   }
 
   // Rental companies asking to join.
-  for (const a of applications) {
-    if (a.status === "submitted") {
-      out.push({ id: `app-${a.id}`, level: "decision", area: "vendors", title: `Approve or decline ${a.company}`, detail: "A rental company filled in the partner sign-up.", href: `/admin/applications/${a.id}`, at: a.created_at });
-    }
-  }
   for (const l of leads.filter((x) => x.kind === "partner" && stage(x) === "new")) {
     out.push({ id: `papp-${l.id}`, level: "decision", area: "vendors", title: `Reply to ${who(l)} about partnering`, detail: "Short partner form from the website.", href: leadHref(l), at: l.created_at });
   }

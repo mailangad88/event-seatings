@@ -1,15 +1,15 @@
 import { vendorPageRobots } from "@/lib/vendor-pages";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { VendorListingForm } from "@/components/VendorListingForm";
-import { Callout, FaqList, Figure, Icon, JsonLd, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
+import { EmailUs } from "@/components/EmailUs";
+import { FaqList, Figure, Icon, JsonLd, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "For Rental Companies: How We List Prices, and How to Opt Out",
-  description: `How ${site.name} uses Chicago-area rental companies' published rates, why your company name is never shown, and how to correct or remove your items in one step.`,
+  description: `How ${site.name} uses Chicago-area rental companies' published rates, why your company name is never shown, and how to correct or remove your items by email.`,
   alternates: { canonical: "/vendor-listings" },
   // For rental companies only: kept out of search and AI answers so customers don't land here (see src/lib/vendor-pages.ts).
   robots: vendorPageRobots,
@@ -39,7 +39,7 @@ const facts: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const steps = [
-  { title: "Send the form", text: "Pick remove, correct or partner. No reason needed.", icon: "quote" as const },
+  { title: "Email us", text: "Tell us what to remove or correct. No reason needed.", icon: "quote" as const },
   { title: "We act", text: "Removals happen within 2 business days, across every item and estimate.", icon: "check" as const },
   { title: "We confirm", text: "You get an email when it's done. We won't use your rates again unless you ask.", icon: "chat" as const },
 ];
@@ -59,7 +59,7 @@ const faqs: Faq[] = [
   },
   {
     q: "A price is out of date. Can you fix it?",
-    a: "Yes. Use the form and choose Correct a price, or email us a current price sheet, and we'll update it within 2 business days.",
+    a: "Yes. Email us the right price or a current price sheet, and we'll update it within 2 business days.",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function VendorListingsPage() {
         ]}
         eyebrow="For rental companies"
         title="Your rates, your call."
-        intro={`${site.name} estimates customer budgets from Chicago-area rental companies' published price lists. If you'd like your items corrected or removed, one form does it.`}
+        intro={`${site.name} estimates customer budgets from Chicago-area rental companies' published price lists. If you'd like your items corrected or removed, send us one email.`}
         actions={
           <>
             <a href="#request" className="btn-primary">Correct or remove my items</a>
@@ -107,17 +107,16 @@ export default function VendorListingsPage() {
       </Section>
 
       <Section tone="sand" eyebrow="Opt out" title="Three steps, no questions">
-        <StepFlow steps={steps} caption="How a listing removal works: send the form, we remove your items within 2 business days, and we email you to confirm." />
-        <Callout className="mt-10" title="Prefer email?">
-          Write to <a href={`mailto:${site.email}?subject=Listing%20request`} className="text-accent">{site.email}</a> with your company
-          name and what you&apos;d like changed.
-        </Callout>
+        <StepFlow steps={steps} caption="How a listing removal works: email us, we remove your items within 2 business days, and we email you to confirm." />
       </Section>
 
-      <Section id="request" eyebrow="Request" title="Correct, remove or partner">
-        <div className="mx-auto max-w-3xl">
-          <VendorListingForm />
-        </div>
+      <Section id="request" eyebrow="Request" title="Email us to correct or remove your items">
+        <EmailUs
+          subject="Listing request"
+          button="Email us your request"
+          items={["Company name and website", "What you'd like: remove everything, remove some items, or correct a price", "The items or prices, if it's only some of them", "Your name and role at the company"]}
+          note="We make the change within 2 business days and email you when it's done."
+        />
       </Section>
 
       <Section tone="sand" eyebrow="Questions" title="Listing FAQ">

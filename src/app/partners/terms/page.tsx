@@ -102,7 +102,7 @@ export default function PartnerTermsPage() {
         intro={`Everything a Chicago-area rental company agrees to when it takes orders from ${site.name}, on one page. We pay your full price-sheet rates on your usual terms. You pay nothing on ${partnerFreeOrders}, then ${partnerRatePct} of the rentals on orders we send that book.`}
         actions={
           <>
-            <Link href="/partners#apply" className="btn-primary">Apply as a partner</Link>
+            <Link href="/partners#apply" className="btn-primary">Email us to join</Link>
             <Link href="/partners/faq" className="btn-ghost">Partner FAQ</Link>
           </>
         }
@@ -138,8 +138,8 @@ export default function PartnerTermsPage() {
       <Section eyebrow="Questions" title="About these terms">
         <FaqList faqs={faqs} className="max-w-3xl" />
         <Callout kind="note" title="Questions before you sign?" className="mt-8 max-w-3xl">
-          Email <a href={`mailto:${site.email}`} className="link">{site.email}</a> and we&apos;ll call you back. Or{" "}
-          <Link href="/partners#apply" className="link">apply in two minutes</Link> and we&apos;ll go through the terms on the call.
+          Email <a href={`mailto:${site.email}`} className="link">{site.email}</a> and we&apos;ll go through them with you. Ready to join?{" "}
+          <Link href="/partners#apply" className="link">See what to send us</Link>.
         </Callout>
       </Section>
     </>

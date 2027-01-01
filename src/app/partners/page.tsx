@@ -1,7 +1,7 @@
 import { vendorPageRobots } from "@/lib/vendor-pages";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { PartnerForm } from "@/components/PartnerForm";
+import { EmailUs } from "@/components/EmailUs";
 import { Callout, FaqList, Figure, Icon, PageHero, Section, StepFlow, type Faq, type IconName } from "@/components/ui";
 import { scenes } from "@/lib/scenes";
 import { getPackage } from "@/lib/packages";
@@ -51,7 +51,7 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const steps = [
-  { icon: "users" as const, title: "Apply", text: "Two-minute form. We call within one business day." },
+  { icon: "users" as const, title: "Email us", text: "Tell us what you rent and where. We reply within one business day." },
   { icon: "quote" as const, title: "Share your price sheet", text: "Items, delivery zones, minimums and policies." },
   { icon: "chat" as const, title: "Get enquiries", text: "Availability requests with a quote ID. Reply yes, no or swap within 4 business hours." },
   { icon: "check" as const, title: "Deliver", text: "We place the order and pay you. Your crew delivers, sets up and picks up." },
@@ -126,7 +126,7 @@ export default function PartnersPage() {
         intro={`${site.name} sends Chicago-area rental companies event orders with the items and quantities already listed. We pay your full price-sheet rates on your usual terms. It's ${partnerFeeLine}. No monthly fees and no exclusivity.`}
         actions={
           <>
-            <a href="#apply" className="btn-primary">Apply as a partner</a>
+            <a href="#apply" className="btn-primary">Email us to join</a>
             <a href="#terms" className="btn-ghost">See the terms</a>
           </>
         }
@@ -155,7 +155,7 @@ export default function PartnersPage() {
       <Section tone="sand" eyebrow="How it works" title="From enquiry to delivery">
         <StepFlow
           steps={steps}
-          caption={`How rental partners work with ${site.name}: apply, share a price sheet, receive itemized enquiries with a quote ID, then deliver orders we pay for.`}
+          caption={`How rental partners work with ${site.name}: email us, share a price sheet, receive itemized enquiries with a quote ID, then deliver orders we pay for.`}
         />
         <p className="mt-8 max-w-3xl leading-7 text-muted">
           See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
@@ -241,21 +241,20 @@ export default function PartnersPage() {
         </ul>
       </Section>
 
-      <Section id="apply" tone="sand" eyebrow="Apply" title="Become a Founding Partner" intro="Takes two minutes. We'll call you within one business day.">
-        <div className="max-w-3xl">
-          <PartnerForm />
-          <p className="mt-4 text-sm text-muted">
-            Prefer to set everything up now (lead time, minimums, setup and your price list)?{" "}
-            <Link href="/partners/onboard" className="link">Use the full onboarding form</Link>.
-          </p>
-        </div>
+      <Section id="apply" tone="sand" eyebrow="Join us" title="Want to join? Email us" intro="Send us a few details and we'll reply within one business day.">
+        <EmailUs
+          subject="Rental partner"
+          button="Email us to join"
+          items={["Company name and website", "What you rent", "Areas you deliver to", "Price list, or a link to it", "Contact person and phone number"]}
+          note={<>Free to join, with no monthly fee. If you don&apos;t have a price list ready, you can fill in <a href="/dl/vendor-onboarding/price-list-template.csv" download className="link">our template</a>.</>}
+        />
       </Section>
 
       <Section eyebrow="Already listed?" title="Your rates, your call">
         <Callout title="We use published rates, and you can opt out any time">
           Our price estimates use rates rental companies publish on their own websites. We never show your company name, and most
-          companies listed haven&apos;t signed anything with us. To correct or remove your items, use the{" "}
-          <a href="/vendor-listings" className="text-accent">listing request form</a>. Removals take up to {T.removalDays} business days.
+          companies listed haven&apos;t signed anything with us. To correct or remove your items,{" "}
+          <a href="/vendor-listings#request" className="text-accent">email us</a>. Removals take up to {T.removalDays} business days.
         </Callout>
       </Section>
 
