@@ -171,7 +171,7 @@ export async function POST(request: Request) {
         text: [
           summary(input),
           "",
-          saved ? `Review it: ${site.url}/admin/applications/${saved.id}` : `Saved as a partner lead: ${site.url}/admin/leads?kind=partner`,
+          saved ? `Review it: ${site.url}/admin/applications/${saved.id}` : `Saved as a partner lead: ${site.url}/admin/applications`,
         ].join("\n"),
       });
     }

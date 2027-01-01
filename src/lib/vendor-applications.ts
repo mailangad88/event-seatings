@@ -1,8 +1,8 @@
 import "server-only";
-import { promises as fs } from "fs";
-import path from "path";
+import { get, list, put } from "@vercel/blob";
 import { randomBytes } from "crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isTransient, withRetry } from "./retry";
 import type {
   ApplicationActivity,
   NewVendorApplication,
@@ -11,8 +11,13 @@ import type {
 
 export * from "./vendor-application-types";
 
-// Vendor sign-ups from /partners/onboard. Stored in the Supabase table vendor_applications (supabase/schema.sql),
-// or in .data/db.json under "vendorApplications" when Supabase isn't set up (local development).
+// Vendor sign-ups from /partners/onboard. Stored in the Supabase table vendor_applications (supabase/schema.sql)
+// when Supabase is connected, otherwise in the same private Vercel Blob store as leads (lib/lead-backup.ts) —
+// NOT a local file. Supabase has never been connected in production (see MEMORY.md), so every submission so
+// far has gone through this Blob path. An earlier version of this file fell back to writing `.data/db.json`
+// under process.cwd(), which doesn't persist on Vercel's read-only deployment filesystem — submissions through
+// that path would either fail outright or silently vanish on the next deploy. Fixed 2027-01-01, found during
+// an admin-UI cleanup pass, before any real loss was confirmed either way.
 
 let supabase: SupabaseClient | null | undefined;
 function sb() {
@@ -24,20 +29,42 @@ function sb() {
   return supabase;
 }
 
-const dbFile = path.join(process.cwd(), ".data", "db.json");
-type LocalDb = { vendorApplications?: VendorApplication[] } & Record<string, unknown>;
+// Same preview/production split as lead-backup.ts, so a PR preview never reads or writes real applications.
+const PREFIX = process.env.VERCEL_ENV === "production" ? "vendor-applications/" : "vendor-applications-preview/";
+const blobPath = (id: string) => `${PREFIX}${id}.json`;
+const retry = <T>(fn: () => Promise<T>) => withRetry(fn, { attempts: 3, baseMs: 300, shouldRetry: isTransient });
 
-async function readLocal(): Promise<LocalDb> {
-  try {
-    return JSON.parse(await fs.readFile(dbFile, "utf8"));
-  } catch {
-    // Same empty shape as src/lib/store.ts, so the other local tables still read correctly after we write the file.
-    return { votes: [], leads: [], views: [] };
-  }
+async function blobPutApplication(app: VendorApplication) {
+  await retry(() =>
+    put(blobPath(app.id), JSON.stringify(app), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+      cacheControlMaxAge: 60,
+    }),
+  );
 }
-async function writeLocal(db: LocalDb) {
-  await fs.mkdir(path.dirname(dbFile), { recursive: true });
-  await fs.writeFile(dbFile, JSON.stringify(db, null, 2));
+async function blobGetApplication(id: string): Promise<VendorApplication | undefined> {
+  const res = await retry(() => get(blobPath(id), { access: "private", useCache: false }));
+  if (!res || res.statusCode !== 200) return undefined;
+  return JSON.parse(await new Response(res.stream).text()) as VendorApplication;
+}
+async function blobListApplications(): Promise<VendorApplication[]> {
+  const ids: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await retry(() => list({ prefix: PREFIX, cursor, limit: 1000 }));
+    for (const b of page.blobs) ids.push(b.pathname.slice(PREFIX.length).replace(/\.json$/, ""));
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  const out: VendorApplication[] = [];
+  for (let i = 0; i < ids.length; i += 24) {
+    const batch = ids.slice(i, i + 24);
+    const apps = await Promise.all(batch.map((id) => blobGetApplication(id).catch(() => undefined)));
+    for (const a of apps) if (a) out.push(a);
+  }
+  return out.sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
 // The table doesn't exist until schema.sql is re-run. Callers treat that as "not set up" rather than an error.
@@ -59,9 +86,7 @@ export async function addVendorApplication(input: NewVendorApplication): Promise
     if (error) throw missing(error) ? new ApplicationsTableMissing(error.message) : error;
     return row;
   }
-  const db = await readLocal();
-  db.vendorApplications = [...(db.vendorApplications ?? []), row];
-  await writeLocal(db);
+  await blobPutApplication(row);
   return row;
 }
 
@@ -75,7 +100,7 @@ export async function listVendorApplications(): Promise<VendorApplication[]> {
     }
     return data ?? [];
   }
-  return [...((await readLocal()).vendorApplications ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at));
+  return blobListApplications();
 }
 
 export async function getVendorApplication(id: string): Promise<VendorApplication | undefined> {
@@ -89,7 +114,7 @@ export async function getVendorApplication(id: string): Promise<VendorApplicatio
     }
     return data ?? undefined;
   }
-  return (await readLocal()).vendorApplications?.find((a) => a.id === id);
+  return blobGetApplication(id);
 }
 
 // The vendor's own status page looks the application up by its random token, so the link is the key.
@@ -104,7 +129,7 @@ export async function getVendorApplicationByToken(token: string): Promise<Vendor
     }
     return data ?? undefined;
   }
-  return (await readLocal()).vendorApplications?.find((a) => a.status_token === token);
+  return (await blobListApplications()).find((a) => a.status_token === token);
 }
 
 export type ApplicationPatch = Partial<Pick<VendorApplication, "status" | "linked_vendor_id" | "admin_notes">>;
@@ -126,12 +151,7 @@ export async function updateVendorApplication(id: string, patch: ApplicationPatc
     if (error) throw error;
     return;
   }
-  const db = await readLocal();
-  db.vendorApplications = (db.vendorApplications ?? []).map((a) => {
-    if (a.id !== id) return a;
-    const next = { ...a, ...changes } as Record<string, unknown>;
-    for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
-    return next as VendorApplication;
-  });
-  await writeLocal(db);
+  const next = { ...current, ...changes } as Record<string, unknown>;
+  for (const k of Object.keys(next)) if (next[k] === null) delete next[k];
+  await blobPutApplication(next as VendorApplication);
 }

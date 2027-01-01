@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { applicationStatuses, applicationStatusLabel, listVendorApplications } from "@/lib/vendor-applications";
+import { listLeads } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Vendor applications", robots: { index: false } };
@@ -21,6 +22,10 @@ export default async function ApplicationsPage(props: PageProps<"/admin/applicat
       (!filter || a.status === filter) &&
       (!q || [a.company, a.contact_name, a.email, a.phone, ...a.categories, ...a.areas].some((v) => v?.toLowerCase().includes(q))),
   );
+  // Two other sign-up paths (/partners' simple form, and /vendor-listings' removal requests) save a real
+  // "partner" lead instead of a row here — the only other place they were visible was the old /admin/leads
+  // list. Shown below so retiring that list doesn't make these invisible.
+  const signupLeads = (await listLeads()).filter((l) => l.kind === "partner");
 
   return (
     <div className="container-x py-12">
@@ -56,10 +61,7 @@ export default async function ApplicationsPage(props: PageProps<"/admin/applicat
 
       <section className="card mt-6 min-w-0 overflow-x-auto p-6">
         {rows.length === 0 ? (
-          <p className="text-sm text-muted">
-            No applications {filter || q ? "match" : "yet"}. If you expected some, check that supabase/schema.sql has been re-run
-            (the vendor_applications table). Until then, sign-ups are saved as partner leads in <Link href="/admin/leads?kind=partner" className="link">Leads</Link>.
-          </p>
+          <p className="text-sm text-muted">No applications {filter || q ? "match" : "yet"}.</p>
         ) : (
           <table className="w-full min-w-[860px] text-sm">
             <thead className="text-left text-muted">
@@ -88,6 +90,41 @@ export default async function ApplicationsPage(props: PageProps<"/admin/applicat
               ))}
             </tbody>
           </table>
+        )}
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">Vendor sign-ups from other forms</h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          Simpler sign-ups from /partners and removal requests from /vendor-listings — not the detailed form above, so they land here as a plain list instead of a full application.
+        </p>
+        {signupLeads.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">None yet.</p>
+        ) : (
+          <div className="card mt-3 min-w-0 overflow-x-auto p-6">
+            <table className="w-full min-w-[720px] text-sm">
+              <thead className="text-left text-muted">
+                <tr className="border-b border-line">
+                  <th className="py-2 pr-4 font-medium">Company</th>
+                  <th className="py-2 pr-4 font-medium">Contact</th>
+                  <th className="py-2 pr-4 font-medium">What</th>
+                  <th className="py-2 pr-4 font-medium">Sent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {signupLeads.map((l) => (
+                  <tr key={l.id} className="border-b border-line align-top">
+                    <td className="py-3 pr-4">
+                      <Link href={`/admin/leads/${l.id}`} className="font-medium text-accent">{l.venue || l.name || l.email}</Link>
+                    </td>
+                    <td className="py-3 pr-4">{l.name} · {l.email}{l.phone ? ` · ${l.phone}` : ""}</td>
+                    <td className="py-3 pr-4">{l.event_type}</td>
+                    <td className="py-3 pr-4 whitespace-nowrap text-muted">{ago(l.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>
