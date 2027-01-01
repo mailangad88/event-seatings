@@ -105,3 +105,16 @@ export async function backupPutJson(pathname: string, value: unknown) {
     put(pathname, JSON.stringify(value), { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60 }),
   );
 }
+
+// How many lead files are in the store. backupListLeads() skips a file it can't read, so the database copy
+// compares against this to be sure no customer was missed.
+export async function backupCountLeads(): Promise<number> {
+  let n = 0;
+  let cursor: string | undefined;
+  do {
+    const page = await retry(() => list({ prefix: PREFIX, cursor, limit: 1000 }));
+    n += page.blobs.length;
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return n;
+}
