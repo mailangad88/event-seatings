@@ -15,7 +15,7 @@ const groups: { title: string; rows: { name: string; what: string; ok: boolean; 
     title: "Saving and alerts",
     rows: [
       { name: "Lead and catalog storage", what: "Private Vercel Blob store. Where every customer request and catalog edit lives today.", ok: on("BLOB_READ_WRITE_TOKEN") || on("BLOB_STORE_ID"), keys: "BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN (Vercel > Storage > Blob, Private)" },
-      { name: "Database (Neon)", what: "The multi-vendor pricing, vendor and payment database. Not connected yet — this is what the DB build needs before it can run.", ok: on("DATABASE_URL") || on("POSTGRES_URL"), keys: "DATABASE_URL (Vercel > Storage > Create Database > Neon)" },
+      { name: "Database (Neon)", what: "The multi-vendor pricing, vendor and payment database. Nothing on the site reads it yet: customers and products still come from the storage above.", ok: on("DATABASE_URL") || on("POSTGRES_URL"), keys: "DATABASE_URL (Vercel > Storage > Create Database > Neon)" },
       { name: "Daily lead check", what: "Sends any lead alert that didn't go out and moves backup leads into the database.", ok: on("CRON_SECRET"), keys: "CRON_SECRET" },
       { name: "Email sending", what: "Confirmations to customers and new-lead alerts to you.", ok: on("RESEND_API_KEY", "NOTIFY_FROM"), keys: "RESEND_API_KEY, NOTIFY_FROM" },
       { name: "Your alert inbox", what: "Where new requests and paid fees are sent.", ok: on("NOTIFY_EMAIL"), keys: "NOTIFY_EMAIL" },
@@ -134,6 +134,7 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
         <Panel title="Shortcuts">
           <ul className="space-y-2 text-sm">
             <li><a href="/admin/export" className="text-accent">Download every lead (CSV)</a></li>
+            <li><Link href="/admin/settings/practice-copy" className="text-accent">Practice copy to Neon</Link></li>
             <li><Link href="/booking-promise" className="text-accent">Booking Promise page</Link></li>
             <li><Link href="/how-it-works" className="text-accent">How it works page</Link></li>
             <li><Link href="/partners" className="text-accent">Rental partner sign-up page</Link></li>

@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@growthbook/growthbook": "^2.0.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@portabletext/react": "^8.0.1",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.2.0",
