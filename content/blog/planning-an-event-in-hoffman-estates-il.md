@@ -11,7 +11,7 @@ chair: shell
 
 **Quick answer**
 
-A 100-guest banquet in Hoffman Estates needs about 105 chairs and 10 rounds of 10 at 72 inches, in a room of roughly 1,200 to 1,500 square feet before the stage, buffet and dance space. Start with the hall's real capacity, then rent chairs, linens and extra tables to fit. Chair estimates run $5 to $30 each; for outdoor tents, ask the village about permits.
+A 100-guest banquet in Hoffman Estates needs about 105 chairs and 10 rounds of 10 at 72 inches, in a room of roughly 1,200 to 1,500 square feet before the stage, buffet and dance space. Start with the hall's real capacity, then rent chairs, linens and extra tables to fit. For outdoor tents, ask the village about permits.
 
 </div>
 
@@ -47,13 +47,13 @@ Many halls include chairs and tables but not specialty items. Decide which renta
 
 <div class="table-wrap">
 
-| Need | Option | Estimate |
-|---|---|---|
-| Head table seating | [Velvet dining chair](/chairs/velvet-dining) | $18 to $25 |
-| Modern guest chair | [Mid-century shell chair](/chairs/shell) | $9 to $12 |
-| Glam guest chair | [Gold infinity chair](/chairs/infinity) | $9 to $13 |
-| Budget upgrade | [Windsor spindle chair](/chairs/windsor) | $9 to $12 |
-| Floor-length linens | 132 in rounds | Quote required |
+| Need | Option |
+|---|---|
+| Head table seating | [Velvet dining chair](/chairs/velvet-dining) |
+| Modern guest chair | [Mid-century shell chair](/chairs/shell) |
+| Glam guest chair | [Gold infinity chair](/chairs/infinity) |
+| Budget upgrade | [Windsor spindle chair](/chairs/windsor) |
+| Floor-length linens | 132-inch rounds |
 
 </div>
 
@@ -98,7 +98,6 @@ Hoffman Estates has forest preserves and parks nearby. Each site has its own rul
 <div><strong>14 ft</strong><span>Floor circle per 72 in round</span></div>
 <div><strong>5 ft</strong><span>Between table edges</span></div>
 <div><strong>1 per 50 to 75</strong><span>Buffet lines, rule of thumb</span></div>
-<div><strong>$9 to $12</strong><span>Shell chair estimate</span></div>
 </div>
 
 ## Comfort over a long evening

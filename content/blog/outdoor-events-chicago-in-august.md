@@ -75,7 +75,7 @@ A ceremony facing west puts the low sun in guests' eyes during vows. Turn the la
 - **Fans or misting** for the dinner period.
 - **Lighting**, because dark arrives earlier. Our [string lights guide](/blog/string-light-layouts-for-events) helps with layout.
 - **Bug control** such as citronella candles (check venue rules on open flame), fans and repellent stations.
-- **Chairs** with open seats and weatherproof finishes. A [garden folding chair](/chairs/garden-folding) at an estimated $5 to $7 suits big casual parties, and a [ghost chair](/chairs/ghost) looks cool in the heat.
+- **Chairs** with open seats and weatherproof finishes. A [garden folding chair](/chairs/garden-folding) suits big casual parties, and a [ghost chair](/chairs/ghost) looks cool in the heat.
 
 <div class="stat-grid">
 <div><strong>82.5°F</strong><span>Average August high</span></div>

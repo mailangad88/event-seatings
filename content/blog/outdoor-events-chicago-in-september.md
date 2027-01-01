@@ -82,7 +82,7 @@ Labor Day is Monday, September 6, 2027, so the weekend before it is a holiday we
 
 September is the easiest month for the rental list because the weather works for you, but it still helps to be intentional.
 
-- **Chairs for the lawn.** The [cross-back chair](/chairs/cross-back) in walnut matches early fall color, and the [bentwood bistro chair](/chairs/bentwood) works for café-style rehearsal dinners. Estimates are $8 to $11 for cross-back and $9 to $12 for bentwood.
+- **Chairs for the lawn.** The [cross-back chair](/chairs/cross-back) in walnut matches early fall color, and the [bentwood bistro chair](/chairs/bentwood) works for café-style rehearsal dinners.
 - **A tent as insurance.** Storms are still possible. See [what size tent you need](/blog/what-size-tent-do-i-need).
 - **Heaters or wraps for 9 pm.** The average low of 57°F means chilly guests after dark.
 - **Lighting.** Plan for dark by 7:30 pm.

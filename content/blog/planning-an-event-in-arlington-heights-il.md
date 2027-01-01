@@ -11,42 +11,17 @@ chair: cross-back
 
 **Quick answer**
 
-For an Arlington Heights wedding or party, set your head count first, then choose a chair by budget: garden folding chairs at about $5 to $7 each, cross-back chairs at $8 to $11, ghost chairs at $10 to $14. A 100-guest event needs about 105 chairs and 10 rounds of 10 at 72 inches. Check your venue's included furniture before ordering, and ask for a quote on tables and linens.
+For an Arlington Heights wedding or party, set your head count first, then choose a chair by budget: garden folding chairs usually cost the least, then cross-back, then ghost. A 100-guest event needs about 105 chairs and 10 rounds of 10 at 72 inches. Check your venue's included furniture before ordering, and ask for a quote on tables and linens.
 
 </div>
 
-Arlington Heights has a lively downtown, quiet residential streets and a park district with many parks, so it hosts a mix of weddings, showers, graduation parties and family milestones. Most hosts have the same question: how much will chairs and tables add to the budget, and what do we actually need? This guide gives you the numbers, a price comparison and a way to choose.
+Arlington Heights has a lively downtown, quiet residential streets and a park district with many parks, so it hosts a mix of weddings, showers, graduation parties and family milestones. Most hosts have the same question: how much will chairs and tables add to the budget, and what do we actually need? This guide gives you the counts, a cost comparison and a way to choose.
 
 ## Compare chair costs the way you would at a store
 
-Our estimates are per chair, per event. Here is how they stack up for the most common choices.
+Chairs are priced per chair, per event. Of the most common choices, garden folding chairs usually cost the least, then cross-back, then ghost, with velvet dining chairs the most.
 
-<figure>
-<svg role="img" aria-labelledby="ahbars-t ahbars-d" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
-<title id="ahbars-t">Estimated chair rental cost for 100 chairs, low and high</title>
-<desc id="ahbars-d">Horizontal bars showing estimated cost for 100 chairs: garden folding $500 to $700, cross-back $800 to $1,100, ghost $1,000 to $1,400, and velvet dining $1,800 to $2,500. Bars show the low end filled and the range ending at the high estimate.</desc>
-<rect x="0" y="0" width="720" height="360" fill="var(--surface)"/>
-<text x="20" y="62" font-size="22" fill="currentColor">Folding</text>
-<rect x="190" y="38" width="100" height="36" fill="var(--gold)"/>
-<rect x="290" y="38" width="40" height="36" fill="var(--gold)" opacity="0.4"/>
-<text x="345" y="64" font-size="22" fill="currentColor">$500 to $700</text>
-<text x="20" y="142" font-size="22" fill="currentColor">Cross-back</text>
-<rect x="190" y="118" width="160" height="36" fill="var(--gold)"/>
-<rect x="350" y="118" width="60" height="36" fill="var(--gold)" opacity="0.4"/>
-<text x="425" y="144" font-size="22" fill="currentColor">$800 to $1,100</text>
-<text x="20" y="222" font-size="22" fill="currentColor">Ghost</text>
-<rect x="190" y="198" width="200" height="36" fill="var(--gold)"/>
-<rect x="390" y="198" width="80" height="36" fill="var(--gold)" opacity="0.4"/>
-<text x="485" y="224" font-size="22" fill="currentColor">$1,000 to $1,400</text>
-<text x="20" y="302" font-size="22" fill="currentColor">Velvet</text>
-<rect x="190" y="278" width="360" height="36" fill="var(--gold)"/>
-<rect x="550" y="278" width="140" height="36" fill="var(--gold)" opacity="0.4"/>
-<text x="190" y="346" font-size="22" fill="currentColor">$1,800 to $2,500</text>
-</svg>
-<figcaption>Estimated chair-only cost for 100 chairs, using the per-chair estimates on our chair pages. Tables, linens, delivery and tax are quoted separately.</figcaption>
-</figure>
-
-The math is simple: 100 chairs times the low and high estimate. These are chair estimates only and exclude delivery. See our guide to [wedding chair rental cost](/blog/wedding-chair-rental-cost) for what pushes the price up or down when it is published, and request a [quote](/quote) for firm numbers.
+See our guide to [wedding chair rental cost](/blog/wedding-chair-rental-cost) for what pushes the price up or down, and request a [quote](/quote) for firm numbers.
 
 ## Choose by room and mood
 
@@ -109,7 +84,7 @@ Finally, count what is already included. Many banquet halls and park shelters su
 
 ### How much does it cost to rent 100 chairs?
 
-Using our estimates, 100 garden folding chairs run about $500 to $700, cross-back chairs about $800 to $1,100 and ghost chairs about $1,000 to $1,400. Delivery, tables and linens are quoted separately.
+It depends on the style, your date and your venue. Garden folding chairs usually cost the least, then cross-back, then ghost. Send us your list and we'll price the chairs, tables, linens and delivery in a free quote.
 
 ### Do Arlington Heights park shelters include tables and chairs?
 

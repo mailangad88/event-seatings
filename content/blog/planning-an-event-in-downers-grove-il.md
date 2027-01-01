@@ -85,7 +85,7 @@ Summer and early fall fill pavilion calendars first. Evenings are long in June: 
 
 ## A Downers Grove example
 
-A 100-guest reunion in a pavilion could use 13 rounds of 8 (104 seats). [Garden folding chairs](/chairs/garden-folding) keep the budget low (about $5-7 each, an estimate), while [cross-back chairs](/chairs/cross-back) (about $8-11) look better in photos.
+A 100-guest reunion in a pavilion could use 13 rounds of 8 (104 seats). [Garden folding chairs](/chairs/garden-folding) keep the budget low, while [cross-back chairs](/chairs/cross-back) look better in photos.
 
 ## Putting the list together
 

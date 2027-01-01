@@ -114,7 +114,7 @@ January and February are good months for events of 20 to 60 people. A smaller ro
 
 ## Budgeting
 
-Rental prices depend on what you rent, not on the season alone. We publish only chair estimates (for example, $20 to $30 for Louis chairs and $18 to $25 for velvet); everything else is quoted. [Request a quote](/quote) once you have a date and a guest count, and the winter plan can be priced as a package.
+Rental prices depend on what you rent, not on the season alone. We price everything in a quote. [Request a quote](/quote) once you have a date and a guest count, and the winter plan can be priced as a package.
 
 ## Timing a winter day
 

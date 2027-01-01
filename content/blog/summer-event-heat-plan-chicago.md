@@ -98,7 +98,7 @@ Know where the nearest air-conditioned room is, who has the phone and who will c
 
 </div>
 
-For chairs, an open frame like the [cross-back](/chairs/cross-back) or [rattan garden chair](/chairs/rattan-garden) stays more comfortable than a heavily padded seat. Garden folding chairs at an estimated $5 to $7 suit big casual picnics; see [the garden folding chair](/chairs/garden-folding).
+For chairs, an open frame like the [cross-back](/chairs/cross-back) or [rattan garden chair](/chairs/rattan-garden) stays more comfortable than a heavily padded seat. Garden folding chairs suit big casual picnics; see [the garden folding chair](/chairs/garden-folding).
 
 <div class="stat-grid">
 <div><strong>80.4°F</strong><span>Average June high</span></div>

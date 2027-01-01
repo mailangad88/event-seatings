@@ -70,7 +70,7 @@ The kid ratio of one in four is a rule of thumb. Count actual children on your l
 
 ## Seating for the honored child
 
-Many families seat the child and parents at a decorated family table, or give the child a special chair for photos. A [velvet dining chair](/chairs/velvet-dining) ($18 to $25 estimated) in a soft color or a [Windsor spindle chair](/chairs/windsor) ($9 to $12) in white fits the day. For guests, [garden folding chairs](/chairs/garden-folding) ($5 to $7) are easy to set on grass with chair feet protectors. See [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
+Many families seat the child and parents at a decorated family table, or give the child a special chair for photos. A [velvet dining chair](/chairs/velvet-dining) in a soft color or a [Windsor spindle chair](/chairs/windsor) in white fits the day. For guests, [garden folding chairs](/chairs/garden-folding) are easy to set on grass with chair feet protectors. See [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel).
 
 ## The cake, candy and photo corner
 

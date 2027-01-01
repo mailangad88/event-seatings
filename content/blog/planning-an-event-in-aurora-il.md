@@ -98,7 +98,7 @@ Aurora is in the Fox Valley south of us, a reasonable drive down the river corri
 
 ## An Aurora setup example
 
-A 200-person Tier 2 community fundraiser in a park could use 25 rounds of 8 and 200 chairs. The least expensive option is [garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate); [cross-back chairs](/chairs/cross-back) (about $8-11) look more finished. See [how many tables for 50-200 guests](/blog/how-many-tables-for-50-100-150-200-guests).
+A 200-person Tier 2 community fundraiser in a park could use 25 rounds of 8 and 200 chairs. The least expensive option is [garden folding chairs](/chairs/garden-folding); [cross-back chairs](/chairs/cross-back) look more finished. See [how many tables for 50-200 guests](/blog/how-many-tables-for-50-100-150-200-guests).
 
 ## Planning rentals around an Aurora permit
 

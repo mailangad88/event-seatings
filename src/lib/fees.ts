@@ -82,7 +82,3 @@ export function allInEstimate(
   ];
   return { rentals, lines, total: cents(rentals + lines.reduce((s, l) => s + l.amount, 0)) };
 }
-
-/** Rough all-in multiplier for a typical delivered order, for copy such as "about 1.5x". */
-export const TYPICAL_ALL_IN_NOTE =
-  "Rental rates exclude delivery and pickup (about $150-$400 per order), setup, a 10% damage waiver and sales tax, which together add roughly 35-60% to a typical order. Same-day delivery and pickup is rare; plan on delivery the day before and pickup the day after unless we confirm otherwise.";

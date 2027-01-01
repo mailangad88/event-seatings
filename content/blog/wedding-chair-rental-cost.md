@@ -11,7 +11,7 @@ updated: 2026-11-03
 
 **Quick answer**
 
-Wedding chair rental in Chicago costs about $3 to $4 per chair for white folding chairs and $10 to $16 for Chiavari, cross-back or ghost chairs. For 120 guests at $10 a chair, budget about $1,200 for chairs, then add delivery and setup, a damage waiver of about 10% and sales tax.
+The cost of wedding chairs depends on the style, how many you need, your date and your venue. Folding chairs cost the least, Chiavari, cross-back and ghost chairs cost more, and velvet or Louis chairs cost the most. Add delivery and setup, a damage waiver of about 10% and sales tax.
 
 </div>
 
@@ -28,7 +28,7 @@ Chair rental prices vary widely by style, quantity, date and location. Here is h
 
 ## Estimating your total
 
-A simple formula: guests × per-chair price, plus delivery and setup. For a 120-guest reception at around $10 per chair, that is about $1,200 before delivery. Specialty chairs, a second ceremony set or a flip add to this.
+A simple formula: guests × per-chair price, plus delivery and setup. Use the per-chair price from your quote. Specialty chairs, a second ceremony set or a flip add to this.
 
 ## Ways to save
 
@@ -36,17 +36,17 @@ A simple formula: guests × per-chair price, plus delivery and setup. For a 120-
 2. Hold the ceremony and reception in the same room, so no second set is needed.
 3. Book early. Popular styles and dates fill first.
 
-Our estimated ranges are on every [chair page](/chairs). Final pricing arrives with your [personal quote](/quote).
+See every style on our [chair pages](/chairs). Your prices come in your [personal quote](/quote).
 
 ## Frequently asked questions
 
 ### How much does it cost to rent 100 chairs for a wedding?
 
-About $300 to $400 for 100 folding chairs, or $1,000 to $1,600 for 100 Chiavari, cross-back or ghost chairs, before delivery, setup, damage waiver and tax. The quote builder shows the exact total for your style.
+It depends on the style, your date and your venue. Folding chairs cost the least, and Chiavari, cross-back and ghost chairs cost more. Delivery, setup, a damage waiver and tax are added on top. Send us your list and we'll price it in a free quote.
 
 ### Is delivery included in chair rental prices?
 
-No. Delivery and pickup are priced per order, usually $150 to $400 in the Chicago area depending on distance, stairs and timing. Setup and a ceremony-to-reception flip are quoted separately.
+No. Delivery and pickup are priced per order, depending on distance, stairs and timing. Setup and a ceremony-to-reception flip are quoted separately.
 
 ### How can I lower the cost of wedding chairs?
 

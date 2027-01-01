@@ -88,7 +88,7 @@ Naperville is busy from May through October. Riverwalk events cluster in summer,
 
 ## Naperville setup example
 
-For a 120-guest corporate reception in a pavilion, plan 15 rounds of 8 (120 seats) or 12 rounds of 10. A [velvet dining chair](/chairs/velvet-dining) (about $18-25, an estimate) works for a head table, and [cross-back chairs](/chairs/cross-back) fill the room.
+For a 120-guest corporate reception in a pavilion, plan 15 rounds of 8 (120 seats) or 12 rounds of 10. A [velvet dining chair](/chairs/velvet-dining) works for a head table, and [cross-back chairs](/chairs/cross-back) fill the room.
 
 ## Building a Naperville rental list
 

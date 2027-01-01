@@ -53,7 +53,7 @@ As a rule of thumb, a seated meal needs about 10 to 12 square feet per guest. A 
 ## What to rent for a pavilion
 
 - **Tables**: 8-foot banquet tables usually fit better under a roof than rounds. See [picnic tables for casual events](/blog/picnic-tables-for-casual-events) if you want to use the park's tables.
-- **Chairs**: backs make a big difference at a three-hour party. The [garden folding chair](/chairs/garden-folding) (about $5 to $7) is a practical choice; the [cross-back](/chairs/cross-back) (about $8 to $11) suits a nicer birthday or shower.
+- **Chairs**: backs make a big difference at a three-hour party. The [garden folding chair](/chairs/garden-folding) is a practical choice; the [cross-back](/chairs/cross-back) suits a nicer birthday or shower.
 - **Linens**: cloths hold down with clips. Paper rolls are common for casual events; for cloth sizes, use our [tablecloth size chart](/blog/tablecloth-size-chart).
 - **Shade walls or sidewalls**: ask the park whether you can add them.
 - **Lights**: a pavilion ceiling does not light a table; see [backyard party lighting ideas](/blog/backyard-party-lighting-ideas).

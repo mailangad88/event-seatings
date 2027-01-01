@@ -2,14 +2,14 @@ import { vendorPageRobots } from "@/lib/vendor-pages";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Callout, FaqList, Figure, PageHero, Section, StepFlow, type Faq } from "@/components/ui";
-import { PARTNER_TERMS, partnerFeeOn, partnerFreeCount, partnerFreeOrders, partnerRatePct } from "@/lib/partner-terms";
+import { PARTNER_TERMS } from "@/lib/partner-terms";
 import { scenes } from "@/lib/scenes";
 import { site } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Rental Partner Terms on One Page",
-  description: `The full terms for Chicago-area rental companies that take orders from ${site.name}: ${partnerRatePct} of the rental subtotal after ${partnerFreeOrders}, only on orders that book, paid monthly. We pay your full price-sheet rates, your contract, no exclusivity.`,
+  description: `How it works for Chicago-area rental companies that take orders from ${site.name}. We agree terms with each company before the first order and pay you for every order. No monthly fee, no exclusivity.`,
   alternates: { canonical: "/partners/terms" },
   // For rental companies only: kept out of search and AI answers so customers don't land here (see src/lib/vendor-pages.ts).
   robots: vendorPageRobots,
@@ -22,18 +22,14 @@ const groups: { title: string; rows: [string, string][] }[] = [
     title: "Money",
     rows: [
       ["Joining", "Free. No setup fee and no monthly fee."],
-      ["Free orders", `Nothing on ${partnerFreeOrders} after you sign. Orders booked before you sign are never charged.`],
-      ["Referral fee", `${partnerRatePct} of the rental subtotal on orders we send that book. The subtotal is rental items only, after any discount. Not delivery, setup labor, damage waiver, tax or deposits.`],
-      ["When it's owed", "Only after the event happens and the customer has paid you. Nothing on cancelled or refunded orders. Part-refunds lower the fee to match."],
-      ["Rate lock", `${partnerRatePct} is locked for ${T.rateLockMonths} months from signing.`],
-      ["Statements", `One statement a month, by the month of the event. Due ${T.netDays} days after we send it, by ACH, Zelle or check.`],
-      ["If you won't do a percentage", `A flat $${T.perOrderFallback} for each order you accept instead. Nothing for orders you turn down.`],
+      ["Our terms with you", "We agree terms with each rental company and put them in writing before the first order."],
+      ["Orders you turn down", "No charge."],
     ],
   },
   {
     title: "Prices and customers",
     rows: [
-      ["Your prices", `You set your price sheet and we pay those rates for every order. Quotes are good for ${T.quoteValidDays} days. Give us ${T.noticeDays} days' notice of price changes.`],
+      ["Your prices", `You give us your price sheet and we agree the rates we pay you. Quotes are good for ${T.quoteValidDays} days. Give us ${T.noticeDays} days' notice of price changes.`],
       ["Who pays you", `${site.name} does. We place each order and pay your usual deposit when it's confirmed and the balance before the event. Customers book and pay with us, at our own prices.`],
       ["Our customers", `Customers on our orders stay ours for ${T.attributionMonths} months, including their next events. Please don't contact them about anything but their delivery, or offer to book them direct.`],
       ["Customer details", "Used only for delivering that order. Please don't add them to your marketing."],
@@ -57,8 +53,8 @@ const groups: { title: string; rows: [string, string][] }[] = [
       ["Photos", "Only with your written OK, credited to you. You can take that back any time."],
       ["Exclusivity", "None either way."],
       ["Quality", "Two confirmed customer complaints in 90 days pauses new orders until we've sorted it out together."],
-      ["Length", `12 months, renewing on its own. Either of us can stop with ${T.noticeDays} days' notice. Fees are still owed on orders placed before then.`],
-      ["Changes to these terms", "60 days' written notice before any fee changes."],
+      ["Length", `12 months, renewing on its own. Either of us can stop with ${T.noticeDays} days' notice. Orders placed before then still go ahead.`],
+      ["Changes to these terms", "60 days' written notice before any change to the terms we agreed."],
     ],
   },
 ];
@@ -66,22 +62,22 @@ const groups: { title: string; rows: [string, string][] }[] = [
 const steps = [
   { icon: "chat" as const, title: "Order email", text: `Items, date, venue, quote ID. Reply within ${T.replyHours} hours.` },
   { icon: "users" as const, title: "We place the order", text: "Confirmed in writing, and we pay your deposit." },
+  { icon: "calendar" as const, title: "We pay the balance", text: "Before the event, at the rates we agreed." },
   { icon: "truck" as const, title: "You deliver", text: "Delivery, setup and pickup at the times we agree." },
-  { icon: "calendar" as const, title: "Monthly statement", text: `${partnerRatePct} of booked rentals after the free period, due in ${T.netDays} days.` },
 ];
 
 const faqs: Faq[] = [
   {
-    q: `How much is the fee on a $5,000 order?`,
-    a: `$${partnerFeeOn(5000).toLocaleString()} once your first ${partnerFreeCount} booked orders are done, and nothing on those. It's worked out on the rentals only, not your delivery, damage waiver or tax.`,
+    q: "What are the terms on money?",
+    a: "They're different for each rental company. We go through them with you on a call and put them in writing before the first order.",
   },
   {
     q: "Do I sign something?",
-    a: "Yes, a short agreement with these same terms. Reply to our email saying you agree, or sign the PDF we send. An attorney is finishing the full version, and nothing in it will differ from this page.",
+    a: "Yes, a short agreement with what's on this page plus the rates and terms we agree with you. Reply to our email saying you agree, or sign the PDF we send.",
   },
   {
     q: "What if a customer we already know comes through you?",
-    a: "Tell us when the order arrives. If they were your customer in the last 12 months, there's no fee on that order.",
+    a: "Tell us when the order arrives. If they were your customer in the last 12 months, we'll sort out that order with you before it goes ahead.",
   },
   {
     q: "Can I leave?",
@@ -99,26 +95,25 @@ export default function PartnerTermsPage() {
         ]}
         eyebrow="For rental companies"
         title="Rental partner terms"
-        intro={`Everything a Chicago-area rental company agrees to when it takes orders from ${site.name}, on one page. We pay your full price-sheet rates on your usual terms. You pay nothing on ${partnerFreeOrders}, then ${partnerRatePct} of the rentals on orders we send that book.`}
+        intro={`Everything a Chicago-area rental company agrees to when it takes orders from ${site.name}, on one page. We agree the rates and terms with you before the first order.`}
         actions={
           <>
-            <Link href="/partners#apply" className="btn-primary">Apply as a partner</Link>
+            <Link href="/partners#apply" className="btn-primary">Email us to join</Link>
             <Link href="/partners/faq" className="btn-ghost">Partner FAQ</Link>
           </>
         }
         media={<Figure {...scenes.gildedIvory} ratio="4/5" sizes="(max-width: 1024px) 100vw, 40vw" className="mx-auto max-w-md" />}
       />
 
-      <Section eyebrow="How an order works" title="From order email to statement">
+      <Section eyebrow="How an order works" title="From order email to delivery">
         <StepFlow
           steps={steps}
-          caption={`How an order moves between ${site.name} and a rental partner: an order email with a quote ID, we place and pay for the order, the rental company delivers, then a monthly statement.`}
+          caption={`How an order moves between ${site.name} and a rental partner: an order email with a quote ID, we place the order and pay the deposit, we pay the balance before the event, then the rental company delivers.`}
         />
         <p className="mt-8 max-w-3xl leading-7 text-muted">
           See what customers see: the <Link href="/rentals" className="link-line">rental catalog</Link>, the{" "}
           <Link href="/quote" className="link-line">quote builder</Link>, <Link href="/pricing" className="link-line">what customers pay us</Link>, and{" "}
-          <Link href="/partners/faq" className="link-line">the partner FAQ</Link>. Already listed without asking?{" "}
-          <Link href="/vendor-listings" className="link-line">Change or remove your listing</Link>.
+          <Link href="/partners/faq" className="link-line">the partner FAQ</Link>.
         </p>
       </Section>
 
@@ -138,8 +133,8 @@ export default function PartnerTermsPage() {
       <Section eyebrow="Questions" title="About these terms">
         <FaqList faqs={faqs} className="max-w-3xl" />
         <Callout kind="note" title="Questions before you sign?" className="mt-8 max-w-3xl">
-          Email <a href={`mailto:${site.email}`} className="link">{site.email}</a> and we&apos;ll call you back. Or{" "}
-          <Link href="/partners#apply" className="link">apply in two minutes</Link> and we&apos;ll go through the terms on the call.
+          Email <a href={`mailto:${site.email}`} className="link">{site.email}</a> and we&apos;ll go through them with you. Ready to join?{" "}
+          <Link href="/partners#apply" className="link">See what to send us</Link>.
         </Callout>
       </Section>
     </>

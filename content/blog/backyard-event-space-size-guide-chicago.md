@@ -79,7 +79,7 @@ A 600-square-foot tent is a small seated dinner or a cocktail party. At 800 squa
 ## What to rent for a small yard
 
 - **Tables**: 48-inch rounds seat 6 and use less floor than 60-inch rounds. See [round table sizes](/blog/round-table-sizes-and-seating-48-60-66-72-inch).
-- **Chairs**: stackable, narrow chairs. The [garden folding chair](/chairs/garden-folding) at about $5 to $7 and the [cross-back](/chairs/cross-back) at $8 to $11 both fit.
+- **Chairs**: stackable, narrow chairs. The [garden folding chair](/chairs/garden-folding) and the [cross-back](/chairs/cross-back) both fit.
 - **Tent**: a size that matches the layout. Read [backyard tent for 50 guests](/blog/backyard-tent-for-50-guests).
 - **Restrooms**: a house bathroom may not handle 50 guests; see [how many portable restrooms per guests](/blog/how-many-portable-restrooms-per-guests).
 - **Bar and buffet**: put them outside the seating area if possible.

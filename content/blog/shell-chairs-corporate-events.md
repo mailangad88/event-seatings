@@ -11,7 +11,7 @@ chair: shell
 
 **Quick answer**
 
-Mid-century shell chairs are a smart corporate choice because they stack, work indoors and out, come in four colors and rent for an estimated $9 to $12 each. White, black, sage and terracotta let you stay neutral or match a brand color. Plan 18 to 24 inches of table edge per guest, and use them for dinners, breakouts, launches and gallery-style receptions.
+Mid-century shell chairs are a smart corporate choice because they stack, work indoors and out, and come in four colors. White, black, sage and terracotta let you stay neutral or match a brand color. Plan 18 to 24 inches of table edge per guest, and use them for dinners, breakouts, launches and gallery-style receptions.
 
 </div>
 
@@ -102,7 +102,6 @@ Keep chair rows tidy for the camera. Straight lines, equal gaps and no stray cha
 For more counting help, see [how many chairs do I need](/blog/how-many-chairs-do-i-need).
 
 <div class="stat-grid">
-<div><strong>$9 to $12</strong><span>Estimated price per chair</span></div>
 <div><strong>4</strong><span>Colors</span></div>
 <div><strong>Stackable</strong><span>Yes</span></div>
 <div><strong>Outdoor</strong><span>Yes</span></div>
@@ -122,7 +121,7 @@ Yes. They stack, come in neutral and brand-friendly colors and are comfortable e
 
 ### How much does it cost to rent shell chairs in Chicago?
 
-Our estimate is $9 to $12 per chair. Quantity, delivery and building access affect the final price.
+It depends on how many you need, delivery and building access. Send us your list and we'll price it in a free quote.
 
 ### Can shell chairs be used outdoors?
 

@@ -31,10 +31,7 @@ const base = {
   description: "A gold chiavari chair.",
   vendorPrice: 4,
   vendorId: "vendor-a",
-  priceSource: "listed" as const,
-  altOffers: [],
   backupVendorIds: [],
-  priceCheckedAt: "2026-01-01",
   keywords: ["gold chiavari chair rental chicago"],
   featured: false,
 };

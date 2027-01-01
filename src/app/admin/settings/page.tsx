@@ -14,8 +14,8 @@ const groups: { title: string; rows: { name: string; what: string; ok: boolean; 
   {
     title: "Saving and alerts",
     rows: [
-      { name: "Lead backup", what: "Private Vercel Blob store. Keeps every lead even with no database, and catches any the database misses.", ok: on("BLOB_READ_WRITE_TOKEN") || on("BLOB_STORE_ID"), keys: "BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN (Vercel > Storage > Blob, Private)" },
-      { name: "Database", what: "Keeps leads, vendors and blocked dates between deploys.", ok: on("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"), keys: "SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY" },
+      { name: "Lead and catalog storage", what: "Private Vercel Blob store. Where every customer request and catalog edit lives today.", ok: on("BLOB_READ_WRITE_TOKEN") || on("BLOB_STORE_ID"), keys: "BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN (Vercel > Storage > Blob, Private)" },
+      { name: "Database (Neon)", what: "The multi-vendor pricing, vendor and payment database. Not connected yet — this is what the DB build needs before it can run.", ok: on("DATABASE_URL") || on("POSTGRES_URL"), keys: "DATABASE_URL (Vercel > Storage > Create Database > Neon)" },
       { name: "Daily lead check", what: "Sends any lead alert that didn't go out and moves backup leads into the database.", ok: on("CRON_SECRET"), keys: "CRON_SECRET" },
       { name: "Email sending", what: "Confirmations to customers and new-lead alerts to you.", ok: on("RESEND_API_KEY", "NOTIFY_FROM"), keys: "RESEND_API_KEY, NOTIFY_FROM" },
       { name: "Your alert inbox", what: "Where new requests and paid fees are sent.", ok: on("NOTIFY_EMAIL"), keys: "NOTIFY_EMAIL" },
@@ -102,6 +102,11 @@ export default async function SettingsPage(props: PageProps<"/admin/settings">) 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {groups.map((g) => (
           <Panel key={g.title} title={g.title}>
+            {g.title === "Saving and alerts" && (
+              <p className="mb-2 text-xs text-muted">
+                Automatic follow-ups, event emails and reminders show &quot;Off&quot; on purpose — paused since November, not broken. Ask to turn them back on when you&apos;re ready.
+              </p>
+            )}
             <ul className="divide-y divide-line">
               {g.rows.map((r) => (
                 <li key={r.name} className="flex items-start justify-between gap-4 py-3">

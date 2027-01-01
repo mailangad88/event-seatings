@@ -67,7 +67,7 @@ A rolling garment rack holds a set number of hangers, so check the capacity when
 Three glasses per guest is a common starting point for a party with wine and a signature drink. See [how many glasses per guest](/blog/how-many-glasses-per-guest) for more detail.
 
 ### Chairs
-Pick chairs that blend into a living room. [Ghost chairs](/chairs/ghost), about $10 to $14, take up little visual space. [Velvet dining chairs](/chairs/velvet-dining), about $18 to $25, add color for an upscale party. [Cross-back chairs](/chairs/cross-back), about $8 to $11, suit a warm, rustic holiday look.
+Pick chairs that blend into a living room. [Ghost chairs](/chairs/ghost) take up little visual space. [Velvet dining chairs](/chairs/velvet-dining) add color for an upscale party. [Cross-back chairs](/chairs/cross-back) suit a warm, rustic holiday look.
 
 ### Food and bar
 Hot food needs chafing dishes and a way to keep them warm. See [how many chafing dishes you need](/blog/how-many-chafing-dishes-for-a-buffet). Set the bar in a different room from the food. If you want a hot cocoa or coffee corner, check [how many coffee urns](/blog/how-many-coffee-urns-for-a-party).

@@ -57,7 +57,7 @@ export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
 
   return (
     <div className="container-x py-12">
-      <Link href="/admin/leads" className="text-sm text-accent">← All leads</Link>
+      <Link href="/admin/customers" className="text-sm text-accent">← All customers</Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">

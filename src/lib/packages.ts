@@ -2,7 +2,6 @@
 // with the list built. They use the same rules as the step-by-step planner (src/lib/event-plan.ts),
 // so the price in a visitor's quote matches the package they opened.
 import { catalogItems } from "@/data/catalog";
-import { toPublicItem } from "@/lib/catalog-types";
 import { MAX_GUESTS, MIN_GUESTS, packageHref, quotePackage, type PackageItemInfo, type PackageQuote } from "@/lib/package-price";
 import { getPlannerEvent, recommend, settings, styleName, type ExtraId, type SettingId, type StyleId } from "@/lib/event-plan";
 
@@ -37,7 +36,7 @@ export type ReadyPackage = PackageDef &
     image: string;
     alt: string;
     href: string;
-    /** Price, name and category of every item the package can use, so a card can reprice for another guest count. */
+    /** Name of every item the package can use, so a card can resize for another guest count. */
     items: Record<string, PackageItemInfo>;
   };
 
@@ -52,7 +51,7 @@ function build(d: PackageDef): ReadyPackage {
   for (const g of [MIN_GUESTS, 10, 25, d.guests, 100, 250, 500, MAX_GUESTS]) {
     for (const l of recommend({ ...shape, guests: g })) {
       const it = byId.get(l.id);
-      if (it && !items[l.id]) items[l.id] = { name: it.name, price: toPublicItem(it).price, cat: it.categoryId ?? "" };
+      if (it && !items[l.id]) items[l.id] = { name: it.name };
     }
   }
   return {

@@ -201,7 +201,7 @@ export default async function AdminPage(props: PageProps<"/admin/reports">) {
         <Stat label="Enquiries" value={k.enquiries.toLocaleString()} note={change} />
         <Stat label="Website visitors" value={d.hasViews ? k.visitors.toLocaleString() : "–"} note={d.hasViews ? `${k.views.toLocaleString()} page views` : "Counting starts after deploy"} />
         <Stat label="Visitor → enquiry" value={pct(k.conversion)} note="Enquiries ÷ unique visitors" />
-        <Stat label="Not contacted yet" value={k.uncontacted.toLocaleString()} note={<Link href="/admin/leads?status=new" className="text-accent">Open new leads</Link>} />
+        <Stat label="Not contacted yet" value={k.uncontacted.toLocaleString()} note={<Link href="/admin/customers?status=new" className="text-accent">Open new requests</Link>} />
         <Stat label="Quote value requested" value={money(k.quoteValue)} note={`${k.quotes} quotes · avg ${k.avgQuote ? money(k.avgQuote) : "–"}`} />
         <Stat label="Margin on priced quotes" value={money(k.margin)} note="Customer price minus vendor cost, only on quotes admin has priced" />
         <Stat label="Booked" value={money(k.wonValue)} note={`${k.wonCount} booked · ${money(k.wonMargin)} margin · win rate ${pct(k.winRate)}`} />
@@ -318,7 +318,7 @@ export default async function AdminPage(props: PageProps<"/admin/reports">) {
             <ul className="space-y-2.5 text-sm">
               {stageRows.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/admin/leads?status=${s.id}`} className="block hover:text-accent">
+                  <Link href={`/admin/customers?status=${s.id}`} className="block hover:text-accent">
                     <div className="flex items-baseline justify-between gap-3">
                       <span>{s.label}</span>
                       <span className="tabular-nums">
@@ -403,7 +403,7 @@ export default async function AdminPage(props: PageProps<"/admin/reports">) {
         {d.unassignedOpen > 0 && (
           <p className="mt-3 text-sm">
             <strong>{d.unassignedOpen}</strong> open quote{d.unassignedOpen === 1 ? " has" : "s have"} no rental partner yet.{" "}
-            <Link href="/admin/leads" className="text-accent">Assign in the pipeline</Link>
+            <Link href="/admin/pipeline" className="text-accent">Assign in the pipeline</Link>
           </p>
         )}
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
@@ -529,7 +529,7 @@ function MoneyReport({ leads, all }: { leads: Lead[]; all: Lead[] }) {
   const paid = leads.filter((l) => l.fee_status === "paid");
   const fees = paid.reduce((s, l) => s + (l.fee_amount ?? 0), 0);
   const rentals = paid.reduce((s, l) => s + (l.quote_subtotal ?? 0), 0);
-  const margin = paid.reduce((s, l) => s + Math.max(0, (l.quote_subtotal ?? 0) - (l.quote_cost ?? 0)), 0);
+  const margin = paid.reduce((s, l) => s + (l.quote_cost ? Math.max(0, (l.quote_subtotal ?? 0) - l.quote_cost) : 0), 0);
   const refunded = leads.filter((l) => l.fee_status === "refunded");
   const waiting = leads.filter((l) => l.proposal_token && (l.fee_status ?? "unpaid") === "unpaid");
   const thisMonth = chicagoDay().slice(0, 7);

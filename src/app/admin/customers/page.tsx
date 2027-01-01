@@ -28,7 +28,8 @@ const whenOptions = [
 export default async function CustomersPage(props: PageProps<"/admin/customers">) {
   const sp = await props.searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim().toLowerCase() : "";
-  const statusFilter = typeof sp.status === "string" ? sp.status : "";
+  // Older links use stage names that are now shown under one of the customer statuses.
+  const statusFilter = typeof sp.status === "string" && sp.status ? normalizeCustomerStatus(sp.status as Lead["status"]) : "";
   const showArchived = sp.archived === "1";
   const error = typeof sp.error === "string" ? sp.error : "";
   const when = typeof sp.when === "string" ? sp.when : "";
@@ -57,7 +58,7 @@ export default async function CustomersPage(props: PageProps<"/admin/customers">
 
   let shown = base.filter(
     (l) =>
-      (!q || [l.name, l.email, l.phone, l.city].some((v) => v?.toLowerCase().includes(q))) &&
+      (!q || [l.name, l.email, l.phone, l.city, l.venue, l.event_type].some((v) => v?.toLowerCase().includes(q))) &&
       (!statusFilter || normalizeCustomerStatus(l.status) === statusFilter) &&
       matchesWhen(l),
   );

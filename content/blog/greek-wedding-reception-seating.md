@@ -71,11 +71,11 @@ Greek families often want relatives together, so plan tables by family unit befo
 
 Greek Orthodox ceremonies take place in the church, so the church provides its own furniture and sets its own rules. The couple usually stands before the altar table, so little rental is needed. Ask your parish what the church provides. If the ceremony is outdoors or at a non-church venue, ask your priest what is required and whether it is allowed.
 
-If you want a family sitting area near the front for a ceremony outside the church, a small row of [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30 estimated) or [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) works for elders.
+If you want a family sitting area near the front for a ceremony outside the church, a small row of [Louis Medallion chairs](/chairs/louis-medallion) or [velvet dining chairs](/chairs/velvet-dining) works for elders.
 
 ## Chairs for the reception
 
-Greek receptions run long and involve a lot of getting up and sitting down. Stackable, comfortable chairs help. [Gold Infinity chairs](/chairs/infinity) ($9 to $13) suit most banquet halls, [ghost chairs](/chairs/ghost) ($10 to $14) fit Mediterranean-inspired decor with olive branches and white linens and [cross-back chairs](/chairs/cross-back) ($8 to $11) add warmth in a rustic setting. For the couple, a [throne pair](/chairs/royal-throne) ($75 to $150 per pair) makes the head table the focus.
+Greek receptions run long and involve a lot of getting up and sitting down. Stackable, comfortable chairs help. [Gold Infinity chairs](/chairs/infinity) suit most banquet halls, [ghost chairs](/chairs/ghost) fit Mediterranean-inspired decor with olive branches and white linens and [cross-back chairs](/chairs/cross-back) add warmth in a rustic setting. For the couple, a [throne pair](/chairs/royal-throne) makes the head table the focus.
 
 <ol class="flow">
 <li><strong>Confirm church details</strong> with your priest.</li>

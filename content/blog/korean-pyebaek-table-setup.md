@@ -60,7 +60,7 @@ Traditional pyebaek tables are low, and the parents sit on cushions on the floor
 - **Standard 30-inch table with chairs** for comfort, using a floor-length cloth.
 - **Cocktail or small round table** for a compact setup in a small room.
 
-Ask each parent which they prefer. For chairs, [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) or [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) look formal and are comfortable. A pair of [Bentwood Bistro chairs](/chairs/bentwood) works for smaller rooms.
+Ask each parent which they prefer. For chairs, [Louis Medallion chairs](/chairs/louis-medallion) or [velvet dining chairs](/chairs/velvet-dining) look formal and are comfortable. A pair of [Bentwood Bistro chairs](/chairs/bentwood) works for smaller rooms.
 
 <div class="table-wrap">
 

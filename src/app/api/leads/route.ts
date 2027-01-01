@@ -150,8 +150,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please type your question." }, { status: 400 });
   }
 
-  // Listing correction/removal requests from /vendor-listings don't need a phone number.
-  if (kind === "partner" && (!lead.name || !lead.venue || (!lead.phone && lead.source !== "vendor-listings"))) {
+  if (kind === "partner" && (!lead.name || !lead.venue || !lead.phone)) {
     return Response.json({ error: "Please add your name, company and phone number." }, { status: 400 });
   }
 
@@ -162,7 +161,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please check your phone number. It should have 10 digits, like 312-555-0123." }, { status: 400 });
   }
 
-  // Quote builder picks: re-priced here from the catalog (with any admin price edits applied), never
+  // Quote builder picks: priced here from prices saved in /admin/catalog ($0 until there is one), never
   // from numbers the browser sent.
   if (Array.isArray(body.items)) {
     const catalogItems = await getLiveCatalogItems();

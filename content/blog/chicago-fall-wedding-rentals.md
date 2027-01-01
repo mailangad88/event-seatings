@@ -49,7 +49,7 @@ A 4 pm ceremony in October ends close to sunset. Many Chicago planners move the 
 
 ## Chairs and the look
 
-Fall palettes like rust, olive, burgundy, plum and gold suit natural wood. The [cross-back chair](/chairs/cross-back) in walnut or oak echoes the foliage. The [velvet dining chair](/chairs/velvet-dining) in emerald, navy or champagne brings richness to an indoor reception. The [wishbone chair](/chairs/wishbone) works for a modern look, and the [cane-back](/chairs/cane-back) suits a boho one. See [boho wedding chairs](/blog/boho-wedding-chairs) and [barn wedding seating ideas](/blog/barn-wedding-seating-ideas) for room layouts. Estimates are $8 to $11 (cross-back), $18 to $25 (velvet), $14 to $18 (wishbone) and $12 to $16 (cane-back).
+Fall palettes like rust, olive, burgundy, plum and gold suit natural wood. The [cross-back chair](/chairs/cross-back) in walnut or oak echoes the foliage. The [velvet dining chair](/chairs/velvet-dining) in emerald, navy or champagne brings richness to an indoor reception. The [wishbone chair](/chairs/wishbone) works for a modern look, and the [cane-back](/chairs/cane-back) suits a boho one. See [boho wedding chairs](/blog/boho-wedding-chairs) and [barn wedding seating ideas](/blog/barn-wedding-seating-ideas) for room layouts.
 
 <div class="chair-pair"><img src="/chairs/render/cross-back.jpg" alt="Cross-back chair in walnut rendered on a neutral background" loading="lazy" /><img src="/chairs/render/velvet-dining.jpg" alt="Velvet dining chair in emerald rendered on a neutral background" loading="lazy" /></div>
 

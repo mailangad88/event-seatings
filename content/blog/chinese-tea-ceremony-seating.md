@@ -54,9 +54,9 @@ Guests who are not part of the service stand or sit behind in a second row.
 
 Think about how an elder gets in and out of a chair, because grandparents may sit for 20 minutes or more. Chairs with arms and a seat height of about 17 to 19 inches are easier for most older guests. If the room is small, ask each relative to bring their own preference for armchair versus side chair.
 
-- The [Louis Medallion chair](/chairs/louis-medallion) (estimated $20 to $30) is a formal option with a supportive back.
-- The [velvet dining chair](/chairs/velvet-dining) ($18 to $25) in a red, gold or neutral tone is comfortable and photographs well.
-- For a pair of honored seats for parents, a [throne-style pair](/chairs/royal-throne) ($75 to $150 per pair) adds ceremony without needing a stage.
+- The [Louis Medallion chair](/chairs/louis-medallion) is a formal option with a supportive back.
+- The [velvet dining chair](/chairs/velvet-dining) in a red, gold or neutral tone is comfortable and photographs well.
+- For a pair of honored seats for parents, a [throne-style pair](/chairs/royal-throne) adds ceremony without needing a stage.
 
 See our [comfortable chairs for older guests](/blog/comfortable-chairs-for-older-guests) guide for what to look for.
 

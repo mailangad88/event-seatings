@@ -68,7 +68,7 @@ For counts, see [how many chairs do I need](/blog/how-many-chairs-do-i-need) and
 
 ### Chairs that look festive
 
-[Velvet dining chairs](/chairs/velvet-dining) in emerald, navy or champagne add richness at about $18 to $25 per chair, while [Louis medallion chairs](/chairs/louis-medallion) at $20 to $30 suit a black-tie gala. [Gold infinity chairs](/chairs/infinity) catch candlelight at about $9 to $13. All figures are estimates; your quote confirms them.
+[Velvet dining chairs](/chairs/velvet-dining) in emerald, navy or champagne add richness, while [Louis medallion chairs](/chairs/louis-medallion) suit a black-tie gala. [Gold infinity chairs](/chairs/infinity) catch candlelight.
 
 <div class="chair-pair"><img src="/chairs/render/velvet-dining.jpg" alt="Velvet dining chair in emerald rendered on a neutral background" loading="lazy" /><img src="/chairs/render/infinity.jpg" alt="Gold infinity chair rendered on a neutral background" loading="lazy" /></div>
 

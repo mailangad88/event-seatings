@@ -1238,7 +1238,7 @@ function PlanView({
   const ideaSetup = (i: PlannerIdea) => (input.setting === "venue" ? i.setup.indoors : i.setup.backyard);
   const [pdf, setPdf] = useState<"idle" | "making" | "error">("idle");
   const ev = getPlannerEvent(input.event);
-  const notes = assessment(input, 0);
+  const notes = assessment(input);
   const plan = layout(input, list);
   const groups = [...new Set(list.map((l) => l.group))]
     .map((g) => ({ g, value: list.filter((l) => l.group === g).reduce((s, l) => s + l.qty, 0) }))

@@ -11,7 +11,7 @@ chair: infinity
 
 **Quick answer**
 
-Gold infinity chairs are slim metal chairs with a looping back, and they suit galas, ballroom weddings and corporate dinners. Ours rent for an estimated $9 to $13 in gold, silver or black, with a clear or white seat pad included. They stack, work outdoors on firm ground, and take less table space than a Chiavari, so they fit tight ballroom layouts well.
+Gold infinity chairs are slim metal chairs with a looping back, and they suit galas, ballroom weddings and corporate dinners. Ours come in gold, silver or black, with a clear or white seat pad included. They stack, work outdoors on firm ground, and take less table space than a Chiavari, so they fit tight ballroom layouts well.
 
 </div>
 
@@ -92,7 +92,6 @@ Round tables at galas usually seat 10 at a 72-inch round, or 8 at a 60-inch. Inf
 For tricky counts, use [how many chairs do I need](/blog/how-many-chairs-do-i-need).
 
 <div class="stat-grid">
-<div><strong>$9 to $13</strong><span>Estimated price per chair</span></div>
 <div><strong>3</strong><span>Finishes: gold, silver, black</span></div>
 <div><strong>Included</strong><span>Clear or white seat pad</span></div>
 <div><strong>Stackable</strong><span>Yes</span></div>
@@ -108,7 +107,7 @@ Some Chicago ballrooms and hotels supply their own chairs, so a rental makes sen
 
 ### How much does it cost to rent gold infinity chairs in Chicago?
 
-Our estimate is $9 to $13 per chair, with the seat pad included. The final quote depends on quantity, delivery and setup.
+It depends on how many you need, the finish, and your delivery and setup. The seat pad is included. Send us your list and we'll price it in a free quote.
 
 ### Are infinity chairs comfortable?
 

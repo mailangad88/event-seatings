@@ -54,7 +54,7 @@ Seat roughly 75 percent of adults and 100 percent of grandparents. Skip chairs f
 ## What to rent
 
 ### Adult seating
-Pick a chair that is comfortable for a long afternoon. Sturdy [cross-back chairs](/chairs/cross-back) (estimated $8 to $11) work for a rustic look, [ghost chairs](/chairs/ghost) ($10 to $14) stay out of the way of a colorful decor palette, and garden folding chairs ($5 to $7) are fine for a backyard. Whatever you choose, keep arms or a firm back in mind for older relatives.
+Pick a chair that is comfortable for a long afternoon. Sturdy [cross-back chairs](/chairs/cross-back) work for a rustic look, [ghost chairs](/chairs/ghost) stay out of the way of a colorful decor palette, and garden folding chairs are fine for a backyard. Whatever you choose, keep arms or a firm back in mind for older relatives.
 
 ### Tables
 - One 6-foot or 8-foot table for the main food spread.

@@ -92,7 +92,7 @@ For cooling a tent, see [cooling a tent in summer](/blog/cooling-a-tent-in-summe
 
 ### Chairs and dark surfaces
 
-A metal or dark vinyl chair in direct July sun gets hot to touch. Wood and rattan stay milder, and a pale chair reflects heat. A [rattan garden chair](/chairs/rattan-garden) in white wash and a [cross-back](/chairs/cross-back) in natural oak both avoid the heat problem. Chair estimates are $12 to $16 for rattan and $8 to $11 for cross-back; your quote confirms the final price.
+A metal or dark vinyl chair in direct July sun gets hot to touch. Wood and rattan stay milder, and a pale chair reflects heat. A [rattan garden chair](/chairs/rattan-garden) in white wash and a [cross-back](/chairs/cross-back) in natural oak both avoid the heat problem. Your quote confirms the final price.
 
 <div class="chair-pair"><img src="/chairs/render/rattan-garden.jpg" alt="Rattan garden chair in white wash rendered on a neutral background" loading="lazy" /><img src="/chairs/render/cross-back.jpg" alt="Cross-back chair in natural oak rendered on a neutral background" loading="lazy" /></div>
 

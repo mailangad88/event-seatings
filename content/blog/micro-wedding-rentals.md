@@ -39,7 +39,7 @@ A micro wedding is not a small version of a big wedding. With 10 to 50 guests, e
 
 ## What matters most
 
-**Chairs.** Because the guest list is small, you can afford statement chairs. A set of [velvet dining chairs](/chairs/velvet-dining) at an estimated $18 to $25 each, [wishbone chairs](/chairs/wishbone) or [cane-back chairs](/chairs/cane-back) look like a restaurant dining room, which suits a micro wedding well. Ghost chairs at about $10 to $14 stay out of the way if the room is already beautiful.
+**Chairs.** Because the guest list is small, you can afford statement chairs. A set of [velvet dining chairs](/chairs/velvet-dining), [wishbone chairs](/chairs/wishbone) or [cane-back chairs](/chairs/cane-back) look like a restaurant dining room, which suits a micro wedding well. Ghost chairs stay out of the way if the room is already beautiful.
 
 **Tables.** One 8-foot banquet table seats 8 to 10. Two put 16 to 20 at a long table. A 60-inch round seats 8. For a 12-guest dinner, a 12-foot setup of two 6-foot tables works. For tight rooms see [round table sizes](/blog/round-table-sizes-and-seating-48-60-66-72-inch).
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKUP,
+  allPriced,
   customerPrice,
   roundPrice,
   priceQuote,
@@ -18,10 +19,6 @@ const item = (over: Partial<CatalogItem> = {}): CatalogItem => ({
   unit: "each",
   vendorPrice: 10,
   vendorId: "secret-vendor",
-  sourceUrl: "https://vendor.example/item",
-  priceCheckedAt: "2026-11-02",
-  priceSource: "published",
-  altOffers: [{ vendorId: "other-vendor", vendorPrice: 9 }],
   ...over,
 });
 
@@ -49,22 +46,13 @@ describe("customer pricing", () => {
 });
 
 describe("toPublicItem", () => {
-  it("never leaks vendor, cost or source fields", () => {
+  it("never leaks vendor fields or a price", () => {
     const pub = toPublicItem(item()) as Record<string, unknown>;
-    for (const k of ["vendorId", "vendorPrice", "sourceUrl", "priceCheckedAt", "priceSource", "altOffers"]) {
+    for (const k of ["vendorId", "vendorPrice", "price"]) {
       expect(pub).not.toHaveProperty(k);
     }
     const json = JSON.stringify(pub);
     expect(json).not.toContain("secret-vendor");
-    expect(json).not.toContain("other-vendor");
-    expect(json).not.toContain("vendor.example");
-    expect(pub.price).toBe(up(10));
-    expect(pub.estimated).toBe(false);
-  });
-
-  it("flags estimated prices", () => {
-    expect(toPublicItem(item({ priceSource: "estimated" })).estimated).toBe(true);
-    expect(toPublicItem(item({ priceSource: undefined })).estimated).toBe(true);
   });
 
   it("hides every real vendor name from every real catalog item", async () => {
@@ -76,7 +64,7 @@ describe("toPublicItem", () => {
       const json = JSON.stringify(pub);
       for (const n of names) expect(json, `${i.id} leaks ${n}`).not.toContain(`"${n}"`);
       expect(pub).not.toHaveProperty("vendorId");
-      expect(pub.price).toBe(customerPrice(i));
+      expect(pub).not.toHaveProperty("price");
     }
   });
 });
@@ -113,6 +101,19 @@ describe("priceQuote", () => {
   it("caps a line at 10,000 units", () => {
     const q = priceQuote([{ id: "chiavari-gold", qty: 9_000 }, { id: "chiavari-gold", qty: 9_000 }], items);
     expect(q.lines[0].qty).toBe(10_000);
+  });
+
+  it("lists an item with no vendor price at $0", () => {
+    const q = priceQuote([{ id: "x", qty: 20 }], [item({ id: "x", vendorPrice: 0 })]);
+    expect(q.lines[0]).toMatchObject({ qty: 20, unit_price: 0, vendor_price: 0, line_total: 0 });
+    expect(allPriced(q.lines)).toBe(false);
+    expect(allPriced([])).toBe(false);
+  });
+
+  it("ships no prices in the product data", async () => {
+    const { catalogItems, visibleCatalogItems } = await import("@/data/catalog");
+    expect(visibleCatalogItems.length).toBeGreaterThan(1000);
+    expect(catalogItems.filter((i) => i.vendorPrice !== 0)).toEqual([]);
   });
 
   it("returns zeros for an empty list", () => {

@@ -47,7 +47,7 @@ A Sweet 16 sits between a birthday and a wedding reception. The guest of honor w
 ## What to rent, zone by zone
 
 ### Dinner and family seating
-Sweet 16 dinners are often a plated or buffet meal for family. Use 60-inch rounds with 8 seats and floor-length linens. A good mid-priced option is the [cross-back chair](/chairs/cross-back) (estimated $8 to $11) or a [ghost chair](/chairs/ghost) ($10 to $14), which fades into any color scheme. For the guest of honor, a [velvet dining chair](/chairs/velvet-dining) ($18 to $25) or a [Louis medallion chair](/chairs/louis-medallion) ($20 to $30) at the head table makes her seat stand out.
+Sweet 16 dinners are often a plated or buffet meal for family. Use 60-inch rounds with 8 seats and floor-length linens. A good mid-priced option is the [cross-back chair](/chairs/cross-back) or a [ghost chair](/chairs/ghost), which fades into any color scheme. For the guest of honor, a [velvet dining chair](/chairs/velvet-dining) or a [Louis medallion chair](/chairs/louis-medallion) at the head table makes her seat stand out.
 
 ### Dance floor
 Dance floor size depends on how many dance at once. For teens, plan for most guests to hit the floor at the same time. Use roughly 3 to 4 square feet per dancer. See [dance floor size by guest count](/blog/dance-floor-size-by-guest-count) for the numbers by headcount.

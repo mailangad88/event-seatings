@@ -150,7 +150,7 @@ Chicago-area spaces for 50 often have quirks: a freight elevator at a loft, a na
 
 ## Chairs for a 50-guest room
 
-At this size, the chair does a lot of the styling because there are only five tables. A [cross-back chair](/chairs/cross-back) suits a rustic or garden look, and a [ghost chair](/chairs/ghost) keeps a small room feeling open. Both are inside the price ranges on our chairs page, so a full set for 50 is simple to estimate.
+At this size, the chair does a lot of the styling because there are only five tables. A [cross-back chair](/chairs/cross-back) suits a rustic or garden look, and a [ghost chair](/chairs/ghost) keeps a small room feeling open. Both are on our chairs page, so a full set for 50 is simple to estimate.
 
 ## Frequently asked questions
 

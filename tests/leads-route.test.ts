@@ -61,13 +61,14 @@ const quote = (over: Record<string, unknown> = {}) => ({
 });
 
 describe("POST /api/leads", () => {
-  it("saves a quote, prices it on the server and sends the owner alert", async () => {
+  it("saves a quote with no price until we add one, whatever the browser sends, and sends the owner alert", async () => {
     const res = await post(quote({ submission_id: "11111111-1111-4111-8111-111111111111", items: [{ id: "banquet-8ft", qty: 10, unit_price: 0.01 }] }));
     expect(res.status).toBe(200);
     await Promise.all(afterTasks);
     const saved = (await leadsOnDisk()).find((l) => l.id === "11111111-1111-4111-8111-111111111111")!;
     expect(saved).toBeTruthy();
-    expect(saved.quote_subtotal as number).toBeGreaterThan(1);
+    expect(saved.items).toMatchObject([{ id: "banquet-8ft", qty: 10, unit_price: 0 }]);
+    expect(saved.quote_subtotal).toBe(0);
     expect(notifyOwner).toHaveBeenCalledTimes(1);
   });
 

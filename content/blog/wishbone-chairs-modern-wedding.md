@@ -11,7 +11,7 @@ chair: wishbone
 
 **Quick answer**
 
-Wishbone chairs have a Y-shaped back and a woven cord seat, and they fit minimalist, Scandinavian and loft-style weddings. Ours rent for an estimated $14 to $18 each in natural oak or black. They are indoor chairs that do not stack and have no cushion, so they suit dinners of up to about 2 hours, with neutral linens, simple florals and good lighting.
+Wishbone chairs have a Y-shaped back and a woven cord seat, and they fit minimalist, Scandinavian and loft-style weddings. Ours come in natural oak or black. They are indoor chairs that do not stack and have no cushion, so they suit dinners of up to about 2 hours, with neutral linens, simple florals and good lighting.
 
 </div>
 
@@ -88,7 +88,6 @@ Keep patterned linens, ruffled napkins and heavy florals away from wishbones. Th
 - **Rooms with very ornate décor.** A gilded ballroom needs a more ornate chair; try a [Louis medallion chair](/chairs/louis-medallion) or an [infinity chair](/chairs/infinity).
 
 <div class="stat-grid">
-<div><strong>$14 to $18</strong><span>Estimated price per chair</span></div>
 <div><strong>2</strong><span>Finishes: natural oak, black</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
 <div><strong>No</strong><span>Stacking</span></div>
@@ -98,7 +97,7 @@ Keep patterned linens, ruffled napkins and heavy florals away from wishbones. Th
 
 ## Cost and quantity
 
-At an estimated $14 to $18 per chair, the wishbone is one of the higher-priced wood chairs. A 100-guest wedding will pay more in chairs than with a plain stackable, so many couples use wishbones for the guest tables and a lower-cost style for a cocktail or ceremony area. Our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide explains how to build a budget.
+The wishbone is one of the higher-priced wood chairs. A 100-guest wedding will pay more in chairs than with a plain stackable, so many couples use wishbones for the guest tables and a lower-cost style for a cocktail or ceremony area. Our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide explains how to build a budget.
 
 ## Lighting and photos
 
@@ -114,7 +113,7 @@ Yes, for modern, Scandinavian or loft weddings held indoors. They look refined w
 
 ### How much do wishbone chairs cost to rent in Chicago?
 
-Our estimate is $14 to $18 per chair. Delivery, quantity and setup change the final quote.
+It depends on how many you need, the finish, and your delivery and setup. Send us your list and we'll price it in a free quote.
 
 ### Are wishbone chairs comfortable?
 

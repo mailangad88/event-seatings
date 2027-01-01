@@ -219,7 +219,7 @@ export function ShareBar({ tool, quoteHref }: { tool: string; quoteHref?: string
   );
 }
 
-export type ToolPrice = { id: string; name: string; price: number; unit: string; estimated: boolean };
+export type ToolPrice = { id: string; name: string; unit: string };
 
 export const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 

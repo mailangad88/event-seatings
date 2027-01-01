@@ -11,7 +11,7 @@ chair: wishbone
 
 **Quick answer**
 
-Winnetka events are often held at private homes, clubs or village spaces, so the plan depends on access and timing. For 60 guests, order about 63 chairs and 8 rounds of 8 at 60 inches. Build a delivery-day timeline with a 2-hour setup window before guests arrive. Chair estimates range from $5 to $30 each, and we deliver from St. Charles.
+Winnetka events are often held at private homes, clubs or village spaces, so the plan depends on access and timing. For 60 guests, order about 63 chairs and 8 rounds of 8 at 60 inches. Build a delivery-day timeline with a 2-hour setup window before guests arrive. We deliver from St. Charles.
 
 </div>
 
@@ -79,9 +79,9 @@ Winnetka suits a clean, tailored look.
 <img src="/chairs/render/bentwood.jpg" alt="Bentwood bistro chair in dark wood for cafe-style dinner tables" loading="lazy" />
 </div>
 
-- **[Wishbone chair](/chairs/wishbone).** A modern curved back at about $14 to $18.
-- **[Bentwood bistro chair](/chairs/bentwood).** Classic and light at about $9 to $12.
-- **[Mid-century shell chair](/chairs/shell).** A comfortable seat at about $9 to $12.
+- **[Wishbone chair](/chairs/wishbone).** A modern curved back.
+- **[Bentwood bistro chair](/chairs/bentwood).** Classic and light.
+- **[Mid-century shell chair](/chairs/shell).** A comfortable seat.
 
 Read the [wishbone chair guide](/blog/wishbone-chairs-modern-wedding) for styling ideas when it is published, or compare options in the [Chiavari alternatives list](/blog/chiavari-chair-alternatives).
 
@@ -105,8 +105,6 @@ On the lakefront, wind is a concern. Use weights on tents and signs, avoid tall 
 <div><strong>63</strong><span>Chairs for 60 guests</span></div>
 <div><strong>8</strong><span>Rounds of 8 (60 in)</span></div>
 <div><strong>2 hr</strong><span>Buffer before guests arrive</span></div>
-<div><strong>$14 to $18</strong><span>Wishbone estimate</span></div>
-<div><strong>$9 to $12</strong><span>Bentwood estimate</span></div>
 <div><strong>36 in</strong><span>Aisle behind chairs, minimum</span></div>
 </div>
 

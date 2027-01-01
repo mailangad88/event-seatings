@@ -66,7 +66,7 @@ People at a memorial reception talk in small groups, sit for long stretches, and
 </div>
 
 ### Chairs and tables
-Choose chairs for comfort and calm. [Cross-back chairs](/chairs/cross-back), estimated at $8 to $11, are warm and unfussy. [Ghost chairs](/chairs/ghost), about $10 to $14, stay out of the way. For the family table, a few [velvet dining chairs](/chairs/velvet-dining), $18 to $25, add comfort without ceremony. Our [round table size guide](/blog/round-table-sizes-and-seating-48-60-66-72-inch) helps you pick between 60 and 72 inches.
+Choose chairs for comfort and calm. [Cross-back chairs](/chairs/cross-back) are warm and unfussy. [Ghost chairs](/chairs/ghost) stay out of the way. For the family table, a few [velvet dining chairs](/chairs/velvet-dining) add comfort without ceremony. Our [round table size guide](/blog/round-table-sizes-and-seating-48-60-66-72-inch) helps you pick between 60 and 72 inches.
 
 ### Linens
 Soft, neutral colors suit most families: white, ivory, gray, soft green. Floor-length cloths on every table keep the room tidy. See the [tablecloth size chart](/blog/tablecloth-size-chart).

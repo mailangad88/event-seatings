@@ -27,7 +27,7 @@ export async function moveStage(formData: FormData) {
   if (!to) return;
   await updateLead(id, { status: to }, [{ type: "status", text: `Stage: ${statusLabel(from)} → ${statusLabel(to)}` }]);
   revalidatePath("/admin/pipeline");
-  revalidatePath("/admin/leads");
+  revalidatePath("/admin/customers");
   revalidatePath(`/admin/leads/${id}`);
   revalidatePath("/admin");
 }

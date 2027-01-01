@@ -70,10 +70,10 @@ Elegant interiors invite elegant seating. Classic, ornate chairs suit the archit
 <img src="/chairs/render/louis-medallion.jpg" alt="Louis medallion chair with an oval back, a classic fit for historic rooms" loading="lazy" />
 </div>
 
-- The [Royal throne](/chairs/royal-throne) is a sweetheart showpiece at about $75 to $150 per pair.
-- The [Louis medallion chair](/chairs/louis-medallion) suits head tables at about $20 to $30.
-- The [Windsor chair](/chairs/windsor) is a traditional guest chair at about $9 to $12.
-- The [garden folding chair](/chairs/garden-folding) works for ceremony rows at about $5 to $7.
+- The [Royal throne](/chairs/royal-throne) is a sweetheart showpiece.
+- The [Louis medallion chair](/chairs/louis-medallion) suits head tables.
+- The [Windsor chair](/chairs/windsor) is a traditional guest chair.
+- The [garden folding chair](/chairs/garden-folding) works for ceremony rows.
 
 For ideas on styling the couple's seats, see our [sweetheart table guide](/blog/sweetheart-table-chair-ideas).
 
@@ -110,9 +110,6 @@ Downtown streets have loading zones, one-way blocks and event traffic. Ask the v
 <div><strong>126</strong><span>Chairs for 120 guests</span></div>
 <div><strong>12</strong><span>Rounds of 10 (72 in)</span></div>
 <div><strong>90 min</strong><span>Typical flip</span></div>
-<div><strong>$75 to $150</strong><span>Throne per pair</span></div>
-<div><strong>$20 to $30</strong><span>Louis medallion estimate</span></div>
-<div><strong>$9 to $12</strong><span>Windsor estimate</span></div>
 </div>
 
 ## Seasonal notes

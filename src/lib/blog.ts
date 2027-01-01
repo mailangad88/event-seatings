@@ -289,6 +289,7 @@ export function formatDate(date: string) {
 /**
  * FAQs for a hub page, taken from the posts it lists: the first question of each post, until there
  * are `n` distinct questions. Keeps hub FAQs real (each one is answered in full on its post).
+ * Questions that mention a dollar amount are skipped: prices only go in a quote we send.
  */
 export async function hubFaqs(posts: Post[], n = 5): Promise<(Faq & { slug: string })[]> {
   const out: (Faq & { slug: string })[] = [];
@@ -296,7 +297,7 @@ export async function hubFaqs(posts: Post[], n = 5): Promise<(Faq & { slug: stri
   for (const p of posts) {
     if (out.length >= n) break;
     const raw = (await loadAll()).get(p.slug)?.raw ?? "";
-    const f = extractFaqs(raw).find((x) => x.a && !seen.has(x.q.toLowerCase()));
+    const f = extractFaqs(raw).find((x) => x.a && !/\$\d/.test(x.q + x.a) && !seen.has(x.q.toLowerCase()));
     if (!f) continue;
     seen.add(f.q.toLowerCase());
     out.push({ ...f, slug: p.slug });

@@ -11,7 +11,7 @@ updated: 2026-11-03
 
 **Quick answer**
 
-Cross-back chairs are wooden, rustic and wider, so they suit barns, gardens and farm tables at about 8 per 60-inch round. Chiavari chairs are slim and formal, fit 10 per round and suit ballrooms and tents. Both rent for about $10 to $16 each in Chicago.
+Cross-back chairs are wooden, rustic and wider, so they suit barns, gardens and farm tables at about 8 per 60-inch round. Chiavari chairs are slim and formal, fit 10 per round and suit ballrooms and tents. They usually cost about the same to rent in Chicago.
 
 </div>
 
@@ -64,4 +64,4 @@ Not comfortably. Plan 8 cross-back chairs per 60-inch round, or use 72-inch roun
 
 ### Which costs more to rent?
 
-They are close. Both usually rent for about $10 to $16 per chair in the Chicago area, with cushions and delivery quoted separately.
+They are usually close. Cushions and delivery are quoted separately.

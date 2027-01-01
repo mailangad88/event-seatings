@@ -65,7 +65,7 @@ June in Chicago can be hot, humid or stormy. Plan for all three:
 
 ## Seating, tables and chairs
 
-Plan seats for about half the crowd at any time, since people move between food, music and conversation. For a seated meal, plan one chair per guest. [Garden folding chairs](/chairs/garden-folding) ($5 to $7 estimated) are budget friendly for large crowds. [Cross-back chairs](/chairs/cross-back) ($8 to $11) work well for a head table or honored guests. 8-foot tables seat 8 to 10, and 6-foot tables seat 6 to 8. Read [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel) if you set up on turf or gravel.
+Plan seats for about half the crowd at any time, since people move between food, music and conversation. For a seated meal, plan one chair per guest. [Garden folding chairs](/chairs/garden-folding) are budget friendly for large crowds. [Cross-back chairs](/chairs/cross-back) work well for a head table or honored guests. 8-foot tables seat 8 to 10, and 6-foot tables seat 6 to 8. Read [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel) if you set up on turf or gravel.
 
 <ol class="flow">
 <li><strong>Choose the site</strong> and ask who permits it.</li>

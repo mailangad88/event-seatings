@@ -38,7 +38,7 @@ let BASE = opt("base", "");
 
 // Pages that are tools, forms or legal text: they still need a title, canonical, H1 and alt text,
 // but not a long article, a direct answer or FAQs.
-const UTILITY = [/^\/(quote|book|privacy|terms|photo-credits|vendor-listings|quiz|seating-planner|tools\/[^/]+|gallery|reviews|refer)$/];
+const UTILITY = [/^\/(quote|book|privacy|terms|photo-credits|quiz|seating-planner|tools\/[^/]+|gallery|reviews|refer)$/];
 const isUtility = (p) => UTILITY.some((re) => re.test(p));
 
 // Plain-text crawler files (llms.txt convention, humans.txt convention). They're deliberately

@@ -54,7 +54,7 @@ Ask your rental company:
 - What is the replacement policy if a chair fails?
 - Who is responsible for damage, and how is it assessed?
 
-We are launching with the 2027 Founding Season in April 2027, so we don't have a track record to show yet. What we can promise is that we publish the chair details, estimate prices openly and will answer these questions in writing before you book.
+We are launching with the 2027 Founding Season in April 2027, so we don't have a track record to show yet. What we can promise is that we publish the chair details, list every price in your quote and will answer these questions in writing before you book.
 
 ## On delivery day
 

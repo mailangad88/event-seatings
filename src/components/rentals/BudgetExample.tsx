@@ -1,19 +1,7 @@
 import Link from "@/components/Link";
-import { customerPrice, getCatalogItem } from "@/data/catalog";
+import { getCatalogItem } from "@/data/catalog";
 import type { SampleBudget } from "@/data/sample-budgets";
 import { itemHref } from "./parts";
-
-const round = (n: number) => Math.round(n * 100) / 100;
-
-// Kept for internal use (e.g. picking a budget to feature); not shown publicly.
-export function budgetTotal(b: SampleBudget) {
-  return round(
-    b.lines.reduce((s, [id, qty]) => {
-      const item = getCatalogItem(id);
-      return item ? s + customerPrice(item) * qty : s;
-    }, 0),
-  );
-}
 
 /** A worked rental list: items and quantities, with no public price. Price shows once it's in a quote. */
 export function BudgetExample({ budget }: { budget: SampleBudget }) {

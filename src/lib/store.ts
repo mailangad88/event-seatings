@@ -112,7 +112,8 @@ export type Lead = {
   // One part per rental partner on the order (vendor_id of the item lines): its confirmation link
   // /vendor/confirm/<token>, the partner's answer, and delivery / pickup / payment marks (lib/orders.ts).
   vendor_orders?: VendorOrders;
-  // Messages between the renter (in /account) and our team (in /admin/messages), oldest first.
+  // Messages between the renter (in /account) and our team. No admin reply view since /admin/messages
+  // was removed (unreachable, renter accounts off sitewide since Dec 28) — oldest first.
   messages?: LeadMessage[];
   // Random id from the visitor's browser (es_visitor). Links the lead to what they do after sending the form
   // (visitor_activity), which the reminder emails use. Unset on old leads.

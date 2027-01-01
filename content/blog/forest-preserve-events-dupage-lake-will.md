@@ -68,7 +68,7 @@ A frame tent for a 50-person party is usually 20 by 40 feet (800 square feet), w
 - **Lighting**: battery-powered lanterns. See [battery-powered event lighting](/blog/battery-powered-event-lighting).
 - **Restrooms**: confirm what the preserve provides; see [how many portable restrooms](/blog/how-many-portable-restrooms-per-guests).
 
-The [garden folding chair](/chairs/garden-folding) (about $5 to $7) and the [cross-back chair](/chairs/cross-back) (about $8 to $11) are both easy to carry from a lot to a shelter.
+The [garden folding chair](/chairs/garden-folding) and the [cross-back chair](/chairs/cross-back) are both easy to carry from a lot to a shelter.
 
 <div class="stat-grid">
 <div><strong>25</strong><span>DuPage group size that needs a permit</span></div>

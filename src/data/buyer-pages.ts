@@ -208,7 +208,7 @@ export const buyerPages: BuyerPage[] = [
     description:
       "Some Chicago rental houses set order minimums in the thousands. How to rent for a small party anyway: combine categories, pick the right vendor type, or pick up.",
     answer:
-      "Order minimums mostly come from luxury and full-service rental houses; one Chicago house we checked requires $3,500 within 50 miles. For a smaller event, use a company that rents by the piece, add the tables, linens and tableware you need to the same order to clear a lower minimum, or ask about customer pickup instead of delivery.",
+      "Order minimums mostly come from luxury and full-service rental houses. For a smaller event, use a company that rents by the piece, add the tables, linens and tableware you need to the same order to clear a lower minimum, or ask about customer pickup instead of delivery.",
     icon: "ruler",
     before: { title: "Small party, big minimum", points: ["Love the look, can't reach the minimum", "Padding the order with things you don't need", "Or giving up on the style entirely"] },
     after: { title: "Matched to the right house", points: ["Piece-by-piece rental for small counts", "One combined order across categories", "Specialty pieces only where they show", "Pickup where it saves the delivery fee"] },
@@ -236,7 +236,7 @@ export const buyerPages: BuyerPage[] = [
     ],
     faqs: [
       { q: "Do all event rental companies have a minimum order?", a: "No. Many party rental stores rent by the piece and charge delivery. Minimums are more common at luxury and full-service houses." },
-      { q: "What is a typical event rental minimum?", a: "It varies widely and is often unpublished. One Chicago luxury house we checked in November 2026 listed $3,500 within 50 miles." },
+      { q: "What is a typical event rental minimum?", a: "It varies widely and is often unpublished, so ask before you plan around one company. Luxury and full-service houses usually set the highest ones." },
       { q: "Can Beyond Chiavari help with a small order?", a: "Yes. We route each item to a partner that rents it at your quantity, and show delivery on the proposal so you can see whether pickup or a different mix is cheaper." },
       { q: "Will a small order still get the same setup service?", a: "Usually, yes, though some full-service houses reserve setup crews for orders above their minimum. Ask directly, since a small order with delivery but no setup can still beat picking everything up yourself." },
     ],

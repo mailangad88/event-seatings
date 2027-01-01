@@ -70,7 +70,7 @@ The Carol Stream Park District runs the village's parks and facilities. The Vill
 
 ## Volunteer-run fundraisers
 
-A fundraiser dinner for 120 might run on a volunteer committee and a modest budget. A few decisions save money. Pick chairs that match the budget: [garden folding chairs](/chairs/garden-folding) (about $5-7 each, an estimate) are the lowest cost, while [cross-back chairs](/chairs/cross-back) (about $8-11) look more polished. Borrow what you can from the venue, and rent only what you must. Ask whether the venue includes tables and chairs before you order more.
+A fundraiser dinner for 120 might run on a volunteer committee and a modest budget. A few decisions save money. Pick chairs that match the budget: [garden folding chairs](/chairs/garden-folding) are the lowest cost, while [cross-back chairs](/chairs/cross-back) look more polished. Borrow what you can from the venue, and rent only what you must. Ask whether the venue includes tables and chairs before you order more.
 
 ## Delivery from St. Charles
 
@@ -88,7 +88,7 @@ Fundraisers cluster in spring and fall. Summer is for picnics and outdoor events
 
 ## A Carol Stream example
 
-For a 120-guest silent auction dinner, plan 15 rounds of 8, a registration table, an auction table and a stage or podium. See [stage and riser sizes](/blog/stage-and-riser-sizes-for-events). A [velvet chair](/chairs/velvet-dining) (about $18-25) at the head table makes the honoree stand out.
+For a 120-guest silent auction dinner, plan 15 rounds of 8, a registration table, an auction table and a stage or podium. See [stage and riser sizes](/blog/stage-and-riser-sizes-for-events). A [velvet chair](/chairs/velvet-dining) at the head table makes the honoree stand out.
 
 ## Fundraiser checklist
 
@@ -139,7 +139,7 @@ Yes. First deliveries begin with the April 2027 Founding Season.
 
 ### What is the cheapest chair option?
 
-Garden folding chairs are the lowest-cost chair we list, at an estimate of $5-7 each.
+Garden folding chairs are usually the lowest-cost chair we carry.
 
 ## Get your Carol Stream rental list priced together
 

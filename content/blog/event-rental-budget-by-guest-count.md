@@ -1,6 +1,6 @@
 ---
 title: "Event Rental Budget for 50, 100 and 200 Guests: A Planning Guide"
-description: How to build an event rental budget for 50, 100 or 200 guests, with chair cost math, table counts and the line items that make up the rest of the list.
+description: How to build an event rental budget for 50, 100 or 200 guests, with table counts and the line items that make up the rest of the list.
 date: 2026-11-02
 tags: Budget & Booking, Planning, Budgeting
 keyword: event rental budget 50 100 200 guests
@@ -12,7 +12,7 @@ imageAlt: Three guest counts, 50, 100 and 200, with matching stacks of rental it
 
 **Quick answer**
 
-Build a rental budget by multiplying per-guest items (chairs, place settings, glasses, napkins) by your guest count, then adding per-table items (tables, linens), per-event items (delivery, setup, extras) and a cushion. For chairs, our estimates run $5 to $7 for garden folding and $8 to $11 for cross-back, so 100 cross-back chairs are about $800 to $1,100. Get a quote for the rest, because prices depend on style and services.
+Build a rental budget by multiplying per-guest items (chairs, place settings, glasses, napkins) by your guest count, then adding per-table items (tables, linens), per-event items (delivery, setup, extras) and a cushion. Get a quote to fill in the prices, because they depend on style, date and services.
 
 </div>
 
@@ -42,17 +42,7 @@ Ask ten planners what a rental budget should be and you will get ten numbers, no
 
 ## The chair math
 
-Multiply guests by the estimate range for your style, using the numbers on our [chair pages](/chairs). These are estimates for the chair itself, before services.
-
-<div class="table-wrap">
-
-| Guests | Garden folding ($5 to $7) | Cross-back ($8 to $11) | Velvet ($18 to $25) |
-|---|---|---|---|
-| 50 | $250 to $350 | $400 to $550 | $900 to $1,250 |
-| 100 | $500 to $700 | $800 to $1,100 | $1,800 to $2,500 |
-| 200 | $1,000 to $1,400 | $1,600 to $2,200 | $3,600 to $5,000 |
-
-</div>
+Multiply your guest count by the per-chair price in your quote. Of our styles, [garden folding](/chairs/garden-folding) usually costs the least, [cross-back](/chairs/cross-back) a little more, and [velvet](/chairs/velvet-dining) the most.
 
 Add a small cushion for vendors and late guests. See [how many chairs you need](/blog/how-many-chairs-do-i-need) for counting ceremony, dinner and lounge. Ceremony and reception seating may be the same chairs moved, or two sets; [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs) explains the difference.
 
@@ -78,7 +68,7 @@ Add a small cushion for vendors and late guests. See [how many chairs you need](
 
 | Line | How to calculate | Source |
 |---|---|---|
-| Chairs | Guests + cushion x rate | Estimate above |
+| Chairs | Guests + cushion x rate | Quote |
 | Tables | Tables needed x quote | Quote |
 | Linens | Tables + extras x quote | Quote |
 | Place settings | Guests x per-guest items | Quote |
@@ -120,7 +110,7 @@ It depends on your style, services and guest count. Build the structure first: p
 
 ### How much does it cost to rent chairs for 100 guests?
 
-At our estimates, about $500 to $700 for garden folding chairs or $800 to $1,100 for cross-back chairs, before delivery, setup and other services.
+It depends on the style, your date and your venue. Garden folding chairs usually cost the least and velvet the most. Delivery and setup are added per order, so ask for a quote that lists each one.
 
 ### How many tables do I need for 100 guests?
 

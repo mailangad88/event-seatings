@@ -88,7 +88,7 @@ Summer weekends are the peak. Park shelters book early. Fall is calm and good fo
 
 ## Bolingbrook example
 
-A 150-guest outdoor reunion could use 19 rounds of 8, banquet tables for food, and shade. [Garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate) are the budget choice; [cross-back chairs](/chairs/cross-back) (about $8-11) look more finished.
+A 150-guest outdoor reunion could use 19 rounds of 8, banquet tables for food, and shade. [Garden folding chairs](/chairs/garden-folding) are the budget choice; [cross-back chairs](/chairs/cross-back) look more finished.
 
 ## What to ask both offices
 
@@ -98,7 +98,7 @@ If you are unsure whether the district or the village applies, call both. Ask: w
 
 Bolingbrook hosts many kinds of celebrations, and each has its own rental pattern.
 
-- **Quinceañeras and sweet sixteens** need a dance floor, a head table or throne-style seating, and a photo area. A [royal throne chair](/chairs/royal-throne) (about $75-150 per pair, an estimate) is a popular focal point.
+- **Quinceañeras and sweet sixteens** need a dance floor, a head table or throne-style seating, and a photo area. A [royal throne chair](/chairs/royal-throne) is a popular focal point.
 - **Graduation parties** need food tables, seating for about half the guests, and shade.
 - **Family reunions** need long tables, high chairs and lots of trash cans.
 - **Corporate picnics** need power, shade and a clear route for catering.

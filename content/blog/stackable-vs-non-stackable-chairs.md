@@ -22,21 +22,21 @@ Stacking sounds like a trivial feature until the truck pulls up to a downtown Ch
 
 <div class="table-wrap">
 
-| Chair | Stackable | Outdoor | Estimate |
-|---|---|---|---|
-| [Cross-back](/chairs/cross-back) | Yes | Yes | $8 to $11 |
-| [Ghost](/chairs/ghost) | Yes | Yes | $10 to $14 |
-| [Gold infinity](/chairs/infinity) | Yes | Yes | $9 to $13 |
-| [Shell](/chairs/shell) | Yes | Yes | $9 to $12 |
-| [Garden folding](/chairs/garden-folding) | Yes | Yes | $5 to $7 |
-| [Rattan](/chairs/rattan-garden) | No | Yes | $12 to $16 |
-| [Bentwood](/chairs/bentwood) | No | No | $9 to $12 |
-| [Wishbone](/chairs/wishbone) | No | No | $14 to $18 |
-| [Velvet](/chairs/velvet-dining) | No | No | $18 to $25 |
-| [Cane-back](/chairs/cane-back) | No | No | $12 to $16 |
-| [Windsor](/chairs/windsor) | No | Yes | $9 to $12 |
-| [Louis medallion](/chairs/louis-medallion) | No | No | $20 to $30 |
-| [Royal throne](/chairs/royal-throne) | No | No | $75 to $150 per pair |
+| Chair | Stackable | Outdoor |
+| --- | --- | --- |
+| [Cross-back](/chairs/cross-back) | Yes | Yes |
+| [Ghost](/chairs/ghost) | Yes | Yes |
+| [Gold infinity](/chairs/infinity) | Yes | Yes |
+| [Shell](/chairs/shell) | Yes | Yes |
+| [Garden folding](/chairs/garden-folding) | Yes | Yes |
+| [Rattan](/chairs/rattan-garden) | No | Yes |
+| [Bentwood](/chairs/bentwood) | No | No |
+| [Wishbone](/chairs/wishbone) | No | No |
+| [Velvet](/chairs/velvet-dining) | No | No |
+| [Cane-back](/chairs/cane-back) | No | No |
+| [Windsor](/chairs/windsor) | No | Yes |
+| [Louis medallion](/chairs/louis-medallion) | No | No |
+| [Royal throne](/chairs/royal-throne) | No | No |
 
 </div>
 
@@ -106,8 +106,6 @@ Stackable does not mean waterproof, but all our stackables are rated outdoor-fri
 <div class="stat-grid">
 <div><strong>5 of 13</strong><span>Styles that stack</span></div>
 <div><strong>8 of 13</strong><span>Styles that do not</span></div>
-<div><strong>$5 to $14</strong><span>Range for stackable styles</span></div>
-<div><strong>$9 to $30</strong><span>Range for most non-stackable styles</span></div>
 <div><strong>Yes</strong><span>All stackables are outdoor-friendly</span></div>
 <div><strong>2</strong><span>Non-stackables also outdoor-friendly</span></div>
 </div>
@@ -120,7 +118,7 @@ In our catalog, the cross-back, ghost, gold infinity, shell and garden folding c
 
 ### Are stackable chairs cheaper to rent?
 
-Often, yes. They save truck space and labor, and our stackable styles run from about $5 to $14 per chair.
+Often, yes. They save truck space and labor, and most of our lower-priced chairs stack.
 
 ### Do stackable chairs look cheap?
 

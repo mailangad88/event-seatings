@@ -92,7 +92,7 @@ Spring is lovely but wet; river-edge lawns can stay soft into May, so ask about 
 
 ## A simple St. Charles setup example
 
-A backyard rehearsal dinner for 40 needs five round tables of 8 and 40 chairs. A [cross-back chair](/chairs/cross-back) (about $8-11 per chair, an estimate) gives a polished look on a lawn, while a [garden folding chair](/chairs/garden-folding) (about $5-7) keeps a casual party on budget. Use our [how many chairs do I need](/blog/how-many-chairs-do-i-need) guide to add extras for the ceremony or toasts.
+A backyard rehearsal dinner for 40 needs five round tables of 8 and 40 chairs. A [cross-back chair](/chairs/cross-back) gives a polished look on a lawn, while a [garden folding chair](/chairs/garden-folding) keeps a casual party on budget. Use our [how many chairs do I need](/blog/how-many-chairs-do-i-need) guide to add extras for the ceremony or toasts.
 
 ## A rental checklist for a St. Charles event
 

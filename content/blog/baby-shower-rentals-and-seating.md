@@ -44,7 +44,7 @@ Baby showers are small and personal. Most guests are family and close friends, t
 ## What to rent
 
 ### Chairs
-Guests will sit for a while. Choose comfortable ones, with a decent seat and back. [Cross-back chairs](/chairs/cross-back), estimated at $8 to $11 each, suit a rustic brunch. [Ghost chairs](/chairs/ghost), about $10 to $14, keep a pastel color scheme clean. [Rattan garden chairs](/chairs/rattan-garden) look lovely for a garden shower. For the mom-to-be, a [velvet dining chair](/chairs/velvet-dining) or a [Louis medallion chair](/chairs/louis-medallion) with a sash or flower garland becomes the party's focal point. Note that the chair should have a sturdy back and comfortable seat for pregnancy.
+Guests will sit for a while. Choose comfortable ones, with a decent seat and back. [Cross-back chairs](/chairs/cross-back) suit a rustic brunch. [Ghost chairs](/chairs/ghost) keep a pastel color scheme clean. [Rattan garden chairs](/chairs/rattan-garden) look lovely for a garden shower. For the mom-to-be, a [velvet dining chair](/chairs/velvet-dining) or a [Louis medallion chair](/chairs/louis-medallion) with a sash or flower garland becomes the party's focal point. Note that the chair should have a sturdy back and comfortable seat for pregnancy.
 
 ### Tables
 - Round tables seat 6 to 8. Use 48-inch rounds for 6 and 60-inch rounds for 8.

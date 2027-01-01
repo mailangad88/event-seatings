@@ -53,7 +53,7 @@ Put family at tables close to the front, and let coworkers sit by department, or
 ## What to rent
 
 ### Chairs and tables
-A comfortable chair for a two-to-three hour event is key. [Cross-back chairs](/chairs/cross-back), estimated at $8 to $11, give a polished look. For the honoree, use a [velvet dining chair](/chairs/velvet-dining) or a [Louis medallion chair](/chairs/louis-medallion). Tables are usually 60-inch rounds seating 8 or 72-inch rounds seating 10. See the [round table size guide](/blog/round-table-sizes-and-seating-48-60-66-72-inch).
+A comfortable chair for a two-to-three hour event is key. [Cross-back chairs](/chairs/cross-back) give a polished look. For the honoree, use a [velvet dining chair](/chairs/velvet-dining) or a [Louis medallion chair](/chairs/louis-medallion). Tables are usually 60-inch rounds seating 8 or 72-inch rounds seating 10. See the [round table size guide](/blog/round-table-sizes-and-seating-48-60-66-72-inch).
 
 ### Linens and decor
 Floor-length linens in a calm color, with a runner or a small centerpiece. The [tablecloth size chart](/blog/tablecloth-size-chart) shows which cloth fits which table. Use the retiree's favorite color or the company's color for napkins.

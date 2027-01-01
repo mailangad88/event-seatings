@@ -1,14 +1,12 @@
 import Link from "@/components/Link";
 import { FaqList, Figure, JsonLd, PageHero, Section } from "@/components/ui";
 import { visibleCatalogItems } from "@/data/catalog";
-import { PRICE_INDEX_SLUG, priceIndex, priceIndexCompanies } from "@/data/price-index";
-import { priceComparisonPagesEnabled } from "@/lib/price-pages";
 import { scenes } from "@/lib/scenes";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const title = "Press and Media Kit: Chicago Event Rentals";
-const description = `Facts, story ideas, price data and contact details for writers covering weddings, parties and event rentals in Chicago. Quick replies to press questions.`;
+const description = `Facts, story ideas and contact details for writers covering weddings, parties and event rentals in Chicago. Quick replies to press questions.`;
 
 export const metadata = seo({
   title,
@@ -17,7 +15,6 @@ export const metadata = seo({
   openGraph: { title, description, url: "/press", images: [{ url: scenes.gildedIvory.src, alt: scenes.gildedIvory.alt }] },
 });
 
-const avgGap = Math.round(priceIndex.reduce((s, r) => s + r.gapPct, 0) / priceIndex.length);
 const pressMail = `mailto:${site.email}?subject=Press%20question`;
 
 const facts: [string, string][] = [
@@ -32,20 +29,6 @@ const facts: [string, string][] = [
 ];
 
 const angles = [
-  ...(priceComparisonPagesEnabled()
-    ? [
-        {
-          title: "Why the same rental chair costs twice as much across town",
-          text: `Our price index compares ${priceIndex.length} items at ${priceIndexCompanies} Chicago-area rental companies. On average the highest price is ${avgGap}% above the lowest for the same item.`,
-          href: PRICE_INDEX_SLUG,
-        },
-        {
-          title: "What a backyard party for 100 really costs in Chicago",
-          text: "Item-by-item rental costs, plus the delivery, setup, damage waiver and tax that most people forget to budget for.",
-          href: "/rental-cost",
-        },
-      ]
-    : []),
   {
     title: "Planning an outdoor party around Chicago weather",
     text: "When to book a tent, how big it needs to be and what a rain plan costs, by month.",
@@ -79,9 +62,6 @@ const topics = [
 
 const faqs = [
   { q: "How fast do you reply to press questions?", a: `Email ${site.email} with "Press" in the subject. We reply within one business day. Tell us your deadline and we will do our best to meet it.` },
-  ...(priceComparisonPagesEnabled()
-    ? [{ q: "Can I use your price data?", a: `Yes. The price index and its CSV are free to use with credit to ${site.name} and a link to the page.` }]
-    : []),
   { q: "Can I use your photos?", a: "Most images on the site are our own renders and generated event scenes, and some are licensed stock photos. Ask us and we will send ones you can use with credit." },
   { q: "Can you comment on a specific story or local trend?", a: `Yes. Tell us the angle and your deadline when you email ${site.email}, and we can speak to pricing, booking timelines or what Chicago-area hosts are asking for this season.` },
 ];
@@ -109,16 +89,13 @@ export default function PressPage() {
         intro={
           <p data-answer>
             {site.name} is a Chicago-area event rental company based in {site.city}. If you are writing about wedding or party costs, event rentals or
-            planning an event in Chicago, we can give you price data, a short quote or background on how event rentals work. Email {site.email}.
+            planning an event in Chicago, we can give you a short quote or background on how event rentals work. Email {site.email}.
           </p>
         }
         breadcrumbs={[{ name: "Press", href: "/press" }]}
         actions={
           <div className="flex flex-wrap gap-3">
             <a href={pressMail} className="btn-primary">Email a press question</a>
-            {priceComparisonPagesEnabled() && (
-              <Link href={PRICE_INDEX_SLUG} className="btn-ghost">See the price data</Link>
-            )}
           </div>
         }
         media={<Figure {...scenes.gildedIvory} ratio="4/3" priority sizes="(max-width: 1024px) 100vw, 45vw" />}

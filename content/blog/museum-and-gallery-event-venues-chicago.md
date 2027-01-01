@@ -82,7 +82,7 @@ The usable floor is smaller than the room. If artwork lines the walls, subtract 
 
 ## What to rent
 
-- **Chairs**: lightweight, stackable, easy to move quietly. The [Louis medallion](/chairs/louis-medallion) ($20 to $30 estimated) and [gold infinity](/chairs/infinity) ($9 to $13) suit galas. [Ghost chairs](/chairs/ghost) ($10 to $14) disappear in front of art. See [gold infinity chairs for galas](/blog/gold-infinity-chairs-galas).
+- **Chairs**: lightweight, stackable, easy to move quietly. The [Louis medallion](/chairs/louis-medallion) and [gold infinity](/chairs/infinity) suit galas. [Ghost chairs](/chairs/ghost) disappear in front of art. See [gold infinity chairs for galas](/blog/gold-infinity-chairs-galas).
 - **Linens**: floor-length cloths hide the table base, wheels and cords.
 - **Lighting**: battery-powered pieces avoid cords. See [battery-powered event lighting](/blog/battery-powered-event-lighting).
 - **Stage and AV**: check height and floor load. See [stage and riser sizes](/blog/stage-and-riser-sizes-for-events).

@@ -67,7 +67,7 @@ Read our guide to [heating a tent in fall](/blog/heating-a-tent-in-fall) and [pa
 
 ## Chairs that fit October
 
-Warm tones photograph beautifully against fall foliage. The [cross-back chair](/chairs/cross-back) in walnut, the [windsor spindle chair](/chairs/windsor) in antique white and the [velvet dining chair](/chairs/velvet-dining) in emerald or navy all suit the season. Estimates are $8 to $11 for cross-back, $9 to $12 for windsor and $18 to $25 for velvet, with your quote confirming. Velvet is pretty but not for a damp lawn; keep it under a tent or indoors.
+Warm tones photograph beautifully against fall foliage. The [cross-back chair](/chairs/cross-back) in walnut, the [windsor spindle chair](/chairs/windsor) in antique white and the [velvet dining chair](/chairs/velvet-dining) in emerald or navy all suit the season. Velvet is pretty but not for a damp lawn; keep it under a tent or indoors.
 
 <div class="chair-pair"><img src="/chairs/render/windsor.jpg" alt="Windsor spindle chair in antique white rendered on a neutral background" loading="lazy" /><img src="/chairs/render/velvet-dining.jpg" alt="Velvet dining chair in emerald rendered on a neutral background" loading="lazy" /></div>
 

@@ -11,7 +11,7 @@ updated: 2026-11-03
 
 **Quick answer**
 
-Popular Chiavari chair alternatives are cross-back chairs for rustic venues, ghost chairs for modern rooms, bentwood chairs for bistro and restaurant looks, and velvet or Louis chairs for a statement table. Most rent for about $10 to $16 each in Chicago, close to Chiavari pricing.
+Popular Chiavari chair alternatives are cross-back chairs for rustic venues, ghost chairs for modern rooms, bentwood chairs for bistro and restaurant looks, and velvet or Louis chairs for a statement table. Cross-back, ghost and bentwood chairs usually cost about the same to rent in Chicago as Chiavari chairs.
 
 </div>
 
@@ -85,7 +85,7 @@ Chiavari chairs appear at most Chicago ballroom weddings, so an alternative help
 
 ### Are Chiavari alternatives more expensive?
 
-Usually not. Cross-back, ghost and bentwood chairs rent in a similar range of about $10 to $16 each. Velvet and throne chairs cost more and are often used only at the head table.
+Usually not. Cross-back, ghost and bentwood chairs usually rent in a similar range. Velvet and throne chairs cost more and are often used only at the head table.
 
 ### Can I mix Chiavari chairs with another style?
 

@@ -60,7 +60,7 @@ These are tendencies, not rules. A 60th that is a golf outing and burger night n
 Keep the room open. A few sofas and accent chairs make conversation areas, and 42-inch cocktail tables give people somewhere to put a drink. Read [lounge furniture for cocktail hour](/blog/lounge-furniture-for-cocktail-hour) for ideas, and the [cocktail table guide](/blog/how-many-cocktail-tables-for-standing-reception) once you've counted guests. Add a photo backdrop and string lights.
 
 ### 40th: dinner with a bar
-A seated dinner with a real bar suits a 40th. Use 60-inch rounds with 8 guests or 72-inch rounds with 10. [Cross-back chairs](/chairs/cross-back) (estimated $8 to $11) look relaxed and polished. Set a dance floor if there will be dancing. For how big, read [dance floor size by guest count](/blog/dance-floor-size-by-guest-count).
+A seated dinner with a real bar suits a 40th. Use 60-inch rounds with 8 guests or 72-inch rounds with 10. [Cross-back chairs](/chairs/cross-back) look relaxed and polished. Set a dance floor if there will be dancing. For how big, read [dance floor size by guest count](/blog/dance-floor-size-by-guest-count).
 
 ### 50th: a toast and a stage moment
 Fifty usually means friends from different decades in one room. Assign tables so cousins and college friends mix or stay together by choice. Plan a spot for the toast, with a microphone and a clear sightline. Tables closest to the microphone should hold the guest of honor's family.

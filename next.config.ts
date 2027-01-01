@@ -27,6 +27,28 @@ const nextConfig: NextConfig = {
       // Retired Dec 28 2026: the call list and "new phone call" form folded into Customers.
       { source: "/admin/calls", destination: "/admin/customers", permanent: true },
       { source: "/admin/calls/new", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: read-only margin view, unreachable from the nav, stale since the flat-markup model was dropped.
+      { source: "/admin/pricing", destination: "/admin/catalog", permanent: true },
+      { source: "/admin/pricing/:path*", destination: "/admin/catalog", permanent: true },
+      // Retired Jan 1 2027: both unreachable from the nav. Messages served the renter-accounts feature,
+      // off sitewide since Dec 28; week mostly duplicated Home's "This week" card.
+      { source: "/admin/messages", destination: "/admin/customers", permanent: true },
+      { source: "/admin/week", destination: "/admin", permanent: true },
+      // Retired Jan 1 2027: unreachable, and only replayed activity already logged/sent elsewhere.
+      { source: "/admin/communications", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: rental companies email us to join. Sign-ups saved by the old forms are partner leads.
+      { source: "/vendor-listings", destination: "/partners#apply", permanent: true },
+      { source: "/partners/onboard", destination: "/partners", permanent: true },
+      { source: "/partners/status/:token", destination: "/partners", permanent: true },
+      { source: "/admin/applications", destination: "/admin/vendors", permanent: true },
+      { source: "/admin/applications/:path*", destination: "/admin/vendors", permanent: true },
+      // Retired Jan 1 2027: the same people as Customers. Each customer's own page stays at /admin/leads/<id>.
+      { source: "/admin/leads", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: built from prices on rental companies' websites, which we no longer use.
+      { source: "/rental-cost", destination: "/quote", permanent: true },
+      { source: "/rental-cost/:category", destination: "/quote", permanent: true },
+      { source: "/data/chicago-rental-prices", destination: "/quote", permanent: true },
+      { source: "/data/chicago-rental-prices.csv", destination: "/quote", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep

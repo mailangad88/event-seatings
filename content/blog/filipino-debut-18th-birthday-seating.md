@@ -77,11 +77,11 @@ The court can be large. If 18 roses and 18 candles are both on your program, res
 
 ## The celebrant's seat
 
-Many debuts give the celebrant a special chair on stage for the program and photos. A [royal throne chair pair](/chairs/royal-throne) (estimated $75 to $150 per pair) is a popular choice, and a [velvet dining chair](/chairs/velvet-dining) ($18 to $25) in the party color is a lighter option. Choose finish colors after the party color is set.
+Many debuts give the celebrant a special chair on stage for the program and photos. A [royal throne chair pair](/chairs/royal-throne) is a popular choice, and a [velvet dining chair](/chairs/velvet-dining) in the party color is a lighter option. Choose finish colors after the party color is set.
 
 ## Chairs and tables for guests
 
-Banquet halls usually include tables and basic chairs. If you want an upgrade, [Gold Infinity chairs](/chairs/infinity) ($9 to $13) fit most halls and stack for easy setup. For a modern look, [ghost chairs](/chairs/ghost) ($10 to $14) work with colorful linens and centerpieces. A dessert or candy table needs a 6-foot banquet table with a floor-length cloth; use our [tablecloth size chart](/blog/tablecloth-size-chart) to order the right size.
+Banquet halls usually include tables and basic chairs. If you want an upgrade, [Gold Infinity chairs](/chairs/infinity) fit most halls and stack for easy setup. For a modern look, [ghost chairs](/chairs/ghost) work with colorful linens and centerpieces. A dessert or candy table needs a 6-foot banquet table with a floor-length cloth; use our [tablecloth size chart](/blog/tablecloth-size-chart) to order the right size.
 
 <div class="stat-grid">
 <div><strong>18</strong><span>Roses in a traditional program</span></div>

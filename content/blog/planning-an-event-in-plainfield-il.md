@@ -88,7 +88,7 @@ Plainfield summers are warm, with a long daylight window. Spring graduations and
 
 ## Plainfield example
 
-A backyard graduation party for 100 needs about 13 rounds of 8, or 10 rounds of 10. [Garden folding chairs](/chairs/garden-folding) (about $5-7, an estimate) are the budget pick, and [cross-back chairs](/chairs/cross-back) (about $8-11) look good in photos. See [open-house graduation party layout](/blog/open-house-graduation-party-layout).
+A backyard graduation party for 100 needs about 13 rounds of 8, or 10 rounds of 10. [Garden folding chairs](/chairs/garden-folding) are the budget pick, and [cross-back chairs](/chairs/cross-back) look good in photos. See [open-house graduation party layout](/blog/open-house-graduation-party-layout).
 
 ## Questions for the village
 

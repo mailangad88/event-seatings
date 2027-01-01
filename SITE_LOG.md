@@ -41,6 +41,12 @@ A living record of every public route on the Beyond Chiavari site (formerly "Eve
 
 ---
 
+## Changes in this release (2027-01-01): rental companies email us
+
+- The sign-up form on /partners, the listing request page at /vendor-listings and the full form at /partners/onboard are gone. /partners says what to email to hello@beyondchiavari.com, including to have an item taken off the site. Old links redirect there.
+- /admin/applications is gone and redirects to the saved partner sign-ups in the Leads list. No saved data was deleted.
+- Item, package and tool pages no longer carry prices in their page code. They were never shown on screen, but could be read in the page source.
+
 ## Changes in this release (2026-11-06): 12 far south Cook/Will County suburb pages
 
 - Next cluster after the near-west Cook County batches: audited the far south Cook County suburbs and northern Will County for real towns still missing a page. Added Markham, Robbins, Posen, Dixmoor, Riverdale, Calumet Park, Burnham, Thornton, Glenwood, South Chicago Heights, Ford Heights and Beecher (Will County, near the Indiana border) in `src/data/geo/areas/far-south-cook.ts`.
@@ -191,8 +197,6 @@ Remaining: guide post sidebars, /packages filters. /quote was checked and is alr
 | `/party-rentals` | 1 | party rentals near me | Area map | 3 | ItemList, BreadcrumbList, FAQPage |
 | `/party-rentals/[area]` | 309 | party rentals [town], event rentals [town] | Area map, 10 category scene thumbnails, scene image | 4-5 | Service (areaServed, OfferCatalog), BreadcrumbList, FAQPage |
 | `/party-rentals/[area]/[category]` | 1,854 (6 of 10 categories; see note below) | tent / table / linen / dinnerware / concession / lighting rental [town] | Scene image, 6 product images, price chart, area map | 5 | Service with AggregateOffer, ImageObject, BreadcrumbList, FAQPage |
-| `/rental-cost` | 1 | how much do event rentals cost | Scene image, price table | 3 | ItemList, BreadcrumbList, FAQPage |
-| `/rental-cost/[category]` | 19 | how much does [category] rental cost in Chicago | Scene image, price-band chart, price bars, product images | 4 | Article + Product AggregateOffer, BreadcrumbList, FAQPage |
 
 All prices on these pages are computed from the catalog at build time. Content lives in `src/data/local-rentals.ts` (category tips per kind of venue, sizing rules of thumb, booking lead times, cost drivers) and `src/data/geo/*.ts` (areas; only areas with at least 2 venue settings, 2 delivery notes and a local story get pages, see `localAreas`). Each category page rotates one local story paragraph and two delivery notes so sibling pages differ. Last touched 2026-11-10.
 
@@ -384,12 +388,10 @@ No page may be text-only: every page needs a chair image, a flowchart or another
 | `/terms` | Customer Terms and Conditions (16 sections, booking StepFlow, cancellation table, contents list, 5 FAQs with schema). Numbers in `src/lib/terms.ts`. Needs attorney review. | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | n/a |
 | `/how-it-works` | Four steps from quote to pickup, who you pay, Booking Promise summary, FAQ | 2026-11-02 | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
 | `/booking-promise` | Payments, deposits, damage waiver, insurance/COI, six-point Booking Promise, payment StepFlow + schedule table, 8 FAQs | 2026-11-02 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners` | Vendor sign-up: why join, sample order with who-pays-what, cost comparison table, Founding Partner terms (read from `src/lib/partner-terms.ts`), five things we need, form, 6 FAQs | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `/partners` | Vendor sign-up: why join, sample order with who-pays-what, cost comparison table, Founding Partner terms (read from `src/lib/partner-terms.ts`), five things we need, email us section, 6 FAQs | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/partners/terms` | One-page rental partner terms (money, prices and customers, orders, listings and leaving), order flow diagram, 4 FAQs. Numbers from `partner-terms.ts` | 2026-11-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners/onboard` | 6-step vendor sign-up: company, rentals and area, schedule (days, events per day, full dates), CSV price list upload with preview, payments and billing (no bank details), photos and terms. Saves to `vendor_applications`, draft kept in the browser | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/partners/faq` | 23 rental-company questions in 4 groups (signing up, orders, money, listing), FAQPage schema, step flow | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/how-we-work` | Hosts and rental companies: who does what diagram, both step flows, who pays whom, timing, what each side can count on, HowTo + FAQPage schema | 2026-11-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `/partners/status/<token>` | Vendor's own application status page (noindex) | 2026-11-03 | n/a | n/a | n/a | ⚠️ | n/a | ✅ |
 | 404 (`not-found.tsx`) | Not-found page | 2026-11-01 | n/a | n/a | n/a | ✅ | ❌ | ⚠️ |
 
 ## Rental catalog (`/rentals`, added 2026-11-02)

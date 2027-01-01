@@ -59,7 +59,7 @@ A simple nikah setup includes:
 - **A microphone** if the room is large. See [microphone types for events](/blog/microphone-types-for-events).
 - **Flowers or a backdrop** if you want a decorated look. See [photo backdrop ideas](/blog/photo-backdrop-ideas-for-weddings-and-parties).
 
-For a formal look, [Louis Medallion chairs](/chairs/louis-medallion) (estimated $20 to $30) or [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) work at the signing table. For the guest section, [garden folding chairs](/chairs/garden-folding) ($5 to $7) are budget-friendly and [ghost chairs](/chairs/ghost) ($10 to $14) are a clean modern option.
+For a formal look, [Louis Medallion chairs](/chairs/louis-medallion) or [velvet dining chairs](/chairs/velvet-dining) work at the signing table. For the guest section, [garden folding chairs](/chairs/garden-folding) are budget-friendly and [ghost chairs](/chairs/ghost) are a clean modern option.
 
 ## Row counts for the guest section
 

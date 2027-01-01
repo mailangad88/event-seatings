@@ -1,6 +1,6 @@
 ---
 title: "Planning an Event in Northbrook, IL: Backyard and Banquet Rentals"
-description: Plan a Northbrook backyard party or banquet with a yard zone map, tent sizing, seat counts and chair estimates, from graduation parties to weddings.
+description: Plan a Northbrook backyard party or banquet with a yard zone map, tent sizing, seat counts and chair ideas, from graduation parties to weddings.
 date: 2026-11-02
 tags: Suburb Guides, Northbrook, Parties
 keyword: event rentals Northbrook IL
@@ -11,7 +11,7 @@ chair: cane-back
 
 **Quick answer**
 
-A Northbrook backyard party works best when you divide the yard into zones: dining, bar, buffet and dance or lounge. For 80 guests, plan about 84 chairs, 10 rounds of 8 and a 30 x 40 foot tent, using 12 to 15 square feet per guest. Chair estimates run $5 to $30 each; confirm tent permits and homeowner rules first.
+A Northbrook backyard party works best when you divide the yard into zones: dining, bar, buffet and dance or lounge. For 80 guests, plan about 84 chairs, 10 rounds of 8 and a 30 x 40 foot tent, using 12 to 15 square feet per guest. Confirm tent permits and homeowner rules first.
 
 </div>
 
@@ -71,10 +71,10 @@ These are planning ranges. A tent company will confirm sizes, and the village wi
 
 Pick chairs that look good on grass and in photos.
 
-- **[Cane-back chair](/chairs/cane-back).** A woven back adds texture. About $12 to $16.
-- **[Rattan garden chair](/chairs/rattan-garden).** A relaxed, natural look. About $12 to $16.
-- **[Cross-back chair](/chairs/cross-back).** The all-rounder. About $8 to $11.
-- **[Teak garden folding chair](/chairs/garden-folding).** The budget choice for big crowds. About $5 to $7.
+- **[Cane-back chair](/chairs/cane-back).** A woven back adds texture.
+- **[Rattan garden chair](/chairs/rattan-garden).** A relaxed, natural look.
+- **[Cross-back chair](/chairs/cross-back).** The all-rounder.
+- **[Teak garden folding chair](/chairs/garden-folding).** The budget choice for big crowds.
 
 Mixing styles can work if the color is consistent. See our guide to [boho wedding chairs](/blog/boho-wedding-chairs) for pairing ideas.
 
@@ -98,7 +98,7 @@ We deliver from St. Charles, with deliveries starting in April 2027. Delivery fe
 
 ## What a Northbrook party costs, in categories
 
-Your total comes from several parts. Chairs have published estimates: for 80 guests, 84 garden folding chairs cost about $420 to $590 and 84 cross-back chairs about $670 to $925. Tables, linens, dishes, glassware, tents, lighting and dance floors vary by quantity, so ask for a quote. Delivery and setup fees depend on access and distance. A written, itemized quote lets you compare options and cut what you do not need.
+Your total comes from several parts. For 80 guests, plan on about 84 chairs; garden folding chairs usually cost less than cross-back. Tables, linens, dishes, glassware, tents, lighting and dance floors vary by quantity, so ask for a quote. Delivery and setup fees depend on access and distance. A written, itemized quote lets you compare options and cut what you do not need.
 
 ## Rain, heat and bugs
 

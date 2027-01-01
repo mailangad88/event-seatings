@@ -64,7 +64,7 @@ If the party is a sit-down dinner for 30 relatives, switch to a full seat for ev
 </figure>
 
 ### Seating
-- Chairs for half your guests, plus a few spares. [Garden folding chairs](/chairs/garden-folding) are estimated at $5 to $7 each and work on lawns.
+- Chairs for half your guests, plus a few spares. [Garden folding chairs](/chairs/garden-folding) work on lawns.
 - Round tables of 8 for guests who want to eat sitting down.
 - A few lower chairs or benches for kids if there are younger cousins.
 

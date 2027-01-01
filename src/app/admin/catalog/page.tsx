@@ -69,7 +69,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Tile tone="wine" label="Items" value={items.length.toLocaleString()} />
         <Tile tone="amber" label="Hidden from the website" value={hiddenCount.toLocaleString()} />
-        <Tile tone="gold" label="Catalog list price" value={`+${Math.round(MARKUP * 100)}%`} note="Just a starting point for the public catalog — set the real price per vendor on each quote" />
+        <Tile tone="gold" label="Starting customer price" value={`+${Math.round(MARKUP * 100)}%`} note="Added to the vendor price on new quotes. Set the real price on each quote" />
       </div>
 
       <details className="card mt-4 p-4 text-sm text-muted" open={hiddenCategories.length > 0}>
@@ -235,6 +235,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
       {tab === "prices" && (
         <div className="mt-6">
           <p className="card mb-4 border-wine/30 p-4 text-sm">
+            A price is blank until a rental company gives it to you. Type it in here when they do.{" "}
             Changing a price here changes what <strong>new</strong> quotes use, starting the moment you save. It never
             touches a quote you&apos;ve already sent &mdash; that stays locked at the price it had when you built it. To
             fix a price on a quote already out, open that customer under Leads and edit the quote directly, same as today.
@@ -242,7 +243,7 @@ export default async function CatalogPage(props: PageProps<"/admin/catalog">) {
           {filtered.length === 0 ? (
             <Empty>No items match that search.</Empty>
           ) : (
-            <Table head={["Item", "Vendor", "Vendor price", "Customer sees", "Checked", ""]} right={[2, 3]}>
+            <Table head={["Item", "Vendor", "Vendor price", "Starting customer price", ""]} right={[2, 3]}>
               {filtered.slice(0, 300).map((i) => (
                 <PriceEditRow key={i.id} item={i} />
               ))}
@@ -264,12 +265,11 @@ async function PriceEditRow({ item }: { item: LiveCatalogItem }) {
       <td className="text-right">
         <form action={saveVendorPrice} className="flex items-center justify-end gap-2">
           <input type="hidden" name="id" value={item.id} />
-          <input name="vendor_price" type="number" min={0} step="0.01" defaultValue={item.vendorPrice} className="field w-24 py-1.5 text-right" />
+          <input name="vendor_price" type="number" min={0} step="0.01" defaultValue={item.vendorPrice || ""} placeholder="No price" className="field w-24 py-1.5 text-right" />
           <button type="submit" className="btn-ghost btn-sm">Save</button>
         </form>
       </td>
-      <td className="text-right font-semibold">{money2(customerPrice(item))}</td>
-      <td className="text-muted">{item.priceCheckedAt ?? "not checked"}</td>
+      <td className="text-right font-semibold">{item.vendorPrice ? money2(customerPrice(item)) : "–"}</td>
       <td>
         {override?.previous && (
           <form action={undoItem}>

@@ -75,7 +75,7 @@ Chairs do not only need to look good together; they need to work together. Befor
 
 ## Mixing and the budget
 
-Because prices differ across styles, mixing is the most direct way to control cost. For a 120-guest reception, using an estimated $18 to $25 velvet chair for 12 head table seats and an estimated $8 to $11 cross-back for the other 108 costs much less than velvet for all 120, with the same effect in photos. Our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide shows how to build an order this way.
+Because prices differ across styles, mixing is the most direct way to control cost. For a 120-guest reception, using a velvet chair for 12 head table seats and a cross-back for the other 108 costs much less than velvet for all 120, with the same effect in photos. Our [wedding chair rental cost](/blog/wedding-chair-rental-cost) guide shows how to build an order this way.
 
 ## Chicago room notes
 

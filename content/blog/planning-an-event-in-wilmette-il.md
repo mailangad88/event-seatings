@@ -11,7 +11,7 @@ chair: garden-folding
 
 **Quick answer**
 
-For a Wilmette ceremony, set rows about 36 inches apart with a center aisle of 4 to 5 feet. A 100-guest ceremony fits 10 rows of 10 chairs and needs roughly 30 feet of depth. Teak garden folding chairs run about $5 to $7 each. If you hold the ceremony on park or beach property, ask the Wilmette Park District about reservations first.
+For a Wilmette ceremony, set rows about 36 inches apart with a center aisle of 4 to 5 feet. A 100-guest ceremony fits 10 rows of 10 chairs and needs roughly 30 feet of depth. If you hold the ceremony on park or beach property, ask the Wilmette Park District about reservations first.
 
 </div>
 
@@ -85,8 +85,6 @@ Allow 60 to 90 minutes for a 100-guest flip, and tell the venue the plan in adva
 <div><strong>36 in</strong><span>Row spacing, front to back</span></div>
 <div><strong>18 in</strong><span>Width per chair</span></div>
 <div><strong>4 to 5 ft</strong><span>Center aisle</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
-<div><strong>$10 to $14</strong><span>Ghost chair estimate</span></div>
 <div><strong>60 to 90 min</strong><span>Typical flip time</span></div>
 </div>
 

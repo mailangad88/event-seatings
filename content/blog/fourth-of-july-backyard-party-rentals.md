@@ -61,7 +61,7 @@ July afternoons in Chicago can be hot and humid, and a tent without airflow turn
 </div>
 
 ### Chairs
-[Garden folding chairs](/chairs/garden-folding) are estimated at $5 to $7 and suit lawns. [Rattan garden chairs](/chairs/rattan-garden) look polished for a nicer party. Check [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel) if your yard is soft after rain.
+[Garden folding chairs](/chairs/garden-folding) suit lawns. [Rattan garden chairs](/chairs/rattan-garden) look polished for a nicer party. Check [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel) if your yard is soft after rain.
 
 ### Tables and linens
 Rectangular tables are handy for burgers, sides and desserts. Picnic-style long tables work well for family seating. A red, white and blue cloth or runner is classic; a plain white cloth with flag napkins is lower effort. Use the [tablecloth size chart](/blog/tablecloth-size-chart) for the right sizes, and tie or clip cloths because July afternoons get breezy.

@@ -70,7 +70,7 @@ A korovai needs a table about 30 to 36 inches wide, with a cloth that matches or
 
 ## Long dinners need comfortable chairs
 
-Ukrainian receptions often include multiple courses and long toasts. That makes chair comfort important. [Gold Infinity chairs](/chairs/infinity) ($9 to $13 estimated) stack well for banquet halls, [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) suit the head table and [cross-back chairs](/chairs/cross-back) ($8 to $11) pair well with embroidered linens and a rustic look. Choose cushions for elders or fill the room with chairs that have padded seats.
+Ukrainian receptions often include multiple courses and long toasts. That makes chair comfort important. [Gold Infinity chairs](/chairs/infinity) stack well for banquet halls, [Louis Medallion chairs](/chairs/louis-medallion) suit the head table and [cross-back chairs](/chairs/cross-back) pair well with embroidered linens and a rustic look. Choose cushions for elders or fill the room with chairs that have padded seats.
 
 ## Linens and decor
 

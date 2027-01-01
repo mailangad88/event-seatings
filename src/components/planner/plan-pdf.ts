@@ -63,7 +63,7 @@ export async function downloadPlanPdf({ input, lines, name, ideas = [] }: { inpu
   text(`Your quote request is with our team. We'll send your price within one business day.`, 11, ink, "bold");
 
   heading("Assessment");
-  for (const n of assessment(input, 0)) text(`${n.tone === "good" ? "+" : "!"}  ${n.text}`, 10, ink, "normal", 4);
+  for (const n of assessment(input)) text(`${n.tone === "good" ? "+" : "!"}  ${n.text}`, 10, ink, "normal", 4);
 
   heading("Your rental list");
   const groups = [...new Set(lines.map((l) => l.group))];

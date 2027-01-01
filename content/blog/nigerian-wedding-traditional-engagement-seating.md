@@ -61,7 +61,7 @@ Check with both families which of these apply. The room plan depends mostly on t
 
 ## The couple's seating
 
-Many couples sit on a decorated stage or at a high table that doubles as the visual center of the room. Matching throne chairs are common. A [royal throne pair](/chairs/royal-throne) (estimated $75 to $150 per pair) in gold or a rich color suits a stage, and [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) fit a head table. Parents and elders often sit in comfortable chairs beside the couple. Add one or two spare chairs near the stage for elders who may need to sit during long portions of the program.
+Many couples sit on a decorated stage or at a high table that doubles as the visual center of the room. Matching throne chairs are common. A [royal throne pair](/chairs/royal-throne) in gold or a rich color suits a stage, and [Louis Medallion chairs](/chairs/louis-medallion) fit a head table. Parents and elders often sit in comfortable chairs beside the couple. Add one or two spare chairs near the stage for elders who may need to sit during long portions of the program.
 
 ## Counts and table plan
 
@@ -101,7 +101,7 @@ For linen sizes, see our [tablecloth size chart](/blog/tablecloth-size-chart).
 
 ## Decor and color
 
-Colorful fabrics, headwraps and matching outfits are part of the look. Neutral chairs in white, gold or clear let the clothing and decor lead. [Ghost chairs](/chairs/ghost) ($10 to $14) and [Gold Infinity chairs](/chairs/infinity) ($9 to $13) work with strong colors without competing. For the stage backdrop, see our [photo backdrop ideas](/blog/photo-backdrop-ideas-for-weddings-and-parties) and [flower wall guide](/blog/flower-wall-rental-guide).
+Colorful fabrics, headwraps and matching outfits are part of the look. Neutral chairs in white, gold or clear let the clothing and decor lead. [Ghost chairs](/chairs/ghost) and [Gold Infinity chairs](/chairs/infinity) work with strong colors without competing. For the stage backdrop, see our [photo backdrop ideas](/blog/photo-backdrop-ideas-for-weddings-and-parties) and [flower wall guide](/blog/flower-wall-rental-guide).
 
 ## Chicago notes
 

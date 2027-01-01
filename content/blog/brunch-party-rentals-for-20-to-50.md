@@ -70,7 +70,7 @@ Use our [casual place-setting diagram](/blog/casual-place-setting-diagram) for s
 
 ## Chairs that suit a long morning
 
-Brunch guests sit for 2 hours or more, so comfort matters. [Bentwood chairs](/chairs/bentwood) feel like a cafe. [Cross-back chairs](/chairs/cross-back), estimated at $8 to $11, are warm and sturdy. [Rattan garden chairs](/chairs/rattan-garden) work for a sunroom or patio. [Ghost chairs](/chairs/ghost), about $10 to $14, stay out of the way of floral tables. Light colors reflect the bright morning feel.
+Brunch guests sit for 2 hours or more, so comfort matters. [Bentwood chairs](/chairs/bentwood) feel like a cafe. [Cross-back chairs](/chairs/cross-back) are warm and sturdy. [Rattan garden chairs](/chairs/rattan-garden) work for a sunroom or patio. [Ghost chairs](/chairs/ghost) stay out of the way of floral tables. Light colors reflect the bright morning feel.
 
 <div class="stat-grid">
 <div><strong>2</strong><span>Plates per guest</span></div>

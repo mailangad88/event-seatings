@@ -90,7 +90,7 @@ Spring weddings are popular and grounds can be soft. Summer is warm, with sunset
 
 ## A Burr Ridge example
 
-A 140-guest tented wedding might use 18 rounds of 8, a dance floor, a bar and lounge seating. [Ghost chairs](/chairs/ghost) (about $10-14 each, an estimate) suit a tent with lighting, and [velvet chairs](/chairs/velvet-dining) (about $18-25) work for a head table.
+A 140-guest tented wedding might use 18 rounds of 8, a dance floor, a bar and lounge seating. [Ghost chairs](/chairs/ghost) suit a tent with lighting, and [velvet chairs](/chairs/velvet-dining) work for a head table.
 
 ## Being a good neighbor
 

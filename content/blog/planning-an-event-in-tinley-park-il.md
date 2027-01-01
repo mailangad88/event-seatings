@@ -68,13 +68,13 @@ If the hall's chairs are plain, upgrade where cameras and guests focus.
 
 <div class="table-wrap">
 
-| Where | Chair | Estimate |
-|---|---|---|
-| Head table | [Louis medallion](/chairs/louis-medallion) | $20 to $30 |
-| Sweetheart pair | [Royal throne](/chairs/royal-throne) | $75 to $150 per pair |
-| Guest tables | [Gold infinity](/chairs/infinity) | $9 to $13 |
-| Lounge | [Velvet dining](/chairs/velvet-dining) | $18 to $25 |
-| Ceremony | [Ghost](/chairs/ghost) | $10 to $14 |
+| Where | Chair |
+| --- | --- |
+| Head table | [Louis medallion](/chairs/louis-medallion) |
+| Sweetheart pair | [Royal throne](/chairs/royal-throne) |
+| Guest tables | [Gold infinity](/chairs/infinity) |
+| Lounge | [Velvet dining](/chairs/velvet-dining) |
+| Ceremony | [Ghost](/chairs/ghost) |
 
 </div>
 
@@ -83,7 +83,7 @@ If the hall's chairs are plain, upgrade where cameras and guests focus.
 <img src="/chairs/render/louis-medallion.jpg" alt="Louis medallion chair with an oval carved back for a head table" loading="lazy" />
 </div>
 
-See our [sweetheart table ideas](/blog/sweetheart-table-chair-ideas) for how to style the couple's table. Upgrading all 210 guest chairs to gold infinity costs about $1,890 to $2,730 in chair estimates; many couples choose to upgrade only the head table.
+See our [sweetheart table ideas](/blog/sweetheart-table-chair-ideas) for how to style the couple's table. Upgrading all 210 guest chairs adds up, so many couples choose to upgrade only the head table.
 
 ## Venue questions for a large hall
 
@@ -113,8 +113,6 @@ In Chicago-area winters, add time for coats and snow. A weather delay can push a
 <div><strong>20</strong><span>Rounds of 10 (72 in)</span></div>
 <div><strong>8 to 10</strong><span>Extra tables</span></div>
 <div><strong>6 ft</strong><span>Main aisle width</span></div>
-<div><strong>$75 to $150</strong><span>Royal throne per pair</span></div>
-<div><strong>$20 to $30</strong><span>Louis medallion estimate</span></div>
 </div>
 
 ## Delivery

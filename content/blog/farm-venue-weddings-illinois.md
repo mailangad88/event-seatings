@@ -53,7 +53,7 @@ Draw this yourself on the venue's map. Mark where trucks unload, where the cater
 
 ## Surfaces and chairs
 
-Grass, gravel, packed dirt and old concrete all behave differently with 100 chairs. Thin legs sink; wide feet and flooring spread weight. Chairs on gravel tilt. Ask the venue about the surface before you pick chairs, and read our guide to [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel). For a rustic look, the [cross-back chair](/chairs/cross-back) in natural oak ($8 to $11 estimated) and the [windsor chair](/chairs/windsor) ($9 to $12) match wood tables. The [wishbone chair](/chairs/wishbone) works for modern farm style. See our [farm table guide](/blog/farm-tables-for-weddings) for long tables.
+Grass, gravel, packed dirt and old concrete all behave differently with 100 chairs. Thin legs sink; wide feet and flooring spread weight. Chairs on gravel tilt. Ask the venue about the surface before you pick chairs, and read our guide to [chairs on grass, sand and gravel](/blog/chairs-on-grass-sand-gravel). For a rustic look, the [cross-back chair](/chairs/cross-back) in natural oak and the [windsor chair](/chairs/windsor) match wood tables. The [wishbone chair](/chairs/wishbone) works for modern farm style. See our [farm table guide](/blog/farm-tables-for-weddings) for long tables.
 
 <div class="chair-pair"><img src="/chairs/render/cross-back.jpg" alt="Cross-back chair in natural oak rendered on a neutral background" loading="lazy" /><img src="/chairs/render/windsor.jpg" alt="Windsor spindle chair in antique white rendered on a neutral background" loading="lazy" /></div>
 

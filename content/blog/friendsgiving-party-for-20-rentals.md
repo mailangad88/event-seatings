@@ -53,7 +53,7 @@ At a family Thanksgiving, dishes go on the table. At a Friendsgiving of 20, ther
 See [how many tables for 50 to 200 guests](/blog/how-many-tables-for-50-100-150-200-guests) for scaling up, and [banquet table sizes](/blog/banquet-table-sizes-6-ft-vs-8-ft).
 
 ### Chairs
-Mixed chairs are part of the Friendsgiving look, so don't worry about matching. [Cross-back chairs](/chairs/cross-back), estimated $8 to $11, are warm and wood-toned. [Windsor chairs](/chairs/windsor) feel like a farmhouse. [Bentwood chairs](/chairs/bentwood) are light. Use your own chairs where you can and rent the rest.
+Mixed chairs are part of the Friendsgiving look, so don't worry about matching. [Cross-back chairs](/chairs/cross-back) are warm and wood-toned. [Windsor chairs](/chairs/windsor) feel like a farmhouse. [Bentwood chairs](/chairs/bentwood) are light. Use your own chairs where you can and rent the rest.
 
 ### Linens
 Natural linen, burlap or a plain runner on a wood table suits a fall palette. Colors that photograph well: rust, olive, cream, deep burgundy. For sizes, see the [tablecloth size chart](/blog/tablecloth-size-chart).

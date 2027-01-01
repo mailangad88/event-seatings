@@ -88,8 +88,6 @@ Spring ground is soft and can stay damp into May. Summer is warm and bright, wit
 <div><strong>15</strong><span>Rounds of 8 (60 in)</span></div>
 <div><strong>12</strong><span>Rounds of 10 (72 in)</span></div>
 <div><strong>12 to 15 sq ft</strong><span>Per guest with dancing</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
-<div><strong>$9 to $12</strong><span>Windsor estimate</span></div>
 </div>
 
 ## Delivery to country properties

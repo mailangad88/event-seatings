@@ -11,7 +11,7 @@ chair: garden-folding
 
 **Quick answer**
 
-Garden folding chairs look warmer than white plastic folding chairs and photograph better, for an estimated $5 to $7 each at Beyond Chiavari. Both fold flat and set up fast. The teak-look slatted chair holds up on lawns and beaches and reads as a design choice. White plastic is the lowest-cost option but looks like a generic rental. For a ceremony of 100 or more, the upgrade is small per chair.
+Garden folding chairs look warmer than white plastic folding chairs and photograph better. Both fold flat and set up fast. The teak-look slatted chair holds up on lawns and beaches and reads as a design choice. White plastic is the lowest-cost option but looks like a generic rental. For a ceremony of 100 or more, the upgrade is small per chair.
 
 </div>
 
@@ -34,7 +34,6 @@ Our [teak garden folding chair](/chairs/garden-folding) is slatted and teak-look
 | Photos | Blends with greenery and aisle petals | Can look bright and stark |
 | Comfort | Slatted, slightly firm | Molded; varies |
 | Weight | Heavier than plastic | Lighter |
-| Our estimate | $5 to $7 | Not offered |
 | Stackable | Yes, folds flat | Folds flat |
 | Outdoor | Yes | Yes |
 
@@ -82,7 +81,7 @@ For Chicago, the lakefront wind and spring rain are the two issues to plan for. 
 
 ## What a ceremony costs at each choice
 
-Because the garden folding chair is an estimated $5 to $7, a 100-guest ceremony costs roughly $500 to $700 in chairs before delivery and setup. That is a modest line in a wedding budget, and it replaces the single most common complaint about outdoor ceremonies: that the chairs look like leftover party supplies. If you are unsure how many to order, count guests, add the officiant's table or musicians if they sit, and add a few for late arrivals and elderly guests who may want a second seat for a cane or walker.
+The garden folding chair is usually the lowest-priced chair we carry, so it is a modest line in a wedding budget. It replaces the single most common complaint about outdoor ceremonies: that the chairs look like leftover party supplies. If you are unsure how many to order, count guests, add the officiant's table or musicians if they sit, and add a few for late arrivals and elderly guests who may want a second seat for a cane or walker.
 
 Two small details make folding chairs look better regardless of type. Align the rows with a string line so the back edge is straight, and keep the aisle width the same from front to back. A crooked aisle is the first thing photos reveal.
 
@@ -105,7 +104,6 @@ Choose the teak-look chair when:
 For ceremonies that flip to a reception, see [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
 
 <div class="stat-grid">
-<div><strong>$5 to $7</strong><span>Estimated price per chair</span></div>
 <div><strong>Teak</strong><span>Finish</span></div>
 <div><strong>Folds flat</strong><span>For fast setup</span></div>
 <div><strong>Outdoor</strong><span>Lawns, beaches, orchards</span></div>
@@ -121,7 +119,7 @@ For looks and photos, yes. They are warmer and fit outdoor settings. For the low
 
 ### How much do garden folding chairs cost to rent in Chicago?
 
-Our estimate is $5 to $7 per chair. Quantity and delivery determine the final price.
+It is usually the lowest-priced chair we carry. The price depends on how many you need and where they're going, so we'll give you an exact figure in a free quote.
 
 ### Are garden folding chairs comfortable?
 

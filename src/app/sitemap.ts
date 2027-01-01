@@ -1,7 +1,7 @@
 import { buyerPages } from "@/data/buyer-pages";
 import type { MetadataRoute } from "next";
 import { rentalImagePath } from "@/components/rentals/RentalVisual";
-import { canonicalItem, categories, PRICES_CHECKED_AT, visibleCatalogItems } from "@/data/catalog";
+import { canonicalItem, categories, CATALOG_UPDATED_AT, visibleCatalogItems } from "@/data/catalog";
 import { chairImage, chairs, getChair } from "@/data/chairs";
 import { eventPath, eventTypes, geoContentUpdated, locationPath, locations } from "@/data/geo";
 import { imagesFor, rentalImages, soloImage, styledImage } from "@/data/rental-images";
@@ -11,7 +11,7 @@ import { looks } from "@/data/looks";
 import { coverImage, downloads } from "@/data/downloads";
 import { families } from "@/lib/guide-content";
 import { GUIDES_UPDATED } from "@/lib/planning";
-import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, costCategories, costPath, activeLocalCategories, localCategoryPath } from "@/data/local-rentals";
+import { LOCAL_RENTALS_UPDATED, areaRentalsPath, localAreas, activeLocalCategories, localCategoryPath } from "@/data/local-rentals";
 import { site } from "@/lib/site";
 import { isVendorPage } from "@/lib/vendor-pages";
 import { ideaPath, ideas, PARTY_IDEAS_UPDATED, partyTypes, typePath } from "@/data/party-ideas";
@@ -55,11 +55,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((t) => all.some((p) => p.topic === t.name))
     .map((t) => ({ url: `${site.url}/blog/topic/${topicSlug(t.name)}`, changeFrequency: "weekly" as const, priority: 0.6 }));
   const rentalPages = [
-    { url: `${site.url}/rentals`, priority: 0.9, lastModified: PRICES_CHECKED_AT },
+    { url: `${site.url}/rentals`, priority: 0.9, lastModified: CATALOG_UPDATED_AT },
     ...categories.map((c) => ({
       url: `${site.url}/rentals/${c.id}`,
       priority: 0.85,
-      lastModified: PRICES_CHECKED_AT,
+      lastModified: CATALOG_UPDATED_AT,
       // The category header and "real events" strip photos, then the item images shown in its grid.
       images: [
         ...categoryPhotos(c.id).slice(0, 4).map((p) => stockSrc(p, 1200, 800)),
@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return {
         url: `${site.url}/rentals/${i.categoryId}/${i.id}`,
         priority: 0.7,
-        lastModified: i.priceCheckedAt,
+        lastModified: CATALOG_UPDATED_AT,
         images: [
           ...own,
           ...(own.length || !i.chairSlug ? [] : img(i.chairSlug)),
@@ -102,7 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...locations.map((l) => ({ url: `${site.url}${locationPath(l)}`, priority: 0.7, lastModified: geoContentUpdated })),
     ...eventTypes.map((e) => ({ url: `${site.url}${eventPath(e)}`, priority: 0.7, lastModified: geoContentUpdated })),
   ];
-  // The chair-rental-cost family is a price ladder, hidden the same way /rental-cost is above.
+  // The chair-rental-cost family is a price ladder, hidden the same way.
   const guidePages = families
     .filter((f) => f.key !== "cost" || priceComparisonPagesEnabled())
     .flatMap((f) => [
@@ -114,12 +114,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/party-rentals`, priority: 0.8, lastModified: LOCAL_RENTALS_UPDATED },
     ...localAreas.map((l) => ({ url: `${site.url}${areaRentalsPath(l.slug)}`, priority: 0.75, lastModified: LOCAL_RENTALS_UPDATED })),
     ...localAreas.flatMap((l) => activeLocalCategories.filter((c) => !c.thin).map((c) => ({ url: `${site.url}${localCategoryPath(l.slug, c)}`, priority: 0.6, lastModified: LOCAL_RENTALS_UPDATED }))),
-    ...(priceComparisonPagesEnabled()
-      ? [
-          { url: `${site.url}/rental-cost`, priority: 0.75, lastModified: LOCAL_RENTALS_UPDATED },
-          ...costCategories.map((c) => ({ url: `${site.url}${costPath(c.id)}`, priority: 0.7, lastModified: LOCAL_RENTALS_UPDATED })),
-        ]
-      : []),
   ];
   const lookPages = looks.map((l) => ({ url: `${site.url}/looks/${l.slug}`, priority: 0.8, images: img(l.heroChair) }));
   const venuePages = [

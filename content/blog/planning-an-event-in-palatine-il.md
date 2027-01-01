@@ -1,6 +1,6 @@
 ---
 title: "Planning an Event in Palatine, IL: Graduation and Family Party Rentals"
-description: Plan a Palatine graduation or family party: how many seats versus guests, cocktail table counts, tent options and a weekend timeline with chair estimates.
+description: Plan a Palatine graduation or family party: how many seats versus guests, cocktail table counts, tent options and a weekend timeline.
 date: 2026-11-02
 tags: Suburb Guides, Palatine, Graduation Parties
 keyword: chair rental Palatine IL
@@ -11,7 +11,7 @@ chair: garden-folding
 
 **Quick answer**
 
-For a Palatine graduation or open-house party, you do not need a seat for every guest at once. Seat roughly 60 to 70 percent of the guest list at tables, and use cocktail tables for the rest. For 100 guests, that is about 65 to 70 chairs, 8 rounds and 8 to 10 cocktail tables. Teak garden folding chairs cost about $5 to $7 each.
+For a Palatine graduation or open-house party, you do not need a seat for every guest at once. Seat roughly 60 to 70 percent of the guest list at tables, and use cocktail tables for the rest. For 100 guests, that is about 65 to 70 chairs, 8 rounds and 8 to 10 cocktail tables.
 
 </div>
 
@@ -64,7 +64,7 @@ Cocktail tables are covered in our [tablecloth size chart](/blog/tablecloth-size
 
 ## The right chair for the budget
 
-Graduation parties are about the graduate, not the chairs, so most hosts want simple and low-cost. The [teak garden folding chair](/chairs/garden-folding) at about $5 to $7 per chair gives a clean, warm look. For 70 chairs, that is about $350 to $490 in chair estimates. If you want a step up for the family table, the [cross-back chair](/chairs/cross-back) at $8 to $11 matches natural decor.
+Graduation parties are about the graduate, not the chairs, so most hosts want simple and low-cost. The [teak garden folding chair](/chairs/garden-folding) gives a clean, warm look. If you want a step up for the family table, the [cross-back chair](/chairs/cross-back) matches natural decor.
 
 <div class="chair-pair">
 <img src="/chairs/render/garden-folding.jpg" alt="Teak garden folding chair for a casual graduation party" loading="lazy" />

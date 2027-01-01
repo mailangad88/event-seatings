@@ -68,7 +68,7 @@ White, ivory, soft blue, soft pink and sage are common baptism colors, but any p
 
 ## Chairs that suit the day
 
-Choose comfortable chairs for older relatives and sturdy chairs for children. [Ghost chairs](/chairs/ghost) ($10 to $14 estimated) keep a light, airy look, [Windsor spindle chairs](/chairs/windsor) ($9 to $12) bring a soft, traditional shape and [garden folding chairs](/chairs/garden-folding) ($5 to $7) are budget friendly for a backyard. For the parents, a pair of [velvet dining chairs](/chairs/velvet-dining) ($18 to $25) at the head table makes a gentle focal point.
+Choose comfortable chairs for older relatives and sturdy chairs for children. [Ghost chairs](/chairs/ghost) keep a light, airy look, [Windsor spindle chairs](/chairs/windsor) bring a soft, traditional shape and [garden folding chairs](/chairs/garden-folding) are budget friendly for a backyard. For the parents, a pair of [velvet dining chairs](/chairs/velvet-dining) at the head table makes a gentle focal point.
 
 <ol class="flow">
 <li><strong>Set the church date</strong> and the party time.</li>

@@ -11,7 +11,7 @@ chair: windsor
 
 **Quick answer**
 
-Frankfort suits intimate events of 30 to 120 guests, from rehearsal dinners to weddings. For 60 guests, plan about 63 chairs and 8 rounds of 8 at 60 inches. Choose your season first, since weather drives the tent, heating and lighting list. Windsor chairs cost about $9 to $12 each, and garden folding chairs about $5 to $7.
+Frankfort suits intimate events of 30 to 120 guests, from rehearsal dinners to weddings. For 60 guests, plan about 63 chairs and 8 rounds of 8 at 60 inches. Choose your season first, since weather drives the tent, heating and lighting list.
 
 </div>
 
@@ -75,12 +75,12 @@ Use the [chair count guide](/blog/how-many-chairs-do-i-need) to adjust and the [
 <img src="/chairs/render/bentwood.jpg" alt="Bentwood bistro chair with a curved back for a cozy reception" loading="lazy" />
 </div>
 
-- The [Windsor spindle chair](/chairs/windsor) at about $9 to $12 looks classic.
-- The [bentwood bistro chair](/chairs/bentwood) at about $9 to $12 feels cafe-like.
-- The [cross-back chair](/chairs/cross-back) at about $8 to $11 suits barns and gardens.
-- The [royal throne](/chairs/royal-throne) at about $75 to $150 per pair adds drama to a sweetheart table.
+- The [Windsor spindle chair](/chairs/windsor) looks classic.
+- The [bentwood bistro chair](/chairs/bentwood) feels cafe-like.
+- The [cross-back chair](/chairs/cross-back) suits barns and gardens.
+- The [royal throne](/chairs/royal-throne) adds drama to a sweetheart table.
 
-For a 63-chair order, the Windsor costs about $567 to $756 in chair estimates. Our [sweetheart table guide](/blog/sweetheart-table-chair-ideas) shows how to style the couple's seats.
+Our [sweetheart table guide](/blog/sweetheart-table-chair-ideas) shows how to style the couple's seats.
 
 ## A wedding-day timeline
 
@@ -120,9 +120,6 @@ Smaller events use the same ideas on a smaller scale. A rehearsal dinner for 25 
 <div><strong>63</strong><span>Chairs for 60 guests</span></div>
 <div><strong>8</strong><span>Rounds of 8 (60 in)</span></div>
 <div><strong>4 ft</strong><span>Small ceremony aisle</span></div>
-<div><strong>$9 to $12</strong><span>Windsor estimate</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
-<div><strong>$75 to $150</strong><span>Throne per pair</span></div>
 </div>
 
 ## Delivery

@@ -11,7 +11,7 @@ chair: infinity
 
 **Quick answer**
 
-In a Des Plaines hall or hotel ballroom, the seating style changes capacity a lot: rounds of 10 fit about 12 square feet per guest, theater rows about 6 to 8 and classroom tables about 15 to 18. A 150-guest dinner needs about 158 chairs and 15 rounds. Upgrade chairs only where it shows, such as head tables, and order from about $5 to $30 per chair.
+In a Des Plaines hall or hotel ballroom, the seating style changes capacity a lot: rounds of 10 fit about 12 square feet per guest, theater rows about 6 to 8 and classroom tables about 15 to 18. A 150-guest dinner needs about 158 chairs and 15 rounds. Upgrade chairs only where it shows, such as head tables.
 
 </div>
 
@@ -51,9 +51,9 @@ These numbers are rules of thumb. The hotel's fire marshal capacity sets the lim
 
 Hotels provide basic banquet chairs and tables, so you rent what the property lacks. The best returns:
 
-- **Head table or stage chairs.** Pair [Louis medallion chairs](/chairs/louis-medallion) (about $20 to $30) with a floor-length cloth.
-- **A lounge near the dance floor.** [Velvet dining chairs](/chairs/velvet-dining) (about $18 to $25) in clusters.
-- **Ceremony seating** in the same ballroom, with [gold infinity chairs](/chairs/infinity) (about $9 to $13) or [ghost chairs](/chairs/ghost) (about $10 to $14).
+- **Head table or stage chairs.** Pair [Louis medallion chairs](/chairs/louis-medallion) with a floor-length cloth.
+- **A lounge near the dance floor.** [Velvet dining chairs](/chairs/velvet-dining) in clusters.
+- **Ceremony seating** in the same ballroom, with [gold infinity chairs](/chairs/infinity) or [ghost chairs](/chairs/ghost).
 - **Extra tables:** cocktail tables, a cake table, gift and card tables.
 
 Always ask the hotel for its policy on outside rentals and fees, and whether a certificate of insurance is required for the rental company. Request the loading dock hours and the freight elevator schedule. If the ballroom is booked until 5 pm, deliveries may need to wait, which affects your setup window.
@@ -105,8 +105,6 @@ Des Plaines has a park district and village-run facilities. If you want to use a
 <div><strong>6 to 8 sq ft</strong><span>Per guest, theater rows</span></div>
 <div><strong>15 to 18 sq ft</strong><span>Per guest, classroom</span></div>
 <div><strong>158</strong><span>Chairs for 150 guests</span></div>
-<div><strong>$20 to $30</strong><span>Louis medallion estimate</span></div>
-<div><strong>$9 to $13</strong><span>Gold infinity estimate</span></div>
 </div>
 
 ## Delivery to hotels

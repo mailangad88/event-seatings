@@ -11,7 +11,7 @@ chair: bentwood
 
 **Quick answer**
 
-Glenview events range from garden parties to formal receptions, and the right rental plan starts with the table size. A 60-inch round seats 8 and suits conversation; a 72-inch round seats 10 and saves floor space. For 100 guests, order about 105 chairs and either 13 rounds of 8 or 10 rounds of 10. Chair estimates run $5 to $30 each; confirm your venue's rules before you order.
+Glenview events range from garden parties to formal receptions, and the right rental plan starts with the table size. A 60-inch round seats 8 and suits conversation; a 72-inch round seats 10 and saves floor space. For 100 guests, order about 105 chairs and either 13 rounds of 8 or 10 rounds of 10. Confirm your venue's rules before you order.
 
 </div>
 
@@ -70,7 +70,7 @@ A smaller party is easiest to plan with a simple recipe.
 <li><strong>Plan the shade:</strong> umbrellas, a tent or the timing of the party.</li>
 </ol>
 
-Light, graceful chairs suit gardens. The [bentwood bistro chair](/chairs/bentwood) at about $9 to $12 gives a cafe look. The [rattan garden chair](/chairs/rattan-garden) at about $12 to $16 is textural and relaxed. The [teak garden folding chair](/chairs/garden-folding) at about $5 to $7 is the easiest for larger groups.
+Light, graceful chairs suit gardens. The [bentwood bistro chair](/chairs/bentwood) gives a cafe look. The [rattan garden chair](/chairs/rattan-garden) is textural and relaxed. The [teak garden folding chair](/chairs/garden-folding) is the easiest for larger groups.
 
 <div class="chair-pair">
 <img src="/chairs/render/bentwood.jpg" alt="Bentwood bistro chair with a curved back for garden parties and cafe tables" loading="lazy" />
@@ -100,9 +100,6 @@ Garden parties that run into dusk need light. Strings of lights along a fence or
 <div><strong>8</strong><span>Guests at a 60 in round</span></div>
 <div><strong>10</strong><span>Guests at a 72 in round</span></div>
 <div><strong>105</strong><span>Chairs for 100 guests</span></div>
-<div><strong>$9 to $12</strong><span>Bentwood estimate</span></div>
-<div><strong>$12 to $16</strong><span>Rattan estimate</span></div>
-<div><strong>$5 to $7</strong><span>Garden folding estimate</span></div>
 </div>
 
 ## Delivery and returns

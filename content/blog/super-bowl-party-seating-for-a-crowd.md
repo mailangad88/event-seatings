@@ -66,7 +66,7 @@ If your screen is smaller than the crowd, add a second screen on the side or in 
 ## What to rent
 
 ### Seating
-Mix heights. [Garden folding chairs](/chairs/garden-folding) at $5 to $7 are easy to line up for a middle row. [Cross-back chairs](/chairs/cross-back) at $8 to $11 look better and are comfortable for a three-hour game. Bar-height stools at a counter fill the back row. For lounge-style seating, read [lounge layout by guest count](/blog/lounge-layout-by-guest-count).
+Mix heights. [Garden folding chairs](/chairs/garden-folding) are easy to line up for a middle row. [Cross-back chairs](/chairs/cross-back) look better and are comfortable for a three-hour game. Bar-height stools at a counter fill the back row. For lounge-style seating, read [lounge layout by guest count](/blog/lounge-layout-by-guest-count).
 
 ### Tables
 - Two to three 42-inch cocktail tables near the seating for drinks and plates.

@@ -5,7 +5,6 @@ import type { Lead, VendorPartner } from "./store";
 import { vendorParts } from "./orders";
 import { buildStops } from "./deliveries";
 import { eventsPerDay } from "./capacity";
-import type { VendorApplication } from "./vendor-applications";
 import { addDays, eventLine, isConfirmed, money0, prettyDay, stage } from "./admin-view";
 
 // Everything the back office should tell the owner, worked out from the data on every page load:
@@ -45,13 +44,12 @@ const isBooked = (l: Lead) => l.fee_status === "paid" || isConfirmed(l);
 export type AlertInput = {
   leads: Lead[];
   partners: VendorPartner[];
-  applications?: VendorApplication[];
   reviews?: Review[];
   today: string; // Chicago day
   now?: number;
 };
 
-export function buildAlerts({ leads, partners, applications = [], reviews = [], today, now = Date.now() }: AlertInput): AdminAlert[] {
+export function buildAlerts({ leads, partners, reviews = [], today, now = Date.now() }: AlertInput): AdminAlert[] {
   const out: AdminAlert[] = [];
   const nowIso = new Date(now).toISOString();
   const people = leads.filter((l) => l.kind !== "partner");
@@ -104,9 +102,9 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
       out.push({ id: `close-${l.id}`, level: "decision", area: "customers", title: `${who(l)}'s event is ${prettyDay(ev)} and not booked`, detail: "Call to lock it in, or mark it lost.", href: leadHref(l), at: `${addDays(ev, -10)}T14:00:00Z` });
     }
 
-    // A priced quote with no proposal yet.
-    if ((l.quote_subtotal ?? 0) > 0 && !l.proposal_token && ["contacted", "consult_booked"].includes(s)) {
-      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.`, href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at });
+    // A list or quote with no proposal yet.
+    if ((l.items?.length || l.quote_subtotal) && !l.proposal_token && ["contacted", "consult_booked"].includes(s)) {
+      out.push({ id: `prop-${l.id}`, level: "decision", area: "customers", title: `Send ${who(l)} a proposal`, detail: l.quote_subtotal ? `They have a ${money0(l.quote_subtotal)} quote and no proposal yet.` : "Their list has no prices yet. Add them on the quote, then send it.", href: `/admin/leads/${l.id}/quote`, at: l.updated_at ?? l.created_at });
     }
 
     // Proposals that sit unpaid.
@@ -153,11 +151,6 @@ export function buildAlerts({ leads, partners, applications = [], reviews = [], 
   }
 
   // Rental companies asking to join.
-  for (const a of applications) {
-    if (a.status === "submitted") {
-      out.push({ id: `app-${a.id}`, level: "decision", area: "vendors", title: `Approve or decline ${a.company}`, detail: "A rental company filled in the partner sign-up.", href: `/admin/applications/${a.id}`, at: a.created_at });
-    }
-  }
   for (const l of leads.filter((x) => x.kind === "partner" && stage(x) === "new")) {
     out.push({ id: `papp-${l.id}`, level: "decision", area: "vendors", title: `Reply to ${who(l)} about partnering`, detail: "Short partner form from the website.", href: leadHref(l), at: l.created_at });
   }

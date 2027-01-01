@@ -38,16 +38,6 @@ export default async function BusinessPage(props: PageProps<"/admin/business">) 
       ],
     },
     {
-      id: "applications",
-      label: "Applications",
-      href: "/admin/applications",
-      intro: "Rental companies that applied to join. Review and approve or decline each one.",
-      tiles: [
-        { label: "Waiting on you", value: snap.pendingApplications },
-        { label: "Total applications", value: snap.applications.length },
-      ],
-    },
-    {
       id: "orders",
       label: "Orders",
       href: "/admin/orders",
@@ -98,7 +88,7 @@ export default async function BusinessPage(props: PageProps<"/admin/business">) 
       <AdminHeader
         group="Business"
         title="Business"
-        intro="Everything about running the business day to day, in one place: vendors, applications, orders, money and reputation."
+        intro="Everything about running the business day to day, in one place: vendors, orders, money and reputation."
       />
 
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="Business sections">

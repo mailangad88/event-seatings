@@ -87,7 +87,7 @@ Summer river events bring crowds. Fall is the most reliable season for farm wedd
 
 ## An Oswego example
 
-For a 120-guest farm reception, plan 15 rounds of 8, with a tent if there is no barn. [Wooden cross-back chairs](/chairs/cross-back) (about $8-11 each, an estimate) suit the setting, and [rattan garden chairs](/chairs/rattan-garden) (about $12-16) feel relaxed. See [farm tables for weddings](/blog/farm-tables-for-weddings).
+For a 120-guest farm reception, plan 15 rounds of 8, with a tent if there is no barn. [Wooden cross-back chairs](/chairs/cross-back) suit the setting, and [rattan garden chairs](/chairs/rattan-garden) feel relaxed. See [farm tables for weddings](/blog/farm-tables-for-weddings).
 
 ## Planning a farm or backyard event around Oswego
 

@@ -88,7 +88,7 @@ Summer is the busy season for parks, with many events on weekends. Spring gradua
 
 ## A West Chicago example
 
-For a 200-guest celebration in a hall, plan 25 rounds of 8, a dance floor and a head table. [Royal throne chairs](/chairs/royal-throne) (about $75-150 per pair, an estimate) add a focal point, while [ghost chairs](/chairs/ghost) (about $10-14 each) keep the room light.
+For a 200-guest celebration in a hall, plan 25 rounds of 8, a dance floor and a head table. [Royal throne chairs](/chairs/royal-throne) add a focal point, while [ghost chairs](/chairs/ghost) keep the room light.
 
 ## Coordinating with vendors
 

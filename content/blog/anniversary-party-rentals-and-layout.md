@@ -48,7 +48,7 @@ Anniversary parties are quieter than weddings and more personal. The guest list 
 ## What to rent
 
 ### Seating
-Anniversaries often bring older guests, so choose chairs for comfort. A padded seat or a firm back matters over a two-hour dinner. [Velvet dining chairs](/chairs/velvet-dining) (estimated $18 to $25) feel special for a head table, and [cross-back chairs](/chairs/cross-back) (about $8 to $11) are a relaxed choice for guest tables. For a garden setting, see [garden folding chairs](/chairs/garden-folding), estimated at $5 to $7 each.
+Anniversaries often bring older guests, so choose chairs for comfort. A padded seat or a firm back matters over a two-hour dinner. [Velvet dining chairs](/chairs/velvet-dining) feel special for a head table, and [cross-back chairs](/chairs/cross-back) are a relaxed choice for guest tables. For a garden setting, see [garden folding chairs](/chairs/garden-folding).
 
 ### Tables
 - Round tables of 8 on 60 inches or 10 on 72 inches. Our [round table size guide](/blog/round-table-sizes-and-seating-48-60-66-72-inch) explains the difference.

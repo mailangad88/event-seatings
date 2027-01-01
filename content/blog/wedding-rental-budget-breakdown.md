@@ -12,7 +12,7 @@ imageAlt: A wedding rental budget worksheet beside sample linens and a place set
 
 **Quick answer**
 
-A wedding rental budget has about ten categories: ceremony and reception chairs, tables, linens, dinnerware, flatware, glassware, bar equipment, tent and flooring, lighting and power, and delivery plus setup. The count in each is set by your guest count, and the price per piece is set by style, quantity and venue access. Chair estimates run about $5 to $7 for garden folding and $8 to $11 for cross-back; ask for written quotes on everything else.
+A wedding rental budget has about ten categories: ceremony and reception chairs, tables, linens, dinnerware, flatware, glassware, bar equipment, tent and flooring, lighting and power, and delivery plus setup. The count in each is set by your guest count, and the price per piece is set by style, quantity and venue access. Ask for a written quote that prices each one.
 
 </div>
 
@@ -60,7 +60,7 @@ Build your quantity first, then compare. A table that says 150 chairs, 19 rounds
 
 **1. Guest count.** Every guest adds a chair, a place setting, glasses and linens. Cutting 10 guests saves more than a downgrade on any one item.
 
-**2. Style.** Premium chairs, specialty linens and gold flatware cost more than basic pieces. Our chair estimates show the spread: garden folding $5 to $7, cross-back $8 to $11, ghost $10 to $14, velvet $18 to $25 and Louis $20 to $30. See [wedding chair rental cost](/blog/wedding-chair-rental-cost).
+**2. Style.** Premium chairs, specialty linens and gold flatware cost more than basic pieces. Among our chairs, garden folding usually costs the least, then cross-back and ghost, then velvet and Louis. See [wedding chair rental cost](/blog/wedding-chair-rental-cost).
 
 **3. Number of setups.** Renting separate ceremony and reception chairs means two sets and two setups. A flip costs less. See [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
 
@@ -98,7 +98,6 @@ Downtown venues and high-rises often require certificates of insurance and loadi
 
 <div class="stat-grid">
 <div><strong>10</strong><span>Rental categories to list</span></div>
-<div><strong>$5 to $14</strong><span>Common chair estimates</span></div>
 <div><strong>2 to 3</strong><span>Quotes to compare</span></div>
 </div>
 
@@ -106,7 +105,7 @@ Downtown venues and high-rises often require certificates of insurance and loadi
 
 ### How much should I budget for wedding rentals?
 
-It depends on your guest count, venue and style, so we don't give a single number. Build the quantity list, get itemized quotes and compare. Chair estimates range from $5 to $30 per chair depending on style.
+It depends on your guest count, venue and style, so we don't give a single number. Build the quantity list, get itemized quotes and compare.
 
 ### What is included in wedding rentals?
 

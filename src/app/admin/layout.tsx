@@ -20,10 +20,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const snap = await adminSnapshot().catch(() => undefined);
   const counts: NavCounts = {};
   if (snap) {
-    // New leads and calls to make both need attention on the Customers list; applications and reviews
-    // waiting on a decision both live under the Business hub now, so their counts combine there too.
+    // New leads and calls to make both need attention on the Customers list; reviews
+    // waiting on a decision live under the Business hub.
     counts["/admin/customers"] = { n: snap.newLeads + snap.calls, tone: "amber" };
-    counts["/admin/business"] = { n: snap.pendingApplications + snap.pendingReviews, tone: "amber" };
+    counts["/admin/business"] = { n: snap.pendingReviews, tone: "amber" };
   }
   return (
     <OfficeShell
@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       nav={adminNav}
       counts={counts}
       person={{ name: process.env.ADMIN_NAME ?? "Angad Singh", role: "Owner" }}
-      search={{ action: "/admin/leads", placeholder: "Search leads by name, email or phone" }}
+      search={{ action: "/admin/customers", placeholder: "Search customers by name, email or phone" }}
       bell={snap ? { href: "/admin/alerts", count: snap.counts.needYou, urgent: snap.counts.urgent > 0 } : undefined}
     >
       {children}

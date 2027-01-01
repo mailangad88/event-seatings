@@ -26,8 +26,8 @@ export default async function ProposalsPage(props: PageProps<"/admin/proposals">
     waiting: withProposal.filter((l) => (l.fee_status ?? "unpaid") === "unpaid"),
     paid: withProposal.filter((l) => l.fee_status === "paid").sort((a, b) => (b.fee_paid_at ?? "").localeCompare(a.fee_paid_at ?? "")),
     refunded: withProposal.filter((l) => l.fee_status === "refunded"),
-    // Priced quotes that are still open and have no proposal link yet.
-    ready: leads.filter((l) => !l.proposal_token && (l.quote_subtotal ?? 0) > 0 && !isClosed(l)).sort((a, b) => b.created_at.localeCompare(a.created_at)),
+    // Lists and quotes that are still open and have no proposal link yet.
+    ready: leads.filter((l) => !l.proposal_token && (l.items?.length || l.quote_subtotal) && !isClosed(l)).sort((a, b) => b.created_at.localeCompare(a.created_at)),
   };
   const rows = groups[tab];
   const sum = (ls: Lead[]) => ls.reduce((s, l) => s + (l.fee_amount ?? 0), 0);
@@ -47,7 +47,7 @@ export default async function ProposalsPage(props: PageProps<"/admin/proposals">
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Tile tone="amber" label="Waiting on payment" value={money0(sum(groups.waiting))} note={`${groups.waiting.length} proposals`} href="/admin/proposals" />
-        <Tile tone="gold" label="Ready for a proposal" value={groups.ready.length} note="Priced quotes with no proposal yet" href="/admin/proposals?tab=ready" />
+        <Tile tone="gold" label="Needs a proposal" value={groups.ready.length} note="Requests with no proposal yet" href="/admin/proposals?tab=ready" />
         <Tile tone="green" label="Fees paid" value={money0(sum(groups.paid))} note={`${groups.paid.length} paid`} href="/admin/proposals?tab=paid" />
         <Tile tone="rose" label="Refunded" value={money0(sum(groups.refunded))} note={`${groups.refunded.length} refunded`} href="/admin/proposals?tab=refunded" />
       </div>
@@ -69,16 +69,18 @@ export default async function ProposalsPage(props: PageProps<"/admin/proposals">
               <tr key={l.id}>
                 <td><Link href={`/admin/leads/${l.id}`} className="font-medium text-accent">{l.name || l.email}</Link><div className="text-xs text-muted">asked {ago(l.created_at)}</div></td>
                 <td>{prettyDay(l.event_date) || "No date yet"}<div className="text-xs text-muted">{eventLine(l)}</div></td>
-                <td className="text-right tabular-nums">{money0(l.quote_subtotal)}</td>
-                <td className="text-right tabular-nums">{money2(amountDue(l))}</td>
+                <td className="text-right tabular-nums">{l.quote_subtotal ? money0(l.quote_subtotal) : "No prices yet"}</td>
+                <td className="text-right tabular-nums">{l.quote_subtotal ? money2(amountDue(l)) : "–"}</td>
                 <td><StagePill status={l.status} /></td>
                 <td className="text-right">
                   <div className="flex flex-wrap justify-end gap-2">
                     <Link href={`/admin/leads/${l.id}/quote`} className="btn-ghost btn-sm">Edit quote</Link>
-                    <form action={createProposal}>
-                      <input type="hidden" name="id" value={l.id} />
-                      <button type="submit" className="btn-ghost btn-sm">Create proposal</button>
-                    </form>
+                    {l.quote_priced_at && (
+                      <form action={createProposal}>
+                        <input type="hidden" name="id" value={l.id} />
+                        <button type="submit" className="btn-ghost btn-sm">Create proposal</button>
+                      </form>
+                    )}
                   </div>
                 </td>
               </tr>

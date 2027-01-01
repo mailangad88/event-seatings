@@ -76,7 +76,7 @@ Round tables with all chairs around the table leave some guests with their backs
 
 ## Stage seating and the couple
 
-Many couples sit at a sweetheart table or on a sofa near the stage rather than on it. Others sit on thrones on the stage. A [royal throne pair](/chairs/royal-throne) (estimated $75 to $150 per pair) suits either, and [Louis Medallion chairs](/chairs/louis-medallion) ($20 to $30) are an elegant alternative. For banquet seating, [Gold Infinity chairs](/chairs/infinity) ($9 to $13) stack and look good under stage lighting. For ideas see our [head table setups](/blog/head-table-setups-long-u-e-shape) and [sweetheart table chair ideas](/blog/sweetheart-table-chair-ideas).
+Many couples sit at a sweetheart table or on a sofa near the stage rather than on it. Others sit on thrones on the stage. A [royal throne pair](/chairs/royal-throne) suits either, and [Louis Medallion chairs](/chairs/louis-medallion) are an elegant alternative. For banquet seating, [Gold Infinity chairs](/chairs/infinity) stack and look good under stage lighting. For ideas see our [head table setups](/blog/head-table-setups-long-u-e-shape) and [sweetheart table chair ideas](/blog/sweetheart-table-chair-ideas).
 
 <ol class="flow">
 <li><strong>Ask performers</strong> how many are on stage at once.</li>

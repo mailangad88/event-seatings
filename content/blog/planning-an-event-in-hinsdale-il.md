@@ -90,7 +90,7 @@ Spring weddings are popular, and the ground can be soft. Summer evenings are lon
 
 ## A Hinsdale example
 
-A 120-guest tented wedding at an estate might use 15 rounds of 8. A [ghost chair](/chairs/ghost) (about $10-14, an estimate) lets the tent and linens show through, while [Louis chairs](/chairs/louis-medallion) (about $20-30) suit a formal look.
+A 120-guest tented wedding at an estate might use 15 rounds of 8. A [ghost chair](/chairs/ghost) lets the tent and linens show through, while [Louis chairs](/chairs/louis-medallion) suit a formal look.
 
 ## Details that matter at an estate
 

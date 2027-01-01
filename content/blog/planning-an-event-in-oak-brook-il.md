@@ -84,7 +84,7 @@ Corporate calendars peak in late November and December, so holiday party dates g
 
 ## An Oak Brook example
 
-For a 150-guest holiday dinner, plan 19 rounds of 8. [Velvet chairs](/chairs/velvet-dining) (about $18-25, an estimate) fit a gala look, and [cross-back chairs](/chairs/cross-back) (about $8-11) are a lower-cost option.
+For a 150-guest holiday dinner, plan 19 rounds of 8. [Velvet chairs](/chairs/velvet-dining) fit a gala look, and [cross-back chairs](/chairs/cross-back) are a lower-cost option.
 
 ## Checklist for a corporate event in Oak Brook
 

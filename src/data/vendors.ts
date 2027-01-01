@@ -1,6 +1,6 @@
 // Partner vendors (back end only). Customers never see vendor names; the CRM shows them on each
 // lead so Angad knows who to call. Research notes: /mnt/project-files/research/vendors/ and
-// docs/vendor-research.md. Checked 2026-11-02. Re-check prices before quoting a customer.
+// docs/vendor-research.md. Checked 2026-11-02. No prices here: those only come from the company itself.
 import type { Vendor as BaseVendor } from "@/lib/catalog-types";
 import type { CategoryId } from "./catalog-products";
 
@@ -82,7 +82,7 @@ export const vendors: Vendor[] = [
     categories: ["chairs", "tables", "linens", "tents", "lounge", "decor", "games-kids", "concessions", "fencing-crowd-control", "restrooms-power", "av-sound"],
     priceTransparency: "public-list",
     verifiedVia: "own website",
-    notes: "Public prices on category pages for inflatables, water slides, games, concessions, tents, tables, chairs and extras (Luxury Wedding items unpriced). 6-hour rental, $25 per extra hour, $50 deposit for park events. IDOL-inspected inflatables; Chicago Park District approved.",
+    notes: "Public prices on category pages for inflatables, water slides, games, concessions, tents, tables, chairs and extras (Luxury Wedding items unpriced). 6-hour rental; extra hours cost more; deposit for park events. IDOL-inspected inflatables; Chicago Park District approved.",
     hiddenFromSite: true,
   },
   {
@@ -297,7 +297,7 @@ export const vendors: Vendor[] = [
     categories: ["chairs", "tables", "dance-floors-staging", "lighting", "linens", "lounge"],
     priceTransparency: "quote-only",
     verifiedVia: "directory listing",
-    notes: "Found on The Knot and WeddingWire (\"starting\" prices: chairs $3, tables $10). Own website not confirmed.",
+    notes: "Found on The Knot and WeddingWire. Own website not confirmed.",
   },
   {
     id: "chicago-tent-rental",
@@ -309,7 +309,7 @@ export const vendors: Vendor[] = [
     categories: ["tents", "tables", "chairs", "lighting"],
     priceTransparency: "partial",
     verifiedVia: "directory listing",
-    notes: "WeddingWire shows starting prices only (tents $300, tables $10, chairs $2.50), delivery and setup included.",
+    notes: "Found on WeddingWire; delivery and setup included.",
   },
   {
     id: "ez-tent-rentals",

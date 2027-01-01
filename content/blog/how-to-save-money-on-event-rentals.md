@@ -54,7 +54,7 @@ A single order means one delivery, one setup and one invoice, rather than severa
 
 ## 4. Choose styles for where they matter
 
-Use your budget where guests and photos focus. Spend on the chair at the sweetheart table or the linen on the head table; use a simpler option elsewhere. Our chair estimates run from $5 to $7 for a [garden folding chair](/chairs/garden-folding) to $8 to $11 for a [cross-back](/chairs/cross-back). See [wedding chair rental cost](/blog/wedding-chair-rental-cost).
+Use your budget where guests and photos focus. Spend on the chair at the sweetheart table or the linen on the head table; use a simpler option elsewhere. A [garden folding chair](/chairs/garden-folding) usually costs less than a [cross-back](/chairs/cross-back). See [wedding chair rental cost](/blog/wedding-chair-rental-cost).
 
 <div class="table-wrap">
 

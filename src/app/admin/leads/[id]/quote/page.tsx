@@ -5,7 +5,7 @@ import { vendors } from "@/data/vendors";
 import { AdminHeader } from "@/components/admin/AdminUi";
 import { CustomerTabs } from "@/components/admin/CustomerTabs";
 import { eventLine, money2, prettyDay } from "@/lib/admin-view";
-import { paymentPlanFor } from "@/lib/catalog-types";
+import { allPriced, paymentPlanFor } from "@/lib/catalog-types";
 import { getOverride } from "@/lib/catalog-overrides";
 import { feeLinesFor, sumFeeLines } from "@/lib/fees";
 import { discountFor } from "@/lib/offers";
@@ -29,6 +29,8 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
   const feeLines = feeLinesFor(lead, subtotal);
   const feesTotal = sumFeeLines(feeLines);
   const grandTotal = Math.round((subtotal + feesTotal) * 100) / 100;
+  // Delivery, setup, the waiver, tax and the discount are worked out from the item prices, so they wait for them.
+  const feesWaiting = !lead.fee_lines && !lead.quote_priced_at && !allPriced(lines);
   const discount = discountFor(lead, paymentPlanFor(subtotal, lead.event_date)[0]?.amount ?? 0, subtotal);
   const vendorName = (v: string) => vendors.find((x) => x.id === v)?.name ?? v;
   // Real partner photos saved for each line's item (src/lib/catalog-overrides.ts vendorPhotoUrls), so
@@ -45,8 +47,8 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           title="Edit quote"
           intro={
             <>
-              {[eventLine(lead), lead.event_date && prettyDay(lead.event_date)].filter(Boolean).join(" · ")}. Change quantities, put in the rental
-              company&apos;s real price after you talk to them, and set what the customer pays for each item yourself — it depends on that
+              {[eventLine(lead), lead.event_date && prettyDay(lead.event_date)].filter(Boolean).join(" · ")}. Prices are blank until you
+              add them. Put in the rental company&apos;s price after you talk to them, and set what the customer pays for each item yourself — it depends on that
               vendor&apos;s terms, so there&apos;s no fixed markup. A quote can&apos;t be sent until every line has a customer price.
               {lead.proposal_token && ` The proposal link updates as soon as you save${locked ? "" : `, and the ${chargeLabel().toLowerCase()} recalculates`}.`}
             </>
@@ -100,13 +102,13 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
                   </td>
                   <td className="py-2.5 pr-4">
                     <label className="sr-only" htmlFor={`vendor_price_${i}`}>Vendor price for {l.name}</label>
-                    <input id={`vendor_price_${i}`} name={`vendor_price_${i}`} type="number" min={0} step="0.01" defaultValue={l.vendor_price} disabled={locked} className="field w-28 py-1.5" />
+                    <input id={`vendor_price_${i}`} name={`vendor_price_${i}`} type="number" min={0} step="0.01" defaultValue={l.vendor_price || ""} disabled={locked} className="field w-28 py-1.5" />
                   </td>
                   <td className="py-2.5 pr-4">
                     <label className="sr-only" htmlFor={`price_${i}`}>Customer price for {l.name}</label>
-                    <input id={`price_${i}`} name={`price_${i}`} type="number" min={0} step="0.01" defaultValue={l.unit_price} disabled={locked} className="field w-28 py-1.5" />
+                    <input id={`price_${i}`} name={`price_${i}`} type="number" min={0} step="0.01" defaultValue={l.unit_price || (lead.quote_priced_at ? 0 : "")} disabled={locked} className="field w-28 py-1.5" />
                   </td>
-                  <td className="py-2.5 pr-4 text-right tabular-nums">{money2(l.line_total)}</td>
+                  <td className="py-2.5 pr-4 text-right tabular-nums">{l.line_total || lead.quote_priced_at ? money2(l.line_total) : "–"}</td>
                   <td className="py-2.5">
                     <label className="flex items-center gap-2"><input type="checkbox" name={`remove_${i}`} disabled={locked} /> <span className="sr-only">Remove {l.name}</span></label>
                   </td>
@@ -131,6 +133,10 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
 
         <fieldset className="mt-6 border-t border-line pt-5">
           <legend className="font-heading font-semibold text-xl">Delivery, setup, teardown, waiver & tax</legend>
+          {feesWaiting ? (
+            <p className="text-sm text-muted">Add a customer price for every item and save. These lines fill in after that, and you can change them.</p>
+          ) : (
+          <>
           <p className="text-xs text-muted">Pre-filled with the estimate. Change any amount or label, or remove a line, after you confirm the real charge with the rental company.</p>
           <input type="hidden" name="fee_count" value={feeLines.length} />
           <div className="mt-3 space-y-2">
@@ -165,6 +171,8 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
             <input id="discount_amount" name="discount_amount" type="number" min={0} step="0.01" defaultValue={discount} className="field" />
             <p className="mt-1 text-xs text-muted">Comes off the {chargeLabel().toLowerCase()}. Set to 0 to remove it for this customer.</p>
           </div>
+          </>
+          )}
         </fieldset>
 
         <fieldset className="mt-6 border-t border-line pt-5">
@@ -260,7 +268,7 @@ export default async function EditQuotePage(props: PageProps<"/admin/leads/[id]/
           )}
         </div>
         {!lead.proposal_token && !lead.quote_priced_at && (
-          <p className="mt-3 text-sm text-muted">Set each item&apos;s customer price above and save before creating a proposal link — there&apos;s no default markup to start from.</p>
+          <p className="mt-3 text-sm text-muted">Add a customer price for every item above and save. Then you can preview or send the quote.</p>
         )}
         <p className="mt-3 text-xs text-muted">
           Fee: <strong>{lead.fee_status === "paid" ? "Paid" : lead.fee_status === "refunded" ? "Refunded" : "Not paid"}</strong> · mark it paid or refunded on the Invoice tab.

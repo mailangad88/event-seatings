@@ -68,7 +68,7 @@ Many guests stand for the ceremony, so you do not need a chair for everyone. For
 
 ## The chair of honor and sandek chair
 
-Some bris ceremonies include a special chair for the person given the honor of holding the baby. Ask your mohel what is needed. Many families use a regular chair, covered or decorated, with a small stool or table nearby. A [Louis Medallion chair](/chairs/louis-medallion) (estimated $20 to $30) or a [velvet dining chair](/chairs/velvet-dining) ($18 to $25) makes a good chair of honor. Do not order anything until you ask your mohel or rabbi what the ceremony requires.
+Some bris ceremonies include a special chair for the person given the honor of holding the baby. Ask your mohel what is needed. Many families use a regular chair, covered or decorated, with a small stool or table nearby. A [Louis Medallion chair](/chairs/louis-medallion) or a [velvet dining chair](/chairs/velvet-dining) makes a good chair of honor. Do not order anything until you ask your mohel or rabbi what the ceremony requires.
 
 ## Keeping it kind to a new family
 

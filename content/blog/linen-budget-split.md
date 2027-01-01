@@ -92,7 +92,7 @@ Add up priorities 1 and 2 first, then see what is left for 3 and 4.
 
 ## Linens vs chairs vs other decor
 
-Linens work with chairs, not instead of them. If the budget is limited, compare a better chair with plain linens against cheap chairs with fancy linens. A good chair appears in every photo, and a plain ivory cloth often looks better than a cheap fancy one. Chair estimates on our site run from $5 to 7 for a [garden folding chair](/chairs/garden-folding) to $8 to 11 for a [cross-back](/chairs/cross-back) and $10 to 14 for a [ghost chair](/chairs/ghost). For the overall picture, see [wedding chair rental cost](/blog/wedding-chair-rental-cost).
+Linens work with chairs, not instead of them. If the budget is limited, compare a better chair with plain linens against cheap chairs with fancy linens. A good chair appears in every photo, and a plain ivory cloth often looks better than a cheap fancy one. Of our chairs, a [garden folding chair](/chairs/garden-folding) usually costs the least, then a [cross-back](/chairs/cross-back), then a [ghost chair](/chairs/ghost). For the overall picture, see [wedding chair rental cost](/blog/wedding-chair-rental-cost).
 
 <ol class="flow">
 <li><strong>Get itemized quotes</strong> from two or three suppliers.</li>
@@ -109,7 +109,6 @@ Delivery, setup and pickup can cost as much as the items themselves at city venu
 <div class="stat-grid">
 <div><strong>4</strong><span>Priority tiers, base to extras</span></div>
 <div><strong>1</strong><span>Reserve line for spares and damage</span></div>
-<div><strong>$5 to 14</strong><span>Per-chair estimates on our site, for comparison</span></div>
 </div>
 
 ## Frequently asked questions

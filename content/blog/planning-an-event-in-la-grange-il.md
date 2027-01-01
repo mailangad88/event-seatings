@@ -87,7 +87,7 @@ Summer is the busiest season, with community events and long evenings. Sunset is
 
 ## A La Grange example
 
-For a 50-guest backyard graduation party, plan six rounds of 8 (48 seats) and one banquet table for food. [Cross-back chairs](/chairs/cross-back) (about $8-11 each, an estimate) make a small yard look finished, while [garden folding chairs](/chairs/garden-folding) (about $5-7) are a lighter budget choice.
+For a 50-guest backyard graduation party, plan six rounds of 8 (48 seats) and one banquet table for food. [Cross-back chairs](/chairs/cross-back) make a small yard look finished, while [garden folding chairs](/chairs/garden-folding) are a lighter budget choice.
 
 ## Neighbors, noise and the end time
 

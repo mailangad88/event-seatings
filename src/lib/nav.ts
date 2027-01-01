@@ -178,7 +178,6 @@ export const menus: Menu[] = [
         links: [
           { href: "/partners", label: "Work with us", blurb: "List your rentals with us", icon: "truck" },
           { href: "/venues-and-planners", label: "Venues and planners", blurb: "Send us families who need rentals", icon: "users" },
-          { href: "/vendor-listings", label: "Change a listing", blurb: "Update or remove a listing", icon: "block" },
         ],
       },
     ],
@@ -197,7 +196,6 @@ export const footerMore: { href: string; label: string }[] = [
   { href: "/answers", label: "Quick answers" },
   { href: "/solutions", label: "Rental problems solved" },
   { href: "/glossary", label: "Glossary" },
-  ...(priceComparisonPagesEnabled() ? [{ href: "/data/chicago-rental-prices", label: "Chicago rental prices" }] : []),
   { href: "/compare", label: "Compare options" },
   { href: "/seating-layouts", label: "Seating layouts" },
   { href: "/room-size-guides", label: "Room sizes" },

@@ -48,7 +48,7 @@ The chart is an illustration of the pattern, not measured data. Your own crowd m
 ## What to rent
 
 ### Seating
-Chairs fill the edges, not the middle. Put clusters of 4 to 6 in corners, along walls and beside the food. [Velvet dining chairs](/chairs/velvet-dining), estimated $18 to $25, feel like a party. [Ghost chairs](/chairs/ghost), about $10 to $14, stay out of the way of sparkly decor. Lounge pieces add a place to sit with a drink. See [lounge furniture for cocktail hour](/blog/lounge-furniture-for-cocktail-hour).
+Chairs fill the edges, not the middle. Put clusters of 4 to 6 in corners, along walls and beside the food. [Velvet dining chairs](/chairs/velvet-dining) feel like a party. [Ghost chairs](/chairs/ghost) stay out of the way of sparkly decor. Lounge pieces add a place to sit with a drink. See [lounge furniture for cocktail hour](/blog/lounge-furniture-for-cocktail-hour).
 
 ### Tables
 - 42-inch cocktail tables, one for every 8 to 10 standing guests. Read [how many cocktail tables](/blog/how-many-cocktail-tables-for-standing-reception).

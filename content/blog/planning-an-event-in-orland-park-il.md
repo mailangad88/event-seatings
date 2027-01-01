@@ -11,7 +11,7 @@ chair: cross-back
 
 **Quick answer**
 
-A tent for a seated party needs about 10 to 12 square feet per guest at rounds, plus extra for a dance floor or buffet. That means about 20 x 40 feet for 60 guests and 40 x 60 feet for 120 with a floor. Orland Park publishes tent permit information, so check with the village before you reserve. Cross-back chairs cost about $8 to $11 each.
+A tent for a seated party needs about 10 to 12 square feet per guest at rounds, plus extra for a dance floor or buffet. That means about 20 x 40 feet for 60 guests and 40 x 60 feet for 120 with a floor. Orland Park publishes tent permit information, so check with the village before you reserve.
 
 </div>
 
@@ -65,7 +65,7 @@ Call JULIE, the Illinois utility locating service, before stakes go into the law
 
 </div>
 
-Chairs on a tent floor or grass need to be stable. The [cross-back chair](/chairs/cross-back) at about $8 to $11 and the [Windsor chair](/chairs/windsor) at about $9 to $12 are sturdy. The [ghost chair](/chairs/ghost) at about $10 to $14 is clear and works with lights. The [garden folding chair](/chairs/garden-folding) is the budget option.
+Chairs on a tent floor or grass need to be stable. The [cross-back chair](/chairs/cross-back) and the [Windsor chair](/chairs/windsor) are sturdy. The [ghost chair](/chairs/ghost) is clear and works with lights. The [garden folding chair](/chairs/garden-folding) is the budget option.
 
 <div class="chair-pair">
 <img src="/chairs/render/cross-back.jpg" alt="Cross-back vineyard chair in warm wood, stable on tent flooring and grass" loading="lazy" />
@@ -92,8 +92,6 @@ A tent in the afternoon sun can be hot. Open sidewalls, add fans and keep drinks
 <div><strong>10 to 12 sq ft</strong><span>Per seated guest</span></div>
 <div><strong>15+ sq ft</strong><span>With dance floor or buffet</span></div>
 <div><strong>5 ft</strong><span>Clearance around the tent</span></div>
-<div><strong>$8 to $11</strong><span>Cross-back estimate</span></div>
-<div><strong>$10 to $14</strong><span>Ghost estimate</span></div>
 <div><strong>126</strong><span>Chairs for 120 guests</span></div>
 </div>
 

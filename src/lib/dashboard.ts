@@ -3,11 +3,11 @@ import { getVendor } from "@/data/vendors";
 import type { Lead, PageView } from "./store";
 
 // Our real margin on an order: what the customer pays minus what the vendor charges us, both
-// already stored on the lead. Only counted once admin has actually priced the quote (quote_priced_at) —
+// already stored on the lead. Only counted once the quote has both customer and vendor prices —
 // commission depends on which vendor we sign and their terms, so there's no fixed markup to assume for
 // a lead nobody has priced yet (Angad, 2026-12-31).
 const marginOn = (l: Pick<Lead, "quote_subtotal" | "quote_cost" | "quote_priced_at">) =>
-  l.quote_priced_at ? Math.max(0, (l.quote_subtotal ?? 0) - (l.quote_cost ?? 0)) : 0;
+  l.quote_priced_at && l.quote_cost ? Math.max(0, (l.quote_subtotal ?? 0) - l.quote_cost) : 0;
 
 // Numbers for the /admin dashboard: how many enquiries, from where, through which page and form,
 // what they are worth and where they sit in the pipeline. Pure functions over leads and page views.

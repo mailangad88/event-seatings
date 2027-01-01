@@ -11,7 +11,7 @@ chair: velvet-dining
 
 **Quick answer**
 
-Match the velvet to the season: emerald and navy for fall and winter, blush for spring, and champagne for summer evenings or year-round neutrals. Our velvet dining chair rents for an estimated $18 to $25 with the cushion included. It is an indoor chair that does not stack, so use it in ballrooms, lofts and under a heated, floored tent, and pair it with matching linens.
+Match the velvet to the season: emerald and navy for fall and winter, blush for spring, and champagne for summer evenings or year-round neutrals. Our velvet dining chair comes with the cushion included. It is an indoor chair that does not stack, so use it in ballrooms, lofts and under a heated, floored tent, and pair it with matching linens.
 
 </div>
 
@@ -80,7 +80,7 @@ Winter weddings and galas have the darkest rooms, and velvet is made for them. N
 
 ## Use velvet only where it counts
 
-Velvet is the highest-priced wood-and-upholstery chair in our catalog, with an estimated range of $18 to $25 per chair. Many planners use it only at the sweetheart or head table, or at family tables, and save with a plainer chair for the rest. The result is the same in photos, because those are the tables people look at.
+Velvet is the highest-priced wood-and-upholstery chair in our catalog. Many planners use it only at the sweetheart or head table, or at family tables, and save with a plainer chair for the rest. The result is the same in photos, because those are the tables people look at.
 
 <div class="table-wrap">
 
@@ -103,7 +103,6 @@ For the head table specifically, see [Louis chairs for head tables](/blog/louis-
 Velvet shows crumbs, pet hair and spills. Keep the chairs in their wrapping until setup, avoid placing them near the cake cutting, and tell your venue they are upholstered. If something spills, blot rather than rub.
 
 <div class="stat-grid">
-<div><strong>$18 to $25</strong><span>Estimated price per chair</span></div>
 <div><strong>4</strong><span>Colors</span></div>
 <div><strong>Included</strong><span>Cushion</span></div>
 <div><strong>Indoor</strong><span>Recommended use</span></div>
@@ -119,7 +118,7 @@ Navy and emerald. They look rich in low light, pair with silver, brass and everg
 
 ### How much does it cost to rent velvet chairs in Chicago?
 
-Our estimate is $18 to $25 per chair, with the cushion included. Delivery and setup affect the final quote.
+It depends on how many you need, the finish, and your delivery and setup. The cushion is included. Send us your list and we'll price it in a free quote.
 
 ### Can velvet chairs go outside?
 

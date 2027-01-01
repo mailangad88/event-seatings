@@ -12,7 +12,7 @@ imageAlt: Illustrated suburban event setup with chairs and tables for a north su
 
 **Quick answer**
 
-For an Evanston event, pick your site first, because the site decides the rental list: a lakefront or park spot needs permission from the City of Evanston and heavier, wind-stable seating, while a home or hall needs a delivery path and parking plan. Count one chair per guest, add 5% spares, and plan one 60-inch round table per 8 guests. Beyond Chiavari delivers across the north suburbs from St. Charles, with chair estimates from $5 to $30 each.
+For an Evanston event, pick your site first, because the site decides the rental list: a lakefront or park spot needs permission from the City of Evanston and heavier, wind-stable seating, while a home or hall needs a delivery path and parking plan. Count one chair per guest, add 5% spares, and plan one 60-inch round table per 8 guests. Beyond Chiavari delivers across the north suburbs from St. Charles.
 
 </div>
 
@@ -99,14 +99,11 @@ These are planning numbers, not code limits. Your venue or the City sets the rea
 
 Evanston skews toward warm, architectural looks: older brick homes, university spaces, lakeside views. Three choices tend to fit best.
 
-- The [Windsor spindle chair](/chairs/windsor) suits a traditional home or a club room, from about $9 to $12 each.
-- The [ghost chair](/chairs/ghost) disappears against a lakeside background, from about $10 to $14.
-- The [teak garden folding chair](/chairs/garden-folding) is the budget workhorse for ceremonies and big lawns, from about $5 to $7.
+- The [Windsor spindle chair](/chairs/windsor) suits a traditional home or a club room.
+- The [ghost chair](/chairs/ghost) disappears against a lakeside background.
+- The [teak garden folding chair](/chairs/garden-folding) is the budget workhorse for ceremonies and big lawns.
 
 <div class="stat-grid">
-<div><strong>$5 to $7</strong><span>Teak garden folding chair</span></div>
-<div><strong>$9 to $12</strong><span>Windsor spindle chair</span></div>
-<div><strong>$10 to $14</strong><span>Ghost chair</span></div>
 <div><strong>8 per</strong><span>60-inch round table</span></div>
 <div><strong>5%</strong><span>Spare chairs to add</span></div>
 <div><strong>10 to 12 sq ft</strong><span>Per seated guest, rule of thumb</span></div>

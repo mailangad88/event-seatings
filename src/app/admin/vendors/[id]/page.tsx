@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
-import { catalogItems } from "@/data/catalog";
+import { getLiveCatalogItems } from "@/lib/catalog-live";
 import { getVendor } from "@/data/vendors";
 import { AdminHeader, Empty, Panel, StagePill, Table, Tile } from "@/components/admin/AdminUi";
 import { PartnerBadge, VendorContact } from "@/components/admin/VendorContact";
@@ -26,7 +26,7 @@ export default async function VendorPage(props: PageProps<"/admin/vendors/[id]">
   const tab = pickTab(sp.tab, tabs);
   const v = getVendor(id);
   if (!v) notFound();
-  const [leads, partners] = await Promise.all([listLeads(), listPartners()]);
+  const [leads, partners, catalog] = await Promise.all([listLeads(), listPartners(), getLiveCatalogItems()]);
   const p = partners.find((x) => x.vendor_id === id);
   const today = chicagoDay();
 
@@ -38,7 +38,7 @@ export default async function VendorPage(props: PageProps<"/admin/vendors/[id]">
   const upcoming = parts.filter((x) => (x.l.event_date ?? "9999") >= today);
   const past = parts.filter((x) => x.l.event_date && x.l.event_date < today).reverse();
   const waiting = upcoming.filter((x) => (x.l.fee_status === "paid" || ["booked", "vendor_confirmed"].includes(x.l.status ?? "")) && !isPartConfirmed(x.part.state));
-  const items = catalogItems.filter((i) => i.vendorId === id);
+  const items = catalog.filter((i) => i.vendorId === id);
   const byCat = new Map<string, number>();
   for (const i of items) byCat.set(i.category, (byCat.get(i.category) ?? 0) + 1);
   const value = parts.reduce((s, x) => s + x.part.subtotal, 0);
@@ -119,21 +119,20 @@ export default async function VendorPage(props: PageProps<"/admin/vendors/[id]">
               ))}
             </ul>
           </Panel>
-          <Panel title="Items and prices" className="lg:col-span-2" more={{ href: `/admin/pricing?vendor=${id}`, label: "Pricing" }}>
+          <Panel title="Items and prices" className="lg:col-span-2">
             {items.length === 0 ? (
-              <Empty>No catalog items priced from this rental partner yet.</Empty>
+              <Empty>No catalog items from this rental partner yet.</Empty>
             ) : (
-              <Table head={["Item", "Their price", "Checked"]} right={[1]} min={420}>
+              <Table head={["Item", "Their price"]} right={[1]} min={420}>
                 {items.slice(0, 60).map((i) => (
                   <tr key={i.id}>
                     <td>{i.name}</td>
-                    <td className="text-right tabular-nums">{usd(i.vendorPrice)}</td>
-                    <td className="text-muted">{i.priceCheckedAt ? prettyDay(i.priceCheckedAt) : i.priceSource}</td>
+                    <td className="text-right tabular-nums">{i.vendorPrice ? usd(i.vendorPrice) : <span className="text-muted">No price yet</span>}</td>
                   </tr>
                 ))}
               </Table>
             )}
-            {items.length > 60 && <p className="mt-3 text-xs text-muted">Showing 60 of {items.length}. See all on Pricing.</p>}
+            {items.length > 60 && <p className="mt-3 text-xs text-muted">Showing 60 of {items.length}. See all in Catalog.</p>}
           </Panel>
         </div>
       )}

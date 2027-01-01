@@ -72,7 +72,7 @@ The goal in April is not to pretend it is June. It is to make a cool, possibly w
 
 ### Choose chairs for the cold
 
-Sturdy, simple chairs hold up on damp ground and read well in cool light. The [cross-back vineyard chair](/chairs/cross-back) in walnut or oak has a warm look that suits a cold-weather patio, and the [garden folding chair](/chairs/garden-folding) is the practical choice for a big casual crowd on a budget. [Ghost chairs](/chairs/ghost) look bright on a gray day, which helps photos. Chair estimates are $8 to $11 for cross-back, $5 to $7 for garden folding and $10 to $14 for ghost per chair; your quote confirms the final figure.
+Sturdy, simple chairs hold up on damp ground and read well in cool light. The [cross-back vineyard chair](/chairs/cross-back) in walnut or oak has a warm look that suits a cold-weather patio, and the [garden folding chair](/chairs/garden-folding) is the practical choice for a big casual crowd on a budget. [Ghost chairs](/chairs/ghost) look bright on a gray day, which helps photos. Your quote confirms the final figure.
 
 <div class="chair-pair"><img src="/chairs/render/cross-back.jpg" alt="Cross-back vineyard chair in natural oak rendered on a neutral background" loading="lazy" /><img src="/chairs/render/ghost.jpg" alt="Clear ghost chair rendered on a neutral background" loading="lazy" /></div>
 

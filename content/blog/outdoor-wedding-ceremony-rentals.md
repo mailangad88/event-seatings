@@ -46,7 +46,7 @@ An outdoor ceremony is simple on paper: chairs, an aisle, a spot to stand. In pr
 
 ## The rental list
 
-**Chairs.** One per guest. On grass, a lightweight chair that doesn't sink is practical, and a garden folding chair costs the least. For a finished look, wood [cross-back chairs](/chairs/cross-back) or clear [ghost chairs](/chairs/ghost) both work outdoors. Chair estimates on this site range from $5 to $7 for garden folding to $8 to $11 for cross-back, and $10 to $14 for ghost. If the chair has to go from the lawn to a tent afterward, read our guide on [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
+**Chairs.** One per guest. On grass, a lightweight chair that doesn't sink is practical, and a garden folding chair costs the least. For a finished look, wood [cross-back chairs](/chairs/cross-back) or clear [ghost chairs](/chairs/ghost) both work outdoors. If the chair has to go from the lawn to a tent afterward, read our guide on [ceremony vs reception chairs](/blog/ceremony-vs-reception-chairs).
 
 **Front row.** Reserve two to four upholstered or contrasting chairs for parents and grandparents, tied with a sash or sign.
 
@@ -90,7 +90,7 @@ Forest preserves, park district gardens, lakefront parks, private lawns and wine
 
 ## What the ceremony costs to set up
 
-We do not publish prices for anything but chairs, so use this as a budget method rather than a quote. Multiply your guest count by the chair estimate, add a line for each of the other items above, and ask each vendor what delivery, setup and pickup add. The biggest swing is usually the weather plan: a tent or indoor backup changes the total more than the chair style does. Ask for the all-in number, including how long the crew stays, so you do not discover a separate fee for moving chairs after the vows.
+We price everything in a quote, so use this as a way to plan your budget. Multiply your guest count by the chair price in your quote, add a line for each of the other items above, and ask each vendor what delivery, setup and pickup add. The biggest swing is usually the weather plan: a tent or indoor backup changes the total more than the chair style does. Ask for the all-in number, including how long the crew stays, so you do not discover a separate fee for moving chairs after the vows.
 
 ## A note on guests with limited mobility
 

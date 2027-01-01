@@ -40,7 +40,7 @@ A person weighs around 150 to 200 pounds, and a chair concentrates that weight o
 
 ## Pick the right chair
 
-- **Garden folding chairs** have flat feet and are easy to nudge back into place. They are the practical choice for big lawns, and [the teak garden folding chair](/chairs/garden-folding) is the budget option at an estimated $5 to $7 each.
+- **Garden folding chairs** have flat feet and are easy to nudge back into place. They are the practical choice for big lawns, and [the teak garden folding chair](/chairs/garden-folding) is the budget option.
 - **Cross-back chairs** look better but have narrow feet. Fine on firm turf, risky on soft turf. See [cross-back chairs](/chairs/cross-back).
 - **Ghost chairs** work on firm lawns but can scuff and sink at the back legs. Check with the rental company about outdoor use on grass.
 - **Heavy upholstered or throne chairs** should sit on a board or platform if used outdoors.
