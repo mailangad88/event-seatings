@@ -119,7 +119,7 @@ export default async function VendorPage(props: PageProps<"/admin/vendors/[id]">
               ))}
             </ul>
           </Panel>
-          <Panel title="Items and prices" className="lg:col-span-2" more={{ href: `/admin/pricing?vendor=${id}`, label: "Pricing" }}>
+          <Panel title="Items and prices" className="lg:col-span-2">
             {items.length === 0 ? (
               <Empty>No catalog items priced from this rental partner yet.</Empty>
             ) : (

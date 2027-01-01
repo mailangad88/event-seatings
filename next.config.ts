@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       // Retired Dec 28 2026: the call list and "new phone call" form folded into Customers.
       { source: "/admin/calls", destination: "/admin/customers", permanent: true },
       { source: "/admin/calls/new", destination: "/admin/customers", permanent: true },
+      // Retired Jan 1 2027: read-only margin view, unreachable from the nav, stale since the flat-markup model was dropped.
+      { source: "/admin/pricing", destination: "/admin/catalog", permanent: true },
+      { source: "/admin/pricing/:path*", destination: "/admin/catalog", permanent: true },
     ];
   },
   // Security headers. The CSP is deliberately minimal (no script-src) so analytics, experiments and Stripe keep
