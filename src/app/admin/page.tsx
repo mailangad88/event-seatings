@@ -56,7 +56,7 @@ function HomeCalendar({ leads, today }: { leads: Lead[]; today: string }) {
           {completed} completed
         </span>
       </p>
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] text-muted">
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-muted">
         {weekdays.map((w, i) => <span key={i}>{w}</span>)}
       </div>
       <div className="mt-1 grid grid-cols-7 gap-1">

@@ -124,7 +124,7 @@ export const categories: Category[] = [
     imageFolder: "tableware",
     blurb: "Chargers, dinner and salad plates, bowls, cups and saucers",
     intro:
-      "Rental dinnerware arrives clean and racked, and it goes back without washing. Plan one of each plate per guest per course, plus 10% spares.",
+      "Rental dinnerware arrives clean and racked, and it goes back without washing. Plan one of each plate per guest per course, plus 10% spares. For a buffet, allow 1.5 dinner plates per guest.",
     planning: [
       { title: "List the courses", body: "Salad, entree, dessert and bread each need their own plate per guest." },
       { title: "Add a charger", body: "Chargers sit under each place setting and set the color story; they are removed before the entree." },
@@ -233,7 +233,7 @@ export const categories: Category[] = [
     imageFolder: "lighting",
     blurb: "Bistro string lights, uplights, chandeliers and drape",
     intro:
-      "Rent LED uplights, bistro string lights and chandeliers for your event. Uplights transform a room for the least money: 8-12 wash a ballroom, 16-24 a large hall.",
+      "Rent LED uplights, bistro string lights and chandeliers for your event. Uplights transform a room for the least money: 8-12 wash a ballroom, 16-24 a large hall. Bistro lights suit tents and patios.",
     planning: [
       { title: "Uplighting", body: "One uplight every 8-10 feet of wall, set to your color palette." },
       { title: "String lights", body: "For a tent, plan the tent length x 3-4 for a zig-zag or perimeter pattern." },

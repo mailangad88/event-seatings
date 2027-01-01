@@ -5,12 +5,14 @@ import { listOverrides, type CatalogOverride } from "./catalog-overrides";
 import { getActiveCategoryIds } from "./category-overrides";
 import { defaultVisualRisk, type VisualRisk } from "./visual-risk";
 
-/** Whether an item's vendor is outside the 75-mile service area — the OTHER reason an item can be
+/** Whether an item's vendor is outside the 75-mile service area, or is one whose full-inventory rows
+ * Angad hid (hiddenFromSite, same rule as buildInventory in src/data/catalog.ts) — the OTHER reason an item can be
  * hidden (see src/data/catalog.ts), kept separate from the category-active reason so a live admin
  * toggle on a category (below) can override just its own reason without undoing this one. */
 function vendorAreaHidden(item: CatalogItem): boolean {
   const vendor = vendors.find((v) => v.id === item.vendorId);
-  return vendor ? !isInServiceArea(vendor) : false;
+  if (!vendor) return false;
+  return !isInServiceArea(vendor) || (Boolean(vendor.hiddenFromSite) && !item.featured);
 }
 
 /** A catalog item with admin's edits applied, plus whether it's hidden from public pages. */

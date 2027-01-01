@@ -148,6 +148,10 @@ export default function HowItWorksPage() {
 
       <Section tone="sand" eyebrow="Questions" title="About the process">
         <FaqList faqs={faqs} className="max-w-3xl" />
+        <p className="mt-6 text-muted">
+          More questions? Read the <Link href="/faq" className="link">full list of rental FAQs</Link> or{" "}
+          <Link href="/pricing" className="link">how pricing and payment work</Link>.
+        </p>
       </Section>
 
       <div className="-mb-32">
