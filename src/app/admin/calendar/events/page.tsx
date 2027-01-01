@@ -183,9 +183,9 @@ function YearView({ year, byDay }: { year: string; byDay: Map<string, Lead[]> })
           <div key={month} className="card p-3">
             <div className="flex items-center justify-between px-1">
               <Link href={`/admin/calendar/events?view=month&date=${month}-01`} className="text-sm font-semibold hover:text-accent">{monthShort(month)}</Link>
-              {!hasAny && <span className="text-[10px] text-muted">—</span>}
+              {!hasAny && <span className="text-xs text-muted">—</span>}
             </div>
-            <div className="mt-2 grid grid-cols-7 gap-0.5 text-center text-[10px] text-muted">
+            <div className="mt-2 grid grid-cols-7 gap-0.5 text-center text-xs text-muted">
               {weekdays.map((w) => <span key={w}>{w[0]}</span>)}
             </div>
             <div className="mt-0.5 grid grid-cols-7 gap-0.5">
@@ -199,7 +199,7 @@ function YearView({ year, byDay }: { year: string; byDay: Map<string, Lead[]> })
                     key={d}
                     href={`/admin/calendar/events?view=day&date=${d}`}
                     aria-label={`${prettyDay(d)}: ${items.length} event${items.length === 1 ? "" : "s"}`}
-                    className="relative grid aspect-square place-items-center rounded text-[11px] hover:bg-surface-2"
+                    className="relative grid aspect-square place-items-center rounded text-xs hover:bg-surface-2"
                   >
                     <span>{i + 1}</span>
                     {(hasBooked || hasCompleted) && (
@@ -245,7 +245,7 @@ function MonthView({ month, byDay, today, selected }: { month: string; byDay: Ma
               </Link>
               <div className="mt-1 space-y-0.5">
                 {shown.map((l) => <EventChip key={l.id} l={l} />)}
-                {more > 0 && <p className="px-1.5 text-[11px] text-muted">+{more} more</p>}
+                {more > 0 && <p className="px-1.5 text-xs text-muted">+{more} more</p>}
               </div>
             </div>
           );
